@@ -16,6 +16,7 @@
 local.properties
 .env
 debug.keystore
+app/google-services.json
 .android-preview/
 *-debug.log
 
