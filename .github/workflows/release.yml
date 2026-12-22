@@ -160,34 +160,60 @@ jobs:
             echo "WARNING: app/google-services.json not found; build will proceed with MissingGoogleServicesStrategy.WARN."
           fi
 
+      - name: Check release signing secrets
+        id: check_release
+        env:
+          REQUEST_SIGNED: ${{ inputs.build_signed_release }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ "$REQUEST_SIGNED" = "true" ] && [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Signed release requested and signing secrets found. Will build signed Release APK & AAB."
+          elif [ "$REQUEST_SIGNED" = "true" ]; then
+            echo "::error::Signed release was requested, but KEYSTORE_BASE64 / STORE_PASSWORD / KEY_PASSWORD are not all configured."
+            exit 1
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Signed Release APK & AAB not requested. Will build updatable Debug APK using persistent debug keystore."
+          fi
+
       - name: Restore & verify persistent debug.keystore
         id: debug_key
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          RELEASE_ENABLED: ${{ steps.check_release.outputs.enabled }}
         run: |
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
             printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > debug.keystore
-            echo "source=GitHub Secret DEBUG_KEYSTORE_BASE64"
+            KEY_SOURCE="GitHub Secret DEBUG_KEYSTORE_BASE64"
           elif [ -f debug.keystore.base64 ]; then
             tr -d '[:space:]' < debug.keystore.base64 | base64 --decode > debug.keystore
-            echo "source=Repository debug.keystore.base64"
+            KEY_SOURCE="Repository debug.keystore.base64"
           elif [ -f debug.keystore ]; then
-            echo "source=Existing debug.keystore"
+            KEY_SOURCE="Existing debug.keystore"
           else
-            echo "::error::No persistent debug keystore found (neither DEBUG_KEYSTORE_BASE64 secret nor repository debug.keystore.base64). Refusing to generate a random key because it would break in-place app updates."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            if [ "$RELEASE_ENABLED" = "true" ]; then
+              echo "::warning::No persistent debug keystore found (DEBUG_KEYSTORE_BASE64 secret / debug.keystore.base64 file). Skipping Debug APK and continuing with signed Release APK & AAB."
+              exit 0
+            fi
+            echo "::error::Missing persistent debug keystore. Add GitHub Secret DEBUG_KEYSTORE_BASE64 (copy the contents of debug.keystore.base64 from AI Studio), or enable build_signed_release with KEYSTORE_BASE64 / STORE_PASSWORD / KEY_PASSWORD."
             exit 1
           fi
 
           if ! keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey > /tmp/debug-key.txt 2>&1; then
-            echo "::error::debug.keystore is invalid or does not contain alias 'androiddebugkey' with password 'android'. Do NOT put your release KEYSTORE_BASE64 into DEBUG_KEYSTORE_BASE64; leave DEBUG_KEYSTORE_BASE64 empty to use the repository debug.keystore.base64."
+            echo "::error::debug.keystore from $KEY_SOURCE is invalid or does not contain alias 'androiddebugkey' with password 'android'. Do NOT put your release KEYSTORE_BASE64 into DEBUG_KEYSTORE_BASE64."
             rm -f /tmp/debug-key.txt debug.keystore
             exit 1
           fi
 
           DEBUG_SHA1="$(grep -m1 'SHA1:' /tmp/debug-key.txt | awk '{print $2}')"
           rm -f /tmp/debug-key.txt
+          echo "available=true" >> "$GITHUB_OUTPUT"
           echo "sha1=$DEBUG_SHA1" >> "$GITHUB_OUTPUT"
-          echo "Verified persistent debug.keystore SHA-1: $DEBUG_SHA1"
+          echo "Verified persistent debug.keystore ($KEY_SOURCE) SHA-1: $DEBUG_SHA1"
 
       - name: Run Unit & SRS Tests
         env:
@@ -219,26 +245,8 @@ jobs:
           path: app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: ignore
 
-      - name: Check release signing secrets
-        id: check_release
-        env:
-          REQUEST_SIGNED: ${{ inputs.build_signed_release }}
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ "$REQUEST_SIGNED" = "true" ] && [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "Signed release requested and signing secrets found. Will build signed Release APK & AAB."
-          elif [ "$REQUEST_SIGNED" = "true" ]; then
-            echo "::error::Signed release was requested, but KEYSTORE_BASE64 / STORE_PASSWORD / KEY_PASSWORD are not all configured."
-            exit 1
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping signed Release APK & AAB. Publishing updatable Debug APK signed with persistent keystore."
-          fi
-
       - name: Assemble Debug APK
+        if: steps.debug_key.outputs.available == 'true'
         env:
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
@@ -282,12 +290,13 @@ jobs:
           TAG_NAME: ${{ steps.version.outputs.tag_name }}
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          DEBUG_AVAILABLE: ${{ steps.debug_key.outputs.available }}
           DEBUG_SHA1: ${{ steps.debug_key.outputs.sha1 }}
           RELEASE_SHA1: ${{ steps.release_key.outputs.sha1 }}
           RELEASE_ENABLED: ${{ steps.check_release.outputs.enabled }}
         run: |
           mkdir -p release-assets
-          if [ -f app/build/outputs/apk/debug/app-debug.apk ]; then
+          if [ "$DEBUG_AVAILABLE" = "true" ] && [ -f app/build/outputs/apk/debug/app-debug.apk ]; then
             cp app/build/outputs/apk/debug/app-debug.apk "release-assets/KotoPath-${TAG_NAME}-debug.apk"
           fi
           if [ "$RELEASE_ENABLED" = "true" ]; then
@@ -300,13 +309,19 @@ jobs:
               cp "$RELEASE_AAB" "release-assets/KotoPath-${TAG_NAME}-release.aab"
             fi
           fi
+          if [ -z "$(ls -A release-assets)" ]; then
+            echo "::error::No release assets were produced."
+            exit 1
+          fi
           ls -lh release-assets/
 
           {
             echo "### KotoPath ${TAG_NAME}"
             echo "- **versionName**: \`${VERSION_NAME}\`"
             echo "- **versionCode**: \`${VERSION_CODE}\`"
-            echo "- **Debug APK SHA-1**: \`${DEBUG_SHA1}\`"
+            if [ "$DEBUG_AVAILABLE" = "true" ]; then
+              echo "- **Debug APK SHA-1**: \`${DEBUG_SHA1}\`"
+            fi
             if [ "$RELEASE_ENABLED" = "true" ]; then
               echo "- **Release APK/AAB SHA-1**: \`${RELEASE_SHA1}\`"
             fi
@@ -318,8 +333,10 @@ jobs:
           ### Version Info
           - **versionName**: \`${VERSION_NAME}\`
           - **versionCode**: \`${VERSION_CODE}\`
-          - **Debug APK SHA-1**: \`${DEBUG_SHA1}\`
           EOF
+          if [ "$DEBUG_AVAILABLE" = "true" ]; then
+            echo "- **Debug APK SHA-1**: \`${DEBUG_SHA1}\`" >> /tmp/release-notes.md
+          fi
           if [ "$RELEASE_ENABLED" = "true" ]; then
             echo "- **Release APK/AAB SHA-1**: \`${RELEASE_SHA1}\`" >> /tmp/release-notes.md
           fi
