@@ -377,6 +377,107 @@ object GrammarBeyondN1 {
             prerequisites = listOf("g_n3_016", "g_n1p_003"),
             relatedIds = listOf("g_n3_016", "g_n1p_003", "g_n1p_004"),
             classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_011",
+            orderIndex = 11,
+            level = JlptLevel.BEYOND_N1,
+            name = "〜や否や (No Sooner Than / The Instant)",
+            structure = "V(dict.) + や否や (やいなや)",
+            formation = "Dictionary-form verb + や否や + immediate subsequent event",
+            topic = "Literary Grammar",
+            meaning = mt(
+                "No sooner than; the instant (whether or not action A has even completed, B occurs).",
+                "ما إن... حتى...؛ في التو واللحظة التي (بلا أدنى تأخير).",
+                "À peine... que... ; aussitôt que (style littéraire).",
+                "Kaum dass...; sobald (literarischer Stil).",
+                "Apenas... cuando... (estilo literario).",
+                "刚一……就……；一……便……（书面文学表达）。"
+            ),
+            explanation = mt(
+                "Combining the classical listing particle や with 否や ('or not'), this elevated literary expression emphasizes zero gap between two actions — B erupts almost before A finishes. Often used in literature and dramatic journalism.",
+                "تعبير أدبي راقٍ يجمع بين や و否や (أم لا)، لإبراز سرعة تتابع الحدثين دون أدنى فاصل زمني.",
+                "Forme littéraire associant や et 否や (« ou non ») pour souligner l'instantanéité absolue entre deux faits.",
+                "Literarische Wendung aus や und 否や („oder nicht“): betont unmittelbare Abfolge ohne Pause.",
+                "Expresión literaria que combina や e 否や para enfatizar simultaneidad instantánea.",
+                "结合古语助词や与否や（是否），强调两个动作几乎零间隔瞬间发生，多见于文学与新闻。"
+            ),
+            politeForm = "ベルが鳴るや否や、生徒たちは走り出しました。",
+            casualForm = "ベルが鳴るや否や、生徒たちは走り出した。",
+            positiveForm = "姿を見るや否や、涙があふれ出した。",
+            negativeForm = "N/A (always pairs affirmative V-dict + rapid event).",
+            conjugations = listOf(
+                conj("Narrative", "ドアが開くや否や", "開くや否や"),
+                conj("Kana form", "聞くやいなや", "聞くやいなや")
+            ),
+            examples = listOf(
+                ex("幕が上がるや否や、会場は大きな拍手に包まれた。", "幕[まく]が上[あ]がるや否[いな]や、会場[かいじょう]は大[おお]きな拍手[はくしゅ]に包[つつ]まれた。",
+                    mt("No sooner did the curtain rise than the hall erupted in applause.", "ما إن ارتفع الستار حتى دوّت القاعة بالتصفيق.", "À peine le rideau levé, la salle applaudit chaleureusement.", "Kaum hob sich der Vorhang, brandete Beifall auf.", "Apenas se levantó el telón, la sala estalló en aplausos.", "帷幕刚一拉开，会场便响起热烈的掌声。"),
+                    "Maku ga agaru ya ina ya, kaijō wa ōkina hakushu ni tsutsumareta.")
+            ),
+            usageSituations = mt("Literature, sports broadcasts, dramatic reporting, historical prose.", "الأدب والتعليق الرياضي والسرد الدرامي.", "Littérature, récits dramatiques.", "Literatur, Reportagen.", "Literatura, crónicas.", "文学作品、体育解说、新闻特写。"),
+            commonMistakes = "Always use dictionary form before や否や (NOT た-form: *開いたや否や is wrong).",
+            exceptions = "In journalistic style, the shortened 〜や also appears (見るや飛び出した).",
+            similarPatterns = listOf("〜が早いか", "〜たとたん", "〜そばから"),
+            detailedComparison = "〜たとたん = everyday surprise. 〜が早いか / 〜や否や = dramatic literary immediacy (や否や sounds even more elevated).",
+            memoryTip = "否 (no) — before you can even ask 'did it happen or not?', B already hit!",
+            exercise = exercise("「合図が鳴る（＿＿＿）、選手たちは一斉に飛び出した。」",
+                listOf("や否や", "たとたん", "ばかりか", "ことながら"), 0,
+                mt("Dictionary verb 鳴る takes や否や (たとたん requires た-form!).", "الفعل في صيغة القاموس 鳴る يأخذ や否や.", "Forme dictionnaire → や否や.", "Wörterbuchform → や否や.", "Forma diccionario → や否や.", "辞书形鳴る后接や否や（たとたん需接た形）。")),
+            prerequisites = listOf("g_n1_011", "g_n1p_003"),
+            relatedIds = listOf("g_n1_011", "g_n3_023"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_012",
+            orderIndex = 12,
+            level = JlptLevel.BEYOND_N1,
+            name = "〜に足る (Worthy Of / Sufficient To)",
+            structure = "V(dict.) / Noun + に足る (にたる / にたりる)",
+            formation = "Dictionary-form verb (信じる, 尊敬する, 見る) or Noun (信頼, 評価) + に足る",
+            topic = "Classical Influence",
+            meaning = mt(
+                "Worthy of; sufficient to; deserving of (elevated appraisal).",
+                "جدير بـ؛ كافٍ لـ؛ يستحقّ (تقييم رفيع المستوى).",
+                "Digne de ; suffisant pour (registre soutenu).",
+                "Wert zu; ausreichend für (gehoben).",
+                "Digno de; suficiente para (registro elevado).",
+                "值得……；足以……（书面雅语评价）。"
+            ),
+            explanation = mt(
+                "Derived from classical verb 足る (to be sufficient/worthy), this crisp formal construction evaluates whether someone or something meets a high standard (e.g., 信頼に足る人物 = a trustworthy person; 取るに足らない = trivial/unworthy of notice).",
+                "مشتقّة من الفعل الكلاسيكي 足る (يكفي/يستحق)، وتُستخدم لتقييم جدارة شخص أو شيء بمعيار رفيع مثل (شخص جدير بالثقة).",
+                "Issu du verbe classique 足る (« suffire »), évalue si quelqu'un ou quelque chose est digne d'estime.",
+                "Vom klassischen Verb 足る („genügen“): drückt Würdigkeit auf gehobenem Niveau aus.",
+                "Derivado del verbo clásico 足る, expresa mérito o suficiencia en registro formal.",
+                "源于古语动词足る（足够/值得），用于正式评价某人或某事是否够格，常见于固定表达如信頼に足る、取るに足らない。"
+            ),
+            politeForm = "彼は心から信頼するに足る人物です。",
+            casualForm = "彼は心から信頼するに足る人物だ。",
+            positiveForm = "一読に足る価値ある論文です。",
+            negativeForm = "それは取るに足らない些細な問題だ。",
+            conjugations = listOf(
+                conj("Positive", "信頼に足る / 信じるに足る", "信頼に足る"),
+                conj("Negative idiom", "取るに足らない (trivial)", "取るに足らない"),
+                conj("Literary neg.", "論じるに足らず", "論じるに足らず")
+            ),
+            examples = listOf(
+                ex("その指摘は十分に検討するに足る重要な論点だ。", "その指摘[してき]は十分[じゅうぶん]に検討[けんとう]するに足[た]る重要[じゅうよう]な論点[ろんてん]だ。",
+                    mt("That observation is a major point well worth thorough examination.", "تلك الملاحظة نقطة جوهرية جديرة بالدراسة المتعمّقة.", "Cette remarque est un point majeur digne d'un examen sérieux.", "Dieser Hinweis ist ein wichtiger Punkt, der genaue Prüfung verdient.", "Esa observación es un punto clave digno de análisis profundo.", "这一指出是完全值得深入研究的重要论点。"),
+                    "Sono shiteki wa jūbun ni kentō suru ni taru jūyō na ronten da.")
+            ),
+            usageSituations = mt("Academic peer reviews, formal endorsements, legal/editorial commentary.", "المراجعات الأكاديمية والتزكيات الرسمية والصحافة الجادة.", "Évaluations académiques, presse sérieuse.", "Akademische Gutachten, Leitartikel.", "Crítica académica, editoriales.", "学术评议、正式推荐、评论文章。"),
+            commonMistakes = "Don't attach 〜に足る to ordinary daily verbs like 食べる; keep it for evaluative verbs (信じる, 尊敬する, 検討する, 取る).",
+            exceptions = "The negative idiom 取るに足らない (insignificant/trivial) is even more frequent than positive forms.",
+            similarPatterns = listOf("〜に堪えない", "〜に値する"),
+            detailedComparison = "〜に値する = 'deserves (neutral/evaluative)'. 〜に足る = crisper classical tone, very strong in the idiom 取るに足らない.",
+            memoryTip = "足る (enough/worthy): measures whether it fills the bar of respect!",
+            exercise = exercise("「そんな根拠のない噂など、全く取るに（＿＿＿）。」",
+                listOf("足らない", "及ばない", "かたくない", "やまない"), 0,
+                mt("Famous idiom 取るに足らない = not even worth picking up / trivial.", "التعبير الشهير 取るに足らない = تافه لا يستحق الالتفات.", "Idiom célèbre : 取るに足らない.", "Idiom: 取るに足らない.", "Idiom: 取るに足らない.", "经典习语：取るに足らない（微不足道）。")),
+            prerequisites = listOf("g_n1_007", "g_n1p_003"),
+            relatedIds = listOf("g_n1_007", "g_n1p_010"),
+            classification = GrammarClassification.PEDAGOGICAL
         )
     )
 }

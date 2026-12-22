@@ -1129,6 +1129,258 @@ object GrammarN5 {
                 mt("Na-adjectives (親切) require だ before と in だと思う.", "صفات な تحتاج だ قبل と.", "Les adjectifs en -na prennent だ devant と.", "na-Adjektive brauchen だ vor と.", "Los adjetivos -na llevan だ antes de と.", "な形容词在と思う前必须加だ。")),
             prerequisites = listOf("g_n5_003", "g_n5_010", "g_n5_014"),
             relatedIds = listOf("g_n4_012", "g_n4_013")
+        ),
+        lesson(
+            id = "g_n5_029", orderIndex = 29, level = JlptLevel.N5,
+            name = "〜から〜まで (From ... To / Until)", structure = "Aから Bまで",
+            formation = "Time/Place A + から + Time/Place B + まで", topic = "Particles",
+            meaning = mt("from A to/until B", "من A إلى/حتى B", "de A à/jusqu'à B", "von A bis B", "desde A hasta B", "从A到B"),
+            explanation = mt(
+                "から marks the starting point of time or distance; まで marks the ending point. Either one can appear alone (九時まで = until 9 o'clock).",
+                "تحدد から نقطة البداية في الوقت أو المكان، وまで تحدد نقطة النهاية. يمكن استخدام كل منهما منفردة.",
+                "から marque le point de départ, まで le point d'arrivée.",
+                "から nennt den Beginn, まで das Ende.",
+                "から marca el inicio y まで el final.",
+                "から表示起点（时间或地点），まで表示终点，也可单独使用。"
+            ),
+            politeForm = "九時から五時まで働きます。", casualForm = "九時から五時まで働く。",
+            positiveForm = "AからBまで", negativeForm = "五時まで終わりません",
+            conjugations = listOf(
+                conj("Time", "月曜日から金曜日まで", "朝から夜まで"),
+                conj("Place", "東京から大阪まで", "家から駅まで")
+            ),
+            examples = listOf(
+                ex("ここから駅まで歩いて十分かかります。", "ここから駅[えき]まで歩[ある]いて十分[じゅっぷん]かかります。",
+                    mt("It takes ten minutes to walk from here to the station.", "يستغرق المشي من هنا إلى المحطة عشر دقائق.", "Il faut dix minutes à pied d'ici à la gare.", "Von hier zum Bahnhof sind es zehn Minuten zu Fuß.", "Se tarda diez minutos a pie de aquí a la estación.", "从这里走到车站需要十分钟。"),
+                    "Koko kara eki made aruite juppun kakarimasu.")
+            ),
+            usageSituations = mt("Opening hours, travel distances, schedules, deadlines.", "مواعيد العمل والمسافات والرحلات.", "Horaires, trajets, délais.", "Öffnungszeiten, Strecken.", "Horarios y distancias.", "营业时间、路线距离、期限。"),
+            commonMistakes = "Confusing まで (until/continuous) with までに (by a deadline).",
+            exceptions = "まで can express 'even' in emphasis (子供まで知っている).",
+            similarPatterns = listOf("〜までに"),
+            detailedComparison = "五時まで待つ = wait continuously until 5. 五時までに提出する = submit by 5.",
+            memoryTip = "から = launch pad, まで = finish line!",
+            exercise = exercise("「銀行は九時（＿＿＿）三時までです。」",
+                listOf("から", "に", "で", "を"), 0,
+                mt("から pairs with まで for 'from 9 to 3'.", "から تقترن بـ まで للمدى الزمني.", "から va avec まで.", "から gehört zu まで.", "から se empareja con まで.", "表示“从九点到三点”用から。")),
+            prerequisites = listOf("g_n5_006"),
+            relatedIds = listOf("g_n5_026")
+        ),
+        lesson(
+            id = "g_n5_030", orderIndex = 30, level = JlptLevel.N5,
+            name = "〜すぎる (Too Much)", structure = "V(ます-stem) / Adj(stem) + すぎる",
+            formation = "V(ます-stem) | い-adj(drop い) | な-adj(drop な) + すぎる", topic = "Expressions",
+            meaning = mt("too much; excessively", "أكثر من اللازم؛ بإفراط", "trop; excessivement", "zu sehr; übermäßig", "demasiado", "太……；过于……"),
+            explanation = mt(
+                "Attaches to verb stems or adjective stems to indicate an excessive degree, usually with a negative nuance (e.g., 食べすぎる = overeat, 高すぎる = too expensive).",
+                "تتصل بجذر الفعل أو الصفة للدلالة على المبالغة أو الزيادة عن الحد.",
+                "Exprime l'excès avec un verbe ou un adjectif.",
+                "Drückt ein Übermaß aus.",
+                "Expresa exceso.",
+                "接动词连用形或形容词词干，表示程度过度。"
+            ),
+            politeForm = "昨日食べすぎました。", casualForm = "昨日食べすぎた。",
+            positiveForm = "〜すぎる", negativeForm = "〜すぎない",
+            conjugations = listOf(
+                conj("Verb", "飲みすぎる", "働きすぎない"),
+                conj("Adjective", "大きすぎる", "静かすぎる")
+            ),
+            examples = listOf(
+                ex("この部屋は少し暑すぎます。", "この部屋[へや]は少[すこ]し暑[あつ]すぎます。",
+                    mt("This room is a bit too hot.", "هذه الغرفة حارة أكثر من اللازم قليلاً.", "Cette pièce est un peu trop chaude.", "Dieses Zimmer ist etwas zu heiß.", "Esta habitación está demasiado calurosa.", "这个房间有点太热了。"),
+                    "Kono heya wa sukoshi atsusugimasu.")
+            ),
+            usageSituations = mt("Complaining about excess, health warnings, shopping decisions.", "الشكوى من الزيادة والنصائح الصحية.", "Excès, achats, santé.", "Übermaß, Warnungen.", "Excesos y consejos.", "表达过度、提醒适量、评价价格。"),
+            commonMistakes = "Remember いい becomes よすぎる (NOT *いすぎる) and ない becomes なさすぎる.",
+            exceptions = "すぎます conjugates as a regular Group 2 (Ichidan) verb.",
+            similarPatterns = listOf("〜すぎて"),
+            detailedComparison = "とても高い = very expensive (neutral). 高すぎる = too expensive (excessive).",
+            memoryTip = "過 (pass) literally means going past the healthy limit!",
+            exercise = exercise("「この靴は小さ（＿＿＿）履けません。」",
+                listOf("すぎて", "すぎるで", "すぎな", "すぎく"), 0,
+                mt("小さい → 小さすぎる → 小さすぎて (te-form for cause).", "小さすぎて = صغيرة أكثر من اللازم.", "小さすぎて.", "小さすぎて.", "小さすぎて.", "小さい去掉い加すぎて。")),
+            prerequisites = listOf("g_n5_010", "g_n5_012", "g_n5_013"),
+            relatedIds = listOf("g_n5_015")
+        ),
+        lesson(
+            id = "g_n5_031", orderIndex = 31, level = JlptLevel.N5,
+            name = "〜だけ / 〜しか〜ない (Only / Nothing But)", structure = "N + だけ | N + しか + Negative",
+            formation = "だけ + affirmative or negative | しか + ALWAYS negative", topic = "Particles",
+            meaning = mt("only; just / nothing but", "فقط / ليس سوى", "seulement / ne... que", "nur / nichts als", "solo / nada más que", "只；仅仅 / 只有（否定）"),
+            explanation = mt(
+                "Both translate as 'only', but しか ALWAYS requires a negative verb and emphasizes feeling that the amount is insufficient (百円しかない = I only have 100 yen left).",
+                "كلاهما يعني فقط، لكن しか تتطلب فعلاً منفياً دائماً وتؤكد قلة الشيء.",
+                "しか impose toujours une négation et marque le manque.",
+                "しか verlangt immer eine Verneinung und betont den Mangel.",
+                "しか exige negación siempre y enfatiza escasez.",
+                "しか必须搭配否定，强调“只剩这点、不够”。"
+            ),
+            politeForm = "一つだけ残っています。", casualForm = "百円しかない。",
+            positiveForm = "〜だけ (neutral)", negativeForm = "〜しか〜ない (insufficient)",
+            conjugations = listOf(
+                conj("Neutral", "水だけ飲みます", "週末だけ休む"),
+                conj("Insufficient", "水しか飲みません", "五分しかない")
+            ),
+            examples = listOf(
+                ex("時間が五分しかありません。", "時間[じかん]が五分[ごふん]しかありません。",
+                    mt("We only have five minutes left.", "ليس لدينا سوى خمس دقائق.", "Il ne nous reste que cinq minutes.", "Wir haben nur noch fünf Minuten.", "Solo nos quedan cinco minutos.", "只剩五分钟了。"),
+                    "Jikan ga gofun shika arimasen.")
+            ),
+            usageSituations = mt("Time limits, budgets, dietary preferences, scoping requests.", "تحديد الوقت والميزانية والتفضيلات.", "Limites, budgets.", "Zeitlimits, Budgets.", "Límites y presupuestos.", "表达数量限定、时间紧迫。"),
+            commonMistakes = "Never use しか with an affirmative verb (*五分しかあります is wrong!).",
+            exceptions = "だけ replaces が/を optionally; しか always replaces が/を.",
+            similarPatterns = listOf("〜ばかり"),
+            detailedComparison = "百円だけある = neutral fact (I have 100 yen only). 百円しかない = complaint/urgency (only 100 yen left!).",
+            memoryTip = "しか loves saying NO (ない)!",
+            exercise = exercise("「野菜（＿＿＿）食べません。」",
+                listOf("しか", "だけ", "も", "より"), 0,
+                mt("Negative verb 食べません paired with 'only' nuance → しか.", "الفعل المنفي يرتبط بـ しか.", "Négation + しか.", "Negation + しか.", "Negación + しか.", "搭配否定表示“只吃……”用しか。")),
+            prerequisites = listOf("g_n5_005", "g_n5_014"),
+            relatedIds = listOf("g_n3_009")
+        ),
+        lesson(
+            id = "g_n5_032", orderIndex = 32, level = JlptLevel.N5,
+            name = "〜時（とき） (When — Time Clauses)", structure = "Clause + 時 / 時に",
+            formation = "V(dict./た) | い-adj | な-adj + な | N + の + 時", topic = "Clauses",
+            meaning = mt("when; at the time of", "عندما؛ وقتَ", "quand; lorsque", "wenn; als", "cuando", "……的时候"),
+            explanation = mt(
+                "Connects a time clause to the main sentence. Dictionary form + 時 means before/at the start of the action; た-form + 時 means after the action is completed.",
+                "تربط جملة زمنية بالجملة الرئيسية. مع المضارع تعني قبل/أثناء الفعل، ومع الماضي た تعني بعد تمامه.",
+                "Forme dictionnaire + 時 = avant/pendant ; た + 時 = après.",
+                "Grundform + 時 = vor/bei; た + 時 = nach Abschluss.",
+                "Presente + 時 = antes/al; た + 時 = después.",
+                "动词原型＋時表动作前/进行时，た形＋時表动作完成后。"
+            ),
+            politeForm = "日本へ行く時、カメラを買いました。", casualForm = "日本へ行った時、写真を撮った。",
+            positiveForm = "〜時（に）", negativeForm = "〜ない時（に）",
+            conjugations = listOf(
+                conj("Noun / な-adj", "子供の時に", "暇な時に"),
+                conj("Verb", "寝る時 (before sleep)", "着いた時 (after arrival)")
+            ),
+            examples = listOf(
+                ex("困った時はいつでも連絡してください。", "困[こま]った時[とき]はいつでも連絡[れんらく]してください。",
+                    mt("Whenever you are in trouble, please contact me anytime.", "عندما تواجه مشكلة، تواصل معي في أي وقت.", "En cas de besoin, contactez-moi à tout moment.", "Melde dich jederzeit, wenn du Hilfe brauchst.", "Cuando tengas problemas, avísame.", "遇到困难时请随时联系我。"),
+                    "Komatta toki wa itsudemo renraku shite kudasai.")
+            ),
+            usageSituations = mt("Travel stories, instructions, childhood memories, emergencies.", "قصص السفر والتعليمات والذكريات.", "Récits, consignes.", "Erzählungen, Tipps.", "Relatos e instrucciones.", "叙述经历、叮嘱事项、回忆童年。"),
+            commonMistakes = "Omitting の after nouns (*子供時) or な after na-adjectives (*暇時).",
+            exceptions = "The tense before 時 is relative to the main action, NOT always past even if the whole sentence is past.",
+            similarPatterns = listOf("〜たら", "〜前に", "〜たあとで"),
+            detailedComparison = "家を出る時 = right before leaving home. 家を出た時 = just after stepping outside.",
+            memoryTip = "Ask: 'Did it finish before the main verb?' If YES → た + 時.",
+            exercise = exercise("「学生（＿＿＿）時、よく図書館に行きました。」",
+                listOf("の", "な", "だ", "を"), 0,
+                mt("Nouns require の before 時: 学生の時.", "الاسم يتطلب の قبل 時.", "Nom + の + 時.", "Nomen + の + 時.", "Sustantivo + の + 時.", "名词后接時需要の。")),
+            prerequisites = listOf("g_n5_007", "g_n5_015", "g_n5_016"),
+            relatedIds = listOf("g_n4_006", "g_n4_007")
+        ),
+        lesson(
+            id = "g_n5_033",
+            orderIndex = 33,
+            level = JlptLevel.N5,
+            name = "〜のが好き / 〜のが上手・下手 (Nominalizing Verbs)",
+            structure = "V(dict.) + のが + 好き / 嫌い / 上手 / 下手 / 速い",
+            formation = "Dictionary-form verb + の (turns the action into a noun) + が + adjective",
+            topic = "Expressions",
+            meaning = mt(
+                "Expressing what actions you like, dislike, or are good/bad at doing.",
+                "التعبير عمّا تحب أو تكره فعله أو ما تجيده أو لا تجيده.",
+                "Exprimer ce que l'on aime, n'aime pas ou sait bien/mal faire.",
+                "Ausdrücken, was man gerne/ungerne tut oder gut/schlecht kann.",
+                "Expresar qué acciones te gustan o haces bien/mal.",
+                "表达喜欢、讨厌或擅长、不擅长做某事。"
+            ),
+            explanation = mt(
+                "Attaching の directly after a dictionary-form verb turns the verb phrase into a noun phrase ('doing X'). Follow it with が and evaluative adjectives such as 好き, 嫌い, 上手, 下手, 速い, or 遅い.",
+                "إضافة の بعد الفعل في صيغة القاموس تحوّله إلى مصدر/اسم فعل (فعل كذا)، ثم يُتبع بـ が وصفة مثل 好き أو 嫌い أو 上手 أو 下手.",
+                "Ajouter の après un verbe au dictionnaire le nominalise (« faire X »). On le fait suivre de が et d'un adjectif d'évaluation.",
+                "の hinter einem Verb im Wörterbuchform nominalisiert es („X zu tun“). Danach folgen が und ein Bewertungsadjektiv.",
+                "Añadir の tras un verbo en diccionario lo nominaliza («hacer X»), seguido de が y un adjetivo.",
+                "在动词辞书形后加の使其名词化（“做……”），再接が和好き、上手、下手等形容词。"
+            ),
+            politeForm = "料理を作るのが好きです。",
+            casualForm = "料理を作るのが好きだ。",
+            positiveForm = "歌うのが上手です。",
+            negativeForm = "泳ぐのが下手です / あまり好きじゃないです。",
+            conjugations = listOf(
+                conj("Like doing", "読むのが好きです", "読むのが好きだ"),
+                conj("Good at", "書くのが上手です", "書くのが上手だ"),
+                conj("Bad at", "描くのが下手です", "描くのが下手だ"),
+                conj("Fast at", "走るのが速いです", "走るのが速い")
+            ),
+            examples = listOf(
+                ex("音楽を聴くのが好きです。", "音楽[おんがく]を聴[き]くのが好[す]きです。",
+                    mt("I like listening to music.", "أحب الاستماع إلى الموسيقى.", "J'aime écouter de la musique.", "Ich höre gerne Musik.", "Me gusta escuchar música.", "我喜欢听音乐。"),
+                    "Ongaku o kiku no ga suki desu."),
+                ex("彼は日本語を話すのがとても上手です。", "彼[かれ]は日本語[にほんご]を話[はな]すのがとても上手[じょうず]です。",
+                    mt("He is very good at speaking Japanese.", "هو بارع جداً في التحدث باليابانية.", "Il parle très bien japonais.", "Er spricht sehr gut Japanisch.", "Él habla muy bien japonés.", "他日语说得非常好。"),
+                    "Kare wa nihongo o hanasu no ga totemo jōzu desu.")
+            ),
+            usageSituations = mt("Self-introductions, hobbies, compliments, and daily conversations.", "التعريف بالنفس والهوايات والمجاملات.", "Présentations, loisirs.", "Vorstellung, Hobbys.", "Presentaciones y aficiones.", "自我介绍、兴趣爱好、夸奖他人。"),
+            commonMistakes = "Don't forget の between the verb and が (*食べるが好き is wrong). Also avoid calling yourself 上手 (use 得意 instead).",
+            exceptions = "With formal or abstract sentences, こと can replace の, though の is far more natural with 好き/上手/速い.",
+            similarPatterns = listOf("〜ことが好き", "〜が得意だ"),
+            detailedComparison = "〜のが好き = natural everyday speech for hobbies and feelings. 〜ことが好き = slightly stiffer or more written.",
+            memoryTip = "の wraps the verb in a noun box so が can carry it to 好き or 上手!",
+            exercise = exercise("「私は写真を撮る（＿＿＿）好きです。」",
+                listOf("のが", "のを", "のに", "のはで"), 0,
+                mt("Nominalize the verb with の, then mark it with が before 好き.", "حوّل الفعل لاسم باستخدام の ثم أتبعه بـ が قبل 好き.", "Nominaliser avec の puis が.", "の + が vor 好き.", "の + が antes de 好き.", "用の将动词名词化，再用が接好き。")),
+            prerequisites = listOf("g_n5_002", "g_n5_010"),
+            relatedIds = listOf("g_n5_022", "g_n4_010")
+        ),
+        lesson(
+            id = "g_n5_034",
+            orderIndex = 34,
+            level = JlptLevel.N5,
+            name = "〜たり〜たりする (Listing Sample Actions)",
+            structure = "V(た-form) + り、V(た-form) + り + する",
+            formation = "Take the た-form of verbs (or かった/だった for adjectives), add り, and close with する/です",
+            topic = "Conjunctions",
+            meaning = mt(
+                "Doing things like A and B (non-exhaustive list of actions or states).",
+                "فعل أشياء مثل (أ) و(ب) ضمن قائمة أمثلة غير حصرية.",
+                "Faire des choses comme A et B (liste non exhaustive).",
+                "Dinge wie A und B tun (nicht abschließende Aufzählung).",
+                "Hacer cosas como A y B (lista no exhaustiva).",
+                "又……又……；做……啦……啦（列举代表性动作或状态）。"
+            ),
+            explanation = mt(
+                "Use 〜たり〜たりする to mention representative examples of activities without implying those were the only things done. The final する carries the tense and politeness of the whole sentence.",
+                "تُستخدم 〜たり〜たりする لذكر أمثلة عن أنشطة دون حصرها في هذه الأفعال فقط. الفعل الأخير する يحدّد الزمن وصيغة الاحترام للجملة كلها.",
+                "Utilisez 〜たり〜たりする pour donner des exemples d'activités. Le する final porte le temps et le niveau de politesse.",
+                "Mit 〜たり〜たりする nennt man Beispiele für Aktivitäten. Das abschließende する bestimmt Zeitform und Höflichkeit.",
+                "Se usa 〜たり〜たりする para enumerar ejemplos de acciones; el する final marca el tiempo y cortesía.",
+                "用〜たり〜たりする列举几个代表性动作（暗示还有其他）。句末的する决定整句话的时态和礼貌程度。"
+            ),
+            politeForm = "週末は本を読んだり、映画を見たりします。",
+            casualForm = "週末は本を読んだり、映画を見たりする。",
+            positiveForm = "食べたり飲んだりしました。",
+            negativeForm = "あまり出掛けたりしません。",
+            conjugations = listOf(
+                conj("Non-past", "見たり聞いたりします", "見たり聞いたりする"),
+                conj("Past", "見たり聞いたりしました", "見たり聞いたりした"),
+                conj("Progressive", "行ったり来たりしています", "行ったり来たりしている"),
+                conj("With Adj", "暑かったり寒かったりです", "暑かったり寒かったりだ")
+            ),
+            examples = listOf(
+                ex("休みの日は掃除をしたり、買い物をしたりします。", "休[やす]みの日[ひ]は掃除[そうじ]をしたり、買[か]い物[もの]をしたりします。",
+                    mt("On days off, I do things like clean and shop.", "في أيام الإجازة أفعل أشياء مثل التنظيف والتسوق.", "Mes jours de congé, je fais du ménage et des courses.", "An freien Tagen putze ich und gehe einkaufen.", "En mis días libres limpio y voy de compras.", "休息日我会打扫卫生、逛街购物等等。"),
+                    "Yasumi no hi wa sōji o shitari, kaimono o shitari shimasu."),
+                ex("最近の天気は暑かったり寒かったりします。", "最近[さいきん]の天気[てんき]は暑[あつ]かったり寒[さむ]かったりします。",
+                    mt("The weather lately has been alternating between hot and cold.", "الطقس مؤخراً يتقلب بين الحار والبارد.", "Le temps alterne entre chaud et froid.", "Das Wetter schwankt zwischen heiß und kalt.", "El clima alterna entre calor y frío.", "最近的天气忽冷忽热。"),
+                    "Saikin no tenki wa atsukattari samukattari shimasu.")
+            ),
+            usageSituations = mt("Talking about weekends, travel highlights, hobbies, and changing weather.", "الحديث عن عطلة نهاية الأسبوع والهوايات وتقلب الطقس.", "Week-ends, loisirs, météo.", "Wochenenden, Hobbys, Wetter.", "Fines de semana, clima.", "介绍周末安排、旅行见闻、天气变化。"),
+            commonMistakes = "Don't forget the final する! Leaving the sentence ending at 〜たり alone sounds incomplete.",
+            exceptions = "Can occasionally be used with just one action (e.g., 泣いたりする) to mean 'do things like crying'.",
+            similarPatterns = listOf("〜て、〜て", "〜や〜など"),
+            detailedComparison = "〜て connects actions in sequence or exhaustively. 〜たり〜たり samples a few actions in no strict order.",
+            memoryTip = "Just like や for nouns (AやBなど), たり samples verbs (AたりBたりする)!",
+            exercise = exercise("「昨日は部屋を（＿＿＿）、友だちと話したりしました。」",
+                listOf("片付けたり", "片付けて", "片付けると", "片付けながら"), 0,
+                mt("Match both verbs with た-form + り: 片付けたり...話したりしました.", "كل فعل يُحوّل إلى صيغة た + り.", "Utiliser la forme た + り.", "た-Form + り für beide Verben.", "Forma た + り en ambos verbos.", "列举动作需前后均用た形＋り。")),
+            prerequisites = listOf("g_n5_016"),
+            relatedIds = listOf("g_n5_007", "g_n5_015")
         )
     )
 }

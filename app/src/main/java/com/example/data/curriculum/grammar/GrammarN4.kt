@@ -811,6 +811,313 @@ object GrammarN4 {
                 mt("帰る (Godan) → 帰らせる → 帰らせてください (please let me go home early).", "帰る ← 帰らせてください.", "帰る → 帰らせてください.", "帰る → 帰らせてください.", "帰る → 帰らせてください.", "帰る的使役形是帰らせる。")),
             prerequisites = listOf("g_n4_021"),
             relatedIds = listOf("g_n4_021")
+        ),
+        lesson(
+            id = "g_n4_023", orderIndex = 23, level = JlptLevel.N4,
+            name = "〜てあげる・〜てくれる・〜てもらう (Favors)", structure = "V(て) + あげる / くれる / もらう",
+            formation = "V(て) + あげる (I do for you) | くれる (you do for me) | もらう (I receive favor)", topic = "Giving & Receiving",
+            meaning = mt("to do a favor for / have someone do a favor", "يقدّم معروفاً / يُقدَّم لي معروف / أطلب من أحد أن يفعل", "rendre service / se faire aider", "einen Gefallen tun / bekommen", "hacer / recibir un favor", "为……做 / 给我做 / 请人做"),
+            explanation = mt(
+                "One of Japanese's most important social frameworks. あげる points away from you; くれる points toward you (with gratitude); もらう centers the receiver ('I got X to do...').",
+                "من أهم قواعد الأدب الاجتماعي في اليابانية؛ تحدد اتجاه المعروف بين المتحدث والآخرين.",
+                "Exprime la direction d'un service et la gratitude.",
+                "Zeigt die Richtung eines Gefallens und Dankbarkeit.",
+                "Expresa la dirección del favor y gratitud.",
+                "日语核心授受表达，清晰体现恩惠流向与感谢视角。"
+            ),
+            politeForm = "友達が荷物を運んでくれました。", casualForm = "友達が手伝ってくれた。",
+            positiveForm = "〜てくれる", negativeForm = "〜てくれない",
+            conjugations = listOf(
+                conj("Give", "教えてあげる", "教えてあげた"),
+                conj("Receive (subject=giver)", "教えてくれる", "教えてくれた"),
+                conj("Receive (subject=me)", "教えてもらう", "教えてもらった")
+            ),
+            examples = listOf(
+                ex("先生に作文を直してもらいました。", "先生[せんせい]に作文[さくぶん]を直[なお]してもらいました。",
+                    mt("I had my teacher correct my essay.", "صحّح لي المعلم موضوع الإنشاء.", "Le professeur a corrigé ma rédaction.", "Der Lehrer hat meinen Aufsatz korrigiert.", "El profesor me corrigió la redacción.", "老师帮我修改了作文。"),
+                    "Sensei ni sakubun o naoshite moraimashita.")
+            ),
+            usageSituations = mt("Thanking friends, offering help, explaining who helped whom.", "الشكر وعرض المساعدة.", "Remercier, proposer son aide.", "Danken, helfen.", "Agradecer y ayudar.", "表达感谢、主动帮忙、说明受惠。"),
+            commonMistakes = "Avoid saying 〜てあげましょう to superiors (sounds patronizing); say お手伝いしましょうか.",
+            exceptions = "Respectful equivalents: くださる (for くれる), いただく (for もらう).",
+            similarPatterns = listOf("〜ていただけますか"),
+            detailedComparison = "友達が教えてくれた (friend kindly taught me) vs 友達に教えてもらった (I got my friend to teach me).",
+            memoryTip = "くれ = comes to me! もら = I got it!",
+            exercise = exercise("「兄が駅まで車で送って（＿＿＿）。」",
+                listOf("くれました", "あげました", "もらいました", "させました"), 0,
+                mt("Subject is 兄 (doing a favor FOR me) → くれました.", "الفاعل هو الأخ وهو يقدّم معروفاً لي ← くれました.", "兄 agit pour moi → くれました.", "Bruder tut mir einen Gefallen → くれました.", "Mi hermano me hace un favor → くれました.", "哥哥为我做事，主语是哥哥，用くれました。")),
+            prerequisites = listOf("g_n5_015"),
+            relatedIds = listOf("g_n4_021")
+        ),
+        lesson(
+            id = "g_n4_024", orderIndex = 24, level = JlptLevel.N4,
+            name = "〜させられる (Causative-Passive)", structure = "V(causative) → Passive",
+            formation = "G1: う→あせられる (or あされる) | G2: させられる | する→させられる", topic = "Conjugation",
+            meaning = mt("to be forced / made to do", "أُجبر على فعل", "être forcé de faire", "gezwungen werden zu", "verse obligado a", "被迫做……"),
+            explanation = mt(
+                "Combines Causative (make someone do) + Passive (suffer an action) to express doing something unwillingly under someone else's authority or circumstance.",
+                "تجمع السببية والمبني للمجهول للتعبير عن الإجبار على فعل شيء دون رغبة.",
+                "Combine causatif et passif pour l'obligation subie.",
+                "Kombiniert Kausativ und Passiv für Zwang.",
+                "Combina causativo y pasivo para expresar obligación.",
+                "使役＋被动，表达“被迫、不得不做某事”的无奈。"
+            ),
+            politeForm = "毎日残業させられています。", casualForm = "野菜を食べさせられた。",
+            positiveForm = "〜させられる", negativeForm = "〜させられない",
+            conjugations = listOf(
+                conj("Godan", "待たされる (short)", "飲まされる"),
+                conj("Ichidan", "食べさせられる", "覚えさせられる")
+            ),
+            examples = listOf(
+                ex("部長に長い会議に出させられました。", "部長[ぶちょう]に長[なが]い会議[かいぎ]に出[で]させられました。",
+                    mt("The manager made me attend a long meeting.", "أجبرني المدير على حضور اجتماع طويل.", "Le chef m'a obligé à assister à une longue réunion.", "Der Chef ließ mich an einem langen Meeting teilnehmen.", "El jefe me obligó a ir a una reunión larga.", "部长让我参加了很长的会议。"),
+                    "Buchō ni nagai kaigi ni desaseraremashita.")
+            ),
+            usageSituations = mt("Complaints about bosses/school, childhood memories, involuntary tasks.", "الشكوى من الضغوط أو الذكريات.", "Contraintes scolaires ou pro.", "Zwang, Schule, Arbeit.", "Obligaciones.", "表达被迫加班、罚站、被父母要求等。"),
+            commonMistakes = "Godan verbs NOT ending in す commonly shorten あせられる → あされる (待たされる, 走らされる).",
+            exceptions = "Verbs ending in す (e.g., 話す) keep the full form 話させられる.",
+            similarPatterns = listOf("Passive Form", "Causative Form"),
+            detailedComparison = "先生に書かせられた = forced to write (resentful). 先生に書いてもらった = kindly helped.",
+            memoryTip = "Double pain: someone makes you (させ) + you endure it (られ)!",
+            exercise = exercise("「子供の頃、嫌いなピーマンを食べ（＿＿＿）。」",
+                listOf("させられました", "られました", "させました", "てあげました"), 0,
+                mt("Forced to eat disliked peppers → causative-passive 食べさせられました.", "أُجبرت على الأكل ← させられました.", "Forcé à manger → 食べさせられました.", "Gezwungen → 食べさせられました.", "Obligado → 食べさせられました.", "被迫吃讨厌的青椒，用させられました。")),
+            prerequisites = listOf("g_n4_021", "g_n4_022"),
+            relatedIds = listOf("g_n4_022")
+        ),
+        lesson(
+            id = "g_n4_025", orderIndex = 25, level = JlptLevel.N4,
+            name = "〜かどうか (Whether Or Not)", structure = "Plain clause + かどうか",
+            formation = "V/い-adj (plain) + かどうか | N/な-adj (NO だ!) + かどうか", topic = "Clauses",
+            meaning = mt("whether or not", "ما إذا كان ... أم لا", "si ... ou non", "ob ... oder nicht", "si ... o no", "是否……"),
+            explanation = mt(
+                "Embeds a yes/no question inside a larger sentence ('I don't know whether it will rain'). Always drop だ after nouns and na-adjectives before かどうか.",
+                "تدمج سؤال نعم/لا داخل جملة أكبر (لا أعرف إن كان سيمطر أم لا). احذف だ مع الأسماء وصفات な.",
+                "Intègre une question fermée (sans だ après nom/na).",
+                "Bettet eine Ja/Nein-Frage ein (ohne だ).",
+                "Inserta una pregunta de sí/no (sin だ).",
+                "将一般疑问句嵌入主句中，名词/な形容词后不加だ。"
+            ),
+            politeForm = "本当かどうかわかりません。", casualForm = "行けるかどうか調べる。",
+            positiveForm = "〜かどうか", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Verb / い-adj", "届くかどうか", "安いかどうか"),
+                conj("Noun / な-adj", "安全かどうか", "本当かどうか")
+            ),
+            examples = listOf(
+                ex("明日晴れるかどうか、天気予報を見ます。", "明日[あした]晴[は]れるかどうか、天気予報[てんきよほう]を見[み]ます。",
+                    mt("I will check the forecast to see whether it will be sunny tomorrow.", "سأتابع النشرة الجوية لأعرف إن كان الجو صحواً غداً أم لا.", "Je regarde la météo pour voir s'il fera beau.", "Ich prüfe den Wetterbericht, ob es morgen sonnig wird.", "Miraré el pronóstico para ver si hará sol.", "我会看天气预报确认明天是否晴天。"),
+                    "Ashita hareru ka dō ka, tenki yohō o mimasu.")
+            ),
+            usageSituations = mt("Checking schedules, verifying facts, polite indirect questions.", "التحقق من المواعيد والحقائق.", "Vérifications, doutes.", "Nachfragen, Prüfen.", "Verificaciones.", "确认信息、表达不确定。"),
+            commonMistakes = "Adding だ before かどうか (*本当だかどうか is wrong!).",
+            exceptions = "Can be used with an explicit opposite too: 行けるか行けないか.",
+            similarPatterns = listOf("〜か（embedded wh-question）"),
+            detailedComparison = "何時に始まるかわかりません (wh-question uses plain か). 始まるかどうかわかりません (yes/no uses かどうか).",
+            memoryTip = "か = yes? どうか = or not?",
+            exercise = exercise("「この水が安全（＿＿＿）確認してください。」",
+                listOf("かどうか", "だかどうか", "なかどうか", "のかどうか"), 0,
+                mt("Na-adjectives drop だ/な before かどうか: 安全かどうか.", "صفات な تحذف だ قبل かどうか.", "Sans だ/な avant かどうか.", "Ohne だ/な vor かどうか.", "Sin だ/な antes de かどうか.", "な形容词直接接かどうか。")),
+            prerequisites = listOf("g_n5_008", "g_n5_010"),
+            relatedIds = listOf("g_n4_012")
+        ),
+        lesson(
+            id = "g_n4_026", orderIndex = 26, level = JlptLevel.N4,
+            name = "〜やすい / 〜にくい (Easy To / Hard To)", structure = "V(ます-stem) + やすい / にくい",
+            formation = "V(ます-stem) + やすい (easy) | にくい (hard) — conjugates as い-adj", topic = "Expressions",
+            meaning = mt("easy to do / hard to do", "سهل (القيام به) / صعب (القيام به)", "facile à / difficile à", "leicht zu / schwer zu", "fácil de / difícil de", "容易…… / 难以……"),
+            explanation = mt(
+                "Attaches to the verb stem to describe inherent usability or likelihood (読みやすい = easy to read, 忘れにくい = hard to forget). Both conjugate as regular い-adjectives.",
+                "تتصل بجذر الفعل لوصف سهولة أو صعوبة الفعل (مثل سهل القراءة). تُصرّف كصفة い.",
+                "Décrit la facilité ou difficulté d'une action.",
+                "Beschreibt, wie leicht oder schwer etwas geht.",
+                "Describe facilidad o dificultad de una acción.",
+                "接动词连用形，描述性质上的易/难，按い形容词变形。"
+            ),
+            politeForm = "このペンはとても書きやすいです。", casualForm = "この道は分かりにくい。",
+            positiveForm = "〜やすい / 〜にくい", negativeForm = "〜やすくない / 〜にくくない",
+            conjugations = listOf(
+                conj("Easy", "使いやすい", "見やすくする"),
+                conj("Hard", "割れにくい", "聞きにくかった")
+            ),
+            examples = listOf(
+                ex("説明が丁寧で、とても理解しやすいです。", "説明[せつめい]が丁寧[ていねい]で、とても理解[りかい]しやすいです。",
+                    mt("The explanation is thorough and very easy to understand.", "الشرح مفصّل وسهل الفهم جداً.", "L'explication est claire et très facile à comprendre.", "Die Erklärung ist gründlich und sehr leicht verständlich.", "La explicación es clara y muy fácil de entender.", "解释细致，非常容易理解。"),
+                    "Setsumei ga teinei de, totemo rikai shiyasui desu.")
+            ),
+            usageSituations = mt("UI/product reviews, feedback, weather/materials ('easy to break').", "تقييم التطبيقات والمنتجات والملاحظات.", "Avis produits, UX.", "Bewertungen, Feedback.", "Reseñas y comentarios.", "产品评价、易用性描述、性质说明。"),
+            commonMistakes = "Remember やすい/にくい describe inherent qualities or tendencies, not personal skill.",
+            exceptions = "Can also mean 'prone to' (風邪をひきやすい = catches colds easily).",
+            similarPatterns = listOf("〜ずらい", "〜やすい"),
+            detailedComparison = "分かりやすい = inherently clear/easy to grasp. 簡単だ = generally simple.",
+            memoryTip = "やすい = friendly/smooth (易), にくい = stubborn/resistant!",
+            exercise = exercise("「このアプリは操作がとても使い（＿＿＿）です。」",
+                listOf("やすい", "やさしい", "いい", "すぎる"), 0,
+                mt("Verb stem 使い + やすい = easy to use.", "使い + やすい = سهل الاستخدام.", "使いやすい = facile d'usage.", "使いやすい = benutzerfreundlich.", "使いやすい = fácil de usar.", "使いやすい＝好用。")),
+            prerequisites = listOf("g_n5_010", "g_n5_012"),
+            relatedIds = listOf("g_n5_030")
+        ),
+        lesson(
+            id = "g_n4_027",
+            orderIndex = 27,
+            level = JlptLevel.N4,
+            name = "〜のに (Purpose / For Doing)",
+            structure = "V(dict.) + のに + (Evaluation / Necessity / Time)",
+            formation = "Dictionary-form verb + のに + 使う / かかる / 便利 / 必要 / いい",
+            topic = "Purpose",
+            meaning = mt(
+                "For doing; in order to; for the purpose of (measuring tool use, time, or suitability).",
+                "من أجل فعل كذا؛ لغرض (للاستخدام أو الوقت أو الملاءمة).",
+                "Pour faire ; afin de (usage, temps, utilité).",
+                "Um zu; für das Tun von (Zweck, Zeit, Eignung).",
+                "Para hacer; con el fin de (uso, tiempo, utilidad).",
+                "用于做……；为了……（说明用途、所需时间或合适程度）。"
+            ),
+            explanation = mt(
+                "Unlike the N3 contrastive 〜のに ('even though'), this N4 pattern pairs V(dict.) + の with particle に to express purpose before predicates like 使う, 時間がかかる, 便利だ, 必要だ, or 役に立つ.",
+                "على خلاف 〜のに التي تعني (بالرغم من)، تُستخدم هذه الصيغة مع أفعال وصفات مثل 使う و時間がかかる و便利だ لبيان الغرض أو المنفعة.",
+                "À ne pas confondre avec 〜のに (« bien que ») : ici の nominalise le verbe et に indique le but avant 使う, 便利だ, etc.",
+                "Nicht verwechseln mit 〜のに („obwohl“): hier steht のに für den Zweck vor 使う, 時間がかかる, 便利だ usw.",
+                "No confundir con 〜のに («aunque»): aquí indica propósito antes de 使う, 時間がかかる, 便利だ.",
+                "不同于表示转折“尽管”的〜のに，此处のに前接动词辞书形，后接使う、かかる、便利、必要等表示用途或目的。"
+            ),
+            politeForm = "このアプリは漢字を覚えるのに便利です。",
+            casualForm = "このアプリは漢字を覚えるのに便利だ。",
+            positiveForm = "駅まで歩くのに20分かかります。",
+            negativeForm = "これは旅行に持っていくのにあまり良くないです。",
+            conjugations = listOf(
+                conj("Time needed", "作るのに1時間かかります", "作るのに1時間かかる"),
+                conj("Suitability", "勉強するのに静かでいいです", "勉強するのに静かでいい"),
+                conj("Utility", "切るのにこのハサミを使います", "切るのにこのハサミを使う"),
+                conj("Necessity", "住むのに広い部屋が必要です", "住むのに広い部屋が必要だ")
+            ),
+            examples = listOf(
+                ex("この辞書は専門用語を調べるのにとても便利です。", "この辞書[じしょ]は専門用語[せんもんようご]を調[しら]べるのにとても便利[べんり]です。",
+                    mt("This dictionary is very convenient for looking up technical terms.", "هذا القاموس مفيد جداً للبحث عن المصطلحات التخصصية.", "Ce dictionnaire est très pratique pour chercher des termes techniques.", "Dieses Wörterbuch ist sehr praktisch für Fachbegriffe.", "Este diccionario es muy práctico para buscar términos técnicos.", "这本词典用来查专业术语非常方便。"),
+                    "Kono jisho wa senmon yōgo o shiraberu no ni totemo benri desu."),
+                ex("空港へ行くのに電車で45分かかります。", "空港[くうこう]へ行[い]くのに電車[でんしゃ]で45分[よんじゅうごふん]かかります。",
+                    mt("It takes 45 minutes by train to get to the airport.", "يستغرق الوصول إلى المطار 45 دقيقة بالقطار.", "Il faut 45 minutes en train pour aller à l'aéroport.", "Es dauert 45 Minuten mit dem Zug zum Flughafen.", "Se tarda 45 minutos en tren al aeropuerto.", "坐电车去机场需要45分钟。"),
+                    "Kūkō e iku no ni densha de yonjūgofun kakarimasu.")
+            ),
+            usageSituations = mt("Explaining tools, apps, travel durations, costs, and prerequisites.", "شرح استخدام الأدوات والمدة الزمنية والتكلفة.", "Outils, durée, utilité.", "Werkzeuge, Zeitaufwand, Nutzen.", "Herramientas, duración, utilidad.", "介绍工具用途、耗时、所需条件。"),
+            commonMistakes = "Only use purpose 〜のに with non-volitional evaluative predicates (便利, かかる, 必要). Use 〜ために for volitional goals like 'I study to go to Japan'.",
+            exceptions = "With nouns, omit の and simply use に (運動にいい靴).",
+            similarPatterns = listOf("〜ために", "〜ように"),
+            detailedComparison = "〜のに = evaluation/duration/tool ('useful for X'). 〜ために = conscious intention ('in order to achieve X').",
+            memoryTip = "Check the tail: 便利 / かかる / 使う / 必要 → purpose のに!",
+            exercise = exercise("「この説明書を理解する（＿＿＿）かなり時間がかかった。」",
+                listOf("のに", "のが", "から", "ので"), 0,
+                mt("Use のに before かかる to state the purpose of the time spent.", "استخدم のに قبل かかる لبيان الغرض من الوقت المستغرق.", "Utiliser のに devant かかる.", "のに vor かかる für den Zweck.", "のに antes de かかる.", "在かかる前用のに表示耗时做某事。")),
+            prerequisites = listOf("g_n5_006", "g_n5_010"),
+            relatedIds = listOf("g_n5_033", "g_n3_012")
+        ),
+        lesson(
+            id = "g_n4_028",
+            orderIndex = 28,
+            level = JlptLevel.N4,
+            name = "〜てみせる (Show / Prove One Can Do)",
+            structure = "V(て-form) + みせる",
+            formation = "Verb て-form + みせる (polite: みせます)",
+            topic = "Determination",
+            meaning = mt(
+                "To do something for someone to see; to vow/prove that one will succeed at doing something.",
+                "فعل شيء ليرى الآخرون؛ التعهّد بإثبات القدرة على النجاح.",
+                "Montrer que l'on est capable de ; prouver qu'on va y arriver.",
+                "Zeigen, dass man es schafft; beweisen.",
+                "Demostrar que se puede; prometer lograrlo.",
+                "做给……看；一定要做到（表达强烈决心）。"
+            ),
+            explanation = mt(
+                "While 〜てみる means 'try doing', changing みる to its transitive counterpart みせる expresses doing something visibly to demonstrate a skill or declaring strong resolve ('I'll prove I can do it!').",
+                "بينما تعني 〜てみる (جرّب)، فإن 〜てみせる تُستخدم لإظهار فعل ما أمام الآخرين أو لإعلان عزيمة قوية على إثبات النجاح.",
+                "Contrairement à 〜てみる (« essayer »), 〜てみせる signifie montrer ou prouver sa détermination.",
+                "Während 〜てみる „ausprobieren“ bedeutet, drückt 〜てみせる Entschlossenheit oder Vorführen aus.",
+                "Mientras 〜てみる es «probar», 〜てみせる expresa demostración o determinación firme.",
+                "〜てみる是“尝试”，而〜てみせる是“做给别人看”或下定决心“一定要做到”。"
+            ),
+            politeForm = "次の試験では必ず合格してみせます。",
+            casualForm = "次の試験では必ず合格してみせる。",
+            positiveForm = "やり方を作って見せます。",
+            negativeForm = "絶対に諦めずにやり抜いてみせる。",
+            conjugations = listOf(
+                conj("Resolve", "成功してみせます", "成功してみせる"),
+                conj("Demonstrate", "弾いて見せます", "弾いて見せる"),
+                conj("Past proof", "見事に勝ってみせました", "見事に勝ってみせた"),
+                conj("Request", "やってみせてください", "やってみせて")
+            ),
+            examples = listOf(
+                ex("今度は絶対に目標を達成してみせます。", "今度[こんど]は絶対[ぜったい]に目標[もくひょう]を達成[たっせい]してみせます。",
+                    mt("This time I will definitely prove I can reach the goal.", "هذه المرة سأحقق الهدف بالتأكيد أمام الجميع.", "Cette fois, je prouverai que j'atteins l'objectif.", "Diesmal werde ich das Ziel garantiert erreichen.", "Esta vez demostraré que alcanzo la meta.", "这一次我一定要达成目标给你看。"),
+                    "Kondo wa zettai ni mokuhyō o tassei shite misemasu."),
+                ex("もう一度、正しいやり方をやってみせてください。", "もう一度[いちど]、正[ただ]しいやり方[かた]をやってみせてください。",
+                    mt("Please show me the correct way to do it one more time.", "من فضلك أرني الطريقة الصحيحة مرة أخرى.", "Montrez-moi encore une fois la bonne méthode.", "Bitte zeigen Sie es mir noch einmal richtig.", "Por favor muéstrame otra vez la forma correcta.", "请再演示一遍正确的方法。"),
+                    "Mō ichido, tadashii yarikata o yatte misete kudasai.")
+            ),
+            usageSituations = mt("Promises, athletic/career determination, demonstrations, coaching.", "الوعود والعزيمة القوية والشرح العملي.", "Promesses, démonstrations.", "Versprechen, Vorführungen.", "Promesas, demostraciones.", "立下誓言、展示决心、现场示范。"),
+            commonMistakes = "Do not use 〜てみせる with non-volitional verbs (*雨を降らせてみせる sounds unnatural except in fantasy).",
+            exceptions = "Usually written in kana (みせる) for determination, and kanji (見せる) for literal visual demonstration.",
+            similarPatterns = listOf("〜てみる", "〜てあげる"),
+            detailedComparison = "〜てみる = try out to see what happens. 〜てみせる = do it decisively so others see the result.",
+            memoryTip = "みる (I look/try) → みせる (make THEM look at my success!).",
+            exercise = exercise("「みんなの期待に応えるため、必ずやり遂げて（＿＿＿）。」",
+                listOf("みせます", "みます", "おきます", "しまいます"), 0,
+                mt("Determination to prove success takes 〜てみせる.", "تأكيد العزيمة لإثبات النجاح يحتاج 〜てみせる.", "Détermination → 〜てみせる.", "Entschlossenheit → 〜てみせる.", "Determinación → 〜てみせる.", "表达强烈决心用〜てみせる。")),
+            prerequisites = listOf("g_n4_001"),
+            relatedIds = listOf("g_n4_001", "g_n4_023")
+        ),
+        lesson(
+            id = "g_n4_029",
+            orderIndex = 29,
+            level = JlptLevel.N4,
+            name = "〜し〜し (Listing Reasons & Qualities)",
+            structure = "Plain clause + し、Plain clause + し",
+            formation = "V/い-adj (plain) + し | N/な-adj + だ + し (polite: です + し)",
+            topic = "Conjunctions",
+            meaning = mt(
+                "Not only A, but also B; listing multiple reasons or qualities supporting a conclusion.",
+                "ليس (أ) فحسب، بل (ب) أيضاً؛ سرد عدة أسباب أو صفات.",
+                "Non seulement A, mais aussi B ; énumérer plusieurs raisons.",
+                "Nicht nur A, sondern auch B; mehrere Gründe nennen.",
+                "No solo A, sino también B; enumerar varias razones.",
+                "又……又……；既……而且……（列举多个理由或特征）。"
+            ),
+            explanation = mt(
+                "Attach し after plain-form clauses (including だ after nouns and na-adjectives) to list two or more reasons or attributes leading to a single judgment. A single し at the end can imply 'among other reasons'.",
+                "تُضاف し بعد الجمل العادية (مع だ بعد الاسم والصفة な) لذكر سببين أو أكثر أو عدة صفات متكاملة تدعم نتيجة واحدة.",
+                "Ajoutez し après une proposition neutre (avec だ après nom/adj-na) pour cumuler plusieurs raisons ou qualités.",
+                "Hänge し an Nebensätze an (mit だ nach Nomen/na-Adj.), um mehrere Gründe oder Eigenschaften zu verbinden.",
+                "Añade し tras cláusulas simples (con だ tras sustantivo/adj-na) para sumar razones o cualidades.",
+                "在简体句后加し（名词和な形容词后需加だ），用于列举两个或以上的理由或特点，支持同一结论。"
+            ),
+            politeForm = "この店は安いし、美味しいし、大好きです。",
+            casualForm = "この店は安いし、美味しいし、大好きだ。",
+            positiveForm = "頭もいいし、優しいし、人気があります。",
+            negativeForm = "時間もないし、お金もないし、行けません。",
+            conjugations = listOf(
+                conj("Verb", "食べるし、飲むし", "食べるし、飲むし"),
+                conj("i-adjective", "安いし、広いし", "安いし、広いし"),
+                conj("na-adjective", "静かだし、便利だし", "静かだし、便利だし"),
+                conj("Noun", "駅に近いし、学生だし", "駅に近いし、学生だし")
+            ),
+            examples = listOf(
+                ex("ここは静かだし、駅からも近いし、とても住みやすいです。", "ここは静[しず]かだし、駅[えき]からも近[ちか]いし、とても住[す]みやすいです。",
+                    mt("It's quiet here and close to the station too, so it's very easy to live in.", "المكان هنا هادئ وقريب من المحطة أيضاً، لذا السكن فيه مريح جداً.", "C'est calme et proche de la gare, donc très agréable à vivre.", "Es ist ruhig und nah am Bahnhof, also sehr lebenswert.", "Es tranquilo y está cerca de la estación, muy cómodo para vivir.", "这里既安静又离车站近，非常宜居。"),
+                    "Koko wa shizuka da shi, eki kara mo chikai shi, totemo sumiyasui desu."),
+                ex("今日は雨も降っているし、寒いし、家にいましょう。", "今日[きょう]は雨[あめ]も降[ふ]っているし、寒[さむ]いし、家[いえ]にいましょう。",
+                    mt("It's raining and cold today, so let's stay home.", "السماء تمطر والجو بارد اليوم، فلنبقَ في المنزل.", "Il pleut et il fait froid, restons à la maison.", "Es regnet und ist kalt, bleiben wir zu Hause.", "Llueve y hace frío hoy, quedémonos en casa.", "今天又下雨又冷，待在家里吧。"),
+                    "Kyō wa ame mo futte iru shi, samui shi, ie ni imashō.")
+            ),
+            usageSituations = mt("Recommending restaurants, apartments, movies, or explaining excuses.", "تزكية المطاعم والسكن أو ذكر عدة أسباب.", "Recommander, se justifier.", "Empfehlungen, Begründungen.", "Recomendar y justificar.", "推荐餐厅或住处、说明多个原因。"),
+            commonMistakes = "Remember だ before し for nouns and na-adjectives (*静かし is incorrect; write 静かだし).",
+            exceptions = "In polite speech, you may say 〜ですし consistently across clauses.",
+            similarPatterns = listOf("〜から", "〜ので", "〜だけでなく"),
+            detailedComparison = "〜から gives one primary reason. 〜し〜し stacks multiple reasons naturally (often using も).",
+            memoryTip = "Keep the chain rolling with し + し — stack evidence like bricks!",
+            exercise = exercise("「このパソコンは軽い（＿＿＿）、バッテリーも長持ちします。」",
+                listOf("し", "で", "から", "たり"), 0,
+                mt("Add し after 軽い to list stacked positive features alongside も.", "أضف し بعد 軽い لذكر عدة ميزات مع も.", "Ajouter し après 軽い.", "し nach 軽い.", "し tras 軽い.", "在軽い后加し，配合も列举多项优点。")),
+            prerequisites = listOf("g_n5_026"),
+            relatedIds = listOf("g_n5_026", "g_n2_017")
         )
     )
 }

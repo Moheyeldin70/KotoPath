@@ -435,6 +435,218 @@ object GrammarN1 {
                 mt("Brushing aside surrounding opposition → をよそに.", "تجاهل معارضة المحيط ← をよそに.", "Ignorant l'opposition → をよそに.", "Trotz Widerstand → をよそに.", "Ignorando la oposición → をよそに.", "不顾周围反对，用をよそに。")),
             prerequisites = listOf("g_n2_001"),
             relatedIds = listOf("g_n2_002")
+        ),
+        lesson(
+            id = "g_n1_013", orderIndex = 13, level = JlptLevel.N1,
+            name = "〜を皮切りに (Starting With)", structure = "N + を皮切りに / を皮切りにして",
+            formation = "N + を皮切りに（して）", topic = "Formal Writing",
+            meaning = mt("starting with; triggered first by (followed by a series)", "انطلاقاً من؛ بدءاً بـ (يتبعها سلسلة أحداث)", "à commencer par (suivi d'une série)", "beginnend mit", "a partir de", "以……为开端"),
+            explanation = mt(
+                "Used when one milestone event kicks off a chain of similar events (tours, expansions, releases). Originated from the first moxa cautery point on skin (皮切り).",
+                "تُستخدم عندما يفتح حدث أول الباب لسلسلة من الأحداث المتتالية المشابهة (جولة، توسع، إطلاق).",
+                "Un événement inaugural déclenche une série.",
+                "Ein Auftakt löst eine ganze Reihe aus.",
+                "Un hito inicial abre una serie.",
+                "以某件事为开端，接连展开一系列类似事件。"
+            ),
+            politeForm = "東京公演を皮切りに全国ツアーが始まります。", casualForm = "大阪を皮切りに各地へ広がった。",
+            positiveForm = "〜を皮切りに", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Noun", "日本を皮切りに", "この発表を皮切りにして")
+            ),
+            examples = listOf(
+                ex("東京を皮切りに、世界十都市で展示会が開催される。", "東京[とうきょう]を皮切[かわき]りに、世界十都市[せかいじゅっとし]で展示会[てんじかい]が開催[かいさい]される。",
+                    mt("Starting with Tokyo, the exhibition will be held in ten cities worldwide.", "انطلاقاً من طوكيو، سيُقام المعرض في عشر مدن حول العالم.", "À commencer par Tokyo, l'exposition aura lieu dans dix villes.", "Beginnend in Tokio findet die Ausstellung in zehn Städten statt.", "Comenzando en Tokio, la exposición recorrerá diez ciudades.", "以东京为开端，展览将在全球十座城市举办。"),
+                    "Tōkyō o kawakiri ni, sekai juttoshi de tenjikai ga kaisai sareru.")
+            ),
+            usageSituations = mt("Press releases, tours, expansion news, cultural trends.", "البيانات الصحفية والجولات والتوسعات.", "Presse, tournées.", "Pressemeldungen, Tourneen.", "Prensa y giras.", "新闻通稿、巡演、业务扩张。"),
+            commonMistakes = "Always follow with a SERIES of similar events, not a single unrelated outcome.",
+            exceptions = "Can modify a noun as 〜を皮切りとした.",
+            similarPatterns = listOf("〜を契機に", "〜をはじめ"),
+            detailedComparison = "を契機に = major turning point causing change. を皮切りに = first event launching a series of similar ones.",
+            memoryTip = "First cut of skin (皮切り) starts the whole chain!",
+            exercise = exercise("「初回の成功（＿＿＿）、続々と新店舗が開業した。」",
+                listOf("を皮切りに", "をよそに", "に相違ない", "が早いか"), 0,
+                mt("First success triggering a chain of new store openings → を皮切りに.", "النجاح الأول يطلق سلسلة متاجر ← を皮切りに.", "Série déclenchée → を皮切りに.", "Start einer Serie → を皮切りに.", "Inicio de serie → を皮切りに.", "以首次成功为开端接连开新店，用を皮切りに。")),
+            prerequisites = listOf("g_n2_014"),
+            relatedIds = listOf("g_n2_014")
+        ),
+        lesson(
+            id = "g_n1_014", orderIndex = 14, level = JlptLevel.N1,
+            name = "〜に至るまで (Down To / Even)", structure = "N + に至るまで",
+            formation = "N(range end / extreme detail) + に至るまで", topic = "Formal Writing",
+            meaning = mt("even down to; all the way to", "وصولاً إلى؛ وحتى أدق التفاصيل", "jusqu'à (même les moindres détails)", "bis hin zu", "hasta el punto de", "甚至连……都；直到……"),
+            explanation = mt(
+                "Emphasizes extreme thoroughness or broad span, often paired with から (from A all the way down to B) to highlight minute details or ultimate extremes.",
+                "تؤكد الشمولية القصوى أو امتداد النطاق حتى أدق التفاصيل أو أقصى الحدود.",
+                "Souligne l'étendue extrême jusqu'au moindre détail.",
+                "Betont die lückenlose Breite bis ins Detail.",
+                "Enfatiza alcance total hasta el detalle.",
+                "强调范围极广或极其周详，“连……都无一遗漏”。"
+            ),
+            politeForm = "細部に至るまで丁寧に作られています。", casualForm = "挨拶から礼儀に至るまで徹底している。",
+            positiveForm = "〜に至るまで", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Detail", "細部に至るまで", "服装に至るまで"),
+                conj("Range", "子供から老人に至るまで", "最初から最後に至るまで")
+            ),
+            examples = listOf(
+                ex("建築の細部に至るまで、職人の技が息づいている。", "建築[けんちく]の細部[さいぶ]に至[いた]るまで、職人[しょくにん]の技[わざ]が息[いき]づいている。",
+                    mt("Even down to the smallest architectural details, the artisans' craft lives on.", "حتى أدق تفاصيل العمارة، تنبض مهارة الحرفيين بالحياة.", "Jusque dans les moindres détails, le savoir-faire brille.", "Bis ins kleinste Detail lebt die Handwerkskunst.", "Hasta en el mínimo detalle vive la artesanía.", "甚至连建筑的细微之处，都洋溢着工匠的技艺。"),
+                    "Kenchiku no saibu ni itaru made, shokunin no waza ga ikizuite iru.")
+            ),
+            usageSituations = mt("Critiques, formal praise, exhaustive reports, documentaries.", "التقارير التفصيلية والنقد الراقي.", "Critiques, rapports.", "Berichte, Rezensionen.", "Informes y reseñas.", "深度报道、细致评价、正式论述。"),
+            commonMistakes = "More elevated than plain まで; avoid for mundane errands.",
+            exceptions = "Also appears as 〜に至って (having reached the point of).",
+            similarPatterns = listOf("〜から〜まで"),
+            detailedComparison = "まで = simple endpoint. に至るまで = dramatic emphasis covering every nuance up to that extreme.",
+            memoryTip = "至 = 'arrive at the utmost extreme'!",
+            exercise = exercise("「彼は言葉遣いから立ち居振る舞い（＿＿＿）完璧だ。」",
+                listOf("に至るまで", "を皮切りに", "にかかわらず", "どころか"), 0,
+                mt("Spanning from speech even down to manners → に至るまで.", "من الأسلوب حتى التصرفات ← に至るまで.", "Jusque dans ses manières → に至るまで.", "Bis hin zu → に至るまで.", "Hasta en sus modales → に至るまで.", "从言辞甚至到举止都无可挑剔，用に至るまで。")),
+            prerequisites = listOf("g_n5_029"),
+            relatedIds = listOf("g_n1_013")
+        ),
+        lesson(
+            id = "g_n1_015", orderIndex = 15, level = JlptLevel.N1,
+            name = "〜と相まって (Coupled With)", structure = "N + と相まって",
+            formation = "N1 + が/は + N2 + と相まって (synergistic effect)", topic = "Formal Writing",
+            meaning = mt("coupled with; combined synergistically with", "مقترناً بـ؛ بتضافره مع", "conjugué à; combiné avec", "verbunden mit; im Zusammenspiel mit", "sumado a; junto con", "与……相辅相成；再加上……"),
+            explanation = mt(
+                "Formal literary expression describing two factors reinforcing each other to amplify an outcome (often positive, occasionally compounding hardship).",
+                "تعبير رسمي راقٍ يصف تضافر عاملين لتعظيم النتيجة (غالباً إيجابية أو لمضاعفة الشدة).",
+                "Deux facteurs se renforcent mutuellement.",
+                "Zwei Faktoren verstärken sich gegenseitig.",
+                "Dos factores se potencian mutuamente.",
+                "两个因素相互作用、叠加，从而进一步强化结果。"
+            ),
+            politeForm = "努力と才能が相まって大成功を収めました。", casualForm = "円安と物価高が相まって生活が厳しい。",
+            positiveForm = "〜と相まって", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Synergy", "季節の美しさと相まって", "経験と直感が相まって")
+            ),
+            examples = listOf(
+                ex("優れた設計と使いやすさが相まって、利用者数が急増した。", "優[すぐ]れた設計[せっけい]と使[つか]いやすさが相[あい]まって、利用者数[りようしゃすう]が急増[きゅうぞう]した。",
+                    mt("Excellent design, coupled with ease of use, drove a rapid surge in users.", "اقترن التصميم الممتاز بسهولة الاستخدام فأدى إلى زيادة سريعة في المستخدمين.", "Une conception soignée alliée à la simplicité a fait bondir les usages.", "Starkes Design gepaart mit Einfachheit ließ die Nutzerzahlen steigen.", "El gran diseño unido a la facilidad disparó los usuarios.", "出色的设计与易用性相辅相成，使用户数激增。"),
+                    "Sugureta sekkei to tsukaiyasusa ga aimatte, riyōshasū ga kyūzō shita.")
+            ),
+            usageSituations = mt("Editorial essays, awards citations, economic & cultural analysis.", "المقالات التحليلية والاقتصاد والثقافة.", "Éditoriaux, analyses.", "Analysen, Essays.", "Ensayos y análisis.", "社论、经济分析、获奖评语。"),
+            commonMistakes = "Read あいまって (NOT *そうまって!).",
+            exceptions = "Can take が or は on factor 1, と on factor 2.",
+            similarPatterns = listOf("〜上に"),
+            detailedComparison = "上に = simply lists an extra fact. と相まって = highlights mutual reinforcement/synergy between two factors.",
+            memoryTip = "相 (mutual) + 待 (wait/rely) = working hand-in-hand!",
+            exercise = exercise("「景色の美しさ（＿＿＿）、その旅館は常に満室だ。」",
+                listOf("と相まって", "をよそに", "たりとも", "んがために"), 0,
+                mt("Synergy between scenery and quality → と相まって.", "تضافر جمال المنظر مع الجودة ← と相まって.", "Synergie → と相まって.", "Zusammenspiel → と相まって.", "Sinergia → と相まって.", "与美景相得益彰，用と相まって。")),
+            prerequisites = listOf("g_n2_017"),
+            relatedIds = listOf("g_n1_013", "g_n1_014")
+        ),
+        lesson(
+            id = "g_n1_016",
+            orderIndex = 16,
+            level = JlptLevel.N1,
+            name = "〜を禁じ得ない (Cannot Suppress / Help Feeling)",
+            structure = "Emotion Noun + を禁じ得ない",
+            formation = "Noun expressing strong emotion (怒り, 涙, 驚き, 同情, 哀れみ) + を禁じ得ない",
+            topic = "Formal Emotion",
+            meaning = mt(
+                "Cannot suppress; cannot help feeling (overwhelming emotion).",
+                "لا يمكن كبح / منع الشعور بـ (انفعال جارف).",
+                "Ne pouvoir réprimer ; ne pouvoir s'empêcher de ressentir.",
+                "Nicht unterdrücken können (starke Emotion).",
+                "No poder contener / reprimir (emoción intensa).",
+                "禁不住……；抑制不住……（强烈的感情）。"
+            ),
+            explanation = mt(
+                "A refined written expression composed of 禁じる (forbid/suppress) + 得ない (cannot). Used with strong emotional nouns such as 怒り, 同情, 驚き, 失望, or 涙 to express an uncontrollable reaction.",
+                "تعبير أدبي رفيع يتكوّن من 禁じる (كبح) + 得ない (لا يمكن)، يُستخدم مع أسماء المشاعر القوية مثل الغضب والدهشة والتعاطف.",
+                "Expression soutenue formée de 禁じる (réprimer) + 得ない (ne pouvoir), utilisée avec des noms d'émotions fortes.",
+                "Gehobener Ausdruck aus 禁じる + 得ない für überwältigende Gefühle wie Wut, Mitleid oder Staunen.",
+                "Expresión formal compuesta de 禁じる + 得ない para emociones incontenibles.",
+                "书面高级表达，由禁じる（禁止/抑制）＋得ない（不能）构成，常接怒り、驚き、同情等情感名词。"
+            ),
+            politeForm = "その報道を見て、怒りを禁じ得ません。",
+            casualForm = "その報道を見て、怒りを禁じ得ない。",
+            positiveForm = "被害者の話を聞き、同情を禁じ得なかった。",
+            negativeForm = "N/A (already contains negative 得ない).",
+            conjugations = listOf(
+                conj("Present", "驚きを禁じ得ない", "驚きを禁じ得ない"),
+                conj("Past", "涙を禁じ得なかった", "涙を禁じ得なかった"),
+                conj("Formal polite", "失望を禁じ得ません", "失望を禁じ得ません")
+            ),
+            examples = listOf(
+                ex("長年の努力が無駄になったと知り、同情を禁じ得ない。", "長年[ながねん]の努力[どりょく]が無駄[むだ]になったと知[し]り、同情[どうじょう]を禁[きん]じ得[え]ない。",
+                    mt("Learning that years of effort went to waste, I cannot help feeling sympathy.", "عند معرفة ضياع سنوات من الجهد لا أستطيع كبح تعاطفي.", "En apprenant que des années d'efforts sont perdues, j'éprouve une profonde compassion.", "Als ich erfuhr, dass jahrelange Mühe umsonst war, empfinde ich tiefes Mitgefühl.", "Al saber que años de esfuerzo se perdieron, no puedo evitar sentir compasión.", "得知多年的努力付诸东流，不禁心生同情。"),
+                    "Naganen no doryoku ga muda ni natta to shiri, dōjō o kinji enai."),
+                ex("あの不公正な対応には、誰もが憤りを禁じ得なかった。", "あの不公正[ふこうせい]な対応[たいおう]には、誰[だれ]もが憤[いきどお]りを禁[きん]じ得[え]なかった。",
+                    mt("No one could suppress their indignation at that unfair response.", "لم يستطع أحد كبح استيائه من ذلك التصرف غير العادل.", "Personne n'a pu retenir son indignation face à cette injustice.", "Niemand konnte seine Empörung über die Ungerechtigkeit unterdrücken.", "Nadie pudo contener su indignación ante aquel trato injusto.", "面对那不公的对待，任何人都难掩愤慨。"),
+                    "Ano fukōsei na taiō ni wa, daremo ga ikidōri o kinji enakatta.")
+            ),
+            usageSituations = mt("Editorials, formal speeches, critical reviews, literary commentary.", "المقالات الافتتاحية والخطابات الرسمية والنقد.", "Éditoriaux, discours formels.", "Leitartikel, Reden.", "Editoriales, discursos formales.", "社论、正式演讲、评论文章。"),
+            commonMistakes = "Requires a noun (怒りを禁じ得ない), NOT a verb (*怒るを禁じ得ない is incorrect).",
+            exceptions = "Almost always negative emotions or surprise/tears; rarely paired with light cheerful nouns.",
+            similarPatterns = listOf("〜ざるを得ない", "〜てやまない", "〜に堪えない"),
+            detailedComparison = "〜てやまない = enduring heartfelt wish/gratitude. 〜を禁じ得ない = sudden, uncontrollable emotion triggered by news/events.",
+            memoryTip = "禁じ (suppress) + 得ない (cannot) = literally 'cannot forbid this feeling from rising'!",
+            exercise = exercise("「あまりに無責任な弁明に、呆れと怒りを（＿＿＿）。」",
+                listOf("禁じ得ない", "禁じかねない", "やまない", "余儀なくされた"), 0,
+                mt("Strong nouns 呆れと怒り take 〜を禁じ得ない.", "أسماء المشاعر القوية تأخذ 〜を禁じ得ない.", "Noms d'émotion → 〜を禁じ得ない.", "Gefühlsnomen → 〜を禁じ得ない.", "Sustantivos de emoción → 〜を禁じ得ない.", "强烈情感名词后接〜を禁じ得ない。")),
+            prerequisites = listOf("g_n3_016", "g_n1_007"),
+            relatedIds = listOf("g_n1_005", "g_n1_007")
+        ),
+        lesson(
+            id = "g_n1_017",
+            orderIndex = 17,
+            level = JlptLevel.N1,
+            name = "〜てからというもの (Ever Since That Turning Point)",
+            structure = "V(て-form) + からというもの",
+            formation = "Verb て-form + からというもの + continuing major change",
+            topic = "Turning Points",
+            meaning = mt(
+                "Ever since (a decisive turning point that dramatically changed everything afterward).",
+                "منذ أن (نقطة تحوّل فاصلة غيّرت كل ما تلاها).",
+                "Depuis que (tournant décisif qui a tout changé).",
+                "Seitdem (entscheidender Wendepunkt).",
+                "Desde que (punto de inflexión decisivo).",
+                "自从……以后（强调重大转折后的持续变化）。"
+            ),
+            explanation = mt(
+                "Stronger and more evocative than plain 〜てから, this pattern highlights a life-changing event after which a completely new state has persisted continuously.",
+                "أقوى وأبلغ من 〜てから العادية؛ تُبرز حدثاً فارقاً استمرت آثاره والتغيّرات الناتجة عنه باستمرار بعده.",
+                "Plus fort que 〜てから : souligne un événement charnière suivi d'un état nouveau et durable.",
+                "Stärker als 〜てから: hebt einen Wendepunkt hervor, dessen Folge dauerhaft anhält.",
+                "Más enfático que 〜てから: remarca un cambio duradero tras un hito clave.",
+                "比普通的〜てから语气更强，强调某个重要转折之后一直持续的显著变化。"
+            ),
+            politeForm = "子どもが生まれてからというもの、生活が一変しました。",
+            casualForm = "子どもが生まれてからというもの、生活が一変した。",
+            positiveForm = "留学してからというもの、視野が大きく広がった。",
+            negativeForm = "事故に遭ってからというもの、一度も運転していない。",
+            conjugations = listOf(
+                conj("Ongoing state", "引っ越してからというもの、毎日歩いている", "〜てからというもの"),
+                conj("Negative shift", "失敗してからというもの、話さなくなった", "〜てからというもの"),
+                conj("Past realization", "出会ってからというもの、明るくなった", "〜てからというもの")
+            ),
+            examples = listOf(
+                ex("その本を読んでからというもの、彼の考え方は大きく変わった。", "その本[ほん]を読[よ]んでからというもの、彼[かれ]の考[かんが]え方[かた]は大[おお]きく変[か]わった。",
+                    mt("Ever since reading that book, his way of thinking changed dramatically.", "منذ أن قرأ ذلك الكتاب تغيّر تفكيره بشكل جذري.", "Depuis qu'il a lu ce livre, sa façon de penser a beaucoup changé.", "Seit er dieses Buch las, hat sich sein Denken stark geändert.", "Desde que leyó ese libro, su forma de pensar cambió mucho.", "自从读了那本书之后，他的想法发生了巨大变化。"),
+                    "Sono hon o yonde kara to iu mono, kare no kangaekata wa ōkiku kawatta."),
+                ex("一人暮らしを始めてからというもの、親のありがたみを痛感している。", "一人暮[ひとりぐ]らしを始[はじ]めてからというもの、親[おや]のありがたみを痛感[つうかん]している。",
+                    mt("Ever since I started living alone, I've deeply felt gratitude for my parents.", "منذ بدأت العيش وحدي أدركت تماماً قيمة الوالدين.", "Depuis que je vis seul, je mesure tout ce que je dois à mes parents.", "Seit ich allein wohne, weiß ich meine Eltern erst recht zu schätzen.", "Desde que vivo solo, valoro profundamente a mis padres.", "自从开始独居以来，我深切体会到了父母的不易。"),
+                    "Hitorigurashi o hajimete kara to iu mono, oya no arigatami o tsūkan shite iru.")
+            ),
+            usageSituations = mt("Memoirs, essays, interviews reflecting on turning points.", "السير الذاتية والمقالات والمقابلات التأملية.", "Récits de vie, essais.", "Biografien, Essays.", "Memorias, ensayos.", "回忆录、随笔、访谈回顾人生转折。"),
+            commonMistakes = "Avoid using 〜てからというもの for tiny one-time actions (*手を洗ってからというもの食べた is unnatural).",
+            exceptions = "The second clause always describes an enduring change, habit, or ongoing state.",
+            similarPatterns = listOf("〜てから", "〜を契機に", "〜て以来"),
+            detailedComparison = "〜を契機に = formal kickoff of a project/change. 〜てからというもの = reflective 'ever since that moment, life hasn't been the same'.",
+            memoryTip = "から (since) + というもの (that very thing!) → spotlights the unforgettable turning point.",
+            exercise = exercise("「留学から帰国し（＿＿＿）、彼は驚くほど積極的になった。」",
+                listOf("てからというもの", "るやいなや", "んがために", "ながらも"), 0,
+                mt("Describing a lasting personal transformation since returning → てからというもの.", "وصف تغيّر جذري مستمر منذ العودة ← てからというもの.", "Changement durable → てからというもの.", "Dauerhafte Veränderung → てからというもの.", "Cambio duradero → てからというもの.", "描写回国后一直持续的转变用〜てからというもの。")),
+            prerequisites = listOf("g_n4_006", "g_n2_014"),
+            relatedIds = listOf("g_n2_014")
         )
     )
 }

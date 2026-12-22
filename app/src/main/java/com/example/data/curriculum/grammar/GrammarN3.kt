@@ -656,6 +656,310 @@ object GrammarN3 {
                 mt("Escalation from delayed train to forgotten pass → ばかりか.", "تصاعد المفاجآت ← ばかりか.", "Escalade → ばかりか.", "Steigerung → ばかりか.", "Escalada → ばかりか.", "电车晚点甚至还忘带月票，用ばかりか。")),
             prerequisites = listOf("g_n3_009"),
             relatedIds = listOf("g_n2_009")
+        ),
+        lesson(
+            id = "g_n3_019", orderIndex = 19, level = JlptLevel.N3,
+            name = "〜ことはない (No Need To)", structure = "V(dict.) + ことはない",
+            formation = "V(dictionary form) + ことはない / ことはありません", topic = "Advice",
+            meaning = mt("there is no need to", "لا داعي لأن / لا حاجة لأن", "inutile de / pas besoin de", "kein Grund zu / nicht nötig", "no hay necesidad de", "没必要……；用不着……"),
+            explanation = mt(
+                "Used to reassure someone that an effort, worry, or action is unnecessary ('You don't have to rush').",
+                "تُستخدم لطمأنة شخص بأنه لا حاجة للقلق أو فعل شيء معين.",
+                "Rassure qu'une action est inutile.",
+                "Beruhigt, dass etwas nicht nötig ist.",
+                "Tranquiliza indicando que no hace falta.",
+                "用于安慰对方“没必要担心或特地去做”。"
+            ),
+            politeForm = "そんなに急ぐことはありません。", casualForm = "心配することはないよ。",
+            positiveForm = "〜ことはない", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Reassuring", "慌てることはない", "謝ることはありません")
+            ),
+            examples = listOf(
+                ex("まだ時間があるので、急ぐことはありません。", "まだ時間[じかん]があるので、急[いそ]ぐことはありません。",
+                    mt("We still have time, so there is no need to rush.", "ما زال لدينا وقت، فلا داعي للعجلة.", "Nous avons encore le temps, inutile de se presser.", "Wir haben noch Zeit, keine Eile nötig.", "Aún hay tiempo, no hace falta correr.", "还有时间，没必要着急。"),
+                    "Mada jikan ga aru node, isogu koto wa arimasen.")
+            ),
+            usageSituations = mt("Reassuring friends, calming nervousness, giving practical advice.", "الطمأنة وتهدئة التوتر.", "Rassurer quelqu'un.", "Beruhigen, Rat.", "Tranquilizar.", "安慰他人、缓和焦虑。"),
+            commonMistakes = "Do not confuse with 〜たことがない (never experienced).",
+            exceptions = "Also means 'never happens' in statements of habit/fact (遅れることはない).",
+            similarPatterns = listOf("〜なくてもいい"),
+            detailedComparison = "急がなくてもいい = permission not to rush. 急ぐことはない = strong reassurance it's pointless to rush.",
+            memoryTip = "Literally: 'The act (こと) of rushing does not exist (ない).'",
+            exercise = exercise("「私が手伝いますから、一人で悩む（＿＿＿）。」",
+                listOf("ことはありません", "ことがありません", "わけではありません", "はずがありません"), 0,
+                mt("No need to worry alone → V(dict.) + ことはありません.", "لا داعي للقلق وحدك ← ことはありません.", "Inutile de s'inquiéter seul → ことはありません.", "Nicht nötig → ことはありません.", "No hace falta → ことはありません.", "表示没必要用ことはありません。")),
+            prerequisites = listOf("g_n5_010", "g_n5_024"),
+            relatedIds = listOf("g_n3_001")
+        ),
+        lesson(
+            id = "g_n3_020", orderIndex = 20, level = JlptLevel.N3,
+            name = "〜によって / 〜による (Depending On / By / Due To)", structure = "N + によって / による + N",
+            formation = "N + によって (adv.) | による + N (mod.) | によっては (sometimes)", topic = "Formal Expressions",
+            meaning = mt("depending on; by means of; due to; created by", "حسب / اعتماداً على / بسبب / من قِبل", "selon; par; à cause de", "je nach; durch; wegen", "según; por; debido a", "根据……；由于……；由……"),
+            explanation = mt(
+                "Extremely versatile N3/N2 connector: (1) depending on (人によって違う), (2) passive creator/agent (夏目漱石によって書かれた), (3) cause (地震による被害), (4) means/method.",
+                "أداة ربط شديدة الأهمية تعني: حسب، أو بواسطة، أو بسبب، أو من تأليف.",
+                "Multi-usage : selon, par (agent), à cause de, grâce à.",
+                "Vielseitig: je nach, durch, infolge von.",
+                "Multiuso: según, por, debido a.",
+                "高频多义表达：根据/因人而异、被动施动者、原因、手段。"
+            ),
+            politeForm = "文化は国によって違います。", casualForm = "場合によっては中止になる。",
+            positiveForm = "〜によって / 〜による", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Adverbial", "努力によって成功した", "人によって異なる"),
+                conj("Modifier", "台風による被害", "話し合いによる解決")
+            ),
+            examples = listOf(
+                ex("同じ言葉でも、場面によって意味が変わります。", "同[おな]じ言葉[ことば]でも、場面[ばめん]によって意味[いみ]が変[か]わります。",
+                    mt("Even the same word changes meaning depending on the context.", "حتى الكلمة نفسها يتغيّر معناها حسب السياق.", "Un même mot change de sens selon le contexte.", "Dasselbe Wort ändert je nach Kontext die Bedeutung.", "La misma palabra cambia según el contexto.", "即使是同一个词，含义也会因语境而异。"),
+                    "Onaji kotoba demo, bamen ni yotte imi ga kawarimasu.")
+            ),
+            usageSituations = mt("Explanations, news, academic writing, cultural comparisons.", "الشروحات والأخبار والمقالات.", "Articles, presse, analyses.", "Berichte, Vergleiche.", "Análisis y noticias.", "新闻、说明文、文化对比。"),
+            commonMistakes = "Use による (NOT によって) when directly modifying a noun (台風による被害).",
+            exceptions = "〜によっては narrows down to 'depending on the case, sometimes...'",
+            similarPatterns = listOf("〜に応じて", "〜に基づいて"),
+            detailedComparison = "〜によって = broad (cause/creator/depends on). 〜に応じて = tailored/proportional response.",
+            memoryTip = "依/因 = 'resting/relying upon'!",
+            exercise = exercise("「大雨（＿＿＿）電車の遅れが発生しています。」",
+                listOf("による", "によって", "について", "に対して"), 0,
+                mt("Directly modifying the noun 遅れ requires による.", "لتعديل الاسم مباشرة نستخدم による.", "Devant un nom → による.", "Vor einem Nomen → による.", "Antes de sustantivo → による.", "修饰名词遅れ必须用による。")),
+            prerequisites = listOf("g_n4_021"),
+            relatedIds = listOf("g_n2_006", "g_n2_007")
+        ),
+        lesson(
+            id = "g_n3_021", orderIndex = 21, level = JlptLevel.N3,
+            name = "〜に対して / 〜について (Toward / Regarding)", structure = "N + に対して / について",
+            formation = "N + に対して (contrast or attitude toward) | N + について (about/regarding)", topic = "Formal Expressions",
+            meaning = mt("toward / in contrast to | about / regarding", "تجاه / في مقابل | حول / بشأن", "envers / par contre | au sujet de", "gegenüber / im Gegensatz zu | über", "hacia / en contraste | sobre", "对于……／与……相对 | 关于……"),
+            explanation = mt(
+                "Compare clearly: について introduces the topic you talk/study about (歴史について調べる); に対して directs an attitude/action toward someone OR contrasts two things (兄が静かなのに対して、弟は賑やかだ).",
+                "توضح について موضوع الحديث أو الدراسة، بينما تُظهر に対して اتجاهاً نحو شخص أو مقارنة متباينة بين شيئين.",
+                "について = sujet ; に対して = attitude envers ou contraste.",
+                "について = Thema; に対して = Haltung oder Kontrast.",
+                "について = tema; に対して = actitud o contraste.",
+                "について表“关于……”；に対して表“对待……”或前后对比。"
+            ),
+            politeForm = "日本の文化について研究しています。", casualForm = "客に対して丁寧に対応する。",
+            positiveForm = "〜について / 〜に対して", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Topic", "計画について話し合う", "環境についての本"),
+                conj("Contrast", "夏が暑いのに対して冬は寒い", "先輩に対する礼儀")
+            ),
+            examples = listOf(
+                ex("都会が便利な反面、自然が豊かな田舎に対して憧れを持つ人も多い。", "都会[とかい]が便利[べんり]な反面[はんめん]、自然[しぜん]が豊[ゆた]かな田舎[いなか]に対[たい]して憧[あこが]れを持[も]つ人[ひと]も多[おお]い。",
+                    mt("While cities are convenient, many also hold admiration toward the nature-rich countryside.", "بينما المدن مريحة، يحمل كثيرون إعجاباً وتوقاً تجاه الريف الغني بالطبيعة.", "Beaucoup admirent la campagne riche en nature.", "Viele sehnen sich nach dem naturreichen Land.", "Muchos sienten admiración por el campo natural.", "城市固然便利，也有许多人向往自然丰富的乡村。"),
+                    "Tokai ga benri na hanmen, shizen ga yutaka na inaka ni taishite akogare o motsu hito mo ōi.")
+            ),
+            usageSituations = mt("Presentations, debates, polite emails, comparing viewpoints.", "العروض والنقاشات والمراسلات.", "Présentations, débats.", "Vorträge, Debatten.", "Presentaciones, debates.", "演讲、讨论、商务邮件、对比论述。"),
+            commonMistakes = "Before a noun, use についての and に対する (NOT *について本).",
+            exceptions = "に対して can pair with の for verbs/adjectives: 静かなのに対して.",
+            similarPatterns = listOf("〜に関して"),
+            detailedComparison = "について = neutral 'about'. に関して = more formal 'concerning'. に対して = directed attitude or contrast.",
+            memoryTip = "対 = face-to-face (toward / opposite)!",
+            exercise = exercise("「お客様（＿＿＿）いつも笑顔で挨拶します。」",
+                listOf("に対して", "について", "によって", "ばかりに"), 0,
+                mt("Directing polite attitude toward customers → に対して.", "توجيه السلوك تجاه العملاء ← に対して.", "Attitude envers → に対して.", "Verhalten gegenüber → に対して.", "Actitud hacia → に対して.", "对待顾客用に対して。")),
+            prerequisites = listOf("g_n5_006"),
+            relatedIds = listOf("g_n3_020")
+        ),
+        lesson(
+            id = "g_n3_022", orderIndex = 22, level = JlptLevel.N3,
+            name = "〜ば〜ほど (The More ... The More)", structure = "A(ば-form) A(dict.) + ほど",
+            formation = "V(ば) V(dict.) + ほど | い-adj(ければ) い-adj + ほど | な-adj(なら) な-adj(な) + ほど", topic = "Conditionals",
+            meaning = mt("the more A, the more B", "كلما ازداد A، ازداد B", "plus A, plus B", "je mehr A, desto mehr B", "cuanto más A, más B", "越……越……"),
+            explanation = mt(
+                "Shows proportional correlation: repeating the same verb or adjective in ば-form and plain form followed by ほど expresses 'the more you do/are X, the more Y happens'.",
+                "تعبّر عن العلاقة الطردية: كلما تكرر الفعل أو الصفة زادت النتيجة.",
+                "Exprime une corrélation proportionnelle.",
+                "Zeigt einen proportionalen Zusammenhang.",
+                "Expresa una relación proporcional.",
+                "前后重复同一动词/形容词表示递进比例关系“越……越……”。"
+            ),
+            politeForm = "練習すればするほど上手になります。", casualForm = "聞けば聞くほど面白い。",
+            positiveForm = "〜ば〜ほど", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Verb", "読めば読むほど", "使えば使うほど"),
+                conj("Adjective", "安ければ安いほど", "静かなら静かなほど")
+            ),
+            examples = listOf(
+                ex("日本語は勉強すればするほど面白くなります。", "日本語[にほんご]は勉強[べんきょう]すればするほど面白[おもしろ]くなります。",
+                    mt("The more you study Japanese, the more interesting it becomes.", "كلما درست اليابانية أكثر، أصبحت أكثر تشويقاً.", "Plus on étudie le japonais, plus c'est intéressant.", "Je mehr man Japanisch lernt, desto interessanter wird es.", "Cuanto más estudias japonés, más interesante se vuelve.", "日语越学越有趣。"),
+                    "Nihongo wa benkyō sureba suru hodo omoshiroku narimasu.")
+            ),
+            usageSituations = mt("Motivation, tips, describing skills, prices, and growth.", "التحفيز ووصف التقدم.", "Motivation, progression.", "Motivation, Entwicklung.", "Motivación y progreso.", "鼓励学习、描述成长规律。"),
+            commonMistakes = "With な-adjectives use なら〜なほど (便利なら便利なほど).",
+            exceptions = "The first half may be omitted in casual speech (読むほど面白い).",
+            similarPatterns = listOf("〜につれて", "〜にしたがって"),
+            detailedComparison = "〜ば〜ほど = universal rule/correlation. 〜につれて = gradual change over time.",
+            memoryTip = "Repeat the mirror: 食べれば + 食べる + ほど!",
+            exercise = exercise("「この本は（＿＿＿）ほど理解が深まります。」",
+                listOf("読めば読む", "読んだら読む", "読んで読む", "読むと読む"), 0,
+                mt("Repeat V(ば) + V(dict.) before ほど → 読めば読む.", "تكرار صيغة ば ثم المضارع ← 読めば読む.", "V(ば) + V(dict.) → 読めば読む.", "V(ば) + V → 読めば読む.", "V(ば) + V → 読めば読む.", "固定句型：読めば読むほど。")),
+            prerequisites = listOf("g_n4_015"),
+            relatedIds = listOf("g_n4_018")
+        ),
+        lesson(
+            id = "g_n3_023",
+            orderIndex = 23,
+            level = JlptLevel.N3,
+            name = "〜たとたん (The Moment / Just As)",
+            structure = "V(た-form) + とたん(に)",
+            formation = "Verb た-form + とたん (or とたんに) + unexpected/sudden event",
+            topic = "Time & Sequence",
+            meaning = mt(
+                "The instant; just as; no sooner than (followed by an abrupt, involuntary change).",
+                "في اللحظة التي؛ بمجرّد أن (يتبعها حدث مفاجئ وغير مقصود).",
+                "À l'instant où ; dès que (suivi d'un événement soudain).",
+                "In dem Moment, als; kaum hatte (plötzliches Ereignis).",
+                "En el instante en que; apenas (seguido de algo inesperado).",
+                "一……就……；刚……就（紧接突发或意外变化）。"
+            ),
+            explanation = mt(
+                "Use V(た) + とたん(に) to show that the moment action A finished, unexpected event B occurred instantaneously. The second clause cannot be a deliberate request, command, or volitional action.",
+                "تُستخدم V(た) + とたん(に) للدلالة على وقوع الحدث (ب) فجأة في نفس اللحظة التي انتهى فيها الحدث (أ)، ولا يجوز أن تكون الجملة الثانية أمراً أو إرادةً مقصودة.",
+                "V(た) + とたん(に) indique qu'un fait soudain se produit immédiatement après A. La seconde partie ne peut pas être une volonté ou un ordre.",
+                "V(た) + とたん(に) drückt ein plötzliches Ereignis direkt nach A aus. Teil B darf keine Absicht oder Aufforderung sein.",
+                "V(た) + とたん(に) señala un cambio inmediato e inesperado tras A; B no puede ser volitivo.",
+                "V(た)＋とたん(に)表示A动作刚发生，紧接着就突然发生B。后句不能是意志、命令或请求。"
+            ),
+            politeForm = "家を出たとたん、雨が降り出しました。",
+            casualForm = "家を出たとたん、雨が降り出した。",
+            positiveForm = "立ち上がったとたんに、めまいがしました。",
+            negativeForm = "N/A (used with affirmative completed triggers).",
+            conjugations = listOf(
+                conj("Sudden weather", "ドアを開けたとたん、風が入った", "開けたとたん、風が入った"),
+                conj("Body reaction", "薬を飲んだとたん、眠くなった", "飲んだとたん、眠くなった"),
+                conj("Change of state", "春になったとたん、暖かくなった", "なったとたん、暖かくなった"),
+                conj("Short variant", "見たとたんに", "見たとたん")
+            ),
+            examples = listOf(
+                ex("窓を開けたとたん、冷たい風が吹き込んできた。", "窓[まど]を開[あ]けたとたん、冷[つめ]たい風[かぜ]が吹[ふ]き込[こ]んできた。",
+                    mt("The instant I opened the window, a cold wind blew in.", "في اللحظة التي فتحت فيها النافذة هبّت ريح باردة إلى الداخل.", "À peine ai-je ouvert la fenêtre qu'un vent froid est entré.", "Kaum öffnete ich das Fenster, wehte kalter Wind herein.", "En cuanto abrí la ventana, entró viento frío.", "我一打开窗户，冷风就吹了进来。"),
+                    "Mado o aketa totan, tsumetai kaze ga fukikonde kita."),
+                ex("席に着いたとたんに、電話が鳴り始めた。", "席[せき]に着[つ]いたとたんに、電話[でんわ]が鳴[な]り始[はじ]めた。",
+                    mt("The moment I sat down, the phone started ringing.", "بمجرد أن جلست بدأ الهاتف يرنّ.", "Dès que je me suis assis, le téléphone a sonné.", "Kaum saß ich, klingelte das Telefon.", "Apenas me senté, empezó a sonar el teléfono.", "我刚坐下，电话就响了起来。"),
+                    "Seki ni tsuita totan ni, denwa ga narihajimeta.")
+            ),
+            usageSituations = mt("Storytelling, unexpected moments, sudden weather or physical reactions.", "سرد القصص واللحظات المفاجئة وردود الفعل.", "Récits, imprévus.", "Erzählungen, Überraschungen.", "Relatos e imprevistos.", "叙事描写突发事件、天气骤变或身体反应。"),
+            commonMistakes = "Do NOT say *家に着いたとたん、シャワーを浴びてください (cannot end with a command/request — use 〜たら instead).",
+            exceptions = "Both 〜とたん and 〜とたんに are natural; 〜とたんに feels slightly more emphatic.",
+            similarPatterns = listOf("〜たら", "〜たばかり", "〜が早いか"),
+            detailedComparison = "〜とたん emphasizes sudden, involuntary surprise. 〜たら handles planned next steps too.",
+            memoryTip = "とたん = trigger snapped! The instant A hits, B pops unexpectedly.",
+            exercise = exercise("「電車を降りた（＿＿＿）、急に雨が降り出した。」",
+                listOf("とたん", "あとで", "ために", "ように"), 0,
+                mt("Sudden involuntary event immediately after exiting → とたん.", "حدث مفاجئ فور النزول ← とたん.", "Événement soudain → とたん.", "Plötzliches Ereignis → とたん.", "Evento súbito → とたん.", "刚下车就突然下雨，用とたん。")),
+            prerequisites = listOf("g_n5_016", "g_n4_014"),
+            relatedIds = listOf("g_n4_014", "g_n1_011")
+        ),
+        lesson(
+            id = "g_n3_024",
+            orderIndex = 24,
+            level = JlptLevel.N3,
+            name = "〜たとえ〜ても (Even If)",
+            structure = "たとえ + Clause(て-form) + も / N・な-adj + でも",
+            formation = "たとえ + V(て)/い-adj(くて)/N・な-adj(で) + も",
+            topic = "Conditionals",
+            meaning = mt(
+                "Even if; no matter if (hypothetical extreme scenario that doesn't change the outcome).",
+                "حتى لو؛ مهما يكن (افتراض متطرف لا يغيّر النتيجة).",
+                "Même si ; quand bien même.",
+                "Selbst wenn; auch wenn.",
+                "Aunque; incluso si.",
+                "即使……也……；就算……也……（强调极端假设）。"
+            ),
+            explanation = mt(
+                "Placing たとえ at the start of a 〜ても clause reinforces that the condition is strongly hypothetical and that your resolve or conclusion holds regardless.",
+                "وضع たとえ في بداية جملة 〜ても يؤكّد أن الشرط افتراضي تماماً وأن النتيجة أو العزم لن يتغيّرا مهما حدث.",
+                "Placer たとえ devant 〜ても renforce le caractère hypothétique et souligne que le résultat ne changera pas.",
+                "たとえ vor 〜ても verstärkt die hypothetische Bedingung: Das Ergebnis bleibt trotzdem gleich.",
+                "Colocar たとえ antes de 〜ても refuerza la hipótesis y asegura que la conclusión no varía.",
+                "在〜ても前加上たとえ，强调极端假设，突出无论发生什么结论都不变。"
+            ),
+            politeForm = "たとえ雨が降っても、試合は行われます。",
+            casualForm = "たとえ雨が降っても、試合は行われる。",
+            positiveForm = "たとえ難しくても、諦めません。",
+            negativeForm = "たとえ誰にも分からなくても、続けます。",
+            conjugations = listOf(
+                conj("Verb", "たとえ失敗しても", "たとえ失敗しても"),
+                conj("Neg. verb", "たとえ行かなくても", "たとえ行かなくても"),
+                conj("i-adj", "たとえ高くても", "たとえ高くても"),
+                conj("N / na-adj", "たとえ雨でも / どんなに大変でも", "たとえ雨でも")
+            ),
+            examples = listOf(
+                ex("たとえ時間がかかっても、丁寧に仕上げたいです。", "たとえ時間[じかん]がかかっても、丁寧[ていねい]に仕上[しあ]げたいです。",
+                    mt("Even if it takes time, I want to finish it carefully.", "حتى لو استغرق الأمر وقتاً، أريد إنجازه بإتقان.", "Même si cela prend du temps, je veux soigner le travail.", "Selbst wenn es dauert, möchte ich es sorgfältig beenden.", "Aunque lleve tiempo, quiero terminarlo con esmero.", "即使花费时间，我也想细致完成。"),
+                    "Tatoe jikan ga kakatte mo, teinei ni shiagetai desu."),
+                ex("たとえ失敗しても、貴重な経験になります。", "たとえ失敗[しっぱい]しても、貴重[きちょう]な経験[けいけん]になります。",
+                    mt("Even if you fail, it will become valuable experience.", "حتى لو فشلت، ستكون تجربة قيّمة.", "Même en cas d'échec, ce sera une expérience précieuse.", "Selbst bei einem Misserfolg ist es eine wertvolle Erfahrung.", "Aunque falles, será una experiencia valiosa.", "即使失败了，也会成为宝贵的经验。"),
+                    "Tatoe shippai shite mo, kichō na keiken ni narimasu.")
+            ),
+            usageSituations = mt("Encouragement, strong vows, hypothetical debates, business contingency statements.", "التشجيع والتعهّد والافتراضات القوية.", "Encouragements, promesses.", "Ermutigung, Hypothesen.", "Ánimo, promesas.", "鼓励、坚定表态、假设讨论。"),
+            commonMistakes = "Don't pair たとえ with plain non-concessive endings like 〜たら or 〜ば; always close with 〜ても / 〜でも.",
+            exceptions = "Can be paired with たとえ〜たとしても for an even stronger hypothetical nuance.",
+            similarPatterns = listOf("〜ても", "〜たとしても", "〜どんなに〜ても"),
+            detailedComparison = "〜ても states a general concession. Adding たとえ highlights a dramatic hypothetical 'even in the worst case'.",
+            memoryTip = "Pair the bookends: たとえ ⟶ 〜ても!",
+            exercise = exercise("「（＿＿＿）反対されても、自分の信じる道を進む。」",
+                listOf("たとえ", "もし", "せっかく", "まさか"), 0,
+                mt("たとえ pairs directly with 〜ても to mean 'even if'.", "たとえ تقترن مع 〜ても بمعنى حتى لو.", "たとえ se marie avec 〜ても.", "たとえ + 〜ても.", "たとえ + 〜ても.", "たとえ常与〜ても呼应，表示“即使……也”。")),
+            prerequisites = listOf("g_n3_013"),
+            relatedIds = listOf("g_n3_013", "g_n1p_008")
+        ),
+        lesson(
+            id = "g_n3_025",
+            orderIndex = 25,
+            level = JlptLevel.N3,
+            name = "〜をはじめ (Starting With / Including)",
+            structure = "Noun + をはじめ / をはじめとする + Noun",
+            formation = "Representative Noun + をはじめ (or をはじめとして / をはじめとする + N)",
+            topic = "Examples",
+            meaning = mt(
+                "Starting with; including; not only X but also others in the group.",
+                "بدءاً بـ؛ بما في ذلك (إبراز مثال رئيسي تتبعه أمثلة أخرى).",
+                "À commencer par ; y compris.",
+                "Angefangen bei; darunter auch.",
+                "Empezando por; incluyendo.",
+                "以……为首；包括……在内。"
+            ),
+            explanation = mt(
+                "Use N + をはじめ to spotlight one prime representative of a group while indicating there are many others. Before a noun, use をはじめとする.",
+                "تُستخدم N + をはじめ لإبراز أبرز مثال داخل مجموعة مع الإشارة إلى وجود أمثلة أخرى كثيرة. قبل الاسم نستخدم をはじめとする.",
+                "N + をはじめ met en avant un exemple majeur parmi d'autres. Devant un nom, on emploie をはじめとする.",
+                "N + をはじめ hebt ein Hauptbeispiel hervor. Vor einem Nomen steht をはじめとする.",
+                "N + をはじめ destaca un ejemplo principal entre muchos; antes de sustantivo usa をはじめとする.",
+                "N＋をはじめ突出列举最具代表性的一项，暗示还有许多同类。修饰名词时用をはじめとする。"
+            ),
+            politeForm = "東京をはじめ、多くの都市を訪れました。",
+            casualForm = "東京をはじめ、多くの都市を訪れた。",
+            positiveForm = "校長先生をはじめとする先生方に感謝します。",
+            negativeForm = "N/A (typically affirmative representative listing).",
+            conjugations = listOf(
+                conj("Clause link", "日本をはじめ、アジア各国で", "日本をはじめ、〜"),
+                conj("Before noun", "富士山をはじめとする名山", "〜をはじめとするN"),
+                conj("Formal", "社長をはじめとして全員が参加した", "〜をはじめとして")
+            ),
+            examples = listOf(
+                ex("京都をはじめ、日本の古都には美しい寺院が多い。", "京都[きょうと]をはじめ、日本[にほん]の古都[こと]には美[うつく]しい寺院[じいん]が多[おお]い。",
+                    mt("Starting with Kyoto, Japan's ancient capitals have many beautiful temples.", "بدءاً بكيوتو، تضم العواصم القديمة في اليابان معابد جميلة كثيرة.", "À commencer par Kyoto, les anciennes capitales du Japon comptent de beaux temples.", "Angefangen bei Kyoto haben Japans alte Hauptstädte viele Tempel.", "Empezando por Kioto, las antiguas capitales tienen hermosos templos.", "以京都为首，日本的古都有许多美丽的寺院。"),
+                    "Kyōto o hajime, Nihon no koto ni wa utsukushii jiin ga ōi."),
+                ex("田中さんをはじめとする開発チームに感謝します。", "田中[たなか]さんをはじめとする開発[かいはつ]チームに感謝[かんしゃ]します。",
+                    mt("I thank the development team, starting with Mr./Ms. Tanaka.", "أشكر فريق التطوير وعلى رأسه تاناكا.", "Je remercie l'équipe de développement, Tanaka en tête.", "Ich danke dem Entwicklerteam rund um Tanaka.", "Agradezco al equipo de desarrollo, liderado por Tanaka.", "感谢以田中为首的开发团队。"),
+                    "Tanaka-san o hajime to suru kaihatsu chīmu ni kansha shimasu.")
+            ),
+            usageSituations = mt("Speeches, news articles, tourism brochures, formal thank-you notes.", "الخطابات الرسمية والأخبار ورسائل الشكر.", "Discours, presse, brochures.", "Reden, Nachrichten, Broschüren.", "Discursos, noticias, folletos.", "演讲致辞、新闻报道、旅游介绍、致谢信。"),
+            commonMistakes = "The noun before をはじめ should be the most famous or representative example, not a minor detail.",
+            exceptions = "Also written in kanji as 〜を始め / 〜を始めとして.",
+            similarPatterns = listOf("〜を中心に", "〜だけでなく", "〜など"),
+            detailedComparison = "〜など lists examples neutrally. 〜をはじめ puts the spotlight on the #1 flagship example first.",
+            memoryTip = "はじめ = start/beginning — start the list with the biggest star!",
+            exercise = exercise("「東京（＿＿＿）、全国の主要都市でイベントが開かれます。」",
+                listOf("をはじめ", "にかけて", "について", "にとって"), 0,
+                mt("Spotlight Tokyo as the flagship example → をはじめ.", "إبراز طوكيو كأول وأبرز مثال ← をはじめ.", "Exemple phare → をはじめ.", "Hauptbeispiel → をはじめ.", "Ejemplo principal → をはじめ.", "突出东京为首例用をはじめ。")),
+            prerequisites = listOf("g_n5_007", "g_n3_021"),
+            relatedIds = listOf("g_n1_013")
         )
     )
 }

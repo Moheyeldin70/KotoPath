@@ -510,6 +510,219 @@ object GrammarN2 {
                 mt("Hosting the Olympics as a turning point for redevelopment → を契機に.", "استضافة الأولمبياد كنقطة تحوّل ← を契機に.", "Tournant → を契機に.", "Wendepunkt → を契機に.", "Punto de inflexión → を契機に.", "以举办奥运为契机，用を契機に。")),
             prerequisites = listOf("g_n2_004"),
             relatedIds = listOf("g_n2_004")
+        ),
+        lesson(
+            id = "g_n2_015", orderIndex = 15, level = JlptLevel.N2,
+            name = "〜とは限らない (Not Necessarily)", structure = "Plain clause + とは限らない",
+            formation = "V/い-adj (plain) | N/な-adj (+ だ optional) + とは限らない", topic = "Nuance",
+            meaning = mt("not necessarily; not always true that", "ليس بالضرورة أن", "pas forcément", "nicht unbedingt", "no necesariamente", "未必……；不一定……"),
+            explanation = mt(
+                "Used to soften or challenge broad generalizations ('Expensive doesn't necessarily mean good'). Very frequent in essays, debates, and JLPT reading.",
+                "تُستخدم لتفنيد التعميمات المطلقة (ليس كل غالٍ جيداً بالضرورة).",
+                "Nuance une généralisation trop absolue.",
+                "Relativiert Verallgemeinerungen.",
+                "Matiza generalizaciones.",
+                "用于委婉否定绝对化判断，常见于议论文与阅读理解。"
+            ),
+            politeForm = "高いものがいいとは限りません。", casualForm = "いつも晴れるとは限らない。",
+            positiveForm = "N/A (always negative)", negativeForm = "〜とは限らない",
+            conjugations = listOf(
+                conj("Verb", "勝てるとは限らない", "間に合うとは限らない"),
+                conj("Adjective", "安いからといって悪いとは限らない", "便利とは限らない")
+            ),
+            examples = listOf(
+                ex("有名な店がいつも美味しいとは限らない。", "有名[ゆうめい]な店[みせ]がいつも美味[おい]しいとは限[かぎ]らない。",
+                    mt("A famous restaurant is not necessarily always delicious.", "المطعم المشهور ليس لذيذاً دائماً بالضرورة.", "Un restaurant célèbre n'est pas forcément bon.", "Ein berühmtes Lokal ist nicht immer gut.", "Un restaurante famoso no siempre es bueno.", "有名的店未必总是好吃。"),
+                    "Yūmei na mise ga itsumo oishii to wa kagiranai.")
+            ),
+            usageSituations = mt("Critical thinking, balanced arguments, academic essays.", "التفكير النقدي والنقاشات المتزنة.", "Débats, essais.", "Argumentation.", "Ensayos y debates.", "议论文、客观分析、反驳绝对观点。"),
+            commonMistakes = "Cannot be used in affirmative (*〜とは限る is ungrammatical).",
+            exceptions = "Often pairs with 必ずしも (必ずしも正しいとは限らない).",
+            similarPatterns = listOf("〜わけではない"),
+            detailedComparison = "〜わけではない = clarifies a misinterpretation ('it doesn't mean X'). 〜とは限らない = allows exceptions to a rule ('not always X').",
+            memoryTip = "限らない = 'not limited strictly to that!'",
+            exercise = exercise("「最新技術が必ずしも最適（＿＿＿）。」",
+                listOf("とは限らない", "に違いない", "べきだ", "ばかりだ"), 0,
+                mt("必ずしも pairs naturally with とは限らない ('not necessarily').", "必ずしも تقترن بـ とは限らない.", "必ずしも + とは限らない.", "必ずしも + とは限らない.", "必ずしも + とは限らない.", "必ずしも常与とは限らない呼应。")),
+            prerequisites = listOf("g_n3_001"),
+            relatedIds = listOf("g_n3_001", "g_n2_012")
+        ),
+        lesson(
+            id = "g_n2_016", orderIndex = 16, level = JlptLevel.N2,
+            name = "〜ないわけにはいかない (Cannot Afford Not To)", structure = "V(ない-stem) + ないわけにはいかない",
+            formation = "V(ない-form) + わけにはいかない", topic = "Obligation",
+            meaning = mt("cannot afford not to; have no choice but to", "لا يمكنني ألا أفعل / لا مفر من أن أفعل", "ne pas pouvoir s'empêcher de / être obligé de", "nicht umhinkönnen", "no poder dejar de", "不能不……；只好……"),
+            explanation = mt(
+                "Double negative expressing strong social, moral, or practical obligation: 'Because I promised, I have no choice but to go' (行かないわけにはいかない).",
+                "نفي مزدوج يعبّر عن التزام أخلاقي أو اجتماعي قوي (لا أستطيع ألا أذهب).",
+                "Double négation exprimant une forte obligation morale ou sociale.",
+                "Doppelte Verneinung für moralische/soziale Pflicht.",
+                "Doble negación de obligación moral o social.",
+                "双重否定，因责任、道义或情面而“不能不……”。"
+            ),
+            politeForm = "約束したので行かないわけにはいきません。", casualForm = "試験前だから勉強しないわけにはいかない。",
+            positiveForm = "〜ないわけにはいかない", negativeForm = "〜わけにはいかない",
+            conjugations = listOf(
+                conj("Duty", "断らないわけにはいかない", "参加しないわけにはいかない")
+            ),
+            examples = listOf(
+                ex("部長から頼まれた以上、引き受けないわけにはいかない。", "部長[ぶちょう]から頼[たの]まれた以上[いじょう]、引[ひ]き受[う]けないわけにはいかない。",
+                    mt("Since the manager asked me, I have no choice but to accept.", "ما دام المدير طلب مني ذلك، لا مفر من قبول المهمة.", "Puisque le chef l'a demandé, impossible de refuser.", "Da der Chef mich gebeten hat, muss ich zusagen.", "Como me lo pidió el jefe, no puedo negarme.", "既然部长拜托了，我就不能不接下。"),
+                    "Buchō kara tanomareta ijō, hikiukenai wake ni wa ikanai.")
+            ),
+            usageSituations = mt("Workplace commitments, social duty, promises.", "التزامات العمل والوعود الاجتماعية.", "Devoir social ou pro.", "Pflichtgefühl.", "Deber social.", "职场责任、承诺、情面。"),
+            commonMistakes = "Verify polarity! 行かないわけにはいかない = MUST go. 行くわけにはいかない = CANNOT go.",
+            exceptions = "In polite formal contexts, いきません is standard.",
+            similarPatterns = listOf("〜わけにはいかない", "〜ざるを得ない"),
+            detailedComparison = "〜ざるを得ない = slightly colder/literary compulsion. 〜ないわけにはいかない = emphasizes social duty/circumstance.",
+            memoryTip = "Not-go is impossible = MUST go!",
+            exercise = exercise("「大切な試験があるので、今日は勉強（＿＿＿）。」",
+                listOf("しないわけにはいかない", "するわけにはいかない", "しないはずだ", "する必要がない"), 0,
+                mt("Must study due to important exam → しないわけにはいかない.", "يجب أن أدرس ← しないわけにはいかない.", "Obligé d'étudier → しないわけにはいかない.", "Muss lernen → しないわけにはいかない.", "Debo estudiar → しないわけにはいかない.", "因重要考试不能不学习，用しないわけにはいかない。")),
+            prerequisites = listOf("g_n3_002", "g_n3_016"),
+            relatedIds = listOf("g_n2_011")
+        ),
+        lesson(
+            id = "g_n2_017", orderIndex = 17, level = JlptLevel.N2,
+            name = "〜上で / 〜上に (Upon / Moreover)", structure = "V(た)/Nの + 上で | Plain + 上に",
+            formation = "V(た)/Nの + 上で (after doing / regarding) | Plain + 上に (moreover, stacking)", topic = "Formal Expressions",
+            meaning = mt("after doing; in terms of | moreover; on top of that", "بعد أن / من حيث | علاوة على ذلك", "après / en termes de | de plus", "nachdem / hinsichtlich | überdies", "tras / en cuanto a | además", "在……基础上／在……方面 | 而且／加之"),
+            explanation = mt(
+                "Compare the particles! 上で sets a prerequisite step ('after confirming, proceed') or domain ('in terms of health'). 上に stacks two matching positives or two negatives ('cheap AND delicious!').",
+                "قارن الحرفين: 上で تعني بعد إتمام خطوة أو من حيث مجال، و上に تضيف صفة ثانية مطابقة (رخيص وفوق ذلك لذيذ).",
+                "上で = étape préalable / domaine ; 上に = en plus (addition).",
+                "上で = Voraussetzung / Bereich; 上に = außerdem.",
+                "上で = tras / aspecto; 上に = además.",
+                "上で表“在……之后/在……方面”；上に表递进叠加“而且”。"
+            ),
+            politeForm = "よく考えた上で決めてください。", casualForm = "ここは静かな上に駅からも近い。",
+            positiveForm = "〜上で / 〜上に", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Step / Aspect", "確認した上で", "健康の上で"),
+                conj("Stacking", "美味しい上に安い", "雨の上に風も強い")
+            ),
+            examples = listOf(
+                ex("規約を確認した上で、同意ボタンを押してください。", "規約[きやく]を確認[かくにん]した上[うえ]で、同意[どうい]ボタンを押[お]してください。",
+                    mt("After reviewing the terms, please press the agree button.", "بعد مراجعة الشروط، يرجى الضغط على زر الموافقة.", "Après avoir lu les conditions, cliquez sur accepter.", "Bestätigen Sie nach Prüfung der Bedingungen.", "Tras revisar los términos, pulsa aceptar.", "请确认条款后再点击同意按钮。"),
+                    "Kiyaku o kakunin shita ue de, dōi botan o oshite kudasai.")
+            ),
+            usageSituations = mt("Legal notices, onboarding flows, reviews, polite recommendations.", "الشروط والأحكام والمراجعات.", "Conditions, avis.", "AGB, Bewertungen.", "Términos y reseñas.", "协议说明、操作步骤、评价叠加。"),
+            commonMistakes = "Don't mix positive and negative with 上に (*美味しい上に高い sounds unnatural; use が).",
+            exceptions = "Also written in formal kana: 〜たうえで.",
+            similarPatterns = listOf("〜たあとで", "〜ばかりか"),
+            detailedComparison = "上で = prerequisite action or perspective. 上に = additive stacking ('and on top of that').",
+            memoryTip = "で = standing ON the step before acting; に = piling more ON top!",
+            exercise = exercise("「この旅館は料理が美味しい（＿＿＿）、温泉も最高だ。」",
+                listOf("上に", "上で", "わりに", "ものの"), 0,
+                mt("Stacking two positive qualities → 上に.", "إضافة ميزة إيجابية أخرى ← 上に.", "Addition positive → 上に.", "Aufzählung → 上に.", "Suma positiva → 上に.", "两项优点叠加用上に。")),
+            prerequisites = listOf("g_n4_006", "g_n3_018"),
+            relatedIds = listOf("g_n2_004")
+        ),
+        lesson(
+            id = "g_n2_018",
+            orderIndex = 18,
+            level = JlptLevel.N2,
+            name = "〜にかかわらず (Regardless Of)",
+            structure = "N / V(dict.) V(ない) / Question + かにかかわらず",
+            formation = "Noun (often pairs like 昼夜, 多少, 男女) or V/Adj opposite pair + にかかわらず",
+            topic = "Formal Logic",
+            meaning = mt(
+                "Regardless of; irrespective of; no matter whether A or B.",
+                "بغضّ النظر عن؛ سواء كان (أ) أم (ب).",
+                "Indépendamment de ; quel que soit.",
+                "Unabhängig von; ungeachtet.",
+                "Independientemente de; sin importar.",
+                "不管……；无论……（不区分条件，结果一律相同）。"
+            ),
+            explanation = mt(
+                "Attach にかかわらず to opposing pairs (晴れるか雨かにかかわらず, 経験の有無にかかわらず) or single abstract nouns covering a spectrum (年齢, 国籍, 天候). Very common in public rules, policies, and announcements.",
+                "تُلصق にかかわらず بزوج من الخيارات المتقابلة أو اسم شامل (العمر، الجنسية، الطقس) لبيان أن الحكم واحد لا يتغير. شائعة في السياسات واللوائح.",
+                "Attaché à une paire opposée ou un nom global (âge, météo), にかかわらず signifie que la règle s'applique à tous sans exception.",
+                "Mit Begriffspaaren oder abstrakten Nomen (Alter, Wetter) bedeutet にかかわらず, dass die Regel für alle gilt.",
+                "Con pares opuestos o sustantivos generales (edad, clima), indica que la norma aplica sin distinción.",
+                "接在对立选项（如是否、多少）或涵盖范围的名词（如年龄、国籍、天气）后，表示一视同仁。常见于规则与公告。"
+            ),
+            politeForm = "年齢にかかわらず、どなたでも応募できます。",
+            casualForm = "年齢にかかわらず、誰でも応募できる。",
+            positiveForm = "天候にかかわらず、予定通り開催します。",
+            negativeForm = "理由のいかんにかかわらず、返金できません。",
+            conjugations = listOf(
+                conj("Single noun", "国籍にかかわらず", "国籍にかかわらず"),
+                conj("Opposite pair", "出席するしないにかかわらず", "来る来ないにかかわらず"),
+                conj("Noun modifier", "結果にかかわらない評価", "〜にかかわる問題")
+            ),
+            examples = listOf(
+                ex("経験の有無にかかわらず、意欲のある方を歓迎します。", "経験[けいけん]の有無[うむ]にかかわらず、意欲[いよく]のある方[かた]を歓迎[かんげい]します。",
+                    mt("Regardless of whether you have experience, we welcome motivated applicants.", "بغض النظر عن الخبرة، نرحّب بالمتقدمين ذوي الحماس.", "Avec ou sans expérience, nous accueillons les personnes motivées.", "Unabhängig von Erfahrung sind motivierte Bewerber willkommen.", "Sin importar la experiencia, damos la bienvenida a personas motivadas.", "无论是否有经验，都欢迎有干劲的人。"),
+                    "Keiken no umu ni kakawarazu, iyoku no aru kata o kangei shimasu."),
+                ex("雨天にかかわらず、運動会は実施される予定です。", "雨天[うてん]にかかわらず、運動会[うんどうかい]は実施[じっし]される予定[よてい]です。",
+                    mt("Regardless of rain, the sports day is scheduled to take place.", "بغض النظر عن هطول المطر، سيُقام اليوم الرياضي في موعده.", "Qu'il pleuve ou non, la fête sportive aura lieu.", "Unabhängig vom Regen findet das Sportfest statt.", "Independientemente de la lluvia, se celebrará el día deportivo.", "无论是否下雨，运动会都将按计划举行。"),
+                    "Uten ni kakawarazu, undōkai wa jisshi sareru yotei desu.")
+            ),
+            usageSituations = mt("Job postings, event notices, terms & conditions, formal rules.", "إعلانات الوظائف واللوائح والشروط.", "Offres d'emploi, règlements.", "Stellenanzeigen, Regeln.", "Ofertas de trabajo, normas.", "招聘启事、活动通知、规章制度。"),
+            commonMistakes = "Do not confuse 〜にもかかわらず ('despite' a specific fact) with 〜にかかわらず ('regardless of' any option).",
+            exceptions = "Also seen with 〜かどうかにかかわらず for yes/no clauses.",
+            similarPatterns = listOf("〜にもかかわらず", "〜を問わず", "〜いかんによらず"),
+            detailedComparison = "にもかかわらず = 'in spite of (known fact)'. にかかわらず = 'regardless of (range/choice)'.",
+            memoryTip = "かかわる = be tied/involved → にかかわらず = NOT tied to it at all!",
+            exercise = exercise("「勝つか負けるか（＿＿＿）、最後まで全力を尽くそう。」",
+                listOf("にかかわらず", "にもかかわらず", "ばかりに", "ものの"), 0,
+                mt("Opposite pair (win or lose) takes にかかわらず.", "الزوج المتقابل (فوز أو خسارة) يأخذ にかかわらず.", "Paire opposée → にかかわらず.", "Gegensatzpaar → にかかわらず.", "Par opuesto → にかかわらず.", "正反并列用にかかわらず。")),
+            prerequisites = listOf("g_n2_001", "g_n4_025"),
+            relatedIds = listOf("g_n2_001", "g_n1_010")
+        ),
+        lesson(
+            id = "g_n2_019",
+            orderIndex = 19,
+            level = JlptLevel.N2,
+            name = "〜かねない (Risk of Doing Something Bad)",
+            structure = "V(ます-stem) + かねない",
+            formation = "Verb ます-stem + かねない (always warns of an undesirable outcome)",
+            topic = "Warning & Risk",
+            meaning = mt(
+                "Might easily; runs the risk of; could very well end up (undesirable result).",
+                "قد يؤدّي بسهولة إلى؛ يُخشى أن يحدث (نتيجة غير مرغوبة).",
+                "Risquer de ; être susceptible de provoquer (négatif).",
+                "Könnte leicht; läuft Gefahr (negatives Ergebnis).",
+                "Podría fácilmente; corre el riesgo de (resultado negativo).",
+                "很有可能会……；搞不好会……（担忧不好的后果）。"
+            ),
+            explanation = mt(
+                "Attaching かねない to a verb stem warns that a regrettable or dangerous consequence is realistically possible if caution isn't taken. Contrast with 〜かねる ('cannot bring oneself to / unable to').",
+                "إضافة かねない لجذر الفعل تحذّر من احتمال حقيقي لوقوع نتيجة سلبية أو خطيرة ما لم يتم الحذر.",
+                "V(stem) + かねない avertit d'un risque réaliste et regrettable si l'on ne fait pas attention.",
+                "V(Stamm) + かねない warnt vor einer realistischen unerwünschten Folge.",
+                "V(raíz) + かねない advierte sobre un riesgo real de consecuencia negativa.",
+                "动词ます形词干＋かねない用于警示某种不好的后果很有可能发生。"
+            ),
+            politeForm = "このままでは大きな事故になりかねません。",
+            casualForm = "このままでは大きな事故になりかねない。",
+            positiveForm = "一言が誤解を招きかねない。",
+            negativeForm = "N/A (かねない itself carries the warning nuance).",
+            conjugations = listOf(
+                conj("Warning", "故障しかねない", "故障しかねない"),
+                conj("Formal", "問題に発展しかねません", "問題に発展しかねない"),
+                conj("Noun modifier", "取り返しのつかない事態を招きかねない発言", "〜かねない発言")
+            ),
+            examples = listOf(
+                ex("不注意な発言は大きな誤解を招きかねない。", "不注意[ふちゅうい]な発言[はつげん]は大[おお]きな誤解[ごかい]を招[まね]きかねない。",
+                    mt("A careless remark could easily invite a huge misunderstanding.", "قد يتسبّب تصريح غير حذر في سوء فهم كبير.", "Un propos imprudent risque de créer un malentendu.", "Eine unbedachte Bemerkung kann ein Missverständnis auslösen.", "Un comentario descuidado podría causar un malentendido.", "不慎的发言搞不好会引发巨大误会。"),
+                    "Fuchūi na hatsugen wa ōkina gokai o manekikanenai."),
+                ex("無理を続けると体調を崩しかねませんよ。", "無理[むり]を続[つづ]けると体調[たいちょう]を崩[くず]しかねませんよ。",
+                    mt("If you keep overworking, you could easily ruin your health.", "إذا واصلت إرهاق نفسك فقد تتدهور صحتك.", "Si vous forcez trop, vous risquez de tomber malade.", "Wenn Sie sich überanstrengen, leiden Sie womöglich.", "Si sigues forzándote, podrías enfermar.", "继续硬撑的话，搞不好会把身体搞垮。"),
+                    "Muri o tsuzukeru to taichō o kuzushikanemasen yo.")
+            ),
+            usageSituations = mt("Risk assessments, news commentary, safety warnings, friendly cautions.", "تقييم المخاطر والتحذيرات الصحفية والنصائح.", "Mises en garde, presse.", "Warnungen, Risikoanalyse.", "Advertencias y análisis.", "风险提示、新闻评论、安全警告。"),
+            commonMistakes = "Never use 〜かねない for happy possibilities (*合格しかねない is incorrect — only negative/risky outcomes!).",
+            exceptions = "Its affirmative sibling 〜かねる means 'unable to / hesitate to' (お答えしかねます).",
+            similarPatterns = listOf("〜おそれがある", "〜かもしれない"),
+            detailedComparison = "〜かもしれない = neutral possibility (good or bad). 〜かねない = active danger warning (bad only).",
+            memoryTip = "Double negative 'not unable to happen' → very real DANGER of happening!",
+            exercise = exercise("「確認を怠ると、重大なミスにつながり（＿＿＿）。」",
+                listOf("かねない", "かねる", "にすぎない", "わけがない"), 0,
+                mt("Warning of a serious mistake if careless → 〜かねない.", "تحذير من خطر حدوث خطأ جسيم ← 〜かねない.", "Risque d'erreur grave → 〜かねない.", "Gefahr eines Fehlers → 〜かねない.", "Riesgo de error grave → 〜かねない.", "警告疏忽可能导致严重失误用〜かねない。")),
+            prerequisites = listOf("g_n5_010", "g_n3_003"),
+            relatedIds = listOf("g_n3_003", "g_n2_011")
         )
     )
 }
