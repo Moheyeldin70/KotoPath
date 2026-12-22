@@ -14,14 +14,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Resolve Gradle executable
+        run: |
+          if [ -f ./gradlew ] && [ -f ./gradle/wrapper/gradle-wrapper.jar ]; then
+            chmod +x ./gradlew
+            echo "GRADLE_CMD=./gradlew" >> "$GITHUB_ENV"
+            echo "Using repository Gradle Wrapper (./gradlew)."
+          else
+            echo "GRADLE_CMD=gradle" >> "$GITHUB_ENV"
+            echo "Gradle Wrapper not found; using Gradle 9.3.1 from setup-gradle."
+          fi
 
       - name: Restore google-services.json from secret (optional)
         env:
@@ -57,10 +70,10 @@ jobs:
           fi
 
       - name: Run Unit & SRS Tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        run: $GRADLE_CMD :app:testDebugUnitTest --stacktrace
 
       - name: Assemble Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: $GRADLE_CMD :app:assembleDebug --stacktrace
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
@@ -99,7 +112,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           export KEYSTORE_PATH="${KEYSTORE_PATH:-my-upload-key.jks}"
-          ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace
+          $GRADLE_CMD :app:assembleRelease :app:bundleRelease --stacktrace
 
       - name: Upload Release APK
         if: steps.check_release.outputs.enabled == 'true'
