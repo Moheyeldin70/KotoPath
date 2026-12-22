@@ -56,14 +56,20 @@ jobs:
             echo "WARNING: app/google-services.json not found; build will proceed with MissingGoogleServicesStrategy.WARN."
           fi
 
-      - name: Prepare debug.keystore
+      - name: Restore & verify persistent debug.keystore
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
-            echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
-            echo "Decoded debug.keystore from GitHub Secret."
-          elif [ ! -f debug.keystore ]; then
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > debug.keystore
+            echo "Decoded debug.keystore from GitHub Secret DEBUG_KEYSTORE_BASE64."
+          elif [ -f debug.keystore.base64 ]; then
+            tr -d '[:space:]' < debug.keystore.base64 | base64 --decode > debug.keystore
+            echo "Decoded debug.keystore from repository debug.keystore.base64."
+          elif [ -f debug.keystore ]; then
+            echo "Using existing debug.keystore."
+          else
+            echo "::warning::No persistent debug keystore found; generating a temporary debug.keystore (APKs from this run cannot update installed builds in-place)."
             keytool -genkeypair -v \
               -keystore debug.keystore \
               -storepass android \
@@ -73,8 +79,16 @@ jobs:
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
-            echo "Generated temporary debug.keystore for CI."
           fi
+
+          if ! keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey > /tmp/debug-key.txt 2>&1; then
+            echo "::error::debug.keystore is invalid or does not contain alias 'androiddebugkey' with password 'android'. Leave DEBUG_KEYSTORE_BASE64 empty to use repository debug.keystore.base64."
+            rm -f /tmp/debug-key.txt debug.keystore
+            exit 1
+          fi
+          DEBUG_SHA1="$(grep -m1 'SHA1:' /tmp/debug-key.txt | awk '{print $2}')"
+          rm -f /tmp/debug-key.txt
+          echo "Verified debug.keystore SHA-1: $DEBUG_SHA1"
 
       - name: Run Unit & SRS Tests
         run: |

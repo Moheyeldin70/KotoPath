@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Release tag name (e.g. v2.0.0)'
+        description: 'Release tag name (e.g. v2.0.2)'
         required: true
+        type: string
+      version_code:
+        description: 'Optional versionCode override (leave empty to auto-calculate from tag)'
+        required: false
+        default: ''
         type: string
       build_signed_release:
         description: 'Also build signed Release APK & AAB (requires upload keystore secrets)'
@@ -30,6 +35,7 @@ jobs:
         id: version
         env:
           INPUT_TAG: ${{ inputs.tag_name }}
+          INPUT_VERSION_CODE: ${{ inputs.version_code }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
           TAG="$(echo "$INPUT_TAG" | xargs)"
@@ -38,40 +44,79 @@ jobs:
             exit 1
           fi
           if ! echo "$TAG" | grep -Eq '^[A-Za-z0-9._-]+$'; then
-            echo "::error::Invalid tag name '$TAG'. Use only letters, numbers, dots, underscores, or hyphens (e.g. v2.0.0)."
+            echo "::error::Invalid tag name '$TAG'. Use only letters, numbers, dots, underscores, or hyphens (e.g. v2.0.2)."
             exit 1
           fi
 
           VERSION_NAME="${TAG#v}"
           VERSION_NAME="${VERSION_NAME#V}"
 
-          if echo "$VERSION_NAME" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+          # Compute highest versionCode from existing semver git tags to help prevent accidental downgrades.
+          MAX_EXISTING_CODE=0
+          for t in $(git tag -l); do
+            tv="${t#v}"
+            tv="${tv#V}"
+            if echo "$tv" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+              IFS='.' read -r tM tm tp <<< "$tv"
+              if [ "$((10#$tm))" -lt 100 ] && [ "$((10#$tp))" -lt 100 ]; then
+                tc=$(( (10#$tM) * 10000 + (10#$tm) * 100 + (10#$tp) ))
+                if [ "$tc" -gt "$MAX_EXISTING_CODE" ]; then
+                  MAX_EXISTING_CODE="$tc"
+                fi
+              fi
+            elif echo "$tv" | grep -Eq '^[0-9]+\.[0-9]+$'; then
+              IFS='.' read -r tM tm <<< "$tv"
+              if [ "$((10#$tm))" -lt 100 ]; then
+                tc=$(( (10#$tM) * 10000 + (10#$tm) * 100 ))
+                if [ "$tc" -gt "$MAX_EXISTING_CODE" ]; then
+                  MAX_EXISTING_CODE="$tc"
+                fi
+              fi
+            fi
+          done
+
+          OVERRIDE_CODE="$(echo "$INPUT_VERSION_CODE" | xargs)"
+          if [ -n "$OVERRIDE_CODE" ]; then
+            if ! echo "$OVERRIDE_CODE" | grep -Eq '^[0-9]+$' || [ "$OVERRIDE_CODE" -lt 1 ] || [ "$OVERRIDE_CODE" -gt 2100000000 ]; then
+              echo "::error::Invalid version_code '$OVERRIDE_CODE'. Must be an integer between 1 and 2100000000."
+              exit 1
+            fi
+            VERSION_CODE="$OVERRIDE_CODE"
+          elif echo "$VERSION_NAME" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
             IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION_NAME"
+            if [ "$((10#$MINOR))" -ge 100 ] || [ "$((10#$PATCH))" -ge 100 ]; then
+              echo "::error::Minor and patch numbers must be < 100 for automatic versionCode calculation. Pass version_code explicitly."
+              exit 1
+            fi
             VERSION_CODE=$(( (10#$MAJOR) * 10000 + (10#$MINOR) * 100 + (10#$PATCH) ))
           elif echo "$VERSION_NAME" | grep -Eq '^[0-9]+\.[0-9]+$'; then
             IFS='.' read -r MAJOR MINOR <<< "$VERSION_NAME"
+            if [ "$((10#$MINOR))" -ge 100 ]; then
+              echo "::error::Minor number must be < 100 for automatic versionCode calculation. Pass version_code explicitly."
+              exit 1
+            fi
             VERSION_CODE=$(( (10#$MAJOR) * 10000 + (10#$MINOR) * 100 ))
           else
-            VERSION_CODE="$RUN_NUMBER"
+            if [ "$MAX_EXISTING_CODE" -gt 0 ]; then
+              VERSION_CODE=$(( MAX_EXISTING_CODE + 1 ))
+            else
+              VERSION_CODE="$RUN_NUMBER"
+            fi
           fi
 
-          if [ "$VERSION_CODE" -lt 1 ]; then
-            VERSION_CODE="$RUN_NUMBER"
+          if [ "$VERSION_CODE" -lt 1 ] || [ "$VERSION_CODE" -gt 2100000000 ]; then
+            echo "::error::Computed versionCode '$VERSION_CODE' is out of valid Android range (1..2100000000)."
+            exit 1
+          fi
+
+          if [ "$MAX_EXISTING_CODE" -gt 0 ] && [ "$VERSION_CODE" -le "$MAX_EXISTING_CODE" ]; then
+            echo "::warning::versionCode ($VERSION_CODE) is not greater than the highest existing tag ($MAX_EXISTING_CODE). In-place update over that release may fail unless tag is higher or version_code is overridden."
           fi
 
           echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
-          echo "Preparing release: tag=$TAG, versionName=$VERSION_NAME, versionCode=$VERSION_CODE"
-
-      - name: Apply version to app/build.gradle.kts
-        env:
-          VERSION_NAME: ${{ steps.version.outputs.version_name }}
-          VERSION_CODE: ${{ steps.version.outputs.version_code }}
-        run: |
-          sed -i -E "s/^( *versionCode = )[0-9]+/\1${VERSION_CODE}/" app/build.gradle.kts
-          sed -i -E "s/^( *versionName = )\"[^\"]*\"/\1\"${VERSION_NAME}\"/" app/build.gradle.kts
-          grep -E "version(Code|Name) =" app/build.gradle.kts
+          echo "Preparing release: tag=$TAG, versionName=$VERSION_NAME, versionCode=$VERSION_CODE (prevMax=$MAX_EXISTING_CODE)"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -115,30 +160,42 @@ jobs:
             echo "WARNING: app/google-services.json not found; build will proceed with MissingGoogleServicesStrategy.WARN."
           fi
 
-      - name: Prepare debug.keystore
+      - name: Restore & verify persistent debug.keystore
+        id: debug_key
         env:
           DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
-            echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
-            echo "Decoded debug.keystore from GitHub Secret."
-          elif [ ! -f debug.keystore ]; then
-            keytool -genkeypair -v \
-              -keystore debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-            echo "Generated temporary debug.keystore for CI."
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > debug.keystore
+            echo "source=GitHub Secret DEBUG_KEYSTORE_BASE64"
+          elif [ -f debug.keystore.base64 ]; then
+            tr -d '[:space:]' < debug.keystore.base64 | base64 --decode > debug.keystore
+            echo "source=Repository debug.keystore.base64"
+          elif [ -f debug.keystore ]; then
+            echo "source=Existing debug.keystore"
+          else
+            echo "::error::No persistent debug keystore found (neither DEBUG_KEYSTORE_BASE64 secret nor repository debug.keystore.base64). Refusing to generate a random key because it would break in-place app updates."
+            exit 1
           fi
 
+          if ! keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey > /tmp/debug-key.txt 2>&1; then
+            echo "::error::debug.keystore is invalid or does not contain alias 'androiddebugkey' with password 'android'. Do NOT put your release KEYSTORE_BASE64 into DEBUG_KEYSTORE_BASE64; leave DEBUG_KEYSTORE_BASE64 empty to use the repository debug.keystore.base64."
+            rm -f /tmp/debug-key.txt debug.keystore
+            exit 1
+          fi
+
+          DEBUG_SHA1="$(grep -m1 'SHA1:' /tmp/debug-key.txt | awk '{print $2}')"
+          rm -f /tmp/debug-key.txt
+          echo "sha1=$DEBUG_SHA1" >> "$GITHUB_OUTPUT"
+          echo "Verified persistent debug.keystore SHA-1: $DEBUG_SHA1"
+
       - name: Run Unit & SRS Tests
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
         run: |
           set +e
-          $GRADLE_CMD :app:testDebugUnitTest --console=plain > /tmp/test-run.log 2>&1
+          $GRADLE_CMD :app:testDebugUnitTest -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME" --console=plain > /tmp/test-run.log 2>&1
           EXIT_CODE=$?
           cat /tmp/test-run.log
           if [ $EXIT_CODE -ne 0 ]; then
@@ -178,20 +235,35 @@ jobs:
             exit 1
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping signed Release APK & AAB. Publishing installable Debug APK."
+            echo "Skipping signed Release APK & AAB. Publishing updatable Debug APK signed with persistent keystore."
           fi
 
       - name: Assemble Debug APK
-        run: $GRADLE_CMD :app:assembleDebug --stacktrace
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: |
+          $GRADLE_CMD :app:assembleDebug -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME" --console=plain --stacktrace
 
-      - name: Decode release keystore
+      - name: Decode & verify release keystore
+        id: release_key
         if: steps.check_release.outputs.enabled == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
         run: |
           TARGET_PATH="${KEYSTORE_PATH:-my-upload-key.jks}"
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$TARGET_PATH"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$TARGET_PATH"
+          if ! keytool -list -v -keystore "$TARGET_PATH" -storepass "$STORE_PASSWORD" -alias upload > /tmp/release-key.txt 2>&1; then
+            echo "::error::Release keystore is invalid, STORE_PASSWORD is wrong, or alias 'upload' was not found."
+            rm -f /tmp/release-key.txt "$TARGET_PATH"
+            exit 1
+          fi
+          RELEASE_SHA1="$(grep -m1 'SHA1:' /tmp/release-key.txt | awk '{print $2}')"
+          rm -f /tmp/release-key.txt
+          echo "sha1=$RELEASE_SHA1" >> "$GITHUB_OUTPUT"
+          echo "Verified release keystore SHA-1: $RELEASE_SHA1"
 
       - name: Assemble Release APK & AAB
         if: steps.check_release.outputs.enabled == 'true'
@@ -199,13 +271,19 @@ jobs:
           KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
         run: |
           export KEYSTORE_PATH="${KEYSTORE_PATH:-my-upload-key.jks}"
-          $GRADLE_CMD :app:assembleRelease :app:bundleRelease --stacktrace
+          $GRADLE_CMD :app:assembleRelease :app:bundleRelease -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME" --console=plain --stacktrace
 
-      - name: Collect versioned release assets
+      - name: Collect versioned release assets & write signing summary
         env:
           TAG_NAME: ${{ steps.version.outputs.tag_name }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          DEBUG_SHA1: ${{ steps.debug_key.outputs.sha1 }}
+          RELEASE_SHA1: ${{ steps.release_key.outputs.sha1 }}
           RELEASE_ENABLED: ${{ steps.check_release.outputs.enabled }}
         run: |
           mkdir -p release-assets
@@ -224,6 +302,32 @@ jobs:
           fi
           ls -lh release-assets/
 
+          {
+            echo "### KotoPath ${TAG_NAME}"
+            echo "- **versionName**: \`${VERSION_NAME}\`"
+            echo "- **versionCode**: \`${VERSION_CODE}\`"
+            echo "- **Debug APK SHA-1**: \`${DEBUG_SHA1}\`"
+            if [ "$RELEASE_ENABLED" = "true" ]; then
+              echo "- **Release APK/AAB SHA-1**: \`${RELEASE_SHA1}\`"
+            fi
+            echo ""
+            echo "Always install the same build variant (\`debug\` over \`debug\`, or \`release\` over \`release\`) so Android updates in-place without uninstalling."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          cat <<EOF > /tmp/release-notes.md
+          ### Version Info
+          - **versionName**: \`${VERSION_NAME}\`
+          - **versionCode**: \`${VERSION_CODE}\`
+          - **Debug APK SHA-1**: \`${DEBUG_SHA1}\`
+          EOF
+          if [ "$RELEASE_ENABLED" = "true" ]; then
+            echo "- **Release APK/AAB SHA-1**: \`${RELEASE_SHA1}\`" >> /tmp/release-notes.md
+          fi
+          cat <<'EOF' >> /tmp/release-notes.md
+
+          > **In-place Updates:** Update `debug` over `debug` (same persistent keystore) or `release` over `release` without uninstalling. If your currently installed copy was built with an older temporary CI key, uninstall once before switching to this permanent signature.
+          EOF
+
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -235,6 +339,7 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.tag_name }}
           name: KotoPath ${{ steps.version.outputs.tag_name }}
+          body_path: /tmp/release-notes.md
           generate_release_notes: true
           make_latest: 'true'
           files: release-assets/*
@@ -244,4 +349,4 @@ jobs:
         env:
           KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
         run: |
-          rm -f debug.keystore "${KEYSTORE_PATH:-my-upload-key.jks}"
+          rm -f debug.keystore "${KEYSTORE_PATH:-my-upload-key.jks}" /tmp/release-notes.md

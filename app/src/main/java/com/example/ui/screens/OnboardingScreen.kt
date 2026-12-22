@@ -31,6 +31,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -84,10 +85,14 @@ fun OnboardingScreen(
     var accentHex by remember { mutableStateOf(initialProfile.accentHex) }
     var navPos by remember { mutableStateOf(initialProfile.navPosition) }
 
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground
+    ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -105,7 +110,12 @@ fun OnboardingScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(s.onboardingWelcome, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    s.onboardingWelcome,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.weight(1f)
+                )
                 TextButton(
                     onClick = {
                         onComplete(uiLang, explLang, level, dailyVocab, dailyKanji, theme, accentHex, navPos)
@@ -277,5 +287,6 @@ fun OnboardingScreen(
             }
             Spacer(Modifier.width(4.dp))
         }
+    }
     }
 }

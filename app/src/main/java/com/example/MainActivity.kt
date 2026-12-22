@@ -8,9 +8,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -194,6 +196,9 @@ private fun KotoPathApp(
     )
 
     val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val isProfileLoaded by viewModel.isProfileLoaded.collectAsStateWithLifecycle()
+    val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
+    val isOnboardingDone = profile.onboardingDone || onboardingCompleted
     val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -204,8 +209,8 @@ private fun KotoPathApp(
     }
 
     var currentRoute by remember { mutableStateOf<AppRoute?>(null) }
-    LaunchedEffect(profile.onboardingDone, profile.continueLastPage, profile.startDestination, profile.lastRoute) {
-        if (currentRoute == null && profile.onboardingDone) {
+    LaunchedEffect(isProfileLoaded, isOnboardingDone, profile.continueLastPage, profile.startDestination, profile.lastRoute) {
+        if (currentRoute == null && isProfileLoaded && isOnboardingDone) {
             currentRoute = if (profile.continueLastPage) profile.lastRoute else profile.startDestination
         }
     }
@@ -224,7 +229,12 @@ private fun KotoPathApp(
         reducedMotion = profile.reducedMotion,
         readingDisplayMode = profile.readingDisplayMode
     ) {
-        if (!profile.onboardingDone) {
+        if (!isProfileLoaded) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {}
+        } else if (!isOnboardingDone) {
             OnboardingScreen(
                 initialProfile = profile,
                 onComplete = { uiLang, explLang, level, dailyVocab, dailyKanji, theme, accentHex, navPos ->

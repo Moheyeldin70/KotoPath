@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -60,6 +61,12 @@ class KotoPathViewModel(
 
     val profile: StateFlow<UserProfile> = repository.profileFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), UserProfile())
+
+    private val _isProfileLoaded = MutableStateFlow(false)
+    val isProfileLoaded: StateFlow<Boolean> = _isProfileLoaded.asStateFlow()
+
+    private val _onboardingCompleted = MutableStateFlow(false)
+    val onboardingCompleted: StateFlow<Boolean> = _onboardingCompleted.asStateFlow()
 
     val vocabProgress: StateFlow<Map<String, VocabProgress>> = repository.vocabProgressFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyMap())
@@ -98,29 +105,55 @@ class KotoPathViewModel(
         viewModelScope.launch {
             repository.initializeVocabCatalog()
         }
-        if (isGuest) {
-            _syncState.value = SyncState.LOCAL_ONLY
-        } else {
-            viewModelScope.launch {
-                // Merge remote profile if available
+        viewModelScope.launch {
+            val localProfile = repository.profileFlow.first()
+            if (localProfile.onboardingDone) {
+                _onboardingCompleted.value = true
+            }
+            _isProfileLoaded.value = true
+
+            if (isGuest) {
+                _syncState.value = SyncState.LOCAL_ONLY
+            } else {
+                // Merge remote profile without ever resetting completed onboarding back to false
                 repository.observeRemoteProfile()
                     .catch { e ->
                         if (e is CancellationException) throw e
                         _syncState.value = SyncState.OFFLINE
                     }
                     .collect { remoteProfile ->
+                        val latestLocal = repository.profileFlow.first()
+                        val keepOnboardingDone = latestLocal.onboardingDone || _onboardingCompleted.value
                         if (remoteProfile != null) {
-                            repository.saveProfile(remoteProfile)
+                            val merged = if (keepOnboardingDone && !remoteProfile.onboardingDone) {
+                                remoteProfile.copy(onboardingDone = true)
+                            } else {
+                                remoteProfile
+                            }
+                            if (merged.onboardingDone) {
+                                _onboardingCompleted.value = true
+                            }
+                            if (merged.onboardingDone != remoteProfile.onboardingDone) {
+                                repository.saveProfile(merged)
+                            } else {
+                                repository.saveLocalProfileOnly(merged)
+                            }
                         } else {
-                            val seeded = profile.value.copy(
-                                displayName = authDisplayName?.takeIf { it.isNotBlank() } ?: profile.value.displayName,
+                            val seeded = latestLocal.copy(
+                                displayName = authDisplayName?.takeIf { it.isNotBlank() } ?: latestLocal.displayName,
                                 email = authEmail,
-                                photoUrl = authPhotoUrl
+                                photoUrl = authPhotoUrl,
+                                onboardingDone = keepOnboardingDone
                             )
+                            if (seeded.onboardingDone) {
+                                _onboardingCompleted.value = true
+                            }
                             repository.saveProfile(seeded)
                         }
                     }
             }
+        }
+        if (!isGuest) {
             syncNow()
         }
     }
@@ -148,7 +181,17 @@ class KotoPathViewModel(
 
     fun updateProfile(transform: (UserProfile) -> UserProfile) {
         viewModelScope.launch {
-            val next = transform(profile.value)
+            val current = repository.profileFlow.first()
+            val next = transform(current).let { updated ->
+                if (current.onboardingDone || _onboardingCompleted.value) {
+                    updated.copy(onboardingDone = true)
+                } else {
+                    updated
+                }
+            }
+            if (next.onboardingDone) {
+                _onboardingCompleted.value = true
+            }
             repository.saveProfile(next)
                 .onSuccess { _syncState.value = if (isGuest) SyncState.LOCAL_ONLY else SyncState.SYNCED }
                 .onFailure { _syncState.value = if (isGuest) SyncState.LOCAL_ONLY else SyncState.OFFLINE }
@@ -175,6 +218,7 @@ class KotoPathViewModel(
         accentHex: String,
         navPosition: NavPosition
     ) {
+        _onboardingCompleted.value = true
         updateProfile {
             it.copy(
                 displayName = authDisplayName?.takeIf { n -> n.isNotBlank() } ?: it.displayName,
@@ -517,5 +561,9 @@ class KotoPathViewModel(
     suspend fun exportJson(): String = repository.exportBackupJson()
     suspend fun exportCsv(): String = repository.exportVocabCsv()
     suspend fun importJson(content: String): Result<Int> = repository.importBackupJson(content)
-    suspend fun deleteAccountData(): Result<Unit> = repository.clearLocalAndRemoteAccountData()
+    suspend fun deleteAccountData(): Result<Unit> {
+        val result = repository.clearLocalAndRemoteAccountData()
+        _onboardingCompleted.value = false
+        return result
+    }
 }

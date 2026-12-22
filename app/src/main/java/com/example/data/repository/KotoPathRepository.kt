@@ -191,6 +191,10 @@ class KotoPathRepository(
     fun todayKey(nowMillis: Long = System.currentTimeMillis()): String =
         SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(nowMillis))
 
+    suspend fun saveLocalProfileOnly(profile: UserProfile) {
+        prefs.saveProfile(profile)
+    }
+
     suspend fun saveProfile(profile: UserProfile): Result<Unit> {
         prefs.saveProfile(profile)
         return if (cloudEnabled) remote.upsertProfile(userId, profile) else Result.success(Unit)
