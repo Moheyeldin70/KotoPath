@@ -399,7 +399,7 @@ data class MatchingPair(
 )
 
 enum class SyncState {
-    IDLE, SYNCING, SYNCED, OFFLINE, ERROR
+    IDLE, SYNCING, SYNCED, OFFLINE, LOCAL_ONLY, ERROR
 }
 
 sealed interface UiState<out T> {

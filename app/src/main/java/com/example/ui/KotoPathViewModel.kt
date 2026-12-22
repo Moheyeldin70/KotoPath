@@ -40,7 +40,8 @@ class KotoPathViewModel(
     val currentUserId: String,
     private val authDisplayName: String?,
     private val authEmail: String?,
-    private val authPhotoUrl: String?
+    private val authPhotoUrl: String?,
+    val isGuest: Boolean = false
 ) : ViewModel() {
 
     val vocab = repository.vocab
@@ -87,27 +88,31 @@ class KotoPathViewModel(
     val currentQuizMeta: StateFlow<Pair<QuizMode, JlptLevel?>> = _currentQuizMeta.asStateFlow()
 
     init {
-        viewModelScope.launch {
-            // Merge remote profile if available
-            repository.observeRemoteProfile()
-                .catch { e ->
-                    if (e is CancellationException) throw e
-                    _syncState.value = SyncState.OFFLINE
-                }
-                .collect { remoteProfile ->
-                    if (remoteProfile != null) {
-                        repository.saveProfile(remoteProfile)
-                    } else {
-                        val seeded = profile.value.copy(
-                            displayName = authDisplayName?.takeIf { it.isNotBlank() } ?: profile.value.displayName,
-                            email = authEmail,
-                            photoUrl = authPhotoUrl
-                        )
-                        repository.saveProfile(seeded)
+        if (isGuest) {
+            _syncState.value = SyncState.LOCAL_ONLY
+        } else {
+            viewModelScope.launch {
+                // Merge remote profile if available
+                repository.observeRemoteProfile()
+                    .catch { e ->
+                        if (e is CancellationException) throw e
+                        _syncState.value = SyncState.OFFLINE
                     }
-                }
+                    .collect { remoteProfile ->
+                        if (remoteProfile != null) {
+                            repository.saveProfile(remoteProfile)
+                        } else {
+                            val seeded = profile.value.copy(
+                                displayName = authDisplayName?.takeIf { it.isNotBlank() } ?: profile.value.displayName,
+                                email = authEmail,
+                                photoUrl = authPhotoUrl
+                            )
+                            repository.saveProfile(seeded)
+                        }
+                    }
+            }
+            syncNow()
         }
-        syncNow()
     }
 
     fun clearToast() {
@@ -119,6 +124,10 @@ class KotoPathViewModel(
     }
 
     fun syncNow() {
+        if (isGuest) {
+            _syncState.value = SyncState.LOCAL_ONLY
+            return
+        }
         viewModelScope.launch {
             _syncState.value = SyncState.SYNCING
             repository.syncAll()
@@ -131,8 +140,8 @@ class KotoPathViewModel(
         viewModelScope.launch {
             val next = transform(profile.value)
             repository.saveProfile(next)
-                .onSuccess { _syncState.value = SyncState.SYNCED }
-                .onFailure { _syncState.value = SyncState.OFFLINE }
+                .onSuccess { _syncState.value = if (isGuest) SyncState.LOCAL_ONLY else SyncState.SYNCED }
+                .onFailure { _syncState.value = if (isGuest) SyncState.LOCAL_ONLY else SyncState.OFFLINE }
         }
     }
 

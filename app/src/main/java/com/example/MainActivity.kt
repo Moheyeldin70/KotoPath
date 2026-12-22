@@ -18,11 +18,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -65,20 +67,37 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun KotoPathRoot() {
+    val context = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    val prefs = remember { PreferencesStore(context) }
     val auth = remember { Firebase.auth }
     var currentUser by remember { mutableStateOf(auth.currentUser) }
     var preAuthLanguage by remember { mutableStateOf(AppLanguage.EN) }
+    var guestModeState by remember { mutableStateOf<Boolean?>(null) }
+    var showAuthScreen by remember { mutableStateOf(false) }
+    var allowAutoSignIn by remember { mutableStateOf(true) }
+
+    LaunchedEffect(prefs) {
+        prefs.guestModeFlow.collect { enabled ->
+            guestModeState = enabled
+        }
+    }
 
     DisposableEffect(auth) {
         val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
             currentUser = firebaseAuth.currentUser
+            if (firebaseAuth.currentUser != null) {
+                showAuthScreen = false
+            }
         }
         auth.addAuthStateListener(listener)
         onDispose { auth.removeAuthStateListener(listener) }
     }
 
+    val isGuestMode = guestModeState ?: return
     val user = currentUser
-    if (user == null) {
+
+    if ((user == null && !isGuestMode) || (showAuthScreen && user == null)) {
         KotoPathTheme(
             themeMode = ThemeMode.SYSTEM,
             accentHex = "#FF6500",
@@ -86,29 +105,56 @@ private fun KotoPathRoot() {
             explanationLanguage = preAuthLanguage
         ) {
             AuthScreen(
-                onAuthSuccess = { currentUser = auth.currentUser },
-                onLanguageSelected = { preAuthLanguage = it }
+                onAuthSuccess = {
+                    scope.launch { prefs.setGuestMode(false) }
+                    showAuthScreen = false
+                    currentUser = auth.currentUser
+                },
+                onContinueAsGuest = {
+                    scope.launch { prefs.setGuestMode(true) }
+                    showAuthScreen = false
+                    guestModeState = true
+                },
+                onLanguageSelected = { preAuthLanguage = it },
+                allowAutoSignIn = allowAutoSignIn && !showAuthScreen,
+                onDismiss = if (isGuestMode && showAuthScreen) {
+                    { showAuthScreen = false }
+                } else null
             )
         }
     } else {
-        key(user.uid) {
-            AuthenticatedApp(
-                uid = user.uid,
-                displayName = user.displayName,
-                email = user.email,
-                photoUrl = user.photoUrl?.toString(),
-                onSignedOut = { currentUser = null }
+        val isGuest = user == null
+        val sessionKey = user?.uid ?: "guest"
+        key(sessionKey) {
+            KotoPathApp(
+                uid = user?.uid ?: "",
+                isGuest = isGuest,
+                displayName = user?.displayName,
+                email = user?.email,
+                photoUrl = user?.photoUrl?.toString(),
+                onRequestSignIn = {
+                    allowAutoSignIn = false
+                    showAuthScreen = true
+                },
+                onSignedOut = {
+                    allowAutoSignIn = false
+                    scope.launch { prefs.setGuestMode(false) }
+                    guestModeState = false
+                    currentUser = null
+                }
             )
         }
     }
 }
 
 @Composable
-private fun AuthenticatedApp(
+private fun KotoPathApp(
     uid: String,
+    isGuest: Boolean,
     displayName: String?,
     email: String?,
     photoUrl: String?,
+    onRequestSignIn: () -> Unit,
     onSignedOut: () -> Unit
 ) {
     val context = LocalContext.current.applicationContext
@@ -121,8 +167,9 @@ private fun AuthenticatedApp(
         onDispose { audioPlayer.release() }
     }
 
+    val vmKey = if (isGuest) "guest" else uid
     val viewModel: KotoPathViewModel = viewModel(
-        key = uid,
+        key = vmKey,
         factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -130,14 +177,16 @@ private fun AuthenticatedApp(
                     dao = database.dao(),
                     prefs = prefs,
                     remote = syncService,
-                    userId = uid
+                    userId = uid,
+                    isGuest = isGuest
                 )
                 return KotoPathViewModel(
                     repository = repo,
                     currentUserId = uid,
                     authDisplayName = displayName,
                     authEmail = email,
-                    authPhotoUrl = photoUrl
+                    authPhotoUrl = photoUrl,
+                    isGuest = isGuest
                 ) as T
             }
         }
@@ -252,6 +301,7 @@ private fun AuthenticatedApp(
                         AppRoute.SETTINGS -> SettingsScreen(
                             viewModel = viewModel,
                             audioPlayer = audioPlayer,
+                            onRequestSignIn = onRequestSignIn,
                             onSignedOut = onSignedOut
                         )
                     }

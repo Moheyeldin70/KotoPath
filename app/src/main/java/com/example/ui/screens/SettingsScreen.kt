@@ -82,6 +82,8 @@ import com.example.ui.theme.AccentPresets
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalSuccessColor
 import com.example.ui.theme.parseHexColor
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -89,6 +91,7 @@ import kotlin.math.roundToInt
 fun SettingsScreen(
     viewModel: KotoPathViewModel,
     audioPlayer: com.example.audio.JapaneseAudioPlayer? = null,
+    onRequestSignIn: () -> Unit = {},
     onSignedOut: () -> Unit
 ) {
     val context = LocalContext.current
@@ -172,48 +175,111 @@ fun SettingsScreen(
 
         // Account & Cloud Sync
         item {
+            val isArabic = profile.uiLanguage == AppLanguage.AR
+            val fbUser = remember(viewModel.currentUserId) {
+                com.google.firebase.Firebase.auth.currentUser
+            }
             SettingsCard(title = s.accountSync) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Icon(
-                        if (syncState == SyncState.OFFLINE || syncState == SyncState.ERROR) Icons.Default.CloudOff else Icons.Default.CloudDone,
-                        contentDescription = "Cloud sync status",
-                        tint = if (syncState == SyncState.SYNCED) LocalSuccessColor.current else MaterialTheme.colorScheme.primary
-                    )
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(profile.displayName, style = MaterialTheme.typography.titleMedium)
-                        Text(profile.email ?: "Google account connected", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("Sync status: ${syncState.name}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                if (viewModel.isGuest) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(
+                            Icons.Default.CloudOff,
+                            contentDescription = "Local guest mode",
+                            tint = MaterialTheme.colorScheme.secondary
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                if (isArabic) "وضع الضيف (محلي فقط)" else "Guest Mode (Local only)",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                if (isArabic) "تقدمك محفوظ على هذا الجهاز. سجّل الدخول لمزامنته سحابياً عبر أجهزتك."
+                                else "Your progress is saved on this device. Sign in to sync across devices.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
-                }
-                Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    OutlinedButton(
-                        onClick = { viewModel.syncNow() },
-                        modifier = Modifier.weight(1f).testTag("settings_sync_now")
+                    Spacer(Modifier.height(10.dp))
+                    Button(
+                        onClick = onRequestSignIn,
+                        modifier = Modifier.fillMaxWidth().testTag("settings_sign_in")
                     ) {
-                        Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text(s.syncNow)
+                        Text(if (isArabic) "تسجيل الدخول والمزامنة السحابية" else "Sign in to sync progress")
                     }
-                    OutlinedButton(
-                        onClick = { signOut(credentialManager, scope) { onSignedOut() } },
-                        modifier = Modifier.weight(1f).testTag("settings_sign_out")
+                    TextButton(
+                        onClick = { showDeleteConfirm = true },
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        modifier = Modifier.testTag("settings_delete_account")
                     ) {
-                        Icon(Icons.Default.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text(s.signOut)
+                        Text(if (isArabic) "مسح البيانات المحلية" else "Clear local data")
                     }
-                }
-                Spacer(Modifier.height(6.dp))
-                Text(s.emailProviderNote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                TextButton(
-                    onClick = { showDeleteConfirm = true },
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                    modifier = Modifier.testTag("settings_delete_account")
-                ) {
-                    Icon(Icons.Default.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text(s.deleteAccount)
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Icon(
+                            if (syncState == SyncState.OFFLINE || syncState == SyncState.ERROR) Icons.Default.CloudOff else Icons.Default.CloudDone,
+                            contentDescription = "Cloud sync status",
+                            tint = if (syncState == SyncState.SYNCED) LocalSuccessColor.current else MaterialTheme.colorScheme.primary
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(profile.displayName, style = MaterialTheme.typography.titleMedium)
+                            Text(profile.email ?: "Account connected", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Sync status: ${syncState.name}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    if (fbUser != null && !fbUser.isEmailVerified && !fbUser.email.isNullOrBlank()) {
+                        TextButton(
+                            onClick = {
+                                fbUser.sendEmailVerification()
+                                    .addOnSuccessListener {
+                                        viewModel.showToast(
+                                            if (isArabic) "تم إرسال رابط التفعيل إلى بريدك."
+                                            else "Verification email sent."
+                                        )
+                                    }
+                                    .addOnFailureListener {
+                                        viewModel.showToast(
+                                            it.localizedMessage ?: "Failed to send verification email"
+                                        )
+                                    }
+                            },
+                            modifier = Modifier.testTag("settings_verify_email")
+                        ) {
+                            Text(if (isArabic) "إرسال رابط تأكيد البريد الإلكتروني" else "Send email verification link")
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        OutlinedButton(
+                            onClick = { viewModel.syncNow() },
+                            modifier = Modifier.weight(1f).testTag("settings_sync_now")
+                        ) {
+                            Icon(Icons.Default.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(s.syncNow)
+                        }
+                        OutlinedButton(
+                            onClick = { signOut(credentialManager, scope) { onSignedOut() } },
+                            modifier = Modifier.weight(1f).testTag("settings_sign_out")
+                        ) {
+                            Icon(Icons.Default.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(s.signOut)
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(s.emailProviderNote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TextButton(
+                        onClick = { showDeleteConfirm = true },
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        modifier = Modifier.testTag("settings_delete_account")
+                    ) {
+                        Icon(Icons.Default.DeleteForever, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text(s.deleteAccount)
+                    }
                 }
             }
         }
@@ -568,8 +634,16 @@ fun SettingsScreen(
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("Delete account data?") },
-            text = { Text("This clears all your KotoPath progress, SRS history, notes, bookmarks, and collections locally and in Cloud Firestore, then signs you out.") },
+            title = { Text(if (viewModel.isGuest) "Clear local data?" else "Delete account data?") },
+            text = {
+                Text(
+                    if (viewModel.isGuest) {
+                        "This clears all your KotoPath progress, SRS history, notes, bookmarks, and collections saved on this device."
+                    } else {
+                        "This clears all your KotoPath progress, SRS history, notes, bookmarks, and collections locally and in Cloud Firestore, then signs you out."
+                    }
+                )
+            },
             confirmButton = {
                 Button(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
@@ -577,10 +651,14 @@ fun SettingsScreen(
                         showDeleteConfirm = false
                         scope.launch {
                             viewModel.deleteAccountData()
-                            signOut(credentialManager, scope) { onSignedOut() }
+                            if (viewModel.isGuest) {
+                                viewModel.showToast("Local data cleared")
+                            } else {
+                                signOut(credentialManager, scope) { onSignedOut() }
+                            }
                         }
                     }
-                ) { Text("Delete & Sign Out") }
+                ) { Text(if (viewModel.isGuest) "Clear Data" else "Delete & Sign Out") }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) { Text(s.cancel) }

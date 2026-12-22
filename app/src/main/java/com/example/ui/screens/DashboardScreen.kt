@@ -186,6 +186,7 @@ fun DashboardScreen(
                                         when (syncState) {
                                             SyncState.SYNCED -> "Synced"
                                             SyncState.SYNCING -> "Syncing"
+                                            SyncState.LOCAL_ONLY -> "Local"
                                             else -> "Offline"
                                         },
                                         style = MaterialTheme.typography.labelSmall,

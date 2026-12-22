@@ -27,6 +27,7 @@ import com.example.domain.StudyLog
 import com.example.domain.UserProfile
 import com.example.domain.VocabProgress
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
@@ -39,8 +40,11 @@ class KotoPathRepository(
     private val dao: KotoPathDao,
     private val prefs: PreferencesStore,
     private val remote: FirestoreSyncService,
-    private val userId: String
+    private val userId: String,
+    val isGuest: Boolean = false
 ) {
+    private val cloudEnabled: Boolean
+        get() = !isGuest && userId.isNotBlank()
     // Public curriculum (offline bundled, extensible schema)
     val vocab = VocabSeed.entries
     val kanji = KanjiSeed.entries
@@ -65,19 +69,21 @@ class KotoPathRepository(
     val studyLogsFlow: Flow<List<StudyLog>> =
         dao.observeStudyLogs().map { list -> list.map { it.toDomain() } }
 
-    fun observeRemoteProfile(): Flow<UserProfile?> = remote.observeProfile(userId)
+    fun observeRemoteProfile(): Flow<UserProfile?> =
+        if (cloudEnabled) remote.observeProfile(userId) else emptyFlow()
 
     fun todayKey(nowMillis: Long = System.currentTimeMillis()): String =
         SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(nowMillis))
 
     suspend fun saveProfile(profile: UserProfile): Result<Unit> {
         prefs.saveProfile(profile)
-        return remote.upsertProfile(userId, profile)
+        return if (cloudEnabled) remote.upsertProfile(userId, profile) else Result.success(Unit)
     }
 
     suspend fun saveVocabProgress(item: VocabProgress): Result<Unit> {
         val stamped = item.copy(updatedAtMillis = System.currentTimeMillis())
         dao.upsertVocab(VocabProgressEntity.fromDomain(stamped, synced = false))
+        if (!cloudEnabled) return Result.success(Unit)
         val res = remote.upsertVocabProgress(userId, stamped)
         if (res.isSuccess) dao.upsertVocab(VocabProgressEntity.fromDomain(stamped, synced = true))
         return res
@@ -86,6 +92,7 @@ class KotoPathRepository(
     suspend fun saveKanjiProgress(item: KanjiProgress): Result<Unit> {
         val stamped = item.copy(updatedAtMillis = System.currentTimeMillis())
         dao.upsertKanji(KanjiProgressEntity.fromDomain(stamped, synced = false))
+        if (!cloudEnabled) return Result.success(Unit)
         val res = remote.upsertKanjiProgress(userId, stamped)
         if (res.isSuccess) dao.upsertKanji(KanjiProgressEntity.fromDomain(stamped, synced = true))
         return res
@@ -94,6 +101,7 @@ class KotoPathRepository(
     suspend fun saveGrammarProgress(item: GrammarProgress): Result<Unit> {
         val stamped = item.copy(updatedAtMillis = System.currentTimeMillis())
         dao.upsertGrammar(GrammarProgressEntity.fromDomain(stamped, synced = false))
+        if (!cloudEnabled) return Result.success(Unit)
         val res = remote.upsertGrammarProgress(userId, stamped)
         if (res.isSuccess) dao.upsertGrammar(GrammarProgressEntity.fromDomain(stamped, synced = true))
         return res
@@ -103,10 +111,11 @@ class KotoPathRepository(
         val id = existing?.id ?: "${kind.name.lowercase()}_$entryId"
         return if (existing != null && existing.favorite) {
             dao.deleteBookmark(id)
-            remote.deleteBookmark(userId, id)
+            if (cloudEnabled) remote.deleteBookmark(userId, id) else Result.success(Unit)
         } else {
             val item = BookmarkItem(id, entryId, kind, favorite = true, note = existing?.note ?: "", updatedAtMillis = System.currentTimeMillis())
             dao.upsertBookmark(BookmarkEntity.fromDomain(item, synced = false))
+            if (!cloudEnabled) return Result.success(Unit)
             val res = remote.upsertBookmark(userId, item)
             if (res.isSuccess) dao.upsertBookmark(BookmarkEntity.fromDomain(item, synced = true))
             res
@@ -116,6 +125,7 @@ class KotoPathRepository(
     suspend fun saveCustomList(list: CustomList): Result<Unit> {
         val stamped = list.copy(updatedAtMillis = System.currentTimeMillis())
         dao.upsertCustomList(CustomListEntity.fromDomain(stamped, synced = false))
+        if (!cloudEnabled) return Result.success(Unit)
         val res = remote.upsertCustomList(userId, stamped)
         if (res.isSuccess) dao.upsertCustomList(CustomListEntity.fromDomain(stamped, synced = true))
         return res
@@ -123,13 +133,18 @@ class KotoPathRepository(
 
     suspend fun deleteCustomList(listId: String): Result<Unit> {
         dao.deleteCustomList(listId)
-        return remote.deleteCustomList(userId, listId)
+        return if (cloudEnabled) remote.deleteCustomList(userId, listId) else Result.success(Unit)
     }
 
     suspend fun saveQuizRecord(record: QuizRecord): Result<Unit> {
         dao.upsertQuiz(QuizRecordEntity.fromDomain(record, synced = false))
-        val res = remote.createQuizRecord(userId, record)
-        if (res.isSuccess) dao.upsertQuiz(QuizRecordEntity.fromDomain(record, synced = true))
+        val res = if (cloudEnabled) {
+            val r = remote.createQuizRecord(userId, record)
+            if (r.isSuccess) dao.upsertQuiz(QuizRecordEntity.fromDomain(record, synced = true))
+            r
+        } else {
+            Result.success(Unit)
+        }
         recordActivity(quizzesDelta = 1, minutesDelta = maxOf(1, record.durationSeconds / 60))
         return res
     }
@@ -154,8 +169,10 @@ class KotoPathRepository(
             updatedAtMillis = System.currentTimeMillis()
         )
         dao.upsertStudyLog(StudyLogEntity.fromDomain(updated, synced = false))
-        val res = remote.upsertStudyLog(userId, updated)
-        if (res.isSuccess) dao.upsertStudyLog(StudyLogEntity.fromDomain(updated, synced = true))
+        if (cloudEnabled) {
+            val res = remote.upsertStudyLog(userId, updated)
+            if (res.isSuccess) dao.upsertStudyLog(StudyLogEntity.fromDomain(updated, synced = true))
+        }
 
         // Update streak cleanly
         val profile = prefs.profileFlow.first()
@@ -173,6 +190,7 @@ class KotoPathRepository(
      * 2. Pull remote Firestore records and merge using updatedAtMillis (last-write-wins).
      */
     suspend fun syncAll(): Result<Unit> {
+        if (!cloudEnabled) return Result.success(Unit)
         var firstError: Throwable? = null
 
         dao.getUnsyncedVocab().forEach { e ->
@@ -392,7 +410,7 @@ class KotoPathRepository(
     }
 
     suspend fun clearLocalAndRemoteAccountData(): Result<Unit> {
-        val remoteRes = remote.deleteAllUserData(userId)
+        val remoteRes = if (cloudEnabled) remote.deleteAllUserData(userId) else Result.success(Unit)
         dao.clearAllUserData()
         prefs.clear()
         return remoteRes

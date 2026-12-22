@@ -48,6 +48,17 @@ class PreferencesStore(private val context: Context) {
         val REMINDER_ENABLED = booleanPreferencesKey("reminder_enabled")
         val REMINDER_HOUR = intPreferencesKey("reminder_hour")
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
+        val GUEST_MODE = booleanPreferencesKey("guest_mode")
+    }
+
+    val guestModeFlow: Flow<Boolean> = context.dataStore.data.map { p ->
+        p[Keys.GUEST_MODE] ?: false
+    }
+
+    suspend fun setGuestMode(enabled: Boolean) {
+        context.dataStore.edit { p ->
+            p[Keys.GUEST_MODE] = enabled
+        }
     }
 
     val profileFlow: Flow<UserProfile> = context.dataStore.data.map { p ->
