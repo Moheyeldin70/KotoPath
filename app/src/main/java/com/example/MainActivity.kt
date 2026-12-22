@@ -178,7 +178,8 @@ private fun KotoPathApp(
                     prefs = prefs,
                     remote = syncService,
                     userId = uid,
-                    isGuest = isGuest
+                    isGuest = isGuest,
+                    assetManager = context.assets
                 )
                 return KotoPathViewModel(
                     repository = repo,

@@ -171,6 +171,17 @@ data class ExampleSentence(
     val translations: MultiText
 )
 
+enum class VocabVerificationStatus(val labelEn: String, val labelAr: String) {
+    VERIFIED("Verified", "تم التحقق"),
+    PARTIAL("Partial translations", "ترجمات جزئية"),
+    PENDING_REVIEW("Awaiting verification", "بانتظار المراجعة");
+
+    companion object {
+        fun fromName(raw: String?): VocabVerificationStatus =
+            entries.firstOrNull { it.name == raw } ?: VERIFIED
+    }
+}
+
 data class VocabEntry(
     val id: String,
     val word: String,
@@ -190,8 +201,30 @@ data class VocabEntry(
     val mnemonic: String,
     val commonMistake: String,
     val kanjiIds: List<String> = emptyList(),
-    val tags: List<String> = emptyList()
-)
+    val tags: List<String> = emptyList(),
+    val kanjiSpelling: String = word,
+    val katakanaSpelling: String? = null,
+    val difficulty: Int = when (jlptLevel) {
+        JlptLevel.N5 -> 1
+        JlptLevel.N4 -> 2
+        JlptLevel.N3 -> 3
+        JlptLevel.N2 -> 4
+        JlptLevel.N1 -> 5
+        JlptLevel.BEYOND_N1 -> 5
+    },
+    val categories: List<String> = listOf(topic),
+    val subcategories: List<String> = emptyList(),
+    val additionalExamples: List<ExampleSentence> = emptyList(),
+    val audioUrl: String? = null,
+    val jlptEstimated: Boolean = false,
+    val verificationStatus: VocabVerificationStatus = VocabVerificationStatus.VERIFIED
+) {
+    val allCategories: List<String>
+        get() = (categories.ifEmpty { listOf(topic) }).distinct()
+
+    val allExamples: List<ExampleSentence>
+        get() = listOf(example) + additionalExamples
+}
 
 data class StrokePoint(val x: Float, val y: Float)
 

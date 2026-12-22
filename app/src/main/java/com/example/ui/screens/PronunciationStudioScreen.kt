@@ -155,9 +155,10 @@ fun PronunciationStudioScreen(
         }
     }
 
-    val vocabPool = remember(viewModel.vocab, levelFilter) {
-        viewModel.vocab.filter { levelFilter == null || it.jlptLevel == levelFilter }
-            .ifEmpty { viewModel.vocab }
+    val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
+    val vocabPool = remember(vocabList, levelFilter) {
+        vocabList.filter { levelFilter == null || it.jlptLevel == levelFilter }
+            .ifEmpty { vocabList }
     }
 
     Column(
@@ -534,8 +535,8 @@ fun PronunciationStudioScreen(
             // ==================== TAB 2: PITCH ACCENT LAB ====================
             2 -> {
                 var patternFilter by remember { mutableStateOf<PitchPatternType?>(null) }
-                val accentedItems = remember(viewModel.vocab, patternFilter) {
-                    viewModel.vocab.mapNotNull { entry ->
+                val accentedItems = remember(vocabList, patternFilter) {
+                    vocabList.mapNotNull { entry ->
                         val info = PitchAccentData.forVocab(entry.id) ?: return@mapNotNull null
                         if (patternFilter == null || info.patternType == patternFilter) entry to info else null
                     }
@@ -608,7 +609,7 @@ fun PronunciationStudioScreen(
 
                 val current = vocabPool[qIdx.coerceIn(0, vocabPool.lastIndex)]
                 val options = remember(current.id, explLang) {
-                    val distractors = viewModel.vocab.filter { it.id != current.id }.shuffled().take(3)
+                    val distractors = vocabList.filter { it.id != current.id }.shuffled().take(3)
                     (distractors + current).shuffled()
                 }
                 val pitchInfo = remember(current.id) { PitchAccentData.forVocab(current.id) }

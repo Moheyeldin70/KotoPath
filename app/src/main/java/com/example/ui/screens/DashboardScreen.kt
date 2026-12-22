@@ -86,9 +86,10 @@ fun DashboardScreen(
     val quizHistory by viewModel.quizHistory.collectAsStateWithLifecycle()
     val studyLogs by viewModel.studyLogs.collectAsStateWithLifecycle()
     val syncState by viewModel.syncState.collectAsStateWithLifecycle()
+    val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
 
     val now = System.currentTimeMillis()
-    val dueVocabCount = viewModel.vocab.count {
+    val dueVocabCount = vocabList.count {
         val p = vocabProgress[it.id]
         p == null || SrsEngine.isDue(p.status, p.dueAtMillis, now)
     }
@@ -266,7 +267,7 @@ fun DashboardScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        StatTile(s.vocabLearned, "$vocabLearned / ${viewModel.vocab.size}", LocalSuccessColor.current, Modifier.weight(1f))
+                        StatTile(s.vocabLearned, "$vocabLearned / ${vocabList.size}", LocalSuccessColor.current, Modifier.weight(1f))
                         StatTile(s.kanjiLearned, "$kanjiPracticed / ${viewModel.kanji.size}", MaterialTheme.colorScheme.primary, Modifier.weight(1f))
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -384,8 +385,8 @@ fun DashboardScreen(
                     Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(s.jlptPath, style = MaterialTheme.typography.titleMedium)
                         JlptLevel.entries.forEach { lvl ->
-                            val totalV = viewModel.vocab.count { it.jlptLevel == lvl }.coerceAtLeast(1)
-                            val doneV = viewModel.vocab.count { it.jlptLevel == lvl && (vocabProgress[it.id]?.known == true || vocabProgress[it.id]?.status == SrsStatus.MASTERED) }
+                            val totalV = vocabList.count { it.jlptLevel == lvl }.coerceAtLeast(1)
+                            val doneV = vocabList.count { it.jlptLevel == lvl && (vocabProgress[it.id]?.known == true || vocabProgress[it.id]?.status == SrsStatus.MASTERED) }
                             val pct = doneV.toFloat() / totalV
                             Row(
                                 modifier = Modifier

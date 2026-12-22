@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2.0.0",
+  "disclaimer": "JLPT does not publish a definitive official vocabulary list. Targets (N5: 800, N4: 1200, N3: 1500) are internal development targets; estimated levels are flagged with jlptEstimated.",
+  "packs": [
+    "vocab_n5.json",
+    "vocab_n4.json",
+    "vocab_n3.json",
+    "vocab_n2.json",
+    "vocab_n1.json",
+    "vocab_beyond_n1.json"
+  ]
+}

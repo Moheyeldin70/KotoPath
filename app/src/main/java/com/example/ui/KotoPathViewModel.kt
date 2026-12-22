@@ -26,6 +26,7 @@ import com.example.domain.StudyLog
 import com.example.domain.SyncState
 import com.example.domain.ThemeMode
 import com.example.domain.UserProfile
+import com.example.domain.VocabEntry
 import com.example.domain.VocabProgress
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +47,11 @@ class KotoPathViewModel(
     val isGuest: Boolean = false
 ) : ViewModel() {
 
-    val vocab = repository.vocab
+    val vocabState: StateFlow<List<VocabEntry>> = repository.vocabState
+    val vocabContentVersion: StateFlow<String> = repository.vocabContentVersion
+    val vocabImportStatus: StateFlow<String?> = repository.vocabImportStatus
+    val vocab: List<VocabEntry>
+        get() = repository.vocab
     val kanji = repository.kanji
     val grammar = repository.grammar
     val grammarComparisons = repository.grammarComparisons
@@ -90,6 +95,9 @@ class KotoPathViewModel(
     val currentQuizMeta: StateFlow<Pair<QuizMode, JlptLevel?>> = _currentQuizMeta.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            repository.initializeVocabCatalog()
+        }
         if (isGuest) {
             _syncState.value = SyncState.LOCAL_ONLY
         } else {
@@ -490,6 +498,19 @@ class KotoPathViewModel(
 
     fun clearActiveQuiz() {
         _activeQuizQuestions.value = emptyList()
+    }
+
+    // ==================== VOCAB CATALOG IMPORT ====================
+    fun importVocabPackJson(rawJson: String, onDone: (Result<Int>) -> Unit = {}) {
+        viewModelScope.launch {
+            val res = repository.importVocabPackJson(rawJson)
+            res.onSuccess { count ->
+                _toastMessage.value = "Imported $count vocabulary entries"
+            }.onFailure { err ->
+                _toastMessage.value = "Import failed: ${err.message ?: "invalid JSON"}"
+            }
+            onDone(res)
+        }
     }
 
     // ==================== BACKUP & ACCOUNT ====================

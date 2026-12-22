@@ -1,9 +1,11 @@
 package com.example.data.repository
 
+import android.content.res.AssetManager
 import com.example.data.curriculum.ComparisonSeed
 import com.example.data.curriculum.GrammarSeed
 import com.example.data.curriculum.KanjiSeed
 import com.example.data.curriculum.ReadingSeed
+import com.example.data.curriculum.VocabJsonImporter
 import com.example.data.curriculum.VocabSeed
 import com.example.data.local.BookmarkEntity
 import com.example.data.local.CustomListEntity
@@ -13,6 +15,9 @@ import com.example.data.local.KotoPathDao
 import com.example.data.local.PreferencesStore
 import com.example.data.local.QuizRecordEntity
 import com.example.data.local.StudyLogEntity
+import com.example.data.local.VocabCatalogEntity
+import com.example.data.local.VocabCatalogMetaEntity
+import com.example.data.local.VocabCategoryEntity
 import com.example.data.local.VocabProgressEntity
 import com.example.data.remote.FirestoreSyncService
 import com.example.domain.BookmarkItem
@@ -25,11 +30,17 @@ import com.example.domain.QuizRecord
 import com.example.domain.SrsStatus
 import com.example.domain.StudyLog
 import com.example.domain.UserProfile
+import com.example.domain.VocabEntry
 import com.example.domain.VocabProgress
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -41,17 +52,122 @@ class KotoPathRepository(
     private val prefs: PreferencesStore,
     private val remote: FirestoreSyncService,
     private val userId: String,
-    val isGuest: Boolean = false
+    val isGuest: Boolean = false,
+    private val assetManager: AssetManager? = null
 ) {
     private val cloudEnabled: Boolean
         get() = !isGuest && userId.isNotBlank()
-    // Public curriculum (offline bundled, extensible schema)
-    val vocab = VocabSeed.entries
+
+    private val _vocabState = MutableStateFlow(VocabSeed.entries)
+    val vocabState: StateFlow<List<VocabEntry>> = _vocabState.asStateFlow()
+
+    private val _vocabContentVersion = MutableStateFlow("1.0.0-seed")
+    val vocabContentVersion: StateFlow<String> = _vocabContentVersion.asStateFlow()
+
+    private val _vocabImportStatus = MutableStateFlow<String?>(null)
+    val vocabImportStatus: StateFlow<String?> = _vocabImportStatus.asStateFlow()
+
+    // Live curriculum getter backed by the reactive Room/JSON catalog
+    val vocab: List<VocabEntry>
+        get() = _vocabState.value
     val kanji = KanjiSeed.entries
     val grammar = GrammarSeed.lessons
     val grammarComparisons = ComparisonSeed.grammarComparisons
     val wordComparisons = ComparisonSeed.wordComparisons
     val readings = ReadingSeed.passages
+
+    suspend fun initializeVocabCatalog() = withContext(Dispatchers.IO) {
+        try {
+            val am = assetManager
+            val existingMeta = dao.getCatalogMeta("bundled")
+            val existingCount = dao.countCatalog()
+            val assetVersion = if (am != null) VocabJsonImporter.readManifestVersion(am) else null
+
+            if (existingCount > 0 && (assetVersion == null || existingMeta?.contentVersion == assetVersion)) {
+                val decoded = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
+                if (decoded.isNotEmpty()) {
+                    _vocabState.value = decoded
+                    _vocabContentVersion.value = existingMeta?.contentVersion ?: VocabJsonImporter.DEFAULT_CONTENT_VERSION
+                    _vocabImportStatus.value = "Loaded ${decoded.size} entries from local catalog"
+                    return@withContext
+                }
+            }
+
+            if (am != null) {
+                val loaded = VocabJsonImporter.loadFromAssets(am)
+                if (loaded.entries.isNotEmpty()) {
+                    val catalogEntities = loaded.entries.map { it.toCatalogEntity(loaded.contentVersion) }
+                    val categoryEntities = loaded.entries.flatMap { e ->
+                        e.allCategories.map { cat -> VocabCategoryEntity(e.id, cat) }
+                    }
+                    dao.mergeCatalogTransactional(
+                        items = catalogEntities,
+                        categories = categoryEntities,
+                        meta = VocabCatalogMetaEntity(
+                            key = "bundled",
+                            contentVersion = loaded.contentVersion,
+                            entryCount = loaded.entries.size,
+                            importedAtMillis = System.currentTimeMillis()
+                        )
+                    )
+                    val merged = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
+                    _vocabState.value = if (merged.isNotEmpty()) merged else loaded.entries
+                    _vocabContentVersion.value = loaded.contentVersion
+                    _vocabImportStatus.value = buildString {
+                        append("Imported ${loaded.entries.size} entries (v${loaded.contentVersion})")
+                        if (loaded.skippedCount > 0) append(" • ${loaded.skippedCount} skipped")
+                    }
+                    return@withContext
+                }
+            }
+
+            _vocabImportStatus.value = "Using bundled fallback (${VocabSeed.entries.size} entries)"
+        } catch (e: Exception) {
+            _vocabImportStatus.value = "Catalog fallback active: ${e.message ?: "load error"}"
+        }
+    }
+
+    suspend fun importVocabPackJson(rawJson: String): Result<Int> = withContext(Dispatchers.IO) {
+        try {
+            val parsed = VocabJsonImporter.parsePackJson(rawJson)
+            if (parsed.entries.isEmpty()) {
+                return@withContext Result.failure(IllegalArgumentException("No valid vocabulary entries found in JSON."))
+            }
+            val catalogEntities = parsed.entries.map { it.toCatalogEntity(parsed.contentVersion) }
+            val categoryEntities = parsed.entries.flatMap { e ->
+                e.allCategories.map { cat -> VocabCategoryEntity(e.id, cat) }
+            }
+            dao.mergeCatalogTransactional(
+                items = catalogEntities,
+                categories = categoryEntities,
+                meta = VocabCatalogMetaEntity(
+                    key = "runtime_import",
+                    contentVersion = parsed.contentVersion,
+                    entryCount = parsed.entries.size,
+                    importedAtMillis = System.currentTimeMillis()
+                )
+            )
+            val merged = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
+            if (merged.isNotEmpty()) _vocabState.value = merged
+            _vocabImportStatus.value = "Imported ${parsed.entries.size} runtime entries" +
+                if (parsed.skippedCount > 0) " (${parsed.skippedCount} skipped)" else ""
+            Result.success(parsed.entries.size)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    private fun VocabEntry.toCatalogEntity(version: String) = VocabCatalogEntity(
+        id = id,
+        word = word,
+        reading = reading,
+        romaji = romaji,
+        jlptLevel = jlptLevel.name,
+        topic = topic,
+        verificationStatus = verificationStatus.name,
+        contentVersion = version,
+        payloadJson = VocabJsonImporter.encodeEntryJson(this)
+    )
 
     val profileFlow: Flow<UserProfile> = prefs.profileFlow
     val vocabProgressFlow: Flow<Map<String, VocabProgress>> =

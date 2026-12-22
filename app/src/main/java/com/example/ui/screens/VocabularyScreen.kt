@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Favorite
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.filled.NoteAlt
 import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -69,6 +71,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audio.JapaneseAudioPlayer
 import com.example.audio.PitchAccentData
+import com.example.domain.AppLanguage
 import com.example.domain.JlptLevel
 import com.example.domain.ReviewRating
 import com.example.domain.SrsEngine
@@ -99,13 +102,18 @@ fun VocabularyScreen(
 ) {
     val s = LocalAppStrings.current
     val explLang = LocalExplanationLanguage.current
-    val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
+    val contentVersion by viewModel.vocabContentVersion.collectAsStateWithLifecycle()
+    val importStatus by viewModel.vocabImportStatus.collectAsStateWithLifecycle()
     val progressMap by viewModel.vocabProgress.collectAsStateWithLifecycle()
     val customLists by viewModel.customLists.collectAsStateWithLifecycle()
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
 
-    var modeTab by remember { mutableIntStateOf(0) } // 0 = SRS Study, 1 = Browser
+    var modeTab by remember { mutableIntStateOf(0) } // 0 = SRS Study, 1 = Browser, 2 = Coverage Audit
     var selectedLevel by remember { mutableStateOf<JlptLevel?>(null) }
+    var selectedCategory by remember { mutableStateOf<String?>(null) }
+    var searchQuery by remember { mutableStateOf("") }
+    var pageLimit by remember { mutableIntStateOf(40) }
     var onlyFavorites by remember { mutableStateOf(false) }
     var statusFilter by remember { mutableStateOf<SrsStatus?>(null) }
     var showAnswer by remember { mutableStateOf(false) }
@@ -114,10 +122,28 @@ fun VocabularyScreen(
     var listDialogEntry by remember { mutableStateOf<VocabEntry?>(null) }
     var browseDetailEntry by remember { mutableStateOf<VocabEntry?>(null) }
 
-    val filteredList = remember(selectedLevel, onlyFavorites, statusFilter, progressMap) {
-        viewModel.vocab.filter { entry ->
+    val availableCategories = remember(vocabList) {
+        vocabList.flatMap { it.allCategories }
+            .groupingBy { it }
+            .eachCount()
+            .entries
+            .sortedByDescending { it.value }
+            .map { it.key }
+    }
+
+    val filteredList = remember(vocabList, selectedLevel, selectedCategory, searchQuery, onlyFavorites, statusFilter, progressMap) {
+        val q = searchQuery.trim().lowercase()
+        vocabList.filter { entry ->
             val p = progressMap[entry.id]
-            (selectedLevel == null || entry.jlptLevel == selectedLevel) &&
+            val matchesSearch = q.isEmpty() ||
+                entry.word.lowercase().contains(q) ||
+                entry.reading.lowercase().contains(q) ||
+                entry.romaji.lowercase().contains(q) ||
+                entry.allCategories.any { it.lowercase().contains(q) } ||
+                AppLanguage.entries.any { entry.meanings.get(it).lowercase().contains(q) }
+            matchesSearch &&
+                (selectedLevel == null || entry.jlptLevel == selectedLevel) &&
+                (selectedCategory == null || selectedCategory in entry.allCategories) &&
                 (!onlyFavorites || p?.favorite == true) &&
                 (statusFilter == null || (p?.status ?: SrsStatus.NEW) == statusFilter)
         }
@@ -146,45 +172,75 @@ fun VocabularyScreen(
                 SegmentedButton(
                     selected = modeTab == 0,
                     onClick = { modeTab = 0 },
-                    shape = SegmentedButtonDefaults.itemShape(0, 2),
+                    shape = SegmentedButtonDefaults.itemShape(0, 3),
                     modifier = Modifier.testTag("vocab_tab_study")
-                ) { Text("SRS Study (${studyQueue.size})") }
+                ) { Text("Study (${studyQueue.size})", maxLines = 1) }
                 SegmentedButton(
                     selected = modeTab == 1,
                     onClick = { modeTab = 1 },
-                    shape = SegmentedButtonDefaults.itemShape(1, 2),
+                    shape = SegmentedButtonDefaults.itemShape(1, 3),
                     modifier = Modifier.testTag("vocab_tab_browse")
-                ) { Text("Browse (${filteredList.size})") }
+                ) { Text("Browse (${filteredList.size})", maxLines = 1) }
+                SegmentedButton(
+                    selected = modeTab == 2,
+                    onClick = { modeTab = 2 },
+                    shape = SegmentedButtonDefaults.itemShape(2, 3),
+                    modifier = Modifier.testTag("vocab_tab_coverage")
+                ) { Text("Audit", maxLines = 1) }
             }
 
-            // JLPT Filter Chips
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                FilterChip(
-                    selected = selectedLevel == null,
-                    onClick = { selectedLevel = null },
-                    label = { Text(s.allLevels) }
-                )
-                JlptLevel.entries.forEach { lvl ->
+            if (modeTab != 2) {
+                // JLPT Filter Chips
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     FilterChip(
-                        selected = selectedLevel == lvl,
-                        onClick = { selectedLevel = if (selectedLevel == lvl) null else lvl },
-                        label = { Text(lvl.label) }
+                        selected = selectedLevel == null,
+                        onClick = { selectedLevel = null; pageLimit = 40 },
+                        label = { Text(s.allLevels) }
+                    )
+                    JlptLevel.entries.forEach { lvl ->
+                        FilterChip(
+                            selected = selectedLevel == lvl,
+                            onClick = { selectedLevel = if (selectedLevel == lvl) null else lvl; pageLimit = 40 },
+                            label = { Text(lvl.label) }
+                        )
+                    }
+                    FilterChip(
+                        selected = onlyFavorites,
+                        onClick = { onlyFavorites = !onlyFavorites; pageLimit = 40 },
+                        label = { Text(s.favorites) }
                     )
                 }
-                FilterChip(
-                    selected = onlyFavorites,
-                    onClick = { onlyFavorites = !onlyFavorites },
-                    label = { Text(s.favorites) }
-                )
+            } else {
+                Spacer(Modifier.height(10.dp))
             }
 
-            if (modeTab == 0) {
+            if (modeTab == 2) {
+                VocabCoveragePanel(
+                    entries = vocabList,
+                    contentVersion = contentVersion,
+                    importStatus = importStatus,
+                    onSelectCategory = { cat ->
+                        selectedCategory = cat
+                        selectedLevel = null
+                        pageLimit = 40
+                        modeTab = 1
+                    },
+                    onSelectLevel = { lvl ->
+                        selectedLevel = lvl
+                        selectedCategory = null
+                        pageLimit = 40
+                        modeTab = 1
+                    },
+                    onImportJsonPack = { raw -> viewModel.importVocabPackJson(raw) },
+                    modifier = Modifier.weight(1f)
+                )
+            } else if (modeTab == 0) {
                 if (currentCard == null) {
                     Spacer(Modifier.height(24.dp))
                     EmptyStateCard(
@@ -215,8 +271,22 @@ fun VocabularyScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                         JlptBadge(currentCard.jlptLevel)
+                                        if (currentCard.jlptEstimated) {
+                                            Surface(
+                                                color = LocalInfoColor.current.copy(alpha = 0.14f),
+                                                shape = RoundedCornerShape(8.dp)
+                                            ) {
+                                                Text(
+                                                    "Est.",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = LocalInfoColor.current,
+                                                    fontWeight = FontWeight.Bold,
+                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                                                )
+                                            }
+                                        }
                                         StatusPill(p.status)
                                     }
                                     Row {
@@ -293,10 +363,30 @@ fun VocabularyScreen(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        "${currentCard.partOfSpeech}  •  ${currentCard.topic}",
+                                        "${currentCard.partOfSpeech}  •  ${if (currentCard.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                    if (currentCard.allCategories.isNotEmpty()) {
+                                        FlowRow(
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            currentCard.allCategories.forEach { cat ->
+                                                Surface(
+                                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                                    shape = RoundedCornerShape(8.dp)
+                                                ) {
+                                                    Text(
+                                                        cat,
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
 
                                     // Example sentence
                                     Surface(
@@ -463,26 +553,68 @@ fun VocabularyScreen(
                     }
                 }
             } else {
+                // Search Bar
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it; pageLimit = 40 },
+                    placeholder = { Text("Search Japanese, reading, romaji, or 6 languages...") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    trailingIcon = {
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(onClick = { searchQuery = ""; pageLimit = 40 }) {
+                                Icon(Icons.Default.Close, contentDescription = "Clear search")
+                            }
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 6.dp)
+                        .testTag("vocab_search_input")
+                )
+
+                // Multi-category filter strip
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    FilterChip(
+                        selected = selectedCategory == null,
+                        onClick = { selectedCategory = null; pageLimit = 40 },
+                        label = { Text("All Categories") }
+                    )
+                    availableCategories.forEach { cat ->
+                        FilterChip(
+                            selected = selectedCategory == cat,
+                            onClick = { selectedCategory = if (selectedCategory == cat) null else cat; pageLimit = 40 },
+                            label = { Text(cat) }
+                        )
+                    }
+                }
+
                 // Status Filter Row
                 Row(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    FilterChip(selected = statusFilter == null, onClick = { statusFilter = null }, label = { Text("All States") })
+                    FilterChip(selected = statusFilter == null, onClick = { statusFilter = null; pageLimit = 40 }, label = { Text("All States") })
                     SrsStatus.entries.forEach { st ->
                         FilterChip(
                             selected = statusFilter == st,
-                            onClick = { statusFilter = if (statusFilter == st) null else st },
+                            onClick = { statusFilter = if (statusFilter == st) null else st; pageLimit = 40 },
                             label = { Text(st.name.lowercase().replaceFirstChar { it.uppercase() }) }
                         )
                     }
                 }
 
+                val visibleItems = remember(filteredList, pageLimit) { filteredList.take(pageLimit) }
+
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(filteredList, key = { it.id }) { entry ->
+                    items(visibleItems, key = { it.id }) { entry ->
                         val p = progressMap[entry.id] ?: VocabProgress(entryId = entry.id)
                         Surface(
                             color = MaterialTheme.colorScheme.surface,
@@ -503,9 +635,18 @@ fun VocabularyScreen(
                                         fontSize = 20.sp
                                     )
                                     Text(entry.meanings.get(explLang), style = MaterialTheme.typography.bodyMedium)
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                         JlptBadge(entry.jlptLevel)
+                                        if (entry.jlptEstimated) {
+                                            Text("Est.", style = MaterialTheme.typography.labelSmall, color = LocalInfoColor.current, fontWeight = FontWeight.Bold)
+                                        }
                                         StatusPill(p.status)
+                                        Text(
+                                            entry.allCategories.firstOrNull() ?: entry.topic,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1
+                                        )
                                     }
                                 }
                                 Row {
@@ -523,6 +664,20 @@ fun VocabularyScreen(
                                         )
                                     }
                                 }
+                            }
+                        }
+                    }
+                    if (visibleItems.size < filteredList.size) {
+                        item {
+                            OutlinedButton(
+                                onClick = { pageLimit += 40 },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 6.dp)
+                                    .testTag("vocab_load_more")
+                            ) {
+                                Text("Load more (${filteredList.size - visibleItems.size} remaining)")
                             }
                         }
                     }
@@ -609,25 +764,49 @@ fun VocabularyScreen(
                         isActive = activeAudioKey == "vdlg_${entry.id}"
                     )
                     Text(entry.meanings.get(explLang), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Text(
+                        "${entry.partOfSpeech}  •  Difficulty ${entry.difficulty}/5  •  ${if (entry.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    if (entry.jlptEstimated) {
+                        Text(
+                            "Estimated JLPT level assignment",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = LocalInfoColor.current,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    if (!entry.katakanaSpelling.isNullOrBlank() && entry.katakanaSpelling != entry.word) {
+                        DetailRow("Katakana", entry.katakanaSpelling)
+                    }
+                    if (entry.allCategories.isNotEmpty()) {
+                        DetailRow("Categories", entry.allCategories.joinToString(" • "))
+                    }
                     PitchAccentData.forVocab(entry.id)?.let { pitch ->
                         PitchAccentChart(pitch)
                     }
-                    JapaneseReadingText(
-                        annotatedText = entry.example.furigana,
-                        romaji = entry.example.romaji,
-                        fontSize = 16.sp
-                    )
-                    Text(entry.example.translations.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    CompactAudioPair(
-                        audioPlayer = audioPlayer,
-                        text = entry.example.japanese,
-                        activeKey = "vdlg_ex_${entry.id}",
-                        isActive = activeAudioKey == "vdlg_ex_${entry.id}",
-                        showRepeat = true
-                    )
+                    entry.allExamples.forEachIndexed { idx, ex ->
+                        JapaneseReadingText(
+                            annotatedText = ex.furigana,
+                            romaji = ex.romaji,
+                            fontSize = 16.sp
+                        )
+                        Text(ex.translations.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        CompactAudioPair(
+                            audioPlayer = audioPlayer,
+                            text = ex.japanese,
+                            activeKey = "vdlg_ex_${entry.id}_$idx",
+                            isActive = activeAudioKey == "vdlg_ex_${entry.id}_$idx",
+                            showRepeat = true
+                        )
+                    }
                     DetailRow(s.usageNote, entry.usageNote.get(explLang))
                     DetailRow(s.mnemonic, entry.mnemonic)
                     DetailRow(s.commonMistake, entry.commonMistake)
+                    if (entry.collocations.isNotEmpty()) DetailRow(s.collocations, entry.collocations.joinToString(" • "))
+                    if (entry.synonyms.isNotEmpty()) DetailRow(s.synonyms, entry.synonyms.joinToString(", "))
+                    if (entry.antonyms.isNotEmpty()) DetailRow(s.antonyms, entry.antonyms.joinToString(", "))
                     if (p.note.isNotBlank()) DetailRow(s.addNote, p.note)
                 }
             },

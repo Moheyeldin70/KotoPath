@@ -4,12 +4,14 @@ import android.content.Context
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.domain.BookmarkItem
@@ -253,6 +255,45 @@ data class StudyLogEntity(
     }
 }
 
+@Entity(
+    tableName = "vocab_catalog",
+    indices = [
+        Index(value = ["jlptLevel"]),
+        Index(value = ["topic"]),
+        Index(value = ["word"]),
+        Index(value = ["reading"])
+    ]
+)
+data class VocabCatalogEntity(
+    @PrimaryKey val id: String,
+    val word: String,
+    val reading: String,
+    val romaji: String,
+    val jlptLevel: String,
+    val topic: String,
+    val verificationStatus: String,
+    val contentVersion: String,
+    val payloadJson: String
+)
+
+@Entity(
+    tableName = "vocab_categories",
+    primaryKeys = ["entryId", "category"],
+    indices = [Index(value = ["category"])]
+)
+data class VocabCategoryEntity(
+    val entryId: String,
+    val category: String
+)
+
+@Entity(tableName = "vocab_catalog_meta")
+data class VocabCatalogMetaEntity(
+    @PrimaryKey val key: String,
+    val contentVersion: String,
+    val entryCount: Int,
+    val importedAtMillis: Long
+)
+
 @Dao
 interface KotoPathDao {
     @Query("SELECT * FROM vocab_progress")
@@ -366,6 +407,78 @@ interface KotoPathDao {
     @Query("DELETE FROM study_logs")
     suspend fun clearStudyLogs()
 
+    @Query("SELECT * FROM vocab_catalog ORDER BY jlptLevel, id")
+    suspend fun getAllCatalogEntries(): List<VocabCatalogEntity>
+
+    @Query("SELECT COUNT(*) FROM vocab_catalog")
+    suspend fun countCatalog(): Int
+
+    @Query("SELECT * FROM vocab_catalog_meta WHERE key = :key")
+    suspend fun getCatalogMeta(key: String = "bundled"): VocabCatalogMetaEntity?
+
+    @Query("SELECT * FROM vocab_catalog WHERE (:level IS NULL OR jlptLevel = :level) ORDER BY id LIMIT :limit OFFSET :offset")
+    suspend fun getVocabPage(level: String?, limit: Int, offset: Int): List<VocabCatalogEntity>
+
+    @Query(
+        "SELECT * FROM vocab_catalog WHERE (:level IS NULL OR jlptLevel = :level) " +
+            "AND (word LIKE '%' || :query || '%' OR reading LIKE '%' || :query || '%' " +
+            "OR romaji LIKE '%' || :query || '%' OR payloadJson LIKE '%' || :query || '%') " +
+            "ORDER BY id LIMIT :limit OFFSET :offset"
+    )
+    suspend fun searchVocabPage(level: String?, query: String, limit: Int, offset: Int): List<VocabCatalogEntity>
+
+    @Query(
+        "SELECT c.* FROM vocab_catalog c INNER JOIN vocab_categories cat ON c.id = cat.entryId " +
+            "WHERE cat.category = :category AND (:level IS NULL OR c.jlptLevel = :level) " +
+            "ORDER BY c.id LIMIT :limit OFFSET :offset"
+    )
+    suspend fun getVocabByCategoryPage(category: String, level: String?, limit: Int, offset: Int): List<VocabCatalogEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCatalogItems(items: List<VocabCatalogEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCatalogCategories(items: List<VocabCategoryEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCatalogMeta(meta: VocabCatalogMetaEntity)
+
+    @Query("DELETE FROM vocab_catalog")
+    suspend fun clearCatalog()
+
+    @Query("DELETE FROM vocab_categories")
+    suspend fun clearCatalogCategories()
+
+    @Query("DELETE FROM vocab_categories WHERE entryId IN (:entryIds)")
+    suspend fun deleteCategoriesForEntries(entryIds: List<String>)
+
+    @Transaction
+    suspend fun replaceCatalogTransactional(
+        items: List<VocabCatalogEntity>,
+        categories: List<VocabCategoryEntity>,
+        meta: VocabCatalogMetaEntity
+    ) {
+        clearCatalogCategories()
+        clearCatalog()
+        upsertCatalogItems(items)
+        upsertCatalogCategories(categories)
+        upsertCatalogMeta(meta)
+    }
+
+    @Transaction
+    suspend fun mergeCatalogTransactional(
+        items: List<VocabCatalogEntity>,
+        categories: List<VocabCategoryEntity>,
+        meta: VocabCatalogMetaEntity
+    ) {
+        if (items.isNotEmpty()) {
+            deleteCategoriesForEntries(items.map { it.id })
+            upsertCatalogItems(items)
+            upsertCatalogCategories(categories)
+        }
+        upsertCatalogMeta(meta)
+    }
+
     suspend fun clearAllUserData() {
         clearVocab()
         clearKanji()
@@ -385,9 +498,12 @@ interface KotoPathDao {
         BookmarkEntity::class,
         CustomListEntity::class,
         QuizRecordEntity::class,
-        StudyLogEntity::class
+        StudyLogEntity::class,
+        VocabCatalogEntity::class,
+        VocabCategoryEntity::class,
+        VocabCatalogMetaEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class KotoPathDatabase : RoomDatabase() {
@@ -402,6 +518,52 @@ abstract class KotoPathDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS vocab_catalog (
+                        id TEXT NOT NULL PRIMARY KEY,
+                        word TEXT NOT NULL,
+                        reading TEXT NOT NULL,
+                        romaji TEXT NOT NULL,
+                        jlptLevel TEXT NOT NULL,
+                        topic TEXT NOT NULL,
+                        verificationStatus TEXT NOT NULL,
+                        contentVersion TEXT NOT NULL,
+                        payloadJson TEXT NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_vocab_catalog_jlptLevel ON vocab_catalog (jlptLevel)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_vocab_catalog_topic ON vocab_catalog (topic)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_vocab_catalog_word ON vocab_catalog (word)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_vocab_catalog_reading ON vocab_catalog (reading)")
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS vocab_categories (
+                        entryId TEXT NOT NULL,
+                        category TEXT NOT NULL,
+                        PRIMARY KEY(entryId, category)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_vocab_categories_category ON vocab_categories (category)")
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS vocab_catalog_meta (
+                        key TEXT NOT NULL PRIMARY KEY,
+                        contentVersion TEXT NOT NULL,
+                        entryCount INTEGER NOT NULL,
+                        importedAtMillis INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         @Volatile
         private var instance: KotoPathDatabase? = null
 
@@ -411,7 +573,10 @@ abstract class KotoPathDatabase : RoomDatabase() {
                     context.applicationContext,
                     KotoPathDatabase::class.java,
                     "kotopath_local.db"
-                ).addMigrations(MIGRATION_1_2).fallbackToDestructiveMigration(true).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .fallbackToDestructiveMigration(true)
+                    .build()
+                    .also { instance = it }
             }
         }
     }

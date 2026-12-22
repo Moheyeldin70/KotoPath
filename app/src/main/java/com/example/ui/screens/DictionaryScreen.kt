@@ -98,6 +98,7 @@ fun DictionaryScreen(
     val s = LocalAppStrings.current
     val explLang = LocalExplanationLanguage.current
     val customLists by viewModel.customLists.collectAsStateWithLifecycle()
+    val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
 
     var tab by remember { mutableIntStateOf(0) }
@@ -106,14 +107,14 @@ fun DictionaryScreen(
     var showCreateListDialog by remember { mutableStateOf(false) }
     var activeList by remember { mutableStateOf<CustomList?>(null) }
 
-    val results = remember(query, levelFilter, viewModel.vocab, viewModel.kanji, viewModel.grammar, viewModel.wordComparisons) {
+    val results = remember(query, levelFilter, vocabList, viewModel.kanji, viewModel.grammar, viewModel.wordComparisons) {
         val q = query.trim().lowercase()
         val list = mutableListOf<DictResult>()
 
         fun matchesAnyLang(text: com.example.domain.MultiText): Boolean =
             AppLanguage.entries.any { text.get(it).lowercase().contains(q) }
 
-        viewModel.vocab.filter { levelFilter == null || it.jlptLevel == levelFilter }.forEach { v ->
+        vocabList.filter { levelFilter == null || it.jlptLevel == levelFilter }.forEach { v ->
             val rank = when {
                 q.isEmpty() -> 5
                 v.word.lowercase() == q || v.reading.lowercase() == q || v.romaji.lowercase() == q -> 0
@@ -417,7 +418,7 @@ fun DictionaryScreen(
 
     if (activeList != null) {
         val list = activeList!!
-        val members = viewModel.vocab.filter { it.id in list.itemIds }
+        val members = vocabList.filter { it.id in list.itemIds }
         AlertDialog(
             onDismissRequest = { activeList = null },
             title = { Text(list.title) },

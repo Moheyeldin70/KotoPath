@@ -90,6 +90,7 @@ fun QuizScreen(
     val quizHistory by viewModel.quizHistory.collectAsStateWithLifecycle()
     val activeQuestions by viewModel.activeQuizQuestions.collectAsStateWithLifecycle()
     val vocabProgress by viewModel.vocabProgress.collectAsStateWithLifecycle()
+    val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
 
     var selectedMode by remember { mutableStateOf(QuizMode.MIXED) }
     var selectedPool by remember { mutableStateOf(QuizPool.ALL_LEVEL) }
@@ -537,7 +538,7 @@ fun QuizScreen(
                         onClick = {
                             startedAtMillis = System.currentTimeMillis()
                             if (selectedMode == QuizMode.MATCHING) {
-                                val eligible = viewModel.vocab.filter { entry ->
+                                val eligible = vocabList.filter { entry ->
                                     (selectedLevel == null || entry.jlptLevel == selectedLevel) &&
                                         vocabProgress[entry.id]?.status != com.example.domain.SrsStatus.SUSPENDED
                                 }
