@@ -81,56 +81,7 @@ jobs:
           name: kotopath-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Check release signing secrets
-        id: check_release
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping signed release build (KEYSTORE_BASE64 / STORE_PASSWORD / KEY_PASSWORD not all configured)."
-          fi
-
-      - name: Decode release keystore
-        if: steps.check_release.outputs.enabled == 'true'
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
-        run: |
-          TARGET_PATH="${KEYSTORE_PATH:-my-upload-key.jks}"
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$TARGET_PATH"
-
-      - name: Assemble Release APK & AAB
-        if: steps.check_release.outputs.enabled == 'true'
-        env:
-          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          export KEYSTORE_PATH="${KEYSTORE_PATH:-my-upload-key.jks}"
-          $GRADLE_CMD :app:assembleRelease :app:bundleRelease --stacktrace
-
-      - name: Upload Release APK
-        if: steps.check_release.outputs.enabled == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: kotopath-release-apk
-          path: app/build/outputs/apk/release/*.apk
-
-      - name: Upload Release AAB
-        if: steps.check_release.outputs.enabled == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: kotopath-release-aab
-          path: app/build/outputs/bundle/release/*.aab
-
-      - name: Clean up temporary keystores
+      - name: Clean up temporary keystore
         if: always()
-        env:
-          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
         run: |
-          rm -f debug.keystore "${KEYSTORE_PATH:-my-upload-key.jks}"
+          rm -f debug.keystore

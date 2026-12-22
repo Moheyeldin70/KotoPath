@@ -7,6 +7,11 @@ on:
         description: 'Release tag name (e.g. v2.0.0)'
         required: true
         type: string
+      build_signed_release:
+        description: 'Also build signed Release APK & AAB (requires upload keystore secrets)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -129,16 +134,20 @@ jobs:
       - name: Check release signing secrets
         id: check_release
         env:
+          REQUEST_SIGNED: ${{ inputs.build_signed_release }}
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+          if [ "$REQUEST_SIGNED" = "true" ] && [ -n "$KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
-            echo "Release signing secrets found. Will build signed Release APK & AAB."
+            echo "Signed release requested and signing secrets found. Will build signed Release APK & AAB."
+          elif [ "$REQUEST_SIGNED" = "true" ]; then
+            echo "::error::Signed release was requested, but KEYSTORE_BASE64 / STORE_PASSWORD / KEY_PASSWORD are not all configured."
+            exit 1
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Release signing secrets incomplete. Will build Debug APK for this release."
+            echo "Skipping signed Release APK & AAB. Publishing installable Debug APK."
           fi
 
       - name: Assemble Debug APK
