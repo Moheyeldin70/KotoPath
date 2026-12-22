@@ -13,6 +13,7 @@ import com.example.domain.AppLanguage
 import com.example.domain.AppRoute
 import com.example.domain.JlptLevel
 import com.example.domain.NavPosition
+import com.example.domain.ReadingDisplayMode
 import com.example.domain.ThemeMode
 import com.example.domain.UserProfile
 import kotlinx.coroutines.flow.Flow
@@ -37,6 +38,7 @@ class PreferencesStore(private val context: Context) {
         val DAILY_REVIEWS = intPreferencesKey("daily_reviews")
         val DAILY_NEW_KANJI = intPreferencesKey("daily_new_kanji")
         val SESSION_MINUTES = intPreferencesKey("session_minutes")
+        val READING_DISPLAY_MODE = stringPreferencesKey("reading_display_mode")
         val SHOW_ROMAJI = booleanPreferencesKey("show_romaji")
         val SHOW_FURIGANA = booleanPreferencesKey("show_furigana")
         val FONT_SCALE = floatPreferencesKey("font_scale")
@@ -77,8 +79,26 @@ class PreferencesStore(private val context: Context) {
             dailyReviews = p[Keys.DAILY_REVIEWS] ?: 60,
             dailyNewKanji = p[Keys.DAILY_NEW_KANJI] ?: 5,
             sessionMinutes = p[Keys.SESSION_MINUTES] ?: 20,
-            showRomaji = p[Keys.SHOW_ROMAJI] ?: true,
-            showFurigana = p[Keys.SHOW_FURIGANA] ?: true,
+            readingDisplayMode = ReadingDisplayMode.fromName(p[Keys.READING_DISPLAY_MODE])
+                ?: run {
+                    val hasLegacy = p.contains(Keys.SHOW_FURIGANA) || p.contains(Keys.SHOW_ROMAJI)
+                    if (hasLegacy) {
+                        ReadingDisplayMode.fromLegacyFlags(
+                            showFurigana = p[Keys.SHOW_FURIGANA] ?: true,
+                            showRomaji = p[Keys.SHOW_ROMAJI] ?: false
+                        )
+                    } else {
+                        ReadingDisplayMode.FURIGANA_ONLY
+                    }
+                },
+            showRomaji = (ReadingDisplayMode.fromName(p[Keys.READING_DISPLAY_MODE])
+                ?: if (p.contains(Keys.SHOW_FURIGANA) || p.contains(Keys.SHOW_ROMAJI)) {
+                    ReadingDisplayMode.fromLegacyFlags(p[Keys.SHOW_FURIGANA] ?: true, p[Keys.SHOW_ROMAJI] ?: false)
+                } else ReadingDisplayMode.FURIGANA_ONLY).showsRomaji,
+            showFurigana = (ReadingDisplayMode.fromName(p[Keys.READING_DISPLAY_MODE])
+                ?: if (p.contains(Keys.SHOW_FURIGANA) || p.contains(Keys.SHOW_ROMAJI)) {
+                    ReadingDisplayMode.fromLegacyFlags(p[Keys.SHOW_FURIGANA] ?: true, p[Keys.SHOW_ROMAJI] ?: false)
+                } else ReadingDisplayMode.FURIGANA_ONLY).showsFurigana,
             fontScale = p[Keys.FONT_SCALE] ?: 1.0f,
             reducedMotion = p[Keys.REDUCED_MOTION] ?: false,
             streakDays = p[Keys.STREAK_DAYS] ?: 0,
@@ -107,8 +127,9 @@ class PreferencesStore(private val context: Context) {
             p[Keys.DAILY_REVIEWS] = profile.dailyReviews.coerceIn(5, 1000)
             p[Keys.DAILY_NEW_KANJI] = profile.dailyNewKanji.coerceIn(1, 100)
             p[Keys.SESSION_MINUTES] = profile.sessionMinutes.coerceIn(5, 240)
-            p[Keys.SHOW_ROMAJI] = profile.showRomaji
-            p[Keys.SHOW_FURIGANA] = profile.showFurigana
+            p[Keys.READING_DISPLAY_MODE] = profile.readingDisplayMode.name
+            p[Keys.SHOW_ROMAJI] = profile.readingDisplayMode.showsRomaji
+            p[Keys.SHOW_FURIGANA] = profile.readingDisplayMode.showsFurigana
             p[Keys.FONT_SCALE] = profile.fontScale.coerceIn(0.8f, 1.5f)
             p[Keys.REDUCED_MOTION] = profile.reducedMotion
             p[Keys.STREAK_DAYS] = profile.streakDays

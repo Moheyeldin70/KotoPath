@@ -1,0 +1,816 @@
+package com.example.data.curriculum.grammar
+
+import com.example.domain.GrammarLesson
+import com.example.domain.JlptLevel
+
+/**
+ * 22 prerequisite-ordered JLPT N4 grammar lessons building directly on N5 foundations.
+ */
+object GrammarN4 {
+    val lessons: List<GrammarLesson> = listOf(
+        lesson(
+            id = "g_n4_001", orderIndex = 1, level = JlptLevel.N4,
+            name = "〜てみる (Try Doing)", structure = "V(て-form) + みる",
+            formation = "V(て) + みる / みます", topic = "Aspect",
+            meaning = mt("try doing something (to see how it is)", "يجرّب فعل شيء ليرى النتيجة", "essayer de faire", "etwas ausprobieren", "probar a hacer", "试着做某事"),
+            explanation = mt(
+                "Used when testing an action to see what happens or how it feels — trying a dish, wearing a shirt, calling someone.",
+                "تُستخدم عند تجربة فعل لاكتشاف نتيجته أو شعوره — كتذوّق طعام أو قياس قميص.",
+                "Indique qu'on teste une action pour voir le résultat.",
+                "Man probiert etwas aus, um zu sehen, wie es ist.",
+                "Indica probar una acción para ver qué pasa.",
+                "表示尝试去做某事以看结果如何。"
+            ),
+            politeForm = "食べてみます", casualForm = "食べてみる",
+            positiveForm = "〜てみる", negativeForm = "〜てみない",
+            conjugations = listOf(
+                conj("Non-past", "使ってみます", "使ってみる"),
+                conj("Past", "使ってみました", "使ってみた"),
+                conj("Polite suggestion", "聞いてみてください", "聞いてみて")
+            ),
+            examples = listOf(
+                ex("このジャケットを着てみてもいいですか。", "このジャケットを着[き]てみてもいいですか。",
+                    mt("May I try on this jacket?", "هل يمكنني قياس هذه السترة؟", "Puis-je essayer cette veste ?", "Darf ich diese Jacke anprobieren?", "¿Puedo probarme esta chaqueta?", "我可以试穿这件夹克吗？"),
+                    "Kono jaketto o kite mite mo ii desu ka.")
+            ),
+            usageSituations = mt("Trying food, clothes, apps, or new approaches.", "تجربة الطعام والملابس والتطبيقات.", "Essayer plats, vêtements, idées.", "Ausprobieren von Neuem.", "Probar comidas o ropa.", "试吃、试穿、尝试新方法。"),
+            commonMistakes = "Using 〜てみる for 'attempting with effort' — that is 〜ようとする.",
+            exceptions = "みる conjugates as an Ichidan verb (みます, みて, みた).",
+            similarPatterns = listOf("〜ようとする"),
+            detailedComparison = "〜てみる = casually try it out. 〜ようとする = make an effort/attempt to achieve something.",
+            memoryTip = "みる = 'see': 'do it and SEE what happens!'",
+            exercise = exercise("「新しいラーメン屋に（＿＿＿）。」（行く・試す）",
+                listOf("行ってみます", "行ってみあります", "行っておきます", "行ってしまいます"), 0,
+                mt("行く → 行って + みる = try going to see how it is.", "行く تصبح 行ってみます.", "行ってみる = essayer d'y aller.", "行ってみる = mal hingehen.", "行ってみる = probar a ir.", "行ってみる表示试着去看看。")),
+            prerequisites = listOf("g_n5_015"),
+            relatedIds = listOf("g_n4_002", "g_n4_003")
+        ),
+        lesson(
+            id = "g_n4_002", orderIndex = 2, level = JlptLevel.N4,
+            name = "〜ておく (Do in Advance)", structure = "V(て-form) + おく",
+            formation = "V(て) + おく (colloq. 〜とく / でおく→どく)", topic = "Preparation",
+            meaning = mt("do something in advance; leave as is", "يفعل مسبقاً استعداداً؛ يترك على حاله", "faire à l'avance; laisser tel quel", "im Voraus tun; belassen", "hacer de antemano", "提前做好；保持原样"),
+            explanation = mt(
+                "Indicates performing an action in preparation for the future (予約しておく) or deliberately leaving a state unchanged (開けておく).",
+                "يدل على إنجاز فعل مسبقاً استعداداً للمستقبل أو ترك شيء على حاله عن قصد.",
+                "Action effectuée par anticipation ou état laissé tel quel.",
+                "Handlung zur Vorbereitung oder bewusstes Belassen.",
+                "Acción hecha con anticipación o dejar algo así.",
+                "表示为将来提前准备，或刻意保持当前状态。"
+            ),
+            politeForm = "準備しておきます", casualForm = "準備しとく",
+            positiveForm = "〜ておく", negativeForm = "〜ておかない / 〜ないでおく",
+            conjugations = listOf(
+                conj("Polite", "調べておきます", "調べておく"),
+                conj("Colloquial", "調べときます", "調べとく"),
+                conj("Leave undone", "買わないでおきます", "買わないでおく")
+            ),
+            examples = listOf(
+                ex("ホテルは早めに予約しておいた方がいいですよ。", "ホテルは早[はや]めに予約[よやく]しておいた方[ほう]がいいですよ。",
+                    mt("You'd better book the hotel early in advance.", "من الأفضل حجز الفندق مبكراً.", "Il vaut mieux réserver l'hôtel à l'avance.", "Buche das Hotel lieber frühzeitig.", "Mejor reserva el hotel con antelación.", "最好提前把酒店订好。"),
+                    "Hoteru wa hayame ni yoyaku shite oita hō ga ii desu yo.")
+            ),
+            usageSituations = mt("Travel planning, work handoffs, leaving doors/lights on.", "التخطيط للسفر وتجهيز العمل.", "Voyage, préparation.", "Reiseplanung, Vorbereitung.", "Viajes, preparación.", "旅行、会议准备、保留状态。"),
+            commonMistakes = "Using 〜てある when emphasizing the action itself (ておく = do it; てある = it is already done).",
+            exceptions = "In casual speech, ておく contracts to とく and でおく to どく.",
+            similarPatterns = listOf("〜てある"),
+            detailedComparison = "ておく highlights the purposeful action of preparing. てある highlights the resulting prepared state.",
+            memoryTip = "おく = 'put' — do it and put it ready for later.",
+            exercise = exercise("「お客さんが来るから、部屋を掃除し（＿＿＿）。」",
+                listOf("ておこう", "てあろう", "てみよう", "ていこう"), 0,
+                mt("ておこう expresses 'let's clean in advance' for the guest.", "ておこう تعبر عن التنظيف مسبقاً لقدوم الضيف.", "ておこう exprime la préparation préalable.", "ておこう = im Voraus aufräumen.", "ておこう = limpiar de antemano.", "ておこう表示提前打扫好。")),
+            prerequisites = listOf("g_n5_015"),
+            relatedIds = listOf("g_n4_004", "g_n4_003")
+        ),
+        lesson(
+            id = "g_n4_003", orderIndex = 3, level = JlptLevel.N4,
+            name = "〜てしまう (Completion / Regret)", structure = "V(て-form) + しまう",
+            formation = "V(て) + しまう (colloq. 〜ちゃう / 〜じゃう)", topic = "Aspect",
+            meaning = mt("do completely; do by accident / regrettably", "إتمام الفعل تماماً أو وقوعه سهواً/بأسف", "finir complètement; faire par regret", "vollständig tun; leider tun", "terminar por completo; lamentablemente", "做完；遗憾地/不小心……"),
+            explanation = mt(
+                "Adds two nuances: (1) complete finish of an action (本を読んでしまった = finished the whole book), or (2) accidental/regrettable outcome (財布を忘れてしまった = accidentally left my wallet).",
+                "يحمل معنيين: إتمام الفعل كلياً، أو وقوعه عن طريق الخطأ والندم.",
+                "Exprime l'achèvement total ou le regret/l'accident.",
+                "Drückt vollständigen Abschluss oder Bedauern aus.",
+                "Expresa finalización total o descuido/arrepentimiento.",
+                "表示动作彻底完成，或带有遗憾、不小心之意。"
+            ),
+            politeForm = "忘れてしまいました", casualForm = "忘れちゃった",
+            positiveForm = "〜てしまう", negativeForm = "〜てしまわない",
+            conjugations = listOf(
+                conj("Full form", "食べてしまいました", "食べてしまった"),
+                conj("Colloquial ては", "食べちゃいました", "食べちゃった"),
+                conj("Colloquial では", "飲んじゃいました", "飲んじゃった")
+            ),
+            examples = listOf(
+                ex("電車の中に傘を忘れてしまいました。", "電車[でんしゃ]の中[なか]に傘[かさ]を忘[わす]れてしまいました。",
+                    mt("I accidentally left my umbrella on the train.", "نسيت مظلتي في القطار للأسف.", "J'ai malheureusement oublié mon parapluie dans le train.", "Ich habe leider meinen Schirm im Zug vergessen.", "Olvidé mi paraguas en el tren.", "我不小心把伞忘在电车上了。"),
+                    "Densha no naka ni kasa o wasurete shimaimashita.")
+            ),
+            usageSituations = mt("Apologizing for mistakes, finishing tasks, everyday regret (〜ちゃった).", "الاعتذار عن الأخطاء وإنهاء المهام.", "Excuses, achèvement.", "Fehler, Abschluss.", "Disculpas, finalización.", "表达遗憾、失误或彻底完成。"),
+            commonMistakes = "Forgetting the colloquial contraction: 〜てしまう → 〜ちゃう, 〜でしまう → 〜じゃう.",
+            exceptions = "With non-past (宿題をやってしまう), it usually means 'get it completely done', NOT regret.",
+            similarPatterns = listOf("〜ておく", "〜きる"),
+            detailedComparison = "Context decides completion vs. regret. Past + negative event (忘れる, 遅れる, 壊す) almost always signals regret.",
+            memoryTip = "しま = 'put away for good' — completely finished or irreversibly done!",
+            exercise = exercise("「大事なファイルを消（＿＿＿）。」（後悔）",
+                listOf("してしまった", "ておいた", "てみた", "てあった"), 0,
+                mt("消す → 消して + しまった expresses regrettably deleting a file.", "消してしまった تعبّر عن الندم لحذف الملف.", "消してしまった = effacé par erreur.", "消してしまった = leider gelöscht.", "消してしまった = borrado por error.", "消してしまった表示不小心删掉了。")),
+            prerequisites = listOf("g_n5_015", "g_n5_016"),
+            relatedIds = listOf("g_n4_001", "g_n4_002")
+        ),
+        lesson(
+            id = "g_n4_004", orderIndex = 4, level = JlptLevel.N4,
+            name = "〜てある (Prepared State)", structure = "Transitive V(て-form) + ある",
+            formation = "Noun が + Transitive V(て) + ある", topic = "State",
+            meaning = mt("is in a state done purposefully by someone", "حالة قائمة ناتجة عن فعل مقصود", "état résultant d'une action volontaire", "absichtlich herbeigeführter Zustand", "estado dejado hecho a propósito", "处于（某人刻意做完的）状态"),
+            explanation = mt(
+                "Used with TRANSITIVE verbs to describe the visible result of an intentional prior action (窓が開けてある = someone opened the window on purpose and left it open).",
+                "يُستخدم مع الأفعال المتعدية لوصف حالة ناتجة عن فعل مقصود سابق.",
+                "Avec un verbe transitif, décrit un état résultant d'une action intentionnelle.",
+                "Beschreibt den gewollten Zustand nach einer Handlung.",
+                "Describe el estado dejado tras una acción intencional.",
+                "接在他动词后，表示某人刻意做完后留存的状态。"
+            ),
+            politeForm = "予約してあります。", casualForm = "予約してある。",
+            positiveForm = "〜てある", negativeForm = "〜ていない",
+            conjugations = listOf(
+                conj("Prepared state", "書いてあります", "書いてある"),
+                conj("Past", "置いてありました", "置いてあった")
+            ),
+            examples = listOf(
+                ex("テーブルの上に料理が並べてあります。", "テーブルの上[うえ]に料理[りょうり]が並[なら]べてあります。",
+                    mt("Food is laid out (ready) on the table.", "الطعام مرتب وجاهز على الطاولة.", "Les plats sont disposés sur la table.", "Essen steht bereit auf dem Tisch.", "La comida está dispuesta en la mesa.", "桌上摆好了饭菜。"),
+                    "Tēburu no ue ni ryōri ga narabete arimasu.")
+            ),
+            usageSituations = mt("Notices written on boards, travel bookings confirmed, rooms prepared.", "اللافتات والحجوزات المؤكدة والغرف المجهزة.", "Notes, réservations, préparation.", "Hinweise, Reservierungen.", "Avisos y reservas.", "备忘、预订完成、房间布置好。"),
+            commonMistakes = "Using 〜てある with intransitive verbs like 開く (use 開いている for intransitive, 開けてある for transitive).",
+            exceptions = "Both が and を can appear with 〜てある (メモを書いてある / メモが書いてある).",
+            similarPatterns = listOf("〜ている", "〜ておく"),
+            detailedComparison = "開いている (intransitive) = neutral observation 'the window is open'. 開けてある (transitive) = someone intentionally opened it.",
+            memoryTip = "Someone did it in advance (〜ておく), so now it IS prepared (〜てある)!",
+            exercise = exercise("「ホワイトボードに予定が（＿＿＿）あります。」（書く）",
+                listOf("書いて", "書きて", "書かれて", "書って"), 0,
+                mt("Transitive 書く → 書いてあります (is written there).", "書く تصبح 書いてあります.", "書いてあります = est écrit.", "書いてあります = steht geschrieben.", "書いてあります = está escrito.", "書いてあります表示已经写好了。")),
+            prerequisites = listOf("g_n5_017", "g_n4_002"),
+            relatedIds = listOf("g_n4_002")
+        ),
+        lesson(
+            id = "g_n4_005", orderIndex = 5, level = JlptLevel.N4,
+            name = "〜たほうがいい (Had Better)", structure = "V(た-form / ない-form) + ほうがいい",
+            formation = "Affirmative advice: V(た) + ほうがいい | Negative advice: V(ない) + ほうがいい",
+            topic = "Advice",
+            meaning = mt("had better; it would be better to", "من الأفضل أن", "il vaudrait mieux", "es wäre besser zu", "sería mejor que", "最好……"),
+            explanation = mt(
+                "Gives concrete, strong advice for a specific situation. Affirmative advice always uses た-form (NOT dictionary form, which sounds detached/general). Negative advice uses ない-form.",
+                "تُستخدم لتقديم نصيحة قوية ومحددة. النصيحة الإيجابية تأخذ صيغة た دائماً، والسلبية تأخذ صيغة ない.",
+                "Donne un conseil fort : forme -ta (faire) ou -nai (ne pas faire).",
+                "Konkreter Ratschlag: ta-Form oder nai-Form.",
+                "Consejo concreto: forma -ta o -nai.",
+                "给出具体建议：肯定用た形，否定用ない形。"
+            ),
+            politeForm = "早く寝たほうがいいですよ。", casualForm = "早く寝たほうがいいよ。",
+            positiveForm = "V(た) + ほうがいい", negativeForm = "V(ない) + ほうがいい",
+            conjugations = listOf(
+                conj("Do it", "病院へ行ったほうがいい", "行った方がいい"),
+                conj("Don't do it", "無理をしないほうがいい", "しない方がいい")
+            ),
+            examples = listOf(
+                ex("雨が降りそうだから、傘を持って行ったほうがいいよ。", "雨[あめ]が降[ふ]りそうだから、傘[かさ]を持[も]って行[い]ったほうがいいよ。",
+                    mt("It looks like rain, so you'd better bring an umbrella.", "يبدو أنها ستمطر، فمن الأفضل أن تأخذ مظلة.", "Il va pleuvoir, prends plutôt un parapluie.", "Es sieht nach Regen aus, nimm lieber einen Schirm mit.", "Parece que lloverá, mejor lleva paraguas.", "好像要下雨了，最好带把伞。"),
+                    "Ame ga furisō dakara, kasa o motte itta hō ga ii yo.")
+            ),
+            usageSituations = mt("Health tips, warnings, friendly recommendations (soften with よ).", "النصائح الصحية والتوصيات.", "Conseils santé, recommandations.", "Ratschläge, Gesundheit.", "Consejos y recomendaciones.", "健康提醒、实用建议。"),
+            commonMistakes = "Using 〜たほうがいい with bosses (sounds too commanding — soften with 〜たらどうですか).",
+            exceptions = "Can also follow い-adj/な-adj when comparing options (静かなほうがいい).",
+            similarPatterns = listOf("〜べきだ", "〜たらどうですか"),
+            detailedComparison = "〜たほうがいい is practical advice. 〜べきだ is moral duty ('should').",
+            memoryTip = "The side (方) where it's already done (た) is better (いい)!",
+            exercise = exercise("「熱があるなら、今日は（＿＿＿）ほうがいいですよ。」",
+                listOf("休んだ", "休む", "休んで", "休み"), 0,
+                mt("Always use た-form for positive advice with ほうがいい.", "تستخدم صيغة た مع النصيحة الإيجابية.", "Forme -ta pour un conseil positif.", "ta-Form für positiven Rat.", "Forma -ta para consejo positivo.", "肯定建议用た形＋ほうがいい。")),
+            prerequisites = listOf("g_n5_016", "g_n5_014", "g_n5_027"),
+            relatedIds = listOf("g_n4_006")
+        ),
+        lesson(
+            id = "g_n4_006", orderIndex = 6, level = JlptLevel.N4,
+            name = "〜たあとで (After Doing)", structure = "V(た-form) / Noun の + あとで",
+            formation = "V(た) + あとで | N + の + あとで", topic = "Time",
+            meaning = mt("after doing; after (an event)", "بعد أن أفعل / بعد (حدث)", "après avoir fait", "nachdem", "después de", "……之后"),
+            explanation = mt(
+                "Shows that Action B happens after Action A is completely finished. Always uses た-form even if the entire sentence is in the future!",
+                "تدل على أن الفعل الثاني يقع بعد انتهاء الأول تماماً. وتُستخدم صيغة た حتى لو كانت الجملة للمستقبل.",
+                "Action B après achèvement de A (toujours en forme -ta).",
+                "Handlung B nach Abschluss von A (immer ta-Form).",
+                "Acción B tras completar A (siempre forma -ta).",
+                "表示前项动作完成后再做后项，无论时态前项都用た形。"
+            ),
+            politeForm = "食事のあとで散歩します。", casualForm = "食べたあとで散歩する。",
+            positiveForm = "〜たあとで", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("With Verb", "終わったあとで", "終わったあと"),
+                conj("With Noun", "授業のあとで", "会議のあとで")
+            ),
+            examples = listOf(
+                ex("宿題をしたあとで、ゲームをします。", "宿題[しゅくだい]をしたあとで、ゲームをします。",
+                    mt("After doing my homework, I'll play games.", "بعد أداء الواجب سألعب الألعاب.", "Après les devoirs, je jouerai.", "Nach den Hausaufgaben spiele ich.", "Después de la tarea jugaré.", "做完作业后我再玩游戏。"),
+                    "Shukudai o shita ato de, gēmu o shimasu.")
+            ),
+            usageSituations = mt("Schedules, cooking steps, daily routines.", "الجداول الزمنية وخطوات الطهي والروتين.", "Planning, routines, recettes.", "Zeitpläne, Alltag.", "Rutinas y horarios.", "日程安排、做饭步骤。"),
+            commonMistakes = "Forgetting の after a noun (*授業あとで → 授業のあとで).",
+            exceptions = "Can drop で casually (食べたあと). Opposite is 前に.",
+            similarPatterns = listOf("〜てから", "〜前に"),
+            detailedComparison = "〜たあとで emphasizes a gap/completion after A. 〜てから emphasizes A as a direct prerequisite step before B.",
+            memoryTip = "あと (after) looks backward at a completed た-form!",
+            exercise = exercise("「シャワーを（＿＿＿）あとで、ビールを飲みます。」",
+                listOf("浴びた", "浴びる", "浴びて", "浴びない"), 0,
+                mt("V(た) + あとで — even for future plans.", "صيغة た تسبق あとで دائماً.", "Toujours la forme -ta devant あとで.", "Immer ta-Form vor あとで.", "Siempre forma -ta ante あとで.", "あとで前必须接た形。")),
+            prerequisites = listOf("g_n5_016"),
+            relatedIds = listOf("g_n4_007")
+        ),
+        lesson(
+            id = "g_n4_007", orderIndex = 7, level = JlptLevel.N4,
+            name = "〜前に (Before Doing)", structure = "V(dictionary) / Noun の + 前に",
+            formation = "V(dict.) + 前に | N + の + 前に | Time period + 前に", topic = "Time",
+            meaning = mt("before doing; before (an event)", "قبل أن أفعل / قبل", "avant de faire", "bevor", "antes de", "……之前"),
+            explanation = mt(
+                "Always uses DICTIONARY form — even when the whole sentence is in the past (日本に来る前に勉強した = I studied before coming to Japan).",
+                "تأخذ دائماً صيغة القاموس حتى لو كانت الجملة في الماضي.",
+                "Prend toujours la forme dictionnaire, même au passé.",
+                "Nutzt immer die Wörterbuchform, auch in der Vergangenheit.",
+                "Usa siempre forma diccionario, incluso en pasado.",
+                "无论主句什么时态，前に前一律用动词辞书形。"
+            ),
+            politeForm = "寝る前に本を読みます。", casualForm = "寝る前に本を読む。",
+            positiveForm = "〜前に", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Verb", "食べる前に", "来る前に"),
+                conj("Noun / Time", "会議の前に", "三年前に")
+            ),
+            examples = listOf(
+                ex("出かける前に、鍵を閉めてください。", "出[で]かける前[まえ]に、鍵[かぎ]を閉[し]めてください。",
+                    mt("Please lock the door before going out.", "من فضلك أغلق الباب بالمفتاح قبل الخروج.", "Fermez à clé avant de sortir.", "Schließ ab, bevor du gehst.", "Cierra con llave antes de salir.", "出门前请锁好门。"),
+                    "Dekakeru mae ni, kagi o shimete kudasai.")
+            ),
+            usageSituations = mt("Safety reminders, routines, historical timelines.", "تذكيرات السلامة والروتين اليومي.", "Routines et rappels.", "Alltag und Erinnerungen.", "Rutinas y recordatorios.", "安全提醒、生活习惯。"),
+            commonMistakes = "Putting the verb before 前に in past tense (*日本に来た前に勉強した).",
+            exceptions = "With durations (3年前に), omit の.",
+            similarPatterns = listOf("〜たあとで"),
+            detailedComparison = "たあとで = completed (た). 前に = not yet happened at that point (dictionary form).",
+            memoryTip = "Before it happens, it hasn't been done yet → Dictionary form!",
+            exercise = exercise("「ご飯を（＿＿＿）前に、手を洗いました。」",
+                listOf("食べる", "食べた", "食べて", "食べます"), 0,
+                mt("前に always takes the plain dictionary form.", "前に تأخذ دائماً صيغة القاموس.", "Forme dictionnaire avant 前に.", "Wörterbuchform vor 前に.", "Forma diccionario ante 前に.", "前に前永远接辞书形。")),
+            prerequisites = listOf("g_n5_010", "g_n4_006"),
+            relatedIds = listOf("g_n4_006")
+        ),
+        lesson(
+            id = "g_n4_008", orderIndex = 8, level = JlptLevel.N4,
+            name = "〜ながら (While Doing)", structure = "V(ます-stem) + ながら",
+            formation = "V1(ます-stem) + ながら + V2 (main action)", topic = "Simultaneous",
+            meaning = mt("while doing A, do B (same subject)", "أثناء فعل أ، يفعل ب (نفس الفاعل)", "tout en faisant", "während man etwas tut", "mientras se hace", "一边……一边……"),
+            explanation = mt(
+                "Shows two simultaneous actions by the SAME person. The main action comes at the end (V2), and V1 is the background activity.",
+                "تعبّر عن فعلين متزامنين يقوم بهما نفس الشخص. الفعل الرئيسي يأتي في النهاية (V2).",
+                "Deux actions simultanées par le même sujet (V2 principale).",
+                "Zwei gleichzeitige Handlungen derselben Person.",
+                "Dos acciones simultáneas del mismo sujeto.",
+                "同一主语同时进行两个动作，主要动作放在后面。"
+            ),
+            politeForm = "音楽を聴きながら勉強します。", casualForm = "聴きながら勉強する。",
+            positiveForm = "〜ながら", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Everyday", "歩きながら話す", "食べながら見る"),
+                conj("Long-term", "働きながら大学に通う", "働きながら勉強している")
+            ),
+            examples = listOf(
+                ex("コーヒーを飲みながら新聞を読んでいます。", "コーヒーを飲[の]みながら新聞[しんぶん]を読[よ]んでいます。",
+                    mt("I'm reading the newspaper while drinking coffee.", "أقرأ الجريدة أثناء شرب القهوة.", "Je lis le journal en buvant du café.", "Ich lese Zeitung, während ich Kaffee trinke.", "Leo el periódico mientras tomo café.", "我边喝咖啡边看报纸。"),
+                    "Kōhī o nominagara shinbun o yonde imasu.")
+            ),
+            usageSituations = mt("Multitasking, lifestyle descriptions, background habits.", "تعدد المهام وأنماط الحياة.", "Actions simultanées.", "Multitasking.", "Multitarea.", "同时做事、生活方式。"),
+            commonMistakes = "Using ながら with two different subjects (use 〜ている間に instead).",
+            exceptions = "In N2+, ながら can also mean 'although/despite' with adjectives/nouns (残念ながら).",
+            similarPatterns = listOf("〜ている間に"),
+            detailedComparison = "ながら = same subject doing both. 間に = one action occurs during another (different subjects allowed).",
+            memoryTip = "Keep the focus on the SECOND verb — the first is just background music.",
+            exercise = exercise("「アルバイトを（＿＿＿）ながら、大学で勉強しています。」",
+                listOf("し", "する", "して", "した"), 0,
+                mt("ます-stem of する is し → しながら.", "جذر ます من する هو し ← しながら.", "Radical en ます de する : し.", "ます-Stamm von する ist し.", "Raíz de する es し.", "する的ます词干是し。")),
+            prerequisites = listOf("g_n5_010"),
+            relatedIds = listOf("g_n3_010")
+        ),
+        lesson(
+            id = "g_n4_009", orderIndex = 9, level = JlptLevel.N4,
+            name = "Potential Form (Can Do)", structure = "G1: u→e+る | G2: る→られる | G3: できる・こられる",
+            formation = "読む→読める | 食べる→食べられる (colloq. 食べれる) | する→できる | 来る→こられる",
+            topic = "Ability",
+            meaning = mt("can / be able to do", "يستطيع أن يفعل / قادر على", "pouvoir / être capable de", "können", "poder", "能；会（可能态）"),
+            explanation = mt(
+                "Transforms a verb into its 'can' form. All potential verbs conjugate as Group 2 (Ichidan) verbs! The object particle を very often changes to が.",
+                "تحوّل الفعل إلى صيغة القدرة (يستطيع). جميع أفعال القدرة تُصرّف كمجموعة ثانية، وغالباً تتحول を إلى が.",
+                "Forme potentielle (tous se conjuguent comme le groupe 2).",
+                "Können-Form (alle werden wie Gruppe 2 konjugiert).",
+                "Forma potencial (todos se conjugan como grupo 2).",
+                "表示能力或可能性；所有可能态都按二类动词变形，宾语多用が。"
+            ),
+            politeForm = "日本語が話せます。", casualForm = "日本語が話せる。",
+            positiveForm = "〜られる / 〜える", negativeForm = "〜られない / 〜えない",
+            conjugations = listOf(
+                conj("Godan", "書きます→書けます", "飲む→飲める"),
+                conj("Ichidan", "食べます→食べられます", "見る→見られる"),
+                conj("Irregular", "できます / こられます", "できる / こられる")
+            ),
+            examples = listOf(
+                ex("ひらがなは全部読めますが、漢字はまだ難しいです。", "ひらがなは全部[ぜんぶ]読[よ]めますが、漢字[かんじ]はまだ難[むずか]しいです。",
+                    mt("I can read all hiragana, but kanji is still hard.", "أستطيع قراءة كل الهيراغانا لكن الكانجي لا يزال صعباً.", "Je sais lire tous les hiragana, mais les kanji restent durs.", "Ich kann alle Hiragana lesen, Kanji sind noch schwer.", "Puedo leer todo el hiragana, pero los kanji son difíciles.", "平假名我全能读，但汉字还很难。"),
+                    "Hiragana wa zenbu yomemasu ga, kanji wa mada muzukashii desu.")
+            ),
+            usageSituations = mt("Skills, availability, physical possibility, restaurant orders.", "المهارات والإمكانية والتوفر.", "Compétences et possibilités.", "Fähigkeiten, Möglichkeit.", "Habilidades y posibilidad.", "技能、条件允许的可能性。"),
+            commonMistakes = "Using potential form with 分かる or ある (*分かれる for 'can understand' is wrong).",
+            exceptions = "In casual speech, ら-omission (ら抜き言葉) like 食べれる/見れる is very common; avoid it in formal writing.",
+            similarPatterns = listOf("〜ことができる"),
+            detailedComparison = "Potential form is concise and natural in speech. 〜ことができる sounds more formal and objective.",
+            memoryTip = "Shift Godan u→e and add る (kaku → kakeru!).",
+            exercise = exercise("「私は泳ぐ（ことができる）」を可能形一語にしてください。",
+                listOf("泳げる", "泳がる", "泳ぎれる", "泳がれる"), 0,
+                mt("泳ぐ (gu) → 泳げる (geru).", "泳ぐ ← 泳げる.", "泳ぐ → 泳げる.", "泳ぐ → 泳げる.", "泳ぐ → 泳げる.", "泳ぐ的可能态是泳げる。")),
+            prerequisites = listOf("g_n5_011", "g_n5_002"),
+            relatedIds = listOf("g_n4_010")
+        ),
+        lesson(
+            id = "g_n4_010", orderIndex = 10, level = JlptLevel.N4,
+            name = "〜ことができる (Able To)", structure = "V(dictionary) + ことができる",
+            formation = "V(dict.) + ことができる / できません", topic = "Ability",
+            meaning = mt("be able to; it is possible to (formal/clear)", "يستطيع أن / من الممكن أن", "être capable de", "in der Lage sein zu", "ser capaz de", "能够；可以"),
+            explanation = mt(
+                "Nominalizes a verb with こと and says 'doing V is possible (できる)'. Longer but slightly clearer and more formal than potential form.",
+                "تحوّل الفعل إلى مصدر بـ こと ثم تضيف できる. أطول لكنها أوضح وأكثر رسمية من صيغة القدرة المختصرة.",
+                "Plus formel et clair que la forme potentielle.",
+                "Formeller und klarer als die Potenzialform.",
+                "Más formal y claro que la forma potencial.",
+                "比可能态更正式、书面，常用于规章与说明。"
+            ),
+            politeForm = "ここでカードを使うことができます。", casualForm = "カードを使うことができる。",
+            positiveForm = "〜ことができる", negativeForm = "〜ことができない",
+            conjugations = listOf(
+                conj("Non-past", "見ることができます", "見ることができる"),
+                conj("Negative", "入ることができません", "入ることができない")
+            ),
+            examples = listOf(
+                ex("インターネットで切符を予約することができます。", "インターネットで切符[きっぷ]を予約[よやく]することができます。",
+                    mt("You can reserve tickets online.", "يمكنك حجز التذاكر عبر الإنترنت.", "On peut réserver ses billets en ligne.", "Man kann Tickets online reservieren.", "Se pueden reservar billetes en línea.", "可以在网上预订车票。"),
+                    "Intānetto de kippu o yoyaku suru koto ga dekimasu.")
+            ),
+            usageSituations = mt("Signs, instructions, policies, beginner-friendly speaking.", "اللافتات والتعليمات واللوائح.", "Instructions, règlements.", "Hinweise, Regeln.", "Instrucciones, normas.", "标牌说明、规则介绍。"),
+            commonMistakes = "Using *食べることができるよう (mixing verb tenses inside) — always use dictionary form before こと.",
+            exceptions = "No exception — works uniformly on every verb.",
+            similarPatterns = listOf("Potential form", "〜ようになる"),
+            detailedComparison = "Use Potential form for personal skills (泳げる) in chat; use ことができる for rules/services (予約できる / 予約することができる).",
+            memoryTip = "Just plug ANY dictionary verb into the slot: [ V ] + ことができる!",
+            exercise = exercise("「このアプリでは無料で動画を見る（＿＿＿）。」",
+                listOf("ことができます", "ることがいます", "てができます", "たができます"), 0,
+                mt("V(dict.) + ことができます.", "صيغة القاموس + ことができます.", "Forme dict. + ことができます.", "Wörterbuchform + ことができます.", "Forma dict. + ことができます.", "辞书形＋ことができます。")),
+            prerequisites = listOf("g_n5_010", "g_n4_009"),
+            relatedIds = listOf("g_n4_009", "g_n4_018")
+        ),
+        lesson(
+            id = "g_n4_011", orderIndex = 11, level = JlptLevel.N4,
+            name = "Volitional Form (〜よう)", structure = "G1: u→o+う | G2: る→よう | G3: しよう・こよう",
+            formation = "行く→行こう | 食べる→食べよう | する→しよう | 来る→こよう", topic = "Volition",
+            meaning = mt("let's do / I think I'll do (casual 〜ましょう)", "هيا بنا / أنوي أن (الصيغة العادية)", "allons / je vais faire", "lass uns / ich werde", "hagamos / voy a", "意向形（……吧；打算）"),
+            explanation = mt(
+                "Casual equivalent of 〜ましょう. Also pairs with と思う to state a speaker's intention (行こうと思う) and with とする to show 'about to / trying to'.",
+                "الصيغة العادية المقابلة لـ 〜ましょう. ومع と思う تعبّر عن النية، ومع とする تعبّر عن المحاولة أو الوشك.",
+                "Équivalent familier de ましょう ; base de l'intention (ようと思う).",
+                "Lockeres Gegenstück zu ましょう; Basis für Absicht.",
+                "Equivalente casual de ましょう; base de intención.",
+                "ます形ましょう的简体，后接と思う表打算，接とする表试图/即将。"
+            ),
+            politeForm = "食べましょう", casualForm = "食べよう",
+            positiveForm = "〜よう / 〜おう", negativeForm = "〜ないでおこう",
+            conjugations = listOf(
+                conj("Godan", "書こう", "飲もう / 行こう"),
+                conj("Ichidan", "食べよう", "見よう"),
+                conj("Irregular", "しよう", "こよう")
+            ),
+            examples = listOf(
+                ex("来年から日本語をもっと勉強しようと思う。", "来年[らいねん]から日本語[にほんご]をもっと勉強[べんきょう]しようと思[おも]う。",
+                    mt("I'm thinking of studying Japanese more starting next year.", "أنوي دراسة اليابانية أكثر بدءاً من العام القادم.", "Je compte étudier davantage le japonais l'an prochain.", "Ab nächstem Jahr will ich mehr Japanisch lernen.", "Pienso estudiar más japonés el próximo año.", "我打算从明年开始更努力地学日语。"),
+                    "Rainen kara Nihongo o motto benkyō shiyō to omou.")
+            ),
+            usageSituations = mt("Casual suggestions, New Year plans, 〜ようとする attempts.", "الاقتراحات العادية والخطط والمحاولات.", "Propositions et intentions.", "Vorschläge und Absichten.", "Planes e intenciones.", "简体提议、计划打算。"),
+            commonMistakes = "Using *行こうと言いました for someone else's plans — use 〜ようと思っている for ongoing intention.",
+            exceptions = "No negative volitional form (use 〜ないでおこう / 〜まい in literary Japanese).",
+            similarPatterns = listOf("〜ましょう", "〜つもり"),
+            detailedComparison = "〜ようと思う = leaning toward/planning to. 〜つもり = firmer settled intention.",
+            memoryTip = "Shift Godan u → O + u (Let's gO → 行こう!).",
+            exercise = exercise("「帰る」の正しい意向形はどれですか。",
+                listOf("帰ろう", "帰よう", "帰らう", "帰るよう"), 0,
+                mt("帰る is a deceptive Group 1 (Godan) verb → 帰ろう.", "帰る من المجموعة 1 ← 帰ろう.", "帰る est du groupe 1 → 帰ろう.", "帰る ist Gruppe 1 → 帰ろう.", "帰る es grupo 1 → 帰ろう.", "帰る是一类动词，意向形为帰ろう。")),
+            prerequisites = listOf("g_n5_011", "g_n5_025"),
+            relatedIds = listOf("g_n4_012")
+        ),
+        lesson(
+            id = "g_n4_012", orderIndex = 12, level = JlptLevel.N4,
+            name = "〜と思う / 〜と思っている", structure = "Plain clause + と思う vs. と思っている",
+            formation = "Personal opinion: 〜と思う | Ongoing / 3rd person: 〜と思っている", topic = "Quotation",
+            meaning = mt("think (momentary vs. ongoing / third-person belief)", "أعتقد (للمتكلم الآن) مقابل أعتقد باستمرار/يعتقد هو", "penser (ponctuel vs durable)", "denken (aktuell vs. anhaltend)", "pensar (momentáneo vs continuo)", "认为（当下想法与持续看法）"),
+            explanation = mt(
+                "Extends N5's 〜と思う: use 〜と思っている when describing someone ELSE's opinion, or a long-held belief of your own (including volitional 〜ようと思っている = 'I've been planning to').",
+                "توسّع قاعدة N5: استخدم 〜と思っている لوصف رأي شخص آخر أو قناعة راسخة مستمرة.",
+                "と思っている s'utilise pour la 3e personne ou une opinion durable.",
+                "と思っている gilt für Dritte oder anhaltende Überzeugungen.",
+                "と思っている para terceros o creencias sostenidas.",
+                "と思っている用于第三人称观点或持续已久的想法。"
+            ),
+            politeForm = "彼は正しいと思っています。", casualForm = "彼は正しいと思ってる。",
+            positiveForm = "〜と思っている", negativeForm = "〜とは思っていない",
+            conjugations = listOf(
+                conj("1st person now", "いいと思います", "いいと思う"),
+                conj("3rd person / lasting", "いいと思っています", "いいと思ってる")
+            ),
+            examples = listOf(
+                ex("将来、自分で店を開こうと思っています。", "将来[しょうらい]、自分[じぶん]で店[みせ]を開[ひら]こうと思[おも]っています。",
+                    mt("I'm planning to open my own shop in the future.", "أخطط لفتح متجري الخاص في المستقبل.", "J'envisage d'ouvrir ma propre boutique.", "Ich plane, später einen eigenen Laden zu eröffnen.", "Planeo abrir mi propia tienda.", "我打算将来自己开一家店。"),
+                    "Shōrai, jibun de mise o hirakō to omotte imasu.")
+            ),
+            usageSituations = mt("Reporting what colleagues/friends believe, sharing long-term goals.", "نقل آراء الآخرين ومشاركة الأهداف.", "Rapporter l'avis d'autrui.", "Meinungen Dritter wiedergeben.", "Opiniones de terceros.", "表达持续想法和他人观点。"),
+            commonMistakes = "Saying *父は行くと思います (sounds like your guess, not dad's belief — use と思っています).",
+            exceptions = "In polite questions to the listener, どう思いますか is standard.",
+            similarPatterns = listOf("〜と言う"),
+            detailedComparison = "と思う = current thought (1st person). と思っている = held belief (1st or 3rd person).",
+            memoryTip = "Add 〜ている to make a thought stay alive over time!",
+            exercise = exercise("「兄は医者になりたい（＿＿＿）。」（継続的な考え）",
+                listOf("と思っています", "と思います", "と言われます", "と決まります"), 0,
+                mt("For a third person's ongoing belief/wish, use と思っています.", "لرأي الغائب المستمر نستخدم と思っています.", "3e personne : と思っています.", "3. Person: と思っています.", "3ª persona: と思っています.", "第三人称想法用と思っています。")),
+            prerequisites = listOf("g_n5_028", "g_n5_017"),
+            relatedIds = listOf("g_n4_013")
+        ),
+        lesson(
+            id = "g_n4_013", orderIndex = 13, level = JlptLevel.N4,
+            name = "〜と言う (Direct & Indirect Quotes)", structure = "「Quote」と言う / Plain clause + と言う",
+            formation = "Direct: 「…」と言う | Indirect: plain form (N/な-adj + だ) + と言う", topic = "Quotation",
+            meaning = mt("to say that; to be called", "يقول إن / يُسمى بـ", "dire que; s'appeler", "sagen, dass; heißen", "decir que; llamarse", "说……；叫做……"),
+            explanation = mt(
+                "Quotes exact words inside 「」 or reports them indirectly with plain form + と. Also names things (これは〜と言います = 'This is called ~').",
+                "تقتبس الكلام المباشر داخل 「」 أو غير المباشر بالصيغة العادية + と. وتُستخدم أيضاً لتسمية الأشياء.",
+                "Rapporte des paroles directes ou indirectes, ou nomme un objet.",
+                "Direkte und indirekte Rede sowie Benennungen.",
+                "Estilo directo/indirecto y denominaciones.",
+                "引用直接或间接引语，也用于称谓“叫做……”。"
+            ),
+            politeForm = "彼は来ると言いました。", casualForm = "来ると言ってた。",
+            positiveForm = "〜と言う", negativeForm = "〜と言わない",
+            conjugations = listOf(
+                conj("Reported now", "行くと 言っています", "行くって言ってる"),
+                conj("Naming", "日本語で〜と言います", "〜って言う")
+            ),
+            examples = listOf(
+                ex("先生は「明日テストがあります」と言いました。", "先生[せんせい]は「明日[あした]テストがあります」と言[い]いました。",
+                    mt("The teacher said, 'There is a test tomorrow.'", "قال المعلم: «هناك اختبار غداً».", "Le professeur a dit : « Il y a un test demain. »", "Der Lehrer sagte: ‚Morgen ist ein Test.‘", "El profesor dijo: 'Mañana hay examen'.", "老师说：“明天有测验。”"),
+                    "Sensei wa \"Ashita tesuto ga arimasu\" to iimashita.")
+            ),
+            usageSituations = mt("Passing on messages, asking Japanese names of objects, hearsay.", "نقل الرسائل والسؤال عن أسماء الأشياء.", "Transmettre des messages.", "Nachrichten weitergeben.", "Transmitir mensajes.", "转述他人话语、询问名称。"),
+            commonMistakes = "Forgetting to change です/ます to plain form in indirect quotes.",
+            exceptions = "In casual speech, と becomes って (来るって言ってた!).",
+            similarPatterns = listOf("〜と思う", "〜そうだ (hearsay)"),
+            detailedComparison = "〜と言っていた reports what someone personally told you. 〜そうだ (hearsay) reports rumors/news generally.",
+            memoryTip = "と acts like invisible quotation marks closing the spoken phrase.",
+            exercise = exercise("「母は今晩カレーを作る（＿＿＿）言っていました。」",
+                listOf("と", "を", "に", "が"), 0,
+                mt("Always mark quoted content with と (or casual って).", "يُحدد المحتوى المقتبس دائماً بـ と.", "Citation marquée par と.", "Zitate mit と.", "Citas con と.", "引用内容用と标示。")),
+            prerequisites = listOf("g_n5_028"),
+            relatedIds = listOf("g_n4_012", "g_n3_007")
+        ),
+        lesson(
+            id = "g_n4_014", orderIndex = 14, level = JlptLevel.N4,
+            name = "〜たら (Conditional 'If / When')", structure = "Plain Past (た/かった/だった) + ら",
+            formation = "V(た)+ら | い-adj(かった)+ら | な-adj/N(だった)+ら", topic = "Conditionals",
+            meaning = mt("if / when (after X happens)", "إذا / عندما (بعد حدوث أ)", "si / quand (une fois fait)", "wenn / sobald", "si / cuando", "如果；……之后就……"),
+            explanation = mt(
+                "The most versatile Japanese conditional! Works for hypothetical 'if', future 'when (once X happens)', and unexpected past discoveries (ドアを開けたら猫がいた).",
+                "أكثر صيغ الشرط مرونة في اليابانية؛ تصلح لـ (إذا) الافتراضية، و(عندما) المستقبلية، والاكتشاف المفاجئ في الماضي.",
+                "Conditionnel le plus polyvalent : si, quand, découverte passée.",
+                "Vielseitigstes Konditional: wenn, sobald, Überraschung.",
+                "El condicional más versátil: si, cuando, hallazgo.",
+                "日语最通用的条件形，可用于假设、将来“……之后”及意外发现。"
+            ),
+            politeForm = "駅に着いたら電話してください。", casualForm = "着いたら電話して。",
+            positiveForm = "〜たら", negativeForm = "〜なかったら",
+            conjugations = listOf(
+                conj("Verb", "行ったら", "行かなかったら"),
+                conj("い-adj", "安かったら", "安くなかったら"),
+                conj("Noun / な-adj", "雨だったら", "雨じゃなかったら")
+            ),
+            examples = listOf(
+                ex("日本に行ったら、温泉に入りたいです。", "日本[にほん]に行[い]ったら、温泉[おんせん]に入[はい]りたいです。",
+                    mt("When I go to Japan, I want to soak in a hot spring.", "عندما أذهب إلى اليابان، أريد تجربة الينابيع الساخنة.", "Quand j'irai au Japon, j'irai aux sources chaudes.", "Wenn ich nach Japan reise, möchte ich in ein Onsen.", "Cuando vaya a Japón, quiero ir a un onsen.", "去了日本后我想泡温泉。"),
+                    "Nihon ni ittara, onsen ni hairitai desu.")
+            ),
+            usageSituations = mt("Invitations, promises, instructions, surprises, advice.", "الوعود والدعوات والإرشادات والمفاجآت.", "Promesses, conseils, surprises.", "Versprechen, Rat, Überraschung.", "Promesas y sorpresas.", "假设、约定、请求、意外发现。"),
+            commonMistakes = "Using 〜と for requests/commands (say 着いたら電話して, NOT *着くと電話して).",
+            exceptions = "No restrictions on the second clause — commands, requests, wishes, and past events all work!",
+            similarPatterns = listOf("〜ば", "〜と", "〜なら"),
+            detailedComparison = "たら allows commands/requests/wishes freely and stresses 'once A happens, then B'. 最 safest default conditional.",
+            memoryTip = "た (completed) + ら → 'Once A is done, then B!'",
+            exercise = exercise("「家に（＿＿＿）、連絡してください。」（帰る）",
+                listOf("帰ったら", "帰れば", "帰ると", "帰るなら"), 0,
+                mt("Future 'once you get home' + polite request → 帰ったら.", "عند الوصول مستقبلاً مع طلب نستخدم 帰ったら.", "Action future + demande → 帰ったら.", "Zukünftige Bedingung + Bitte → 帰ったら.", "Acción futura + petición → 帰ったら.", "动作完成后请求对方，用帰ったら。")),
+            prerequisites = listOf("g_n5_016", "g_n5_018"),
+            relatedIds = listOf("g_n4_015", "g_n4_016", "g_n4_017")
+        ),
+        lesson(
+            id = "g_n4_015", orderIndex = 15, level = JlptLevel.N4,
+            name = "〜ば (Hypothetical 'If')", structure = "G1: u→e+ば | G2: る→れば | い-adj: ければ",
+            formation = "書く→書けば | 食べる→食べれば | 安い→安ければ | ない→なければ", topic = "Conditionals",
+            meaning = mt("if (general/hypothetical condition)", "إذا (شرط عام أو افتراضي)", "si (condition générale/hypothétique)", "wenn (allgemeine Bedingung)", "si (condición general)", "如果……（假定条件）"),
+            explanation = mt(
+                "Focuses on the condition needed to produce a logical result ('if you push this button, it turns on'). Ideal for proverbs and 〜ばいい ('all you need to do is').",
+                "تركّز على الشرط اللازم لتحقيق نتيجة منطقية. ممتازة للأمثال وصيغة 〜ばいい.",
+                "Met l'accent sur la condition menant au résultat.",
+                "Betont die Voraussetzung für ein Ergebnis.",
+                "Enfatiza la condición necesaria para el resultado.",
+                "侧重成立条件本身，常用于一般规律、谚语和ばいい。"
+            ),
+            politeForm = "安ければ買います。", casualForm = "安ければ買う。",
+            positiveForm = "〜ば / 〜れば / 〜ければ", negativeForm = "〜なければ",
+            conjugations = listOf(
+                conj("Godan", "行けば", "読めば"),
+                conj("Ichidan", "食べれば", "見れば"),
+                conj("い-adj / Neg.", "大きければ", "来なければ")
+            ),
+            examples = listOf(
+                ex("毎日練習すれば、必ず上手になります。", "毎日[まいにち]練習[れんしゅう]すれば、必[かなら]ず上手[じょうず]になります。",
+                    mt("If you practice every day, you will surely improve.", "إذا تمرنت كل يوم فستتحسن حتماً.", "Si tu t'entraînes chaque jour, tu progresseras.", "Wenn du täglich übst, wirst du besser.", "Si practicas cada día, mejorarás.", "只要每天练习，一定会进步。"),
+                    "Mainichi renshū sureba, kanarazu jōzu ni narimasu.")
+            ),
+            usageSituations = mt("Advice, general truths, asking 'what should I do?' (どうすればいい？).", "النصائح والحقائق العامة وسؤال (ماذا أفعل؟).", "Conseils et vérités générales.", "Ratschläge und Regeln.", "Consejos y reglas.", "提出条件、规律、询问怎么办。"),
+            commonMistakes = "Adding a personal action command in Clause 2 when Clause 1 is an action verb (prefer たら for one-off commands).",
+            exceptions = "With いい/ある/できる or stative verbs in Clause 1, Clause 2 can be anything (暇があれば来てください).",
+            similarPatterns = listOf("〜たら", "〜と", "〜なら"),
+            detailedComparison = "〜ば highlights the prerequisite condition ('as long as A holds'). 〜たら highlights sequence ('after A happens').",
+            memoryTip = "Just remember どうすればいい？ ('If I do what, is it good?')",
+            exercise = exercise("「もっと（＿＿＿）、間に合いますよ。」（急ぐ）",
+                listOf("急げば", "急がれば", "急ぎば", "急ぐれば"), 0,
+                mt("Godan 急ぐ → u→e+ば = 急げば.", "急ぐ تصبح 急げば.", "急ぐ → 急げば.", "急ぐ → 急げば.", "急ぐ → 急げば.", "急ぐ是五段动词，假定形为急げば。")),
+            prerequisites = listOf("g_n5_011", "g_n4_014"),
+            relatedIds = listOf("g_n4_014", "g_n4_016", "g_n4_017")
+        ),
+        lesson(
+            id = "g_n4_016", orderIndex = 16, level = JlptLevel.N4,
+            name = "〜と (Natural Consequence)", structure = "Plain non-past + と",
+            formation = "V(dict./ない) + と | い-adj + と | N/な-adj + だと", topic = "Conditionals",
+            meaning = mt("whenever; if (automatic/inevitable result)", "كلما / إذا (نتيجة تلقائية حتمية)", "dès que; à chaque fois que", "immer wenn; sobald", "siempre que; en cuanto", "一……就……（必然/自然结果）"),
+            explanation = mt(
+                "Used when B happens automatically and inevitably after A — directions, machines, natural laws, habits, and surprising past discoveries.",
+                "تُستخدم عندما تكون النتيجة ب تلقائية وحتمية بعد أ — في الاتجاهات والآلات والقوانين الطبيعية.",
+                "Exprime une conséquence automatique ou inévitable.",
+                "Drückt automatische oder unvermeidbare Folgen aus.",
+                "Expresa una consecuencia automática.",
+                "表示前项引发必然、自然的后项结果（指路、机械、自然规律）。"
+            ),
+            politeForm = "右に曲がると駅があります。", casualForm = "右に曲がると駅がある。",
+            positiveForm = "〜と", negativeForm = "〜ないと",
+            conjugations = listOf(
+                conj("Machine / Law", "ボタンを押すと動きます", "冬になると寒い"),
+                conj("Directions", "まっすぐ行くと見えます", "角を曲がるとある")
+            ),
+            examples = listOf(
+                ex("春になると、桜が咲きます。", "春[はる]になると、桜[さくら]が咲[さ]きます。",
+                    mt("When spring comes, cherry blossoms bloom.", "عندما يحلّ الربيع تتفتح أزهار الكرز.", "Quand vient le printemps, les cerisiers fleurissent.", "Wenn der Frühling kommt, blühen die Kirschblüten.", "Cuando llega la primavera, florecen los cerezos.", "一到春天，樱花就开了。"),
+                    "Haru ni naru to, sakura ga sakimasu.")
+            ),
+            usageSituations = mt("Giving street directions, operating machines, describing seasons.", "وصف الاتجاهات وتشغيل الآلات والفصول.", "Directions, machines, saisons.", "Wegbeschreibung, Maschinen.", "Direcciones y máquinas.", "指路、说明机器操作、季节变化。"),
+            commonMistakes = "Ending Clause 2 with a command, invitation, request, or volition (*ボタンを押すとください).",
+            exceptions = "No volition/command/request allowed after 〜と!",
+            similarPatterns = listOf("〜たら", "〜ば", "〜なら"),
+            detailedComparison = "と = automatic machine/nature rule. たら = flexible, allows requests & wishes.",
+            memoryTip = "A → B like a vending machine: press button (と), drink drops out!",
+            exercise = exercise("「この角を左に曲がる（＿＿＿）、郵便局が見えます。」",
+                listOf("と", "なら", "のに", "ても"), 0,
+                mt("Directions describe an inevitable visual outcome → 〜と.", "وصف الاتجاهات يأخذ 〜と.", "Directions → 〜と.", "Wegbeschreibung → 〜と.", "Direcciones → 〜と.", "指路描述必然结果用と。")),
+            prerequisites = listOf("g_n4_014", "g_n4_015"),
+            relatedIds = listOf("g_n4_014", "g_n4_017")
+        ),
+        lesson(
+            id = "g_n4_017", orderIndex = 17, level = JlptLevel.N4,
+            name = "〜なら (Contextual 'If')", structure = "Plain clause / Noun / な-adj + なら",
+            formation = "V/い-adj (plain) + なら | N/な-adj (NO だ!) + なら", topic = "Conditionals",
+            meaning = mt("if (assuming/based on what was just said)", "إذا كان الأمر كذلك / بالنسبة لـ", "si (selon le contexte)", "falls; wenn es um … geht", "si (según lo dicho)", "如果是……的话；要是……"),
+            explanation = mt(
+                "Picks up a topic or assumption introduced by the listener ('If you're going to Kyoto, try matcha!'). Unlike たら, Clause 2 can happen BEFORE Clause 1!",
+                "تلتقط موضوعاً أو افتراضاً طرحه المخاطب. وعلى خلاف たら، يمكن أن يقع الفعل الثاني قبل الأول.",
+                "Reprend un contexte donné ; B peut précéder A.",
+                "Greift einen Kontext auf; B darf vor A stattfinden.",
+                "Retoma una premisa; B puede ocurrir antes que A.",
+                "承接对方话题或前提提出建议，后项可先于前项发生。"
+            ),
+            politeForm = "日本へ行くなら、春がおすすめです。", casualForm = "京都なら春がいいよ。",
+            positiveForm = "〜なら", negativeForm = "〜ないなら",
+            conjugations = listOf(
+                conj("Noun", "寿司ならあの店がいい", "時間がないならまた今度"),
+                conj("Verb", "行くなら教えて", "買うなら今がいい")
+            ),
+            examples = listOf(
+                ex("北海道に行くなら、冬より夏の方がいいと思います。", "北海道[ほっかいどう]に行[い]くなら、冬[ふゆ]より夏[なつ]の方[ほう]がいいと思[おも]います。",
+                    mt("If you're going to Hokkaido, I think summer is better than winter.", "إذا كنت ستذهب إلى هوكايدو فأعتقد أن الصيف أفضل من الشتاء.", "Si tu vas à Hokkaido, l'été est mieux que l'hiver.", "Wenn du nach Hokkaido fährst, ist der Sommer besser.", "Si vas a Hokkaido, mejor en verano.", "如果要去北海道，我觉得夏天比冬天好。"),
+                    "Hokkaidō ni iku nara, fuyu yori natsu no hō ga ii to omoimasu.")
+            ),
+            usageSituations = mt("Travel tips, recommendations, replying to someone's plans.", "نصائح السفر والتوصيات والرد على خطط الآخرين.", "Recommandations et conseils.", "Tipps und Empfehlungen.", "Recomendaciones.", "根据对方打算给出建议。"),
+            commonMistakes = "Adding だ before なら after nouns (*京都だなら → 京都なら).",
+            exceptions = "Can use のなら / んなら with verbs/adjectives for softer nuance.",
+            similarPatterns = listOf("〜たら", "〜ば", "〜と"),
+            detailedComparison = "Going to Kyoto: buy a map BEFORE going → 行くなら. Arrive in Kyoto: send me a photo AFTER arriving → 行ったら.",
+            memoryTip = "なら = 'As for that scenario...' (perfect for advice!).",
+            exercise = exercise("「美味しいラーメンを食べたい（＿＿＿）、駅の北口のお店がいいよ。」",
+                listOf("なら", "と", "ながら", "あとで"), 0,
+                mt("Offering a recommendation based on someone's stated wish → なら.", "تقديم توصية بناءً على رغبة المخاطب ← なら.", "Recommandation selon un souhait → なら.", "Empfehlung auf Wunsch → なら.", "Recomendación → なら.", "承接对方愿望给建议用なら。")),
+            prerequisites = listOf("g_n4_014", "g_n4_015", "g_n4_016"),
+            relatedIds = listOf("g_n4_014")
+        ),
+        lesson(
+            id = "g_n4_018", orderIndex = 18, level = JlptLevel.N4,
+            name = "〜ようになる (Come to / Change)", structure = "V(potential / dict. / ない) + ようになる",
+            formation = "V(dict. / ない) + ようになる / なりました", topic = "Change",
+            meaning = mt("to come to be able to; reach a state of", "يصبح قادراً على / يبدأ بالاعتياد على", "finir par pouvoir; arriver à", "dazu kommen; allmählich können", "llegar a poder", "变得能够……；开始养成……"),
+            explanation = mt(
+                "Describes a gradual change in ability or habit over time (e.g., 漢字が読めるようになった = I've become able to read kanji).",
+                "تصف تغيّراً تدريجياً في القدرة أو العادة بمرور الوقت.",
+                "Décrit un changement progressif de capacité ou d'habitude.",
+                "Beschreibt eine allmähliche Entwicklung.",
+                "Describe un cambio gradual en habilidad o hábito.",
+                "表示能力或习惯随时间逐渐变化。"
+            ),
+            politeForm = "日本語が話せるようになりました。", casualForm = "話せるようになった。",
+            positiveForm = "〜ようになる", negativeForm = "〜なくなる / 〜ないようになる",
+            conjugations = listOf(
+                conj("New ability", "泳げるようになりました", "泳げるようになった"),
+                conj("Lost habit", "食べなくなりました", "食べなくなった")
+            ),
+            examples = listOf(
+                ex("最近は朝早く起きられるようになりました。", "最近[さいきん]は朝早[あさはや]く起[お]きられるようになりました。",
+                    mt("Lately I've become able to wake up early.", "أصبحت مؤخراً قادراً على الاستيقاظ مبكراً.", "Récemment j'arrive à me lever tôt.", "Seit kurzem kann ich früh aufstehen.", "Últimamente logro despertarme temprano.", "最近我变得能够早起了。"),
+                    "Saikin wa asa hayaku okirareru yō ni narimashita.")
+            ),
+            usageSituations = mt("Tracking learning progress, lifestyle shifts, children growing up.", "متابعة تقدم التعلم وتغير العادات.", "Progrès et évolutions.", "Fortschritt und Wandel.", "Progreso y cambios.", "学习进步、生活习惯转变。"),
+            commonMistakes = "Using 〜ようにする (effort) when describing a natural result (ようになった).",
+            exceptions = "With negative past change, 〜なくなる (won't do anymore) is often shorter and more natural.",
+            similarPatterns = listOf("〜ようにする", "〜ことになる"),
+            detailedComparison = "ようになる = gradual natural shift (result). ようにする = conscious ongoing effort.",
+            memoryTip = "なる = 'become': you gradually BECAME able to!",
+            exercise = exercise("「毎日練習して、やっと自転車に（＿＿＿）ようになりました。」",
+                listOf("乗れる", "乗る", "乗って", "乗ろう"), 0,
+                mt("Use potential form (乗れる) + ようになる for gaining a new skill.", "مع اكتساب مهارة نستخدم صيغة القدرة + ようになる.", "Potentiel + ようになる.", "Potenzialform + ようになる.", "Potencial + ようになる.", "表示变得会做某事，接可能态＋ようになる。")),
+            prerequisites = listOf("g_n4_009"),
+            relatedIds = listOf("g_n4_019", "g_n4_020")
+        ),
+        lesson(
+            id = "g_n4_019", orderIndex = 19, level = JlptLevel.N4,
+            name = "〜ようにする (Make an Effort)", structure = "V(dict. / ない) + ようにする",
+            formation = "V(dict. / ない) + ようにする / ようにしている", topic = "Habits",
+            meaning = mt("make an effort to; make a habit of", "يحرص على / يحاول أن يعتاد على", "s'efforcer de", "sich bemühen zu", "esforzarse por", "尽量做到；养成习惯"),
+            explanation = mt(
+                "Shows conscious, ongoing effort toward a behavior or habit. With 〜ようにしている, it expresses an established routine.",
+                "يدل على جهد واعٍ ومستمر لتكوين عادة. وصيغة 〜ようにしている تدل على عادة راسخة.",
+                "Montre un effort conscient et régulier vers une habitude.",
+                "Zeigt bewusste Anstrengung für eine Gewohnheit.",
+                "Muestra esfuerzo consciente para crear un hábito.",
+                "表示有意识地努力做到；〜ようにしている表示已成为习惯。"
+            ),
+            politeForm = "運動するようにしています", casualForm = "運動するようにしてる",
+            positiveForm = "〜ようにする", negativeForm = "〜ないようにする",
+            conjugations = listOf(
+                conj("Effort", "食べるようにします", "食べるようにする"),
+                conj("Habit", "食べるようにしています", "食べるようにしている"),
+                conj("Avoidance", "食べないようにしています", "食べないようにしている")
+            ),
+            examples = listOf(
+                ex("毎日少しは漢字を書くようにしています。", "毎日[まいにち]少[すこ]しは漢字[かんじ]を書[か]くようにしています。",
+                    mt("I make a habit of writing a little kanji every day.", "أحرص على كتابة بعض الكانجي يومياً.", "Je m'efforce d'écrire quelques kanji chaque jour.", "Ich schreibe täglich ein paar Kanji.", "Procuro escribir algo de kanji cada día.", "我尽量每天都写点汉字。"),
+                    "Mainichi sukoshi wa kanji o kaku yō ni shite imasu.")
+            ),
+            usageSituations = mt("New Year's resolutions, health advice, study routines.", "القرارات الشخصية والنصائح الصحية وعادات الدراسة.", "Résolutions, santé, routine.", "Vorsätze, Gesundheit.", "Propósitos y rutinas.", "用于个人目标、健康习惯、学习计划。"),
+            commonMistakes = "Confusing 〜ようにする (ongoing effort) with 〜ことにする (one-time decision).",
+            exceptions = "Use potential verb form with ようになる, NOT ようにする.",
+            similarPatterns = listOf("〜ことにする", "〜ようになる"),
+            detailedComparison = "ようにする = ongoing effort to shape a behavior. ことにする = deciding to do a concrete action.",
+            memoryTip = "Aim your compass toward the habit you want to build.",
+            exercise = exercise("「寝る前にスマホを見（＿＿＿）にしています。」",
+                listOf("ないよう", "るよう", "たよう", "ないこと"), 0,
+                mt("V(ない) + ようにする means making an effort NOT to do something.", "صيغة النفي V(ない) + ようにする تعني الحرص على تجنب الفعل.", "V(ない) + ようにする = éviter.", "V(ない) + ようにする = vermeiden.", "V(ない) + ようにする = evitar.", "Vない＋ようにする表示尽量不做某事。")),
+            prerequisites = listOf("g_n5_014", "g_n4_018"),
+            relatedIds = listOf("g_n4_020")
+        ),
+        lesson(
+            id = "g_n4_020", orderIndex = 20, level = JlptLevel.N4,
+            name = "〜ことにする / 〜ことになる", structure = "V(dict. / ない) + ことにする / ことになる",
+            formation = "My decision: ことにする | External rule/outcome: ことになる", topic = "Decisions",
+            meaning = mt("decide to (personal) vs. it has been decided (external)", "يقرر شخصياً مقابل تقرر خارجياً", "décider de vs il est décidé que", "entscheiden vs. es wurde entschieden", "decidir vs. se decidió", "决定（主观）与决定下来（客观）"),
+            explanation = mt(
+                "ことにする expresses a choice YOU actively make. ことになる expresses a decision or outcome imposed by external rules, your company, or circumstances.",
+                "ことにする للقرار الشخصي الذي تتخذه بنفسك. ことになる لقرار فرضته الظروف أو جهة خارجية.",
+                "ことにする = choix personnel ; ことになる = décision extérieure.",
+                "ことにする = eigene Entscheidung; ことになる = äußere Entscheidung.",
+                "ことにする = decisión propia; ことになる = decisión externa.",
+                "ことにする表自己决定；ことになる表客观安排或他人决定。"
+            ),
+            politeForm = "日本へ留学することにしました / なりました。", casualForm = "留学することにした / なった。",
+            positiveForm = "ことにする / ことになる", negativeForm = "ないことにする / ないことになる",
+            conjugations = listOf(
+                conj("Personal choice", "毎日走ることにしました", "走ることにした"),
+                conj("External decision", "転勤することになりました", "転勤することになった")
+            ),
+            examples = listOf(
+                ex("来月から大阪で働くことになりました。", "来月[らいげつ]から大阪[おおさか]で働[はたら]くことになりました。",
+                    mt("It has been decided that I will work in Osaka starting next month.", "تقرر أن أعمل في أوساكا بدءاً من الشهر القادم.", "Il a été décidé que je travaillerai à Osaka.", "Es steht fest, dass ich ab nächstem Monat in Osaka arbeite.", "Se ha decidido que trabajaré en Osaka.", "定下来我从下个月起在大阪工作了。"),
+                    "Raigetsu kara Ōsaka de hataraku koto ni narimashita.")
+            ),
+            usageSituations = mt("Announcing job transfers, diet decisions, event rules.", "إعلان قرارات العمل والنظام الغذائي والقواعد.", "Annonces, règles, choix.", "Jobwechsel, Entscheidungen.", "Anuncios y decisiones.", "宣布工作变动、个人决定、规则。"),
+            commonMistakes = "Using ことにしました for a company transfer — that sounds like you unilaterally chose it!",
+            exceptions = "In polite customer/business announcements, Japanese often softens personal decisions into 〜ことになりました.",
+            similarPatterns = listOf("〜ようにする", "〜ことにしている"),
+            detailedComparison = "する = I chose it. なる = it ended up that way / someone else decided.",
+            memoryTip = "する = active 'I do it'. なる = passive 'it becomes so'.",
+            exercise = exercise("「会社の決定で、来週出張する（＿＿＿）。」",
+                listOf("ことになりました", "ことにしました", "ようになりました", "ようにしました"), 0,
+                mt("Company decision (external) → ことになりました.", "قرار الشركة الخارجي ← ことになりました.", "Décision externe → ことになりました.", "Äußere Entscheidung → ことになりました.", "Decisión externa → ことになりました.", "公司决定属于客观安排，用ことになりました。")),
+            prerequisites = listOf("g_n4_019"),
+            relatedIds = listOf("g_n3_017")
+        ),
+        lesson(
+            id = "g_n4_021", orderIndex = 21, level = JlptLevel.N4,
+            name = "Passive Form (受身形)", structure = "G1: u→a+れる | G2: る→られる | G3: される・こられる",
+            formation = "叱る→叱られる | 褒める→褒められる | する→される | 来る→こられる", topic = "Voice",
+            meaning = mt("passive voice (including 'suffering passive')", "المبني للمجهول (بما فيه التضرر)", "voix passive", "Passiv", "voz pasiva", "被动形（含受害被动）"),
+            explanation = mt(
+                "Marks the person affected by someone else's action (agent takes に). Uniquely, Japanese also uses 'suffering passive' with intransitive verbs (雨に降られた = I got rained on).",
+                "يُستخدم حين يتأثر الفاعل بفعل الآخرين (ويُسبق الفاعل بـ に). وتنفرد اليابانية بصيغة التضرر (雨に降られた).",
+                "Voix passive, incluant le passif de désagrément (雨に降られた).",
+                "Passiv inklusive Leidenspassiv.",
+                "Pasiva, incluida la pasiva de perjuicio.",
+                "表示动作承受者；日语特有“受害被动”（如被雨淋）。"
+            ),
+            politeForm = "先生に褒められました。", casualForm = "先生に褒められた。",
+            positiveForm = "〜れる / 〜られる", negativeForm = "〜れない / 〜られない",
+            conjugations = listOf(
+                conj("Godan", "叱られる / 踏まれる", "言われる"),
+                conj("Ichidan", "褒められる", "食べられる"),
+                conj("Irregular", "される", "こられる")
+            ),
+            examples = listOf(
+                ex("帰りに急に雨に降られて、びしょ濡れになった。", "帰[かえ]りに急[きゅう]に雨[あめ]に降[ふ]られて、びしょ濡[ぬ]れになった。",
+                    mt("On the way home I got caught in sudden rain and was soaked.", "فاجأني المطر في طريق العودة وابتللت تماماً.", "Je me suis fait tremper par la pluie.", "Ich wurde auf dem Heimweg vom Regen durchnässt.", "Me cayó un aguacero de vuelta a casa.", "回家路上突然被雨淋成了落汤鸡。"),
+                    "Kaeri ni kyū ni ame ni furarete, bishonure ni natta.")
+            ),
+            usageSituations = mt("Being praised/scolded, crowded trains, historical facts, news.", "المدح أو التوبيخ والأخبار والحقائق التاريخية.", "Éloges, désagréments, faits.", "Lob, Kritik, Nachrichten.", "Elogios, quejas, noticias.", "被表扬/批评、遭遇不便、客观报道。"),
+            commonMistakes = "Remember Group 2 passive (食べられる) looks identical to potential — rely on context & particle に!",
+            exceptions = "Passive verbs all conjugate as Group 2 (Ichidan).",
+            similarPatterns = listOf("Causative", "Causative-Passive"),
+            detailedComparison = "Mark the doer with に (or によって for creations/inventions: この本は夏目漱石によって書かれた).",
+            memoryTip = "G1 'a-れる' (same stem as ない-form!). G2 'られる'.",
+            exercise = exercise("「満員電車で足を（＿＿＿）。」（踏む・受身）",
+                listOf("踏まれました", "踏ませました", "踏みました", "踏めました"), 0,
+                mt("踏む → 踏ま + れる = got my foot stepped on.", "踏む ← 踏まれました.", "踏む → 踏まれました.", "踏む → 踏まれました.", "踏む → 踏まれました.", "踏む的被动形是踏まれました。")),
+            prerequisites = listOf("g_n5_014"),
+            relatedIds = listOf("g_n4_022")
+        ),
+        lesson(
+            id = "g_n4_022", orderIndex = 22, level = JlptLevel.N4,
+            name = "Causative Form (使役形)", structure = "G1: u→a+せる | G2: る→させる | G3: させる・こさせる",
+            formation = "行く→行かせる | 食べる→食べさせる | する→させる | 来る→こさせる", topic = "Voice",
+            meaning = mt("make / let someone do something", "يجعل أو يسمح لشخص بفعل شيء", "faire faire / laisser faire", "jemanden etw. tun lassen", "hacer / dejar hacer", "使役形（让、允许、迫使）"),
+            explanation = mt(
+                "Used for both 'make' (obligation) and 'let' (permission). Pair with 〜ていただけますか / 〜てください to politely ask permission ('Please let me...').",
+                "تُستخدم بمعنى (يُجبر/يجعل) أو (يسمح). ومع 〜てください تطلب الإذن بأدب (اسمح لي أن...).",
+                "Exprime « obliger à » ou « permettre de ».",
+                "Bedeutet ‚machen lassen‘ oder ‚erlauben‘.",
+                "Significa 'obligar a' o 'permitir'.",
+                "表示“让/使/允许某人做某事”；加てください可礼貌请求许可。"
+            ),
+            politeForm = "少し休ませてください。", casualForm = "休ませて。",
+            positiveForm = "〜せる / 〜させる", negativeForm = "〜せない / 〜させない",
+            conjugations = listOf(
+                conj("Godan", "書かせる", "行かせる"),
+                conj("Ichidan", "食べさせる", "見させる"),
+                conj("Irregular", "させる", "こさせる")
+            ),
+            examples = listOf(
+                ex("母は子供に毎日野菜を食べさせます。", "母[はは]は子供[こども]に毎日[まいにち]野菜[やさい]を食[た]べさせます。",
+                    mt("The mother makes her child eat vegetables every day.", "تجعل الأم طفلها يأكل الخضار يومياً.", "La mère fait manger des légumes à son enfant.", "Die Mutter lässt ihr Kind täglich Gemüse essen.", "La madre hace que su hijo coma verduras.", "妈妈让孩子每天吃蔬菜。"),
+                    "Haha wa kodomo ni mainichi yasai o tabesasemasu.")
+            ),
+            usageSituations = mt("Parenting, management, polite offers ('let me introduce myself' = 自己紹介させてください).", "التربية والإدارة وطلب الإذن المهذب.", "Autorité, permission polie.", "Erlaubnis, Auftrag.", "Permiso y autoridad.", "长辈/上司指令及礼貌请求“请允许我”。"),
+            commonMistakes = "Remember Godan う→わ (笑う → 笑わせる, 買う → 買わせる).",
+            exceptions = "Causative verbs conjugate as Group 2 (Ichidan). Also pairs with Passive → Causative-Passive (行かせられる = forced to go).",
+            similarPatterns = listOf("Passive", "〜てくれる"),
+            detailedComparison = "Mark the person doing the action with に (intransitive: に or を depending on coercion vs. permission).",
+            memoryTip = "Build off the ない-stem and add せる (G1) / させる (G2)!",
+            exercise = exercise("「すみません、今日は早く（＿＿＿）ください。」（帰る・許可）",
+                listOf("帰らせて", "帰られて", "帰って", "帰らせてみ"), 0,
+                mt("帰る (Godan) → 帰らせる → 帰らせてください (please let me go home early).", "帰る ← 帰らせてください.", "帰る → 帰らせてください.", "帰る → 帰らせてください.", "帰る → 帰らせてください.", "帰る的使役形是帰らせる。")),
+            prerequisites = listOf("g_n4_021"),
+            relatedIds = listOf("g_n4_021")
+        )
+    )
+}

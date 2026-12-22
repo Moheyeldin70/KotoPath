@@ -77,7 +77,7 @@ import com.example.domain.ReadingVocabToken
 import com.example.ui.KotoPathViewModel
 import com.example.ui.components.AudioPlayButton
 import com.example.ui.components.CompactAudioPair
-import com.example.ui.components.FuriganaText
+import com.example.ui.components.JapaneseReadingText
 import com.example.ui.components.JlptBadge
 import com.example.ui.theme.JapaneseFontFamily
 import com.example.ui.theme.LocalAppStrings
@@ -103,7 +103,7 @@ fun ReadingScreen(
 
     var selectedLevel by remember { mutableStateOf<JlptLevel?>(null) }
     var activePassage by remember { mutableStateOf<ReadingPassage?>(null) }
-    var localFurigana by remember(profile.showFurigana) { mutableStateOf(profile.showFurigana) }
+    var localFurigana by remember(profile.readingDisplayMode) { mutableStateOf(profile.readingDisplayMode.showsFurigana) }
     var showTranscript by remember { mutableStateOf(true) }
     var showTranslations by remember { mutableStateOf(false) }
     var inspectedToken by remember { mutableStateOf<ReadingVocabToken?>(null) }
@@ -260,7 +260,12 @@ fun ReadingScreen(
                             verticalAlignment = Alignment.Top
                         ) {
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                FuriganaText(sentence.furigana, showFurigana = localFurigana, fontSize = 17.sp)
+                                JapaneseReadingText(
+                                    annotatedText = sentence.furigana,
+                                    mode = profile.readingDisplayMode,
+                                    overrideFurigana = localFurigana,
+                                    fontSize = 17.sp
+                                )
                                 AnimatedVisibility(visible = showTranslations) {
                                     Text(
                                         text = sentence.translation.get(explLang),

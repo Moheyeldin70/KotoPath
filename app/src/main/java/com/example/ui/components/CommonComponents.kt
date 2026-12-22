@@ -6,6 +6,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -59,18 +61,22 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.AppRoute
+import com.example.domain.HepburnRomanizer
 import com.example.domain.JlptLevel
 import com.example.domain.NavPosition
+import com.example.domain.ReadingDisplayMode
 import com.example.domain.SrsStatus
 import com.example.ui.theme.JapaneseFontFamily
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalInfoColor
+import com.example.ui.theme.LocalReadingDisplayMode
 import com.example.ui.theme.LocalSuccessColor
 
 /**
  * Parses annotated furigana strings like "毎朝[まいあさ]パンを食[た]べます"
- * and renders crisp ruby text stacked neatly above kanji when enabled.
+ * and renders crisp ruby text stacked neatly above kanji when enabled, wrapping cleanly across lines.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FuriganaText(
     annotatedText: String,
@@ -80,16 +86,20 @@ fun FuriganaText(
     furiganaColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     modifier: Modifier = Modifier
 ) {
-    val tokens = parseFuriganaTokens(annotatedText)
-    Row(
-        modifier = modifier.horizontalScroll(rememberScrollState()),
-        verticalAlignment = Alignment.Bottom
+    val tokens = HepburnRomanizer.parseRubyTokens(annotatedText)
+    FlowRow(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.Start
     ) {
-        tokens.forEach { (base, ruby) ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (showFurigana && ruby != null) {
+        tokens.forEach { token ->
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.align(Alignment.Bottom)
+            ) {
+                if (showFurigana && token.ruby != null) {
                     Text(
-                        text = ruby,
+                        text = token.ruby,
                         fontFamily = JapaneseFontFamily,
                         fontSize = (fontSize.value * 0.48f).coerceAtLeast(9f).sp,
                         lineHeight = (fontSize.value * 0.56f).coerceAtLeast(11f).sp,
@@ -98,12 +108,12 @@ fun FuriganaText(
                     )
                 }
                 Text(
-                    text = base,
+                    text = token.base,
                     fontFamily = JapaneseFontFamily,
                     fontSize = fontSize,
                     lineHeight = (fontSize.value * 1.28f).sp,
                     color = color,
-                    fontWeight = if (ruby != null) FontWeight.Medium else FontWeight.Normal,
+                    fontWeight = if (token.ruby != null) FontWeight.Medium else FontWeight.Normal,
                     maxLines = 1
                 )
             }
@@ -111,24 +121,79 @@ fun FuriganaText(
     }
 }
 
-private fun parseFuriganaTokens(input: String): List<Pair<String, String?>> {
-    val result = mutableListOf<Pair<String, String?>>()
-    val regex = Regex("([^\\s\\[\\]、。！？—・]+) \\[([^\\]]+)\\]|([^\\s\\[\\]、。！？—・]+)\\[([^\\]]+)\\]")
-    var lastIndex = 0
-    for (match in regex.findAll(input)) {
-        if (match.range.first > lastIndex) {
-            val plain = input.substring(lastIndex, match.range.first)
-            if (plain.isNotEmpty()) result.add(plain to null)
+/**
+ * Global reading-display aware Japanese text renderer.
+ * Reads [LocalReadingDisplayMode] by default so changing the setting updates every screen instantly.
+ * Japanese stays visually primary; Furigana sits neatly above kanji; Revised Hepburn romaji sits underneath.
+ * Study/Reading sessions may pass [overrideFurigana] to toggle furigana locally without mutating global settings.
+ */
+@Composable
+fun JapaneseReadingText(
+    annotatedText: String,
+    romaji: String? = null,
+    mode: ReadingDisplayMode = LocalReadingDisplayMode.current,
+    overrideFurigana: Boolean? = null,
+    fontSize: TextUnit = 18.sp,
+    color: Color = MaterialTheme.colorScheme.onSurface,
+    furiganaColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    romajiColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    modifier: Modifier = Modifier
+) {
+    val showFuri = overrideFurigana ?: mode.showsFurigana
+    val showRomaji = mode.showsRomaji
+    val resolvedRomaji = if (showRomaji) {
+        romaji?.takeIf { it.isNotBlank() } ?: HepburnRomanizer.fromAnnotated(annotatedText)
+    } else ""
+
+    Column(
+        modifier = modifier,
+        horizontalAlignment = horizontalAlignment,
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        FuriganaText(
+            annotatedText = annotatedText,
+            showFurigana = showFuri,
+            fontSize = fontSize,
+            color = color,
+            furiganaColor = furiganaColor
+        )
+        if (showRomaji && resolvedRomaji.isNotBlank()) {
+            Text(
+                text = resolvedRomaji,
+                style = MaterialTheme.typography.bodySmall,
+                color = romajiColor
+            )
         }
-        val base = match.groupValues[1].ifEmpty { match.groupValues[3] }
-        val ruby = match.groupValues[2].ifEmpty { match.groupValues[4] }
-        result.add(base to ruby)
-        lastIndex = match.range.last + 1
     }
-    if (lastIndex < input.length) {
-        result.add(input.substring(lastIndex) to null)
-    }
-    return result
+}
+
+/**
+ * Convenience renderer for plain Japanese words that already have separate [word], [reading], and [romaji] fields.
+ */
+@Composable
+fun JapaneseWordText(
+    word: String,
+    reading: String,
+    romaji: String? = null,
+    annotated: String? = null,
+    mode: ReadingDisplayMode = LocalReadingDisplayMode.current,
+    fontSize: TextUnit = 20.sp,
+    color: Color = MaterialTheme.colorScheme.onSurface,
+    modifier: Modifier = Modifier
+) {
+    val effectiveAnnotated = annotated?.takeIf { it.contains("[") }
+        ?: if (word != reading && reading.isNotBlank()) "$word[$reading]" else word
+    val effectiveRomaji = romaji?.takeIf { it.isNotBlank() }
+        ?: HepburnRomanizer.romanizeKana(reading.ifBlank { word })
+    JapaneseReadingText(
+        annotatedText = effectiveAnnotated,
+        romaji = effectiveRomaji,
+        mode = mode,
+        fontSize = fontSize,
+        color = color,
+        modifier = modifier
+    )
 }
 
 @Composable

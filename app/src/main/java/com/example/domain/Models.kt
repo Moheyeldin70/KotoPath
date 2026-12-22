@@ -74,6 +74,57 @@ enum class SrsStatus {
     }
 }
 
+enum class ReadingDisplayMode(val labelEn: String, val labelAr: String) {
+    FURIGANA_ONLY("Furigana Only", "الفوريغانا فقط"),
+    ROMAJI_ONLY("Romaji Only", "الروماجي فقط"),
+    BOTH("Both Furigana & Romaji", "الفوريغانا والروماجي معاً"),
+    NEITHER("Neither", "بدون قراءة");
+
+    val showsFurigana: Boolean
+        get() = this == FURIGANA_ONLY || this == BOTH
+
+    val showsRomaji: Boolean
+        get() = this == ROMAJI_ONLY || this == BOTH
+
+    companion object {
+        fun fromName(raw: String?): ReadingDisplayMode? =
+            entries.firstOrNull { it.name == raw }
+
+        fun fromLegacyFlags(showFurigana: Boolean, showRomaji: Boolean): ReadingDisplayMode = when {
+            showFurigana && showRomaji -> BOTH
+            showFurigana -> FURIGANA_ONLY
+            showRomaji -> ROMAJI_ONLY
+            else -> NEITHER
+        }
+    }
+}
+
+enum class GrammarStatus(val labelEn: String, val labelAr: String) {
+    NOT_STARTED("Not started", "لم يبدأ"),
+    LEARNING("Learning", "قيد التعلم"),
+    PRACTICING("Practicing", "قيد التدريب"),
+    UNDER_REVIEW("Under review", "قيد المراجعة"),
+    MASTERED("Mastered", "متقن");
+
+    val isKnown: Boolean
+        get() = this == UNDER_REVIEW || this == MASTERED
+
+    companion object {
+        fun fromName(raw: String?): GrammarStatus =
+            entries.firstOrNull { it.name == raw } ?: NOT_STARTED
+    }
+}
+
+enum class GrammarClassification(val labelEn: String, val labelAr: String) {
+    JLPT_ESTABLISHED("JLPT Standard", "معيار JLPT"),
+    PEDAGOGICAL("Pedagogical", "تصنيف تعليمي");
+
+    companion object {
+        fun fromName(raw: String?): GrammarClassification =
+            entries.firstOrNull { it.name == raw } ?: JLPT_ESTABLISHED
+    }
+}
+
 enum class ReviewRating(val value: Int) {
     AGAIN(1), HARD(2), GOOD(3), EASY(4)
 }
@@ -199,7 +250,12 @@ data class GrammarLesson(
     val similarPatterns: List<String>,
     val memoryTip: String,
     val timelineNote: String? = null,
-    val exercise: GrammarExercise
+    val exercise: GrammarExercise,
+    val orderIndex: Int = 0,
+    val prerequisites: List<String> = emptyList(),
+    val relatedIds: List<String> = emptyList(),
+    val classification: GrammarClassification = GrammarClassification.JLPT_ESTABLISHED,
+    val detailedComparison: String = ""
 )
 
 data class GrammarComparison(
@@ -283,7 +339,8 @@ data class UserProfile(
     val dailyReviews: Int = 60,
     val dailyNewKanji: Int = 5,
     val sessionMinutes: Int = 20,
-    val showRomaji: Boolean = true,
+    val readingDisplayMode: ReadingDisplayMode = ReadingDisplayMode.FURIGANA_ONLY,
+    val showRomaji: Boolean = false,
     val showFurigana: Boolean = true,
     val fontScale: Float = 1.0f,
     val reducedMotion: Boolean = false,
@@ -336,7 +393,9 @@ data class GrammarProgress(
     val masteryPercent: Int = 0,
     val favorite: Boolean = false,
     val note: String = "",
-    val updatedAtMillis: Long = 0L
+    val updatedAtMillis: Long = 0L,
+    val status: GrammarStatus = if (completed) GrammarStatus.MASTERED else GrammarStatus.NOT_STARTED,
+    val known: Boolean = completed || status.isKnown
 )
 
 data class BookmarkItem(
@@ -389,13 +448,17 @@ data class QuizQuestion(
     val options: List<String>,
     val correctIndex: Int,
     val explanation: String,
-    val isFillBlank: Boolean = false
+    val isFillBlank: Boolean = false,
+    val annotatedPrompt: String? = null,
+    val romajiPrompt: String? = null
 )
 
 data class MatchingPair(
     val entryId: String,
     val japanese: String,
-    val meaning: String
+    val meaning: String,
+    val annotated: String = "",
+    val romaji: String = ""
 )
 
 enum class SyncState {

@@ -80,7 +80,8 @@ import com.example.ui.components.AudioControlBar
 import com.example.ui.components.AudioPlayButton
 import com.example.ui.components.CompactAudioPair
 import com.example.ui.components.EmptyStateCard
-import com.example.ui.components.FuriganaText
+import com.example.ui.components.JapaneseReadingText
+import com.example.ui.components.JapaneseWordText
 import com.example.ui.components.JlptBadge
 import com.example.ui.components.PitchAccentChart
 import com.example.ui.components.StatusPill
@@ -231,12 +232,13 @@ fun VocabularyScreen(
                                 }
 
                                 Spacer(Modifier.height(8.dp))
-                                if (showAnswer && profile.showFurigana) {
-                                    FuriganaText(
+                                if (showAnswer) {
+                                    JapaneseReadingText(
                                         annotatedText = currentCard.furigana,
-                                        showFurigana = true,
+                                        romaji = currentCard.romaji,
                                         fontSize = 40.sp,
-                                        color = MaterialTheme.colorScheme.onSurface
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        horizontalAlignment = Alignment.CenterHorizontally
                                     )
                                 } else {
                                     Text(
@@ -260,20 +262,12 @@ fun VocabularyScreen(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
-                                        if (profile.showRomaji) {
-                                            Text(
-                                                "${currentCard.reading}  •  ${currentCard.romaji}",
-                                                style = MaterialTheme.typography.titleSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        } else {
-                                            Text(
-                                                currentCard.reading,
-                                                fontFamily = JapaneseFontFamily,
-                                                style = MaterialTheme.typography.titleSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
+                                        Text(
+                                            currentCard.reading,
+                                            fontFamily = JapaneseFontFamily,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
                                         AudioPlayButton(
                                             onClick = { audioPlayer.play(currentCard.reading, activeKey = "vread_${currentCard.id}") },
                                             contentDescription = "Play kana reading"
@@ -325,9 +319,9 @@ fun VocabularyScreen(
                                                     showRepeat = true
                                                 )
                                             }
-                                            FuriganaText(
+                                            JapaneseReadingText(
                                                 annotatedText = currentCard.example.furigana,
-                                                showFurigana = profile.showFurigana,
+                                                romaji = currentCard.example.romaji,
                                                 fontSize = 16.sp
                                             )
                                             Text(
@@ -501,10 +495,13 @@ fun VocabularyScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Text(entry.word, fontFamily = JapaneseFontFamily, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                                        Text(entry.reading, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
+                                    JapaneseWordText(
+                                        word = entry.word,
+                                        reading = entry.reading,
+                                        romaji = entry.romaji,
+                                        annotated = entry.furigana,
+                                        fontSize = 20.sp
+                                    )
                                     Text(entry.meanings.get(explLang), style = MaterialTheme.typography.bodyMedium)
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         JlptBadge(entry.jlptLevel)
@@ -615,7 +612,12 @@ fun VocabularyScreen(
                     PitchAccentData.forVocab(entry.id)?.let { pitch ->
                         PitchAccentChart(pitch)
                     }
-                    DetailRow(s.examples, "${entry.example.japanese}\n${entry.example.translations.get(explLang)}")
+                    JapaneseReadingText(
+                        annotatedText = entry.example.furigana,
+                        romaji = entry.example.romaji,
+                        fontSize = 16.sp
+                    )
+                    Text(entry.example.translations.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     CompactAudioPair(
                         audioPlayer = audioPlayer,
                         text = entry.example.japanese,

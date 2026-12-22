@@ -1,0 +1,382 @@
+package com.example.data.curriculum.grammar
+
+import com.example.domain.GrammarClassification
+import com.example.domain.GrammarLesson
+import com.example.domain.JlptLevel
+
+/**
+ * 10 Beyond-N1 literary, classical-influenced, academic & native-level grammar patterns.
+ * Explicitly classified as PEDAGOGICAL (outside official JLPT bands).
+ */
+object GrammarBeyondN1 {
+    val lessons: List<GrammarLesson> = listOf(
+        lesson(
+            id = "g_n1p_001", orderIndex = 1, level = JlptLevel.BEYOND_N1,
+            name = "〜んばかりに (As If About To)", structure = "V(ない-stem) + んばかりに / んばかりの + N",
+            formation = "V(ない-stem) + んばかりだ / に / の (する → せんばかり)", topic = "Literary",
+            meaning = mt("as if about to; bursting with", "يكاد أن؛ كما لو كان على وشك", "comme sur le point de", "geradezu als ob", "como a punto de", "简直就要……似的"),
+            explanation = mt(
+                "Vivid literary expression describing intensity so extreme that an action seems on the brink of happening (e.g., 溢れんばかり = brimming over).",
+                "تعبير أدبي بليغ يصف شدة المشهد كأن الفعل على وشك الوقوع.",
+                "Expression littéraire vive pour une intensité extrême.",
+                "Literarischer Ausdruck für höchste Intensität.",
+                "Expresión literaria vívida.",
+                "文学修辞，形容程度极深、仿佛马上就要发生某事。"
+            ),
+            politeForm = "泣かんばかりの様子でした", casualForm = "泣かんばかりだ",
+            positiveForm = "〜んばかりに", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Adverbial", "割れんばかりに拍手した", "溢れんばかりに注ぐ"),
+                conj("Modifier", "溢れんばかりの笑顔", "泣かんばかりの表情")
+            ),
+            examples = listOf(
+                ex("会場は割れんばかりの拍手に包まれた。", "会場[かいじょう]は割[わ]れんばかりの拍手[はくしゅ]に包[つつ]まれた。",
+                    mt("The hall was enveloped in applause so thunderous it felt ready to shatter the walls.", "عمّت القاعة موجة تصفيق مدوّية كأنها تكاد تصدّع الجدران.", "La salle fut remplie d'applaudissements à tout rompre.", "Der Saal bebte vor tosendem Applaus.", "La sala estalló en aplausos ensordecedores.", "会场响起了仿佛要震裂屋顶的掌声。"),
+                    "Kaijō wa waren bakari no hakushu ni tsutsumareta.")
+            ),
+            usageSituations = mt("Novels, speeches, evocative essays, sports commentary.", "الروايات والخطب البليغة.", "Romans, discours.", "Romane, Reden.", "Novelas, discursos.", "小说、演讲、精彩评论。"),
+            commonMistakes = "Saying *しばかり instead of せんばかり for する.",
+            exceptions = "Irregular する becomes せんばかり (今にも爆発せんばかり).",
+            similarPatterns = listOf("〜かのように"),
+            detailedComparison = "Far more evocative and classical than everyday 〜今にも〜そう.",
+            memoryTip = "The archaic negative ん means 'not yet, yet almost!'",
+            exercise = exercise("「彼女は（＿＿＿）の笑顔で感謝を伝えた。」",
+                listOf("溢れんばかり", "溢れないばかり", "溢れたばかり", "溢れるばかり"), 0,
+                mt("溢れんばかりの笑顔 = an overflowing smile.", "溢れんばかりの笑顔 = ابتسامة غامرة.", "溢れんばかり = débordant.", "Überströmendes Lächeln.", "Sonrisa desbordante.", "溢れんばかり＝洋溢着、快要满溢出来。")),
+            prerequisites = listOf("g_n1_004"),
+            relatedIds = listOf("g_n1p_002"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_002", orderIndex = 2, level = JlptLevel.BEYOND_N1,
+            name = "〜ごとき / 〜ごとく (Like / As If — Classical)", structure = "N(の) / V(dict.) + ごとき + N / ごとく",
+            formation = "Classical simile: ごとし (pred.) / ごとき (adj.) / ごとく (adv.)", topic = "Classical",
+            meaning = mt("like; as; the likes of (literary or humble/dismissive)", "مثل / كـ / أمثالي (أسلوب كلاسيكي)", "tel que; comme (classique)", "wie; meinesgleichen", "como; tal como", "如同……；像……之辈"),
+            explanation = mt(
+                "Rooted in classical Japanese 如し. Used either as lofty simile ('swifter than lightning' = 稲妻のごとく) or dismissive/humble reference ('the likes of me' = 私ごとき).",
+                "جذورها في اليابانية الكلاسيكية؛ تُستخدم للتشبيه البليغ أو التواضع أو الاستصغار (أمثال...).",
+                "Issu du japonais classique : comparaison noble ou formule modeste.",
+                "Aus dem klassischen Japanisch: Vergleich oder Bescheidenheit.",
+                "Del japonés clásico: símil o humildad.",
+                "源自古语如し，表比喻“如同……”或自谦/轻蔑“像……之流”。"
+            ),
+            politeForm = "私ごときにできるでしょうか。", casualForm = "夢のごとく消えた。",
+            positiveForm = "〜ごとき / 〜ごとく", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Adverbial", "風のごとく去った", "例年ごとく"),
+                conj("Modifier", "私ごとき若輩者", "そのようなごときこと")
+            ),
+            examples = listOf(
+                ex("かつての栄華も、今や一場の夢のごとく消え去った。", "かつての栄華[えいが]も、今[いま]や一場[いちじょう]の夢[ゆめ]のごとく消[き]え去[さ]った。",
+                    mt("Former glory, too, has now vanished like a fleeting dream.", "وحتى المجد الغابر تلاشى الآن كحلم عابر.", "La gloire passée s'est évanouie comme un rêve.", "Einstiger Glanz verging wie ein flüchtiger Traum.", "La antigua gloria se desvaneció como un sueño.", "昔日的荣华，如今也如一场梦般消散。"),
+                    "Katsute no eiga mo, ima ya ichijō no yume no gotoku kiesatta.")
+            ),
+            usageSituations = mt("Poetry, historical fiction, samurai/classic quotes, humble speeches.", "الشعر والروايات التاريخية وخطب التواضع.", "Poésie, récits historiques.", "Poesie, Historik.", "Poesía y narrativa.", "诗歌、历史文学、古雅表达。"),
+            commonMistakes = "Using 〜ごとき for praising someone else (私ごとき is humble; 彼ごとき sounds insulting!).",
+            exceptions = "No の before ごとき with some pronouns (私ごとき).",
+            similarPatterns = listOf("〜ようだ"),
+            detailedComparison = "Modern twin is 〜ようだ / 〜のように; 〜ごとき carries classical grandeur or biting contempt.",
+            memoryTip = "Kanji 如 = 'likeness' (same as in 如何 and 如来).",
+            exercise = exercise("「未熟な私（＿＿＿）には荷が重すぎます。」",
+                listOf("ごとき", "ごとく", "べからず", "ざる"), 0,
+                mt("Humble pronoun reference → 私ごとき.", "التواضع مع الضمير ← 私ごとき.", "Formule modeste → 私ごとき.", "Bescheiden → 私ごとき.", "Humildad → 私ごとき.", "自谦表达“像我这样”用私ごとき。")),
+            prerequisites = listOf("g_n3_006"),
+            relatedIds = listOf("g_n1p_001"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_003", orderIndex = 3, level = JlptLevel.BEYOND_N1,
+            name = "〜べからず (Must Not — Classical Edict)", structure = "V(dict.) + べからず (する → すべからず)",
+            formation = "V(dict.) + べからず | 〜べからざる + N", topic = "Classical",
+            meaning = mt("shall not; must not (prohibitive maxim/sign)", "لا يجوز / يُحظر (أمر كلاسيكي)", "il ne faut point; défense de", "man soll nicht (Gebot)", "no se debe (edicto)", "不可……；切勿……（古语禁令）"),
+            explanation = mt(
+                "Classical negative imperative seen on traditional stone markers, proverbs, and museum notices (入るべからず = Do not enter). Pre-noun form is 〜べからざる (欠くべからざる = indispensable).",
+                "صيغة نهي كلاسيكية تُرى على اللافتات التقليدية والأمثال، وصيغتها قبل الاسم 〜べからざる (لا غنى عنه).",
+                "Interdiction classique (panneaux traditionnels, maximes).",
+                "Klassisches Verbot (Schilder, Sprichwörter).",
+                "Prohibición clásica (carteles, máximas).",
+                "古语禁止表达，常见于警示牌及固定词欠くべからざる。"
+            ),
+            politeForm = "関係者以外、立ち入るべからず。", casualForm = "油断すべからず。",
+            positiveForm = "N/A", negativeForm = "〜べからず / 〜べからざる",
+            conjugations = listOf(
+                conj("Sign / Maxim", "芝生に入るべからず", "忘るべからず"),
+                conj("Modifier", "許すべからざる行為", "欠くべからざる存在")
+            ),
+            examples = listOf(
+                ex("彼は我が社の発展に欠くべからざる人材である。", "彼[かれ]は我[わ]が社[しゃ]の発展[はってん]に欠[か]くべからざる人材[じんざい]である。",
+                    mt("He is an indispensable talent for our company's growth.", "إنه كفاءة لا غنى عنها لنمو شركتنا.", "Il est un talent indispensable à notre entreprise.", "Er ist für unsere Firma unverzichtbar.", "Es un talento indispensable.", "他是本公司发展不可或缺的人才。"),
+                    "Kare wa waga sha no hatten ni kaku bekarazaru jinzai de aru.")
+            ),
+            usageSituations = mt("Traditional signs, idioms (欠くべからざる), mottos, legal style.", "اللافتات التراثية والحكم والمصطلحات الرسمية.", "Panneaux, devises.", "Schilder, Leitsprüche.", "Lemas y carteles.", "古风告示、成语“不可或缺”、座右铭。"),
+            commonMistakes = "Don't use 〜べからず in spoken dialogue (say 〜てはいけません).",
+            exceptions = "する → すべからず (classical stem).",
+            similarPatterns = listOf("〜てはいけない"),
+            detailedComparison = "欠くべからざる literally means 'must not lack' → 'indispensable'.",
+            memoryTip = "Classical べし (should) + からず (not) = ancient 'THOU SHALT NOT!'",
+            exercise = exercise("「民主主義において、言論の自由は欠く（＿＿＿）権利だ。」",
+                listOf("べからざる", "べからず", "んばかり", "ごとき"), 0,
+                mt("Before a noun (権利), use べからざる.", "قبل الاسم نستخدم べからざる.", "Devant un nom → べからざる.", "Vor Nomen → べからざる.", "Ante sustantivo → べからざる.", "修饰名词权利，用べからざる。")),
+            prerequisites = listOf("g_n5_020", "g_n1_003"),
+            relatedIds = listOf("g_n1p_010"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_004", orderIndex = 4, level = JlptLevel.BEYOND_N1,
+            name = "〜ずにはおかない (Inevitably Causes)", structure = "V(ない-stem) + ずにはおかない (する → せずには)",
+            formation = "V(ない-stem) + ずにはおかない / おかれない", topic = "Literary",
+            meaning = mt("cannot fail to; inevitably provokes/moves", "لا بد أن يثير / حتماً يترك أثراً", "ne peut manquer de; suscite à coup sûr", "lässt unweigerlich …", "no puede dejar de provocar", "一定会……；必然引起……"),
+            explanation = mt(
+                "Elevated expression showing that something is so powerful it inevitably triggers a reaction (e.g., 感動させずにはおかない = cannot fail to move the audience).",
+                "تعبير رفيع يصف أثراً قوياً لا بد أن يثير ردة فعل حتمية.",
+                "Puissance telle qu'une réaction est inévitable.",
+                "Ruft unweigerlich eine Reaktion hervor.",
+                "Provoca una reacción inevitable.",
+                "书面语，表示事物感染力极强，必然引起某种反应。"
+            ),
+            politeForm = "観る人を感動させずにはおきません。", casualForm = "罰せずにはおかない。",
+            positiveForm = "〜ずにはおかない", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("General", "考えさせずにはおかない", "驚かせずにはおかない"),
+                conj("Irregular する", "解決せずにはおかない", "処罰せずにはおかない")
+            ),
+            examples = listOf(
+                ex("その名演は、聴衆全員を感動させずにはおかなかった。", "その名演[めいえん]は、聴衆全員[ちょうしゅうぜんいん]を感動[かんどう]させずにはおかなかった。",
+                    mt("That masterly performance could not fail to move every member of the audience.", "لم يكن ممكناً إلا أن يثير ذلك الأداء البارع مشاعر الجمهور كافة.", "Cette interprétation magistrale émut tout le public.", "Diese Meisterleistung berührte unweigerlich alle.", "Esa actuación emocionó a todo el público.", "那场精彩绝伦的演出令全场观众无不动容。"),
+                    "Sono meien wa, chōshū zen'in o kandō sasezu ni wa okanakatta.")
+            ),
+            usageSituations = mt("Book/film reviews, art criticism, impassioned pledges.", "مراجعات الكتب والأفلام والنقد الفني.", "Critiques d'art, promesses.", "Rezensionen, Kunst.", "Críticas culturales.", "书评影评、艺术鉴赏、坚定誓言。"),
+            commonMistakes = "Don't confuse with 〜ずにはいられない (I can't stop myself from feeling/doing).",
+            exceptions = "する → せずにはおかない.",
+            similarPatterns = listOf("〜ずにはいられない"),
+            detailedComparison = "ずにはいられない = speaker's uncontrollable urge. ずにはおかない = irresistible force causing an outcome on others (or speaker's vow).",
+            memoryTip = "'Will NOT leave it alone (おかない) without making X happen!'",
+            exercise = exercise("「この映画は、見る者に深い問いを投げかけ（＿＿＿）。」",
+                listOf("ずにはおかない", "んばかりに", "べからず", "ともなく"), 0,
+                mt("Inevitably poses deep questions to viewers → ずにはおかない.", "يثير حتماً تساؤلات عميقة ← ずにはおかない.", "Ne manque pas de → ずにはおかない.", "Wirft unweigerlich auf → ずにはおかない.", "Inevitablemente plantea → ずにはおかない.", "必然引发深刻思考，用ずにはおかない。")),
+            prerequisites = listOf("g_n4_022", "g_n3_016"),
+            relatedIds = listOf("g_n1p_010"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_005", orderIndex = 5, level = JlptLevel.BEYOND_N1,
+            name = "〜をもって (By Means Of / As Of)", structure = "Noun + をもって / をもちまして",
+            formation = "N(means/method/date) + をもって", topic = "Academic",
+            meaning = mt("by means of; as of / effective on (ceremonial)", "بواسطة / اعتباراً من (رسمي مهيب)", "au moyen de; à compter de", "mittels; mit Wirkung zum", "mediante; a partir de", "以……方式；于……（正式告示）"),
+            explanation = mt(
+                "Solemn formal twin of で. Marks official deadlines (本日をもって終了 = concludes as of today) or grand means (誠意をもって = with utmost sincerity).",
+                "المرادف المهيب لـ で؛ يحدد المواعيد الرسمية الختامية أو الوسائل السامية.",
+                "Variante solennelle de で (échéances officielles, moyens).",
+                "Feierliches ‚mit‘ / ‚zum‘.",
+                "Equivalente solemne de で.",
+                "で的高级庄重形式，多用于正式截止日期或态度手段。"
+            ),
+            politeForm = "本日をもちまして閉店いたします。", casualForm = "誠意をもって対応する。",
+            positiveForm = "〜をもって", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("End date", "今月末をもって廃止する", "以上をもって閉会します"),
+                conj("Attitude/Means", "投票をもって決める", "書面をもって通知する")
+            ),
+            examples = listOf(
+                ex("これをもちまして、本日の式典を終了いたします。", "これをもちまして、本日[ほんじつ]の式典[しきてん]を終了[しゅうりょう]いたします。",
+                    mt("With this, we formally conclude today's ceremony.", "وبهذا نختتم مراسم اليوم رسمياً.", "Ainsi se conclut la cérémonie d'aujourd'hui.", "Hiermit beenden wir die heutige Zeremonie.", "Con esto concluimos la ceremonia de hoy.", "谨以此宣告今天的典礼正式结束。"),
+                    "Kore o mochimashite, honjitsu no shikiten o shūryō itashimasu.")
+            ),
+            usageSituations = mt("Ceremonial closings, corporate shutdown notices, diplomatic letters.", "اختتام المراسم والبيانات الرسمية.", "Cérémonies, avis officiels.", "Zeremonien, Bekanntmachungen.", "Ceremonias y avisos.", "典礼闭幕、结业/停业通告、公文。"),
+            commonMistakes = "Don't say *バスをもって行く (use で for casual daily transport).",
+            exceptions = "In ultra-polite speech: 〜をもちまして.",
+            similarPatterns = listOf("で"),
+            detailedComparison = "をもって elevates simple で into solemn institutional Japanese.",
+            memoryTip = "をもって = 'holding X in both hands formally' (持つ!).",
+            exercise = exercise("「三月三十一日（＿＿＿）、当サービスを終了いたします。」",
+                listOf("をもって", "ごとき", "ともなく", "ながらに"), 0,
+                mt("Official effective closing date → をもって.", "تاريخ الإغلاق الرسمي ← をもって.", "Date effective officielle → をもって.", "Stichtag → をもって.", "Fecha efectiva → をもって.", "正式停运日期用をもって。")),
+            prerequisites = listOf("g_n5_006"),
+            relatedIds = listOf("g_n1_001"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_006", orderIndex = 6, level = JlptLevel.BEYOND_N1,
+            name = "〜ならではの (Unique To / Only Possible With)", structure = "Noun + ならではの + Noun / ならではだ",
+            formation = "N + ならではの / ならではだ", topic = "Native Nuance",
+            meaning = mt("unique to; unmistakably characteristic of", "فريد من نوعه يختص به... وحده", "propre à; unique à", "einzigartig für", "único de; propio de", "只有……才有的；……独具的"),
+            explanation = mt(
+                "Celebrates an admirable, irreplaceable charm or strength found exclusively in one person, culture, season, or craft (京都ならではの風景).",
+                "تحتفي بميزة فريدة أو سحر لا يوجد إلا لدى شخص أو ثقافة أو موسم بعينه.",
+                "Met en valeur un charme unique à quelque chose.",
+                "Hebt den unverwechselbaren Reiz hervor.",
+                "Destaca un encanto único.",
+                "赞美某事物、季节、人物所独有的不可替代的魅力。"
+            ),
+            politeForm = "秋ならではの味覚です。", casualForm = "職人ならではの技だね。",
+            positiveForm = "〜ならではの", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Modifier", "日本ならではの文化", "ベテランならではの判断"),
+                conj("Predicate", "この発想は彼ならではだ", "手仕事ならではだ")
+            ),
+            examples = listOf(
+                ex("これは長年の経験を持つ職人ならではの繊細な技術だ。", "これは長年[ながねん]の経験[けいけん]を持[も]つ職人[しょくにん]ならではの繊細[せんさい]な技術[ぎじゅつ]だ。",
+                    mt("This is delicate craftsmanship unique to an artisan with decades of experience.", "هذه حرفية دقيقة لا يتقنها إلا صانع ذو خبرة طويلة.", "Un savoir-faire unique à un artisan expérimenté.", "Einzigartige Handwerkskunst eines Meisterbetriebs.", "Artesanía única de un maestro.", "这是只有拥有多年经验的匠人才具备的精湛手艺。"),
+                    "Kore wa naganen no keiken o motsu shokunin nara de wa no sensai na gijutsu da.")
+            ),
+            usageSituations = mt("Travel writing, food journalism, brand storytelling, high praise.", "أدب السفر والصحافة والثناء الرفيع.", "Tourisme, gastronomie, éloges.", "Reiseberichte, Lob.", "Turismo, elogios.", "旅游宣传、美食评论、高度赞扬。"),
+            commonMistakes = "Almost exclusively positive — avoid using 〜ならでは for faults or complaints.",
+            exceptions = "Can end a sentence cleanly with ならではだ.",
+            similarPatterns = listOf("〜らしい", "〜にかけては"),
+            detailedComparison = "らしい = fits the type. ならではの = ONLY this source can create such magic!",
+            memoryTip = "'If it's X (なら), then it's exclusively this (では)!'.",
+            exercise = exercise("「雪まつりなど、冬（＿＿＿）のイベントが盛りだくさんだ。」",
+                listOf("ならでは", "ごとき", "べからず", "たりとも"), 0,
+                mt("Events unique to winter → 冬ならではの.", "فعاليات فريدة يختص بها الشتاء ← ならでは.", "Unique à l'hiver → ならでは.", "Einzigartig für den Winter → ならでは.", "Único del invierno → ならでは.", "冬天独有的活动用ならでは。")),
+            prerequisites = listOf("g_n4_017", "g_n2_005"),
+            relatedIds = listOf("g_n3_005"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_007", orderIndex = 7, level = JlptLevel.BEYOND_N1,
+            name = "〜いかんでは (Depending On)", structure = "Noun (の) + いかんでは / いかんによっては",
+            formation = "N(の) + いかんでは (variable outcome)", topic = "Academic",
+            meaning = mt("depending on (the outcome/nature of)", "تبعاً لـ / وفقاً لما يؤول إليه", "selon; en fonction de l'issue de", "je nachdem, wie … ausfällt", "dependiendo de cómo sea", "视……情况而定；取决于……"),
+            explanation = mt(
+                "Contrasts directly with 〜いかんによらず! Says the final outcome (often serious, like cancellation or promotion) hinges on how X turns out.",
+                "عكس 〜いかんによらず تماماً؛ فالنتيجة النهائية تتوقف على مآل المتغيّر.",
+                "L'issue dépend entièrement de X.",
+                "Das Ergebnis hängt maßgeblich von X ab.",
+                "El resultado depende de X.",
+                "与いかんによらず相反，强调结果完全取决于某项条件。"
+            ),
+            politeForm = "対応いかんでは、契約を見直します。", casualForm = "結果いかんでは中止だ。",
+            positiveForm = "〜いかんでは", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Formal", "検査結果のいかんによっては", "交渉いかんでは")
+            ),
+            examples = listOf(
+                ex("今後の対応いかんでは、計画の撤回も検討せざるを得ない。", "今後[こんご]の対応[たいおう]いかんでは、計画[けいかく]の撤回[てっかい]も検討[けんとう]せざるを得[え]ない。",
+                    mt("Depending on how things are handled from here, we may have to consider withdrawing the plan.", "تبعاً لطريقة التعامل القادمة، قد نضطر للنظر في سحب الخطة.", "Selon la suite donnée, nous pourrions retirer le plan.", "Je nach weiterem Vorgehen müssen wir den Plan zurückziehen.", "Según cómo se gestione, podríamos retirar el plan.", "视今后的应对情况，我们或许不得不考虑撤回计划。"),
+                    "Kongo no taiō ikan de wa, keikaku no tekkai mo kentō sezaru o enai.")
+            ),
+            usageSituations = mt("Diplomatic warnings, business negotiations, medical prognoses.", "التحذيرات الدبلوماسية ومفاوضات الأعمال.", "Négociations, diplomatie.", "Verhandlungen.", "Negociaciones.", "外交表态、商务谈判、严肃预警。"),
+            commonMistakes = "Don't confuse with 〜いかんによらず (regardless of!).",
+            exceptions = "の before いかん is optional (結果いかんでは / 結果のいかんでは).",
+            similarPatterns = listOf("〜いかんによらず", "〜に応じて"),
+            detailedComparison = "いかんによらず = X doesn't matter. いかんでは = X decides everything!",
+            memoryTip = "では highlights the fork in the road!",
+            exercise = exercise("「天候（＿＿＿）では、開催を見送る可能性もある。」",
+                listOf("いかん", "ばかり", "ごとき", "つつ"), 0,
+                mt("Depending on weather → 天候いかんでは.", "تبعاً للطقس ← 天候いかんでは.", "Selon la météo → 天候いかんでは.", "Je nach Wetter → 天候いかんでは.", "Según el clima → 天候いかんでは.", "视天气情况而定，用天候いかんでは。")),
+            prerequisites = listOf("g_n1_010"),
+            relatedIds = listOf("g_n1_010"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_008", orderIndex = 8, level = JlptLevel.BEYOND_N1,
+            name = "〜といえども (Even Though — Lofty)", structure = "Noun / Plain clause + といえども",
+            formation = "N / V(plain) + といえども (even someone as great as X)", topic = "Literary",
+            meaning = mt("even though; even (someone/something as high as X)", "حتى وإن كان / رغم عظمة أو مكانة", "bien que; même s'il s'agit de", "selbst wenn; auch wenn", "incluso tratándose de", "纵然……也……；即使是……"),
+            explanation = mt(
+                "Solemn literary concession acknowledging someone's impressive status or truth while insisting on an exception or principle.",
+                "استدراك أدبي مهيب يعترف بمكانة رفيعة لكنه يثبت مبدأً أو استثناءً فوقها.",
+                "Concession solennelle face à une autorité ou vérité.",
+                "Erhabene Einschränkung trotz hoher Stellung.",
+                "Concesión solemne.",
+                "庄重古雅的让步，承认身份或事实但强调例外。"
+            ),
+            politeForm = "専門家といえども間違うことはあります。", casualForm = "王といえども法の上には立てない。",
+            positiveForm = "〜といえども", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Noun", "天才といえども", "親といえども"),
+                conj("Verb", "忙しいといえども", "知っているといえども")
+            ),
+            examples = listOf(
+                ex("いかに優秀な指導者といえども、一人で全てを成し遂げることはできない。", "いかに優秀[ゆうしゅう]な指導者[しどうしゃ]といえども、一人[ひとり]で全[すべ]てを成[な]し遂[と]げることはできない。",
+                    mt("No matter how brilliant a leader may be, one person cannot accomplish everything alone.", "مهما كان القائد بارعاً، لا يمكنه إنجاز كل شيء وحده.", "Aussi brillant soit un chef, il ne peut tout accomplir seul.", "Selbst der beste Anführer schafft nicht alles allein.", "Incluso un líder brillante no puede hacerlo todo solo.", "无论多么优秀的领导者，也无法独自成就一切。"),
+                    "Ikani yūshū na shidōsha to iedomo, hitori de subete o nashitogeru koto wa dekinai.")
+            ),
+            usageSituations = mt("Philosophy, essays, legal principles, historical commentary.", "الفلسفة والمقالات والمبادئ القانونية.", "Essais, droit, philosophie.", "Philosophie, Essays.", "Ensayos y derecho.", "哲理、社论、法理箴言。"),
+            commonMistakes = "Far too elevated for casual chat (use 〜でも or 〜ても).",
+            exceptions = "Often paired with いかに / どんなに.",
+            similarPatterns = listOf("〜にもかかわらず", "〜ても"),
+            detailedComparison = "〜ても = neutral everyday. 〜といえども = timeless, weighty maxim.",
+            memoryTip = "'Even though one might say (言えども) X...'",
+            exercise = exercise("「いかにプロ（＿＿＿）、ミスを完全に防ぐことは難しい。」",
+                listOf("といえども", "ごとき", "ならでは", "をもって"), 0,
+                mt("Even if one is a pro → プロといえども.", "حتى وإن كان محترفاً ← プロといえども.", "Même un pro → プロといえども.", "Selbst ein Profi → プロといえども.", "Incluso un profesional → プロといえども.", "即使是专业人士，用プロといえども。")),
+            prerequisites = listOf("g_n2_001", "g_n3_013"),
+            relatedIds = listOf("g_n2_001"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_009", orderIndex = 9, level = JlptLevel.BEYOND_N1,
+            name = "〜なきにしもあらず (Not Entirely Absent)", structure = "Noun / Clause + なきにしもあらず",
+            formation = "Classical triple-nuanced idiom: 'not without possibility'", topic = "Idioms",
+            meaning = mt("is not entirely impossible; there is still a slim chance", "ليس معدوماً تماماً؛ ثمة احتمال ضئيل", "ne pas être totalement exclu", "nicht völlig ausgeschlossen", "no del todo imposible", "并非完全没有（仍有一线可能）"),
+            explanation = mt(
+                "Classical idiomatic understatement combining archaic なき (nonexistent) + しも + あらず (is not) to admit a small, delicate possibility.",
+                "تعبير اصطلاحي كلاسيكي بليغ يُقرّ بوجود احتمال ضئيل غير معدوم.",
+                "Litote classique admettant une mince possibilité.",
+                "Klassische Untertreibung für eine geringe Chance.",
+                "Expresión clásica para una ligera posibilidad.",
+                "古语固定成语，表示“并非完全不可能/并非没有”。"
+            ),
+            politeForm = "成功の可能性もなきにしもあらずです。", casualForm = "問題もなきにしもあらず。",
+            positiveForm = "〜なきにしもあらず", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Idiom", "逆転の目もなきにしもあらず", "懸念がなきにしもあらず")
+            ),
+            examples = listOf(
+                ex("条件次第では、合意に至る可能性もなきにしもあらずだ。", "条件次第[じょうけんしだい]では、合意[ごうい]に至[いた]る可能性[かのうせい]もなきにしもあらずだ。",
+                    mt("Depending on the terms, reaching an agreement is not entirely out of the question.", "اعتماداً على الشروط، فإن احتمال التوصل لاتفاق ليس معدوماً تماماً.", "Selon les conditions, un accord n'est pas exclu.", "Je nach Bedingungen ist eine Einigung nicht ausgeschlossen.", "Según las condiciones, no se descarta un acuerdo.", "视条件而定，达成协议也并非完全没有可能。"),
+                    "Jōken shidai de wa, gōi ni itaru kanōsei mo naki ni shi mo arazu da.")
+            ),
+            usageSituations = mt("Literary essays, witty understatement, formal speculation.", "المقالات الأدبية والتكهنات الرسمية الذكية.", "Essais, litote.", "Essays, Untertreibung.", "Ensayos y matices.", "书面随笔、幽默委婉表达。"),
+            commonMistakes = "Fixed phrase — do not try to conjugate 〜なき into modern ない.",
+            exceptions = "Almost always paired with も before なきにしもあらず.",
+            similarPatterns = listOf("〜ないことはない"),
+            detailedComparison = "Modern casual twin is 〜ないことはない; なきにしもあらず sounds wry, cultured, and classical.",
+            memoryTip = "'Not-being (なき) is NOT (あらず) strictly the case!'",
+            exercise = exercise("「厳しい状況だが、逆転の道も（＿＿＿）。」",
+                listOf("なきにしもあらずだ", "べからずだ", "ごときだ", "をもってだ"), 0,
+                mt("Slim possibility remains → なきにしもあらずだ.", "لا يزال هناك أمل ضئيل ← なきにしもあらず.", "Pas totalement exclu → なきにしもあらず.", "Nicht völlig ausgeschlossen → なきにしもあらず.", "No descartable → なきにしもあらず.", "并非全无希望，用なきにしもあらず。")),
+            prerequisites = listOf("g_n2_012"),
+            relatedIds = listOf("g_n2_012"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_010", orderIndex = 10, level = JlptLevel.BEYOND_N1,
+            name = "〜ざる (Classical Negative Modifier)", structure = "V(ない-stem) + ざる + Noun (する → せざる)",
+            formation = "V(ない-stem) + ざる + N (e.g., 招かれざる客, 知られざる)", topic = "Classical",
+            meaning = mt("un- / not (classical negative attribute before nouns)", "الذي لم / غير (نعت نفي كلاسيكي)", "non- / qui ne … pas (classique)", "un- / nicht (klassisch)", "no / sin (clásico)", "未……的；不……的（古语否定）"),
+            explanation = mt(
+                "Modern Japanese preserves classical ざる inside rich idioms, book titles, and formal prose: 知られざる歴史 (untold history), 招かれざる客 (uninvited guest), 予期せざる事態 (unforeseen crisis).",
+                "تحتفظ اليابانية المعاصرة بالصيغة الكلاسيكية ざる في تعبيرات بليغة مثل (تاريخ غير معروف) و(ضيف غير مدعو).",
+                "Préservé dans des expressions célèbres (知られざる, 招かれざる).",
+                "Erhalten in festen Ausdrücken (unbekannt, ungebeten).",
+                "Conservado en expresiones fijas cultas.",
+                "古语否定连体形，活跃于知られざる、招かれざる等书面固定词中。"
+            ),
+            politeForm = "予期せざる事態が発生しました。", casualForm = "知られざる名店。",
+            positiveForm = "N/A", negativeForm = "〜ざる + N",
+            conjugations = listOf(
+                conj("Fixed idioms", "招かれざる客", "知られざる真実"),
+                conj("Formal prose", "認めざる者", "予期せざる出来事")
+            ),
+            examples = listOf(
+                ex("そのドキュメンタリーは、知られざる深海の世界を映し出した。", "そのドキュメンタリーは、知[し]られざる深海[しんかい]の世界[せかい]を映[うつ]し出[だ]した。",
+                    mt("The documentary revealed the untold, hidden world of the deep sea.", "كشف الفيلم الوثائقي عن عالم الأعماق المجهول.", "Le documentaire a révélé le monde méconnu des abysses.", "Die Doku zeigte die unbekannte Tiefseewelt.", "El documental reveló el mundo desconocido abisal.", "这部纪录片展现了鲜为人知的深海世界。"),
+                    "Sono dokyumentarī wa, shirarezaru shinkai no sekai o utsushidashita.")
+            ),
+            usageSituations = mt("Documentaries, news headlines, literature, formal idioms.", "الوثائقيات والعناوين والأدب.", "Documentaires, littérature.", "Dokus, Literatur.", "Documentales, literatura.", "纪录片、新闻标题、文学修辞。"),
+            commonMistakes = "Avoid attaching ざる to random spoken verbs — stick to established idioms & formal prose.",
+            exceptions = "Also forms ざるを得ない and べからざる.",
+            similarPatterns = listOf("〜ざるを得ない", "〜べからず"),
+            detailedComparison = "知られない歴史 is plain modern; 知られざる歴史 adds documentary grandeur.",
+            memoryTip = "ざる = the classical ancestor of modern ない!",
+            exercise = exercise("「彼は物語の中で『（＿＿＿）客』と呼ばれている。」",
+                listOf("招かれざる", "招かれない", "招くんばかり", "招くごとき"), 0,
+                mt("Famous literary idiom: 招かれざる客 (uninvited guest).", "التعبير الأدبي الشهير: 招かれざる客.", "Expression célèbre : 招かれざる客.", "Bekanntes Idiom: 招かれざる客.", "Expresión célebre: 招かれざる客.", "经典惯用表达：招かれざる客（不速之客）。")),
+            prerequisites = listOf("g_n3_016", "g_n1p_003"),
+            relatedIds = listOf("g_n3_016", "g_n1p_003", "g_n1p_004"),
+            classification = GrammarClassification.PEDAGOGICAL
+        )
+    )
+}

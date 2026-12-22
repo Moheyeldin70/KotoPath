@@ -147,8 +147,19 @@ object QuizEngine {
     ): List<GrammarLesson> {
         val base = all.filter { it.id !in excludedIds && (level == null || it.jlptLevel == level) }
         return when (pool) {
-            QuizPool.KNOWN, QuizPool.MASTERED -> base.filter { progress[it.id]?.completed == true }
-            QuizPool.UNKNOWN -> base.filter { progress[it.id]?.completed != true }
+            QuizPool.ALL_LEVEL -> base
+            QuizPool.KNOWN -> base.filter { GrammarCurriculumAudit.isKnown(it.id, progress) }
+            QuizPool.MASTERED -> base.filter {
+                GrammarCurriculumAudit.effectiveStatus(it.id, progress) == GrammarStatus.MASTERED
+            }
+            QuizPool.UNKNOWN -> base.filter { !GrammarCurriculumAudit.isKnown(it.id, progress) }
+            QuizPool.DUE -> base.filter {
+                GrammarCurriculumAudit.effectiveStatus(it.id, progress) == GrammarStatus.UNDER_REVIEW
+            }
+            QuizPool.WEAK -> base.filter {
+                val st = GrammarCurriculumAudit.effectiveStatus(it.id, progress)
+                st == GrammarStatus.LEARNING || st == GrammarStatus.PRACTICING
+            }
             else -> base
         }
     }
@@ -175,11 +186,13 @@ object QuizEngine {
                 id = "vq_${entry.id}",
                 entryId = entry.id,
                 promptTitle = if (listening) "🔊" else entry.word,
-                promptSubtitle = if (listening) "" else "${entry.reading}  •  ${entry.jlptLevel.label}",
+                promptSubtitle = if (listening) "" else entry.jlptLevel.label,
                 audioText = entry.word,
                 options = options,
                 correctIndex = options.indexOf(correct),
-                explanation = "${entry.word} (${entry.reading}) = $correct\n${entry.example.japanese}\n${entry.example.translations.get(lang)}"
+                explanation = "${entry.word} (${entry.reading}) = $correct\n${entry.example.japanese}\n${entry.example.translations.get(lang)}",
+                annotatedPrompt = if (listening) null else entry.furigana,
+                romajiPrompt = if (listening) null else entry.romaji
             )
         }
     }
@@ -273,6 +286,12 @@ object QuizEngine {
         count: Int = 5,
         seed: Long = System.currentTimeMillis()
     ): List<MatchingPair> = vocab.shuffled(Random(seed)).take(count).map {
-        MatchingPair(it.id, it.word, it.meanings.get(lang))
+        MatchingPair(
+            entryId = it.id,
+            japanese = it.word,
+            meaning = it.meanings.get(lang),
+            annotated = it.furigana,
+            romaji = it.romaji
+        )
     }
 }

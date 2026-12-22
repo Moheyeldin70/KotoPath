@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audio.JapaneseAudioPlayer
 import com.example.domain.AppLanguage
@@ -61,6 +62,7 @@ import com.example.ui.KotoPathViewModel
 import com.example.ui.components.AudioPlayButton
 import com.example.ui.components.CompactAudioPair
 import com.example.ui.components.EmptyStateCard
+import com.example.ui.components.JapaneseWordText
 import com.example.ui.components.JlptBadge
 import com.example.ui.theme.JapaneseFontFamily
 import com.example.ui.theme.LocalAppStrings
@@ -230,7 +232,13 @@ fun DictionaryScreen(
                                             JlptBadge(item.entry.jlptLevel)
                                             Text("VOCAB", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                                         }
-                                        Text("${item.entry.word}  (${item.entry.reading})", fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.titleMedium)
+                                        JapaneseWordText(
+                                            word = item.entry.word,
+                                            reading = item.entry.reading,
+                                            romaji = item.entry.romaji,
+                                            annotated = item.entry.furigana,
+                                            fontSize = 18.sp
+                                        )
                                         Text(item.entry.meanings.get(explLang), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                     CompactAudioPair(
@@ -419,7 +427,20 @@ fun DictionaryScreen(
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         members.forEach { v ->
-                            Text("${v.word} (${v.reading}) — ${v.meanings.get(explLang)}", fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodyMedium)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                JapaneseWordText(
+                                    word = v.word,
+                                    reading = v.reading,
+                                    romaji = v.romaji,
+                                    annotated = v.furigana,
+                                    fontSize = 16.sp
+                                )
+                                Text("— ${v.meanings.get(explLang)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                            }
                         }
                     }
                 }

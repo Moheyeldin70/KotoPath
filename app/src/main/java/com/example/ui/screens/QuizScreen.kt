@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audio.JapaneseAudioPlayer
 import com.example.domain.JlptLevel
@@ -66,6 +67,7 @@ import com.example.i18n.AppStrings
 import com.example.ui.KotoPathViewModel
 import com.example.ui.components.AudioControlBar
 import com.example.ui.components.AudioPlayButton
+import com.example.ui.components.JapaneseReadingText
 import com.example.ui.components.JlptBadge
 import com.example.ui.theme.JapaneseFontFamily
 import com.example.ui.theme.LocalAppLanguage
@@ -182,13 +184,25 @@ fun QuizScreen(
                                             audioPlayer.speak(pair.japanese)
                                         }
                                 ) {
-                                    Text(
-                                        pair.japanese,
-                                        fontFamily = JapaneseFontFamily,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.padding(vertical = 14.dp, horizontal = 8.dp)
-                                    )
+                                    if (pair.annotated.isNotBlank()) {
+                                        JapaneseReadingText(
+                                            annotatedText = pair.annotated,
+                                            romaji = pair.romaji,
+                                            fontSize = 18.sp,
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(vertical = 10.dp, horizontal = 8.dp)
+                                        )
+                                    } else {
+                                        Text(
+                                            pair.japanese,
+                                            fontFamily = JapaneseFontFamily,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.padding(vertical = 14.dp, horizontal = 8.dp)
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -318,12 +332,21 @@ fun QuizScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text(
-                            text = q.promptTitle,
-                            fontFamily = JapaneseFontFamily,
-                            style = MaterialTheme.typography.headlineMedium,
-                            textAlign = TextAlign.Center
-                        )
+                        if (!q.annotatedPrompt.isNullOrBlank()) {
+                            JapaneseReadingText(
+                                annotatedText = q.annotatedPrompt,
+                                romaji = q.romajiPrompt,
+                                fontSize = 30.sp,
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            )
+                        } else {
+                            Text(
+                                text = q.promptTitle,
+                                fontFamily = JapaneseFontFamily,
+                                style = MaterialTheme.typography.headlineMedium,
+                                textAlign = TextAlign.Center
+                            )
+                        }
                         if (q.promptSubtitle.isNotBlank()) {
                             Text(
                                 text = q.promptSubtitle,

@@ -1,0 +1,440 @@
+package com.example.data.curriculum.grammar
+
+import com.example.domain.GrammarLesson
+import com.example.domain.JlptLevel
+
+/**
+ * 12 prerequisite-ordered JLPT N1 advanced formal & literary grammar lessons.
+ */
+object GrammarN1 {
+    val lessons: List<GrammarLesson> = listOf(
+        lesson(
+            id = "g_n1_001", orderIndex = 1, level = JlptLevel.N1,
+            name = "〜を余儀なくされる", structure = "Noun + を余儀なくされる",
+            formation = "N(action/change) + を余儀なくされる / させる", topic = "Formal",
+            meaning = mt("to be forced into (an unavoidable action)", "يُجبر على (ظروف قاهرة)", "être contraint à", "zu etwas gezwungen werden", "verse forzado a", "被迫做出"),
+            explanation = mt(
+                "High-register expression for unavoidable decisions imposed by external disasters, regulations, or crises.",
+                "تعبير رسمي رفيع للقرارات الإجبارية التي تفرضها ظروف قاهرة.",
+                "Expression soutenue pour une contrainte extérieure inévitable.",
+                "Gehobener Ausdruck für unvermeidbaren Zwang.",
+                "Expresión formal para algo inevitable.",
+                "用于不可抗拒的外部因素导致被迫采取行动。"
+            ),
+            politeForm = "中止を余儀なくされました", casualForm = "中止を余儀なくされた",
+            positiveForm = "〜を余儀なくされる", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Passive", "撤退を余儀なくされる", "変更を余儀なくされた"),
+                conj("Active", "変更を余儀なくさせる", "中止を余儀なくさせた")
+            ),
+            examples = listOf(
+                ex("予算削減により、計画の見直しを余儀なくされた。", "予算削減[よさんさくげん]により、計画[けいかく]の見直[みなお]しを余儀[よぎ]なくされた。",
+                    mt("Budget cuts forced a revision of the plan.", "أدت تخفيضات الميزانية إلى فرض مراجعة الخطة.", "Les coupes budgétaires ont forcé la révision du plan.", "Budgetkürzungen erzwangen eine Überarbeitung.", "Los recortes obligaron a revisar el plan.", "由于削减预算，计划被迫重新调整。"),
+                    "Yosan sakugen ni yori, keikaku no minaoshi o yogi naku sareta.")
+            ),
+            usageSituations = mt("Business news, historical narratives, official statements.", "أخبار الأعمال والبيانات الرسمية.", "Actualités économiques, communiqués.", "Wirtschaftsnachrichten.", "Noticias formales.", "新闻报道、正式声明。"),
+            commonMistakes = "Attaching directly to a verb instead of a noun (use 中止を, not *中止するを).",
+            exceptions = "Often paired with 〜により / 〜のため.",
+            similarPatterns = listOf("〜ざるを得ない"),
+            detailedComparison = "ざるを得ない attaches to verbs; を余儀なくされる attaches to action nouns and sounds even more journalistic.",
+            memoryTip = "There is zero 'extra option' (余儀なし).",
+            exercise = exercise("「台風の接近により、多くの便が欠航（＿＿＿）。」",
+                listOf("を余儀なくされた", "に相違ない", "がてら", "かたがた"), 0,
+                mt("Flights were forced to cancel due to the typhoon.", "أُجبرت الرحلات على الإلغاء بسبب الإعصار.", "Les vols ont dû être annulés.", "Flüge mussten gestrichen werden.", "Los vuelos se cancelaron forzosamente.", "受台风影响，众多航班被迫取消。")),
+            prerequisites = listOf("g_n3_016", "g_n4_021"),
+            relatedIds = listOf("g_n3_016")
+        ),
+        lesson(
+            id = "g_n1_002", orderIndex = 2, level = JlptLevel.N1,
+            name = "〜に相違ない (Undoubtedly)", structure = "Plain(NO だ) + に相違ない",
+            formation = "V / い-adj / な-adj / N + に相違ない", topic = "Certainty",
+            meaning = mt("there is no doubt that; unquestionably (literary に違いない)", "لا ريب أن / بلا أدنى شك", "sans nul doute", "zweifelsohne", "indudablemente", "毫无疑问（书面）"),
+            explanation = mt(
+                "Formal, authoritative written twin of 〜に違いない. Common in legal reasoning, essays, and news editorials.",
+                "الصيغة الرسمية المكتوبة والأشد سلطة من 〜に違いない.",
+                "Variante très soutenue de に違いない.",
+                "Sehr gehobenes Gegenstück zu に違いない.",
+                "Variante formal de に違いない.",
+                "に違いない的高级书面语，常用于社论与论文。"
+            ),
+            politeForm = "成功に相違ありません。", casualForm = "誤りに相違ない。",
+            positiveForm = "〜に相違ない", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Noun", "本物に相違ない", "重大な発見に相違ない"),
+                conj("Verb", "影響を与えるに相違ない", "起こるに相違ない")
+            ),
+            examples = listOf(
+                ex("この発見は科学界に大きな衝撃を与えるに相違ない。", "この発見[はっけん]は科学界[かがくかい]に大[おお]きな衝撃[しょうげき]を与[あた]えるに相違[そうい]ない。",
+                    mt("This discovery will unquestionably send shockwaves through the scientific world.", "لا ريب أن هذا الاكتشاف سيحدث صدى هائلاً في الأوساط العلمية.", "Cette découverte bouleversera sans nul doute la science.", "Diese Entdeckung wird die Wissenschaft zweifellos erschüttern.", "Este hallazgo sacudirá sin duda a la ciencia.", "这一发现毫无疑问将震撼科学界。"),
+                    "Kono hakken wa kagakukai ni ōkina shōgeki o ataeru ni sōi nai.")
+            ),
+            usageSituations = mt("Editorials, legal documents, formal critiques.", "الافتتاحيات والوثائق القانونية والنقد.", "Éditoriaux, textes juridiques.", "Leitartikel, Jura.", "Editoriales, textos legales.", "社论、法律文书、正式评论。"),
+            commonMistakes = "Sounds overly stiff in everyday coffee-shop conversation (use に違いない).",
+            exceptions = "No だ after nouns/na-adjectives before に相違ない.",
+            similarPatterns = listOf("〜に違いない"),
+            detailedComparison = "に違いない = everyday confident speech. に相違ない = solemn written proof.",
+            memoryTip = "相違 (discrepancy) + ない (zero) = zero doubt!",
+            exercise = exercise("「この文書は本物（＿＿＿）。」（極めて硬い確信）",
+                listOf("に相違ない", "にすぎない", "極まりない", "ともなく"), 0,
+                mt("Authoritative certainty → に相違ない.", "يقين رسمي ← に相違ない.", "Certitude soutenue → に相違ない.", "Gewissheit → に相違ない.", "Certeza formal → に相違ない.", "高度书面语确信用に相違ない。")),
+            prerequisites = listOf("g_n3_004"),
+            relatedIds = listOf("g_n3_004")
+        ),
+        lesson(
+            id = "g_n1_003", orderIndex = 3, level = JlptLevel.N1,
+            name = "〜べく (In Order To — Literary)", structure = "V(dict.) + べく (する → すべく)",
+            formation = "V(dict.) + べく | 〜べくして (inevitably)", topic = "Purpose",
+            meaning = mt("in order to; with the aim of (formal ために)", "بغية أن / سعياً إلى", "afin de (littéraire)", "um zu (gehoben)", "con el fin de (formal)", "为了……（书面语）"),
+            explanation = mt(
+                "Literary purpose marker. Notice する can appear as すべく (most traditional) or するべく. Pair with 〜べくして for 'was bound to happen' (勝つべくして勝った).",
+                "أداة غاية أدبية رسمية. يأتي する بصيغة すべく. وصيغة 〜べくして تعني (حدث كما كان محتماً).",
+                "Marqueur de but littéraire ; べくして = inévitablement.",
+                "Gehobenes ‚um zu‘; べくして = zwangsläufig.",
+                "Marcador formal de propósito.",
+                "书面语目的表达，常见すべく及固定句型べくして。"
+            ),
+            politeForm = "目標を達成すべく努力しています。", casualForm = "勝つべくして勝った。",
+            positiveForm = "〜べく", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Purpose", "改善すべく取り組む", "解決を図るべく"),
+                conj("Bound to", "起きるべくして起きた", "生まれるべくして生まれた")
+            ),
+            examples = listOf(
+                ex("地域活性化を実現すべく、様々な企画が動き出した。", "地域活性化[ちいきかっせいか]を実現[じつげん]すべく、様々[さまざま]な企画[きかく]が動[うご]き出[だ]した。",
+                    mt("Various initiatives launched in order to revitalize the region.", "انطلقت مبادرات متنوعة بغية إنعاش المنطقة.", "Divers projets visent à revitaliser la région.", "Initiativen starteten, um die Region zu beleben.", "Surgieron iniciativas para revitalizar la región.", "为了实现地区振兴，各种企划启动了。"),
+                    "Chiiki kasseika o jitsugen subeku, samazama na kikaku ga ugokidashita.")
+            ),
+            usageSituations = mt("Newspaper headlines, corporate vision statements, biographies.", "عناوين الصحف ورؤى الشركات والسير.", "Titres de presse, visions.", "Schlagzeilen, Berichte.", "Titulares y ensayos.", "新闻标题、企业愿景、传记。"),
+            commonMistakes = "Never use in casual spoken conversation.",
+            exceptions = "Traditional する → すべく (also するべく).",
+            similarPatterns = listOf("〜ために", "〜んがために"),
+            detailedComparison = "べく is concise and journalistic. んがために feels dramatic and strongly driven.",
+            memoryTip = "べく comes from classical べし — heroic purpose!",
+            exercise = exercise("「彼は毎日努力していたから、優勝する（＿＿＿）優勝した。」",
+                listOf("べくして", "ばかりに", "ともなく", "たりとも"), 0,
+                mt("V + べくして + same V = 'won as he was bound to win'.", "فاز كما كان محتماً ← べくして.", "Inévitablement → べくして.", "Zwangsläufig → べくして.", "Inevitablemente → べくして.", "同动词重复：べくして表示理所当然的结果。")),
+            prerequisites = listOf("g_n3_012"),
+            relatedIds = listOf("g_n1_004")
+        ),
+        lesson(
+            id = "g_n1_004", orderIndex = 4, level = JlptLevel.N1,
+            name = "〜んがために (Solely In Order To)", structure = "V(ない-stem) + んがために (する → せんがために)",
+            formation = "V(ない-stem) + んがため(に / の)", topic = "Purpose",
+            meaning = mt("for the sole purpose of; determinedly in order to", "فقط بغية / سعياً حثيثاً من أجل", "dans le seul but de", "einzig und allein um zu", "con el único fin de", "纯粹为了……；执意要……"),
+            explanation = mt(
+                "Intense literary expression emphasizing extreme determination or obsession to reach one goal (e.g., 生きんがために = solely to survive).",
+                "تعبير أدبي بليغ يؤكد إصراراً شديداً أو غاية قصوى.",
+                "Expression littéraire d'une détermination intense.",
+                "Dramatischer Ausdruck höchster Zielstrebigkeit.",
+                "Expresión literaria de gran determinación.",
+                "文学性强，强调极其强烈的执念或唯一目的。"
+            ),
+            politeForm = "成功を得んがために全力を尽くしました。", casualForm = "勝たんがための戦略。",
+            positiveForm = "〜んがために", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("General", "真実を知らんがために", "生きんがために戦う"),
+                conj("Irregular する", "支配せんがために", "実現せんがための努力")
+            ),
+            examples = listOf(
+                ex("夢を叶えんがために、彼は故郷を離れた。", "夢[ゆめ]を叶[かな]えんがために、彼[かれ]は故郷[こきょう]を離[はな]れた。",
+                    mt("Solely to fulfill his dream, he left his hometown behind.", "فقط لتحقيق حلمه غادر وطنه الأم.", "Pour accomplir son rêve, il quitta sa ville natale.", "Um seinen Traum zu erfüllen, verließ er die Heimat.", "Solo para cumplir su sueño, dejó su hogar.", "为了实现梦想，他离开了故乡。"),
+                    "Yume o kanaen ga tame ni, kare wa kokyō o hanareta.")
+            ),
+            usageSituations = mt("Historical prose, novels, dramatic speeches.", "النثر التاريخي والروايات والخطب.", "Romans, récits historiques.", "Romane, Geschichte.", "Novelas y discursos.", "历史叙事、小说、宏大演讲。"),
+            commonMistakes = "Using *しんがために instead of せんがために for する.",
+            exceptions = "Irregular: する → せんがために.",
+            similarPatterns = listOf("〜べく", "〜ために"),
+            detailedComparison = "More passionate and single-minded than 〜べく or 〜ために.",
+            memoryTip = "The archaic ん echoes old epics — 'to achieve X, no matter the cost!'",
+            exercise = exercise("「独立を勝ち取（＿＿＿）、彼らは立ち上がった。」",
+                listOf("らんがため", "るんがため", "りんがため", "れんがため"), 0,
+                mt("勝ち取る ない-stem is 勝ち取ら → 勝ち取らんがため.", "جذر ない من 勝ち取る هو 勝ち取ら.", "勝ち取ら + んがため.", "勝ち取ら + んがため.", "勝ち取ら + んがため.", "ない形词干＋んがため：勝ち取らんがため。")),
+            prerequisites = listOf("g_n1_003", "g_n5_014"),
+            relatedIds = listOf("g_n1_003", "g_n1p_001")
+        ),
+        lesson(
+            id = "g_n1_005", orderIndex = 5, level = JlptLevel.N1,
+            name = "〜てやまない (Never Cease To)", structure = "V(て-form) + やまない",
+            formation = "Emotion/wish V(て) + やまない (願う, 祈る, 敬愛する)", topic = "Emotion",
+            meaning = mt("cannot stop doing; earnestly and endlessly", "لا يتوقف عن / يتمنى بصدق لا ينقطع", "ne jamais cesser de", "unaufhörlich; inständig", "no dejar de; anhelar sin cesar", "深切地……；一直……不已"),
+            explanation = mt(
+                "Formal expression for deep, unwavering heartfelt feelings — gratitude, hope, respect, prayers.",
+                "تعبير رسمي للمشاعر العميقة الدائمة كالرجاء والاحترام والشكر.",
+                "Sentiments profonds et durables (souhait, respect).",
+                "Tiefe, anhaltende Gefühle oder Wünsche.",
+                "Sentimientos profundos e incesantes.",
+                "书面语，表达深沉且绵延不绝的祝愿、敬爱或期待。"
+            ),
+            politeForm = "ご成功を祈ってやみません。", casualForm = "敬愛してやまない。",
+            positiveForm = "〜てやまない", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Formal ending", "期待してやみません", "願ってやまない")
+            ),
+            examples = listOf(
+                ex("皆様のご健康とご多幸を心から祈ってやみません。", "皆様[みなさま]のご健康[けんこう]とご多幸[たこう]を心[こころ]から祈[いの]ってやみません。",
+                    mt("I earnestly and ceaselessly pray for everyone's health and happiness.", "أتمنى من أعماق قلبي لكم جميعاً دوام الصحة والسعادة.", "Je souhaite de tout cœur votre santé et bonheur.", "Ich wünsche Ihnen von Herzen Gesundheit und Glück.", "Deseo de corazón su salud y felicidad.", "衷心祝愿各位身体健康、幸福安康。"),
+                    "Minasama no gokenkō to gotakō o kokoro kara inotte yamimasen.")
+            ),
+            usageSituations = mt("Wedding toasts, closing remarks, eulogies, formal letters.", "كلمات الزفاف والختام والرسائل الرسمية.", "Discours, lettres formelles.", "Reden, Briefe.", "Discursos y cartas.", "婚礼致辞、正式信函结语。"),
+            commonMistakes = "Only pairs with noble/emotional verbs (願う, 祈る, 愛する, 期待する) — not *食べてやまない.",
+            exceptions = "Derived from 止む (to cease/stop).",
+            similarPatterns = listOf("〜てならない"),
+            detailedComparison = "〜てならない = spontaneous uncontrollable sensation. 〜てやまない = lofty enduring heartfelt wish/admiration.",
+            memoryTip = "やむ (stop) + ない = feelings that never stop!",
+            exercise = exercise("「貴社のさらなる発展を期待（＿＿＿）やみません。」",
+                listOf("して", "し", "した", "する"), 0,
+                mt("V(て-form) + やみません.", "صيغة て تسبق やみません.", "Forme -te + やみません.", "te-Form + やみません.", "Forma -te + やみません.", "て形＋やみません。")),
+            prerequisites = listOf("g_n5_015"),
+            relatedIds = listOf("g_n1_007")
+        ),
+        lesson(
+            id = "g_n1_006", orderIndex = 6, level = JlptLevel.N1,
+            name = "〜極まりない (Utterly / Extremely)", structure = "な-adj stem / い-adj(く) + 極まりない",
+            formation = "N / な-adj(stem) + 極まりない (usually negative or stark evaluation)", topic = "Emphasis",
+            meaning = mt("extremely; utterly; beyond measure", "إلى أقصى حد / بالغ السوء أو الغرابة", "extrêmement; au plus haut point", "äußerst; höchst", "sumamente; en extremo", "极其……；……至极"),
+            explanation = mt(
+                "Formal emphasis meaning 'reaches the ultimate limit' — commonly paired with words like 失礼, 不快, 危険, 無責任, 残念.",
+                "تأكيد رسمي بمعنى (بلغ الغاية القصوى) — يكثر مع كلمات مثل 失礼 و危険 و不快.",
+                "Degré extrême (souvent critique ou négatif).",
+                "Höchster Grad, meist stark kritisch.",
+                "Grado extremo, suele ser crítico.",
+                "书面语，表示程度达到极限，多用于失礼、危险等贬义词。"
+            ),
+            politeForm = "失礼極まりない発言です。", casualForm = "危険極まりない。",
+            positiveForm = "〜極まりない", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Modifier", "無責任極まりない態度", "不快極まりない"),
+                conj("Adjective-like", "愉快極まりない", "残念極まりない")
+            ),
+            examples = listOf(
+                ex("説明なしで計画を変更するとは、不誠実極まりない。", "説明[せつめい]なしで計画[けいかく]を変更[へんこう]するとは、不誠実極[ふせいじつきわ]まりない。",
+                    mt("Changing the plan without explanation is utterly insincere.", "تغيير الخطة دون شرح تصرف بالغ عدم الإخلاص.", "Changer le plan sans explication est d'une mauvaise foi totale.", "Den Plan ohne Erklärung zu ändern ist äußerst unaufrichtig.", "Cambiar el plan sin aviso es sumamente deshonesto.", "不作说明就更改计划，极其缺乏诚意。"),
+                    "Setsumei nashi de keikaku o henkō suru to wa, fuseijitsu kiwamari nai.")
+            ),
+            usageSituations = mt("Editorials, formal rebukes, strong critiques.", "المقالات النقدية والتوبيخ الرسمي.", "Critiques formelles.", "Scharfe Kritik.", "Críticas formales.", "社论批判、严厉谴责。"),
+            commonMistakes = "Don't put な between na-adj and 極まりない (*失礼な極まりない → 失礼極まりない).",
+            exceptions = "Can occasionally pair with positive feelings in classical tone (愉快極まりない, 感激極まりない).",
+            similarPatterns = listOf("〜極まる"),
+            detailedComparison = "〜極まりない and 〜極まる mean the same extreme degree; 〜極まりない is more common in modern essays.",
+            memoryTip = "極 (extreme/pole) + まりない (no end/limit)!",
+            exercise = exercise("「確認もせずに公開するなんて、無責任（＿＿＿）。」",
+                listOf("極まりない", "にすぎない", "に相違ない", "たりとも"), 0,
+                mt("Utterly irresponsible → 無責任極まりない.", "عديم المسؤولية إلى أقصى حد ← 無責任極まりない.", "Extrêmement irresponsable → 極まりない.", "Äußerst unverantwortlich → 極まりない.", "Sumamente irresponsable → 極まりない.", "极其不负责任用無責任極まりない。")),
+            prerequisites = listOf("g_n5_013"),
+            relatedIds = listOf("g_n1_007")
+        ),
+        lesson(
+            id = "g_n1_007", orderIndex = 7, level = JlptLevel.N1,
+            name = "〜に堪えない (Cannot Bear / Deeply Worthy)", structure = "N + に堪えない | V(dict.) + に堪えない",
+            formation = "N(emotion) + に堪えない (deeply feel) | V(dict.) + に堪えない (unbearable to)", topic = "Emotion",
+            meaning = mt("cannot bear to / deeply moved to (gratitude, regret)", "لا يُطاق / يفيض بـ (الشكر أو الأسف)", "ne pas supporter de; profondément", "unerträglich; zutiefst", "insoportable; profundamente", "不堪……；不胜……（感激/遗憾）"),
+            explanation = mt(
+                "Two distinct formal meanings: (1) With verbs of perception (見る, 聞く, 読む): 'too awful to bear watching/reading'. (2) With emotion nouns (感謝, 遺憾, 感激): 'deeply moved / endlessly grateful'.",
+                "معنيان رسميان: مع أفعال الإدراك (لا يُطاق مشاهدته أو سماعه)، ومع أسماء المشاعر (بالغ الامتنان أو الأسف).",
+                "Trop pénible à voir/entendre, OU profondément ému.",
+                "Unerträglich zu sehen, ODER zutiefst dankbar/bedauernd.",
+                "Insoportable de ver, O profundamente conmovido.",
+                "接感知动词表“不堪目睹”；接情感名词表“不胜感激/遗憾”。"
+            ),
+            politeForm = "感謝に堪えません。", casualForm = "見るに堪えない惨状だ。",
+            positiveForm = "〜に堪えない", negativeForm = "〜に堪える (worthy of)",
+            conjugations = listOf(
+                conj("Unbearable", "聞くに堪えない暴言", "読むに堪えない文章"),
+                conj("Deep emotion", "感激に堪えない", "遺憾に堪えません")
+            ),
+            examples = listOf(
+                ex("温かいご支援に、感謝に堪えません。", "温[あたた]かいご支援[しえん]に、感謝[かんしゃ]に堪[た]えません。",
+                    mt("I am deeply moved and endlessly grateful for your warm support.", "لا تسعني كلمات الشكر على دعمكم الكريم.", "Je suis infiniment reconnaissant pour votre soutien.", "Ich bin zutiefst dankbar für Ihre Unterstützung.", "Estoy profundamente agradecido por su apoyo.", "对您温暖的支持，我不胜感激。"),
+                    "Atatakai goshien ni, kansha ni taemasen.")
+            ),
+            usageSituations = mt("Formal condolences, gratitude speeches, harsh media critiques.", "رسائل الشكر والتعازي الرسمية والنقد.", "Remerciements officiels, critiques.", "Dank, Kritik.", "Agradecimientos y críticas.", "官方致谢、遗憾声明、严厉批评。"),
+            commonMistakes = "Don't swap 〜に堪えない (cannot bear/full of) with 〜に堪える (worthy of).",
+            exceptions = "Also written 耐えない for the 'cannot endure' sense.",
+            similarPatterns = listOf("〜てやまない", "〜極まりない"),
+            detailedComparison = "見るに堪えない = awful to look at. 鑑賞に堪える = worthy of appreciation!",
+            memoryTip = "堪える = 'endure/contain' — feelings so huge you can't hold them in!",
+            exercise = exercise("「皆様のご尽力に対し、感謝（＿＿＿）。」",
+                listOf("に堪えません", "を余儀なくされます", "ともなく", "が早いか"), 0,
+                mt("Overwhelmed with gratitude → 感謝に堪えません.", "فيض الامتنان ← 感謝に堪えません.", "Profonde gratitude → に堪えません.", "Tiefer Dank → に堪えません.", "Profunda gratitud → に堪えません.", "表达“不胜感激”用感謝に堪えません。")),
+            prerequisites = listOf("g_n1_005", "g_n1_006"),
+            relatedIds = listOf("g_n1_005")
+        ),
+        lesson(
+            id = "g_n1_008", orderIndex = 8, level = JlptLevel.N1,
+            name = "〜ともなく / 〜ともなしに (Casually / Without Intent)", structure = "Q-word / V(dict.) + ともなく",
+            formation = "V(dict.) + ともなく | どこ/いつ/何 + ともなく", topic = "Nuance",
+            meaning = mt("unconsciously; aimlessly; somehow without intending", "من حيث لا أدري / بعفوية ودون قصد", "sans intention précise; vaguement", "unabsichtlich; irgendwie", "sin intención; vagamente", "无意中；不知不觉；茫然地"),
+            explanation = mt(
+                "Literary phrasing for actions done absent-mindedly or things happening vaguely (見るともなく見る = gaze at absent-mindedly; どこからともなく = from out of nowhere).",
+                "أسلوب أدبي يصف أفعالاً تقع بلا تركيز أو أشياء تأتي من مصدر مبهم.",
+                "Action faite machinalement ou origine imprécise.",
+                "Gedankenloses Tun oder unbestimmte Herkunft.",
+                "Acción distraída u origen vago.",
+                "表示无意识地做某事，或与疑问词搭配表来源不明。"
+            ),
+            politeForm = "見るともなく外を眺めていました。", casualForm = "どこからともなく音楽が聞こえた。",
+            positiveForm = "〜ともなく", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Vague source", "いつともなく消えた", "誰ともなく拍手が起きた"),
+                conj("Absent-minded", "聞くともなく聞いていた", "読むともなくめくる")
+            ),
+            examples = listOf(
+                ex("どこからともなく、金木犀のいい香りが漂ってきた。", "どこからともなく、金木犀[きんもくせい]のいい香[かお]りが漂[ただよ]ってきた。",
+                    mt("From somewhere out of nowhere, the sweet scent of osmanthus drifted over.", "من مكان غير محدد انبعث عبير زهرة الأوسمانثوس الزكي.", "De nulle part flotta un doux parfum d'osmanthus.", "Von irgendwoher wehte süßer Duft herbei.", "De la nada llegó un dulce aroma.", "不知从哪里飘来了阵阵桂花清香。"),
+                    "Doko kara to mo naku, kinmokusei no ii kaori ga tadayotte kita.")
+            ),
+            usageSituations = mt("Fiction, essays, poetic observation.", "الروايات والمقالات والوصف الشعري.", "Littérature, essais.", "Literatur, Essays.", "Literatura.", "小说、散文、诗意描写。"),
+            commonMistakes = "Keep the SAME verb before and after when using the pattern (見るともなく見る).",
+            exceptions = "Paired with どこから, いつ, 誰, 何 seamlessly.",
+            similarPatterns = listOf("〜ということもなく"),
+            detailedComparison = "何となく = everyday 'somehow'. ともなく = refined literary vagueness.",
+            memoryTip = "'Not really intending to say it's X (と) — just softly drifting!'",
+            exercise = exercise("「空を（＿＿＿）眺めていたら、流れ星が見えた。」",
+                listOf("見るともなく", "見んばかりに", "見るべく", "見たが早いか"), 0,
+                mt("Gazing aimlessly → 見るともなく.", "التأمل بلا قصد ← 見るともなく.", "Regarder sans y penser → 見るともなく.", "Gedankenlos schauen → 見るともなく.", "Mirar distraídamente → 見るともなく.", "无意识地眺望用見るともなく。")),
+            prerequisites = listOf("g_n5_008"),
+            relatedIds = listOf("g_n1_009")
+        ),
+        lesson(
+            id = "g_n1_009", orderIndex = 9, level = JlptLevel.N1,
+            name = "〜たりとも (Not Even One)", structure = "Minimum unit (1 + counter) + たりとも + Neg.",
+            formation = "一秒たりとも / 一歩たりとも / 一人たりとも + 〜ない", topic = "Negation",
+            meaning = mt("not even (the tiniest amount / one single unit)", "ولا حتى (أصغر مقدار واحد)", "pas même (le moindre)", "nicht einmal (das Geringste)", "ni siquiera (lo más mínimo)", "即使……也绝不（极小量否定）"),
+            explanation = mt(
+                "Adds fierce resolve or gravity by rejecting even the smallest possible unit (一秒たりとも無駄にできない = cannot waste even a single second).",
+                "تضيف عزيمة شديدة برفض حتى أصغر وحدة ممكنة.",
+                "Renforce la négation sur la plus petite unité.",
+                "Verstärkt die Verneinung auf die kleinste Einheit.",
+                "Refuerza la negación mínima.",
+                "接“一＋量词”，强调连最微小的一点也绝不允许。"
+            ),
+            politeForm = "一瞬たりとも油断できません。", casualForm = "一歩たりとも譲らない。",
+            positiveForm = "N/A", negativeForm = "〜たりとも〜ない",
+            conjugations = listOf(
+                conj("Time", "一秒たりとも無駄にしない", "一瞬たりとも目を離さない"),
+                conj("Space / People", "一歩たりとも動かない", "一人たりとも逃さない")
+            ),
+            examples = listOf(
+                ex("締め切り前なので、一分たりとも無駄にはできない。", "締[し]め切[き]り前[まえ]なので、一分[いっぷん]たりとも無駄[むだ]にはできない。",
+                    mt("Because the deadline is near, I cannot waste even a single minute.", "لاقتراب الموعد النهائي لا يمكنني إضاعة دقيقة واحدة.", "À l'approche du délai, pas une minute à perdre.", "Kurz vor Fristende darf keine Minute vergeudet werden.", "Antes del plazo no puedo perder ni un minuto.", "临近截止日期，连一分钟也不能浪费。"),
+                    "Shimekiri mae na no de, ippun taritomo muda ni wa dekinai.")
+            ),
+            usageSituations = mt("High-stakes declarations, military/sports drama, strict principles.", "التصريحات الحاسمة والمواقف المصيرية.", "Déclarations fermes.", "Strenge Prinzipien.", "Declaraciones firmes.", "表达坚定决心或严苛要求。"),
+            commonMistakes = "Always pair with a negative predicate and a minimal '1 + counter' phrase.",
+            exceptions = "Very rarely used with 2+; almost exclusively 1 (一時, 一歩, 一人, 一滴).",
+            similarPatterns = listOf("〜さえ"),
+            detailedComparison = "〜さえ = neutral 'even'. 〜たりとも = solemn, uncompromising 'NOT EVEN ONE!'.",
+            memoryTip = "Classical copula たり + とも ('even if it be just ONE').",
+            exercise = exercise("「この作戦では、一秒（＿＿＿）遅れることは許されない。」",
+                listOf("たりとも", "ともなく", "極まりなく", "が早いか"), 0,
+                mt("One second + negative → 一秒たりとも.", "ولا ثانية واحدة ← 一秒たりとも.", "Pas même une seconde → 一秒たりとも.", "Nicht eine Sekunde → 一秒たりとも.", "Ni un segundo → 一秒たりとも.", "“连一秒也不允许”用一秒たりとも。")),
+            prerequisites = listOf("g_n5_014", "g_n3_013"),
+            relatedIds = listOf("g_n1_010")
+        ),
+        lesson(
+            id = "g_n1_010", orderIndex = 10, level = JlptLevel.N1,
+            name = "〜いかんによらず (Regardless Of)", structure = "Noun (の) + いかんによらず / いかんにかかわらず",
+            formation = "N(の) + いかんによらず / いかんにかかわらず", topic = "Condition",
+            meaning = mt("regardless of; irrespective of (the nature/result of)", "بغض النظر عن / أياً كان", "indépendamment de; quel que soit", "unabhängig von", "independientemente de", "不管……如何；无论……"),
+            explanation = mt(
+                "Formal legal/policy phrase stating a rule applies unconditionally, whatever the reason, result, or status might be.",
+                "عبارة قانونية رسمية تنص على تطبيق القاعدة دون قيد أو استثناء مهما كان السبب أو النتيجة.",
+                "Règle applicable quelles que soient les circonstances.",
+                "Gilt unabhängig von Grund oder Ergebnis.",
+                "Aplica sin importar motivo o resultado.",
+                "法律或规章用语，表示无论原因/结果如何都一视同仁。"
+            ),
+            politeForm = "理由のいかんによらず、返品はお受けできません。", casualForm = "結果のいかんにかかわらず。",
+            positiveForm = "〜いかんによらず", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Legal/Policy", "国籍のいかんを問わず", "理由のいかんによらず")
+            ),
+            examples = listOf(
+                ex("理由のいかんによらず、不正行為は厳しく処罰される。", "理由[りゆう]のいかんによらず、不正行為[ふせいこうい]は厳[きび]しく処罰[しょばつ]される。",
+                    mt("Regardless of the reason, misconduct will be strictly punished.", "بغض النظر عن السبب، يُعاقب السلوك المخالف بصرامة.", "Quelle que soit la raison, la fraude est sanctionnée.", "Ungeachtet des Grundes wird Fehlverhalten bestraft.", "Sea cual sea el motivo, la falta se sanciona.", "无论出于何种理由，违规行为都将受到严厉处罚。"),
+                    "Riyū no ikan ni yorazu, fusei kōi wa kibishiku shobatsu sareru.")
+            ),
+            usageSituations = mt("Contracts, university rules, terms of service, public policy.", "العقود واللوائح والشروط والأحكام.", "Contrats, règlements.", "Verträge, Regeln.", "Contratos y normas.", "合同条款、校规、政策声明。"),
+            commonMistakes = "Don't swap 〜いかんによらず (regardless) with 〜いかんでは (depending on!).",
+            exceptions = "Also written 如何によらず.",
+            similarPatterns = listOf("〜いかんでは", "〜にもかかわらず"),
+            detailedComparison = "いかんによらず = outcome stays the SAME regardless. いかんでは = outcome CHANGES depending on X!",
+            memoryTip = "よらず = 'does NOT rely on' (ignore the factor!).",
+            exercise = exercise("「勝敗の（＿＿＿）によらず、最後まで全力で戦いたい。」",
+                listOf("いかん", "ともなく", "べく", "まま"), 0,
+                mt("Regardless of winning or losing → 勝敗のいかんによらず.", "بغض النظر عن الفوز أو الخسارة ← いかんによらず.", "Peu importe le résultat → いかんによらず.", "Unabhängig vom Ausgang → いかんによらず.", "Sin importar el resultado → いかんによらず.", "无论胜负如何，用いかんによらず。")),
+            prerequisites = listOf("g_n2_001"),
+            relatedIds = listOf("g_n1p_007")
+        ),
+        lesson(
+            id = "g_n1_011", orderIndex = 11, level = JlptLevel.N1,
+            name = "〜が早いか (No Sooner Than)", structure = "V(dict. / た) + が早いか",
+            formation = "V1(dict./た) + が早いか + instantaneous V2(past)", topic = "Time",
+            meaning = mt("no sooner had A happened than B; the instant", "ما إن... حتى فوراً", "à peine … que", "kaum … schon", "apenas … cuando", "刚一……就……"),
+            explanation = mt(
+                "Captures split-second literary speed: the very instant A occurs, B explodes into action (almost always past tense narration).",
+                "تلتقط سرعة أدبية خاطفة: في اللحظة نفسها التي يقع فيها أ ينطلق ب فوراً.",
+                "Simultanéité fulgurante dans un récit.",
+                "Blitzschnelle Abfolge im Erzählstil.",
+                "Inmediatez narrativa.",
+                "描写两个动作紧接发生，几乎毫无间隔（多用于过去叙述）。"
+            ),
+            politeForm = "ベルが鳴るが早いか、生徒たちは飛び出しました。", casualForm = "起きるが早いか走り出した。",
+            positiveForm = "〜が早いか", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Narrative", "着くが早いか連絡した", "鳴ったが早いか出た")
+            ),
+            examples = listOf(
+                ex("終了のベルが鳴るが早いか、受験生たちはペンを置いた。", "終了[しゅうりょう]のベルが鳴[な]るが早[はや]いか、受験生[じゅけんせい]たちはペンを置[お]いた。",
+                    mt("No sooner had the ending bell rung than the examinees put down their pens.", "ما إن رن جرس النهاية حتى وضع الممتحنون أقلامهم.", "À peine la cloche sonnée, les candidats posèrent leurs stylos.", "Kaum ertönte die Glocke, legten die Prüflinge die Stifte weg.", "Apenas sonó la campana, dejaron los bolígrafos.", "结束铃声刚一响，考生们就放下了笔。"),
+                    "Shūryō no beru ga naru ga hayai ka, jukensei-tachi wa pen o oita.")
+            ),
+            usageSituations = mt("Novels, vivid storytelling, dramatic journalism.", "الروايات والسرد المشوّق.", "Récits, romans.", "Romane, Erzählungen.", "Relatos, novelas.", "小说叙事、生动描写。"),
+            commonMistakes = "Don't put requests, guesses, or future plans in Clause 2 — it describes observed past facts.",
+            exceptions = "Both dictionary and た-form work before が早いか (鳴るが早いか / 鳴ったが早いか).",
+            similarPatterns = listOf("〜や否や", "〜なり"),
+            detailedComparison = "が早いか emphasizes breathless instantaneous speed in a vivid narrative.",
+            memoryTip = "'Which came earlier (早いか)? Impossible to tell — virtually simultaneous!'",
+            exercise = exercise("「彼は家に（＿＿＿）が早いか、コートを脱ぎ捨てた。」",
+                listOf("帰る", "帰って", "帰り", "帰ろう"), 0,
+                mt("Dictionary (or た) form precedes が早いか.", "صيغة القاموس أو た تسبق が早いか.", "Forme dict. devant が早いか.", "Wörterbuchform vor が早いか.", "Forma dict. ante が早いか.", "辞书形/た形＋が早いか。")),
+            prerequisites = listOf("g_n4_016"),
+            relatedIds = listOf("g_n1_012")
+        ),
+        lesson(
+            id = "g_n1_012", orderIndex = 12, level = JlptLevel.N1,
+            name = "〜をよそに (Indifferent To)", structure = "Noun + をよそに",
+            formation = "N(expectations/worries/criticism) + をよそに", topic = "Contrast",
+            meaning = mt("ignoring; indifferent to (others' worries or rules)", "غير عابئ بـ / متجاهلاً تماماً", "indifférent à; sans se soucier de", "ungeachtet; ohne Rücksicht auf", "ajeno a; ignorando", "不顾……；对……置之不理"),
+            explanation = mt(
+                "Shows someone proceeding calmly or stubbornly while completely ignoring external concern, noise, criticism, or expectations.",
+                "تصف شخصاً يمضي في طريقه متجاهلاً تماماً قلق الآخرين أو نقدهم أو توقعاتهم.",
+                "Poursuivre sans tenir compte des avis ou inquiétudes.",
+                "Unbeeindruckt von Sorgen oder Kritik handeln.",
+                "Actuar sin hacer caso de críticas o preocupaciones.",
+                "表示不理会周围人的担心、期待或议论，我行我素。"
+            ),
+            politeForm = "周囲の心配をよそに、彼は旅立ちました。", casualForm = "反対をよそに強行した。",
+            positiveForm = "〜をよそに", negativeForm = "N/A",
+            conjugations = listOf(
+                conj("Noun", "批判をよそに", "親の心配をよそに")
+            ),
+            examples = listOf(
+                ex("親の心配をよそに、息子は一人で世界一周に出発した。", "親[おや]の心配[しんぱい]をよそに、息子[むすこ]は一人[ひとり]で世界一周[せかいいっしゅう]に出発[しゅっぱつ]した。",
+                    mt("Indifferent to his parents' worry, the son set off alone around the world.", "غير عابئ بقلق والديه، انطلق الابن وحده في رحلة حول العالم.", "Indifférent à l'inquiétude de ses parents, il partit seul.", "Ungeachtet der Sorgen der Eltern brach er allein auf.", "Ajeno a la preocupación de sus padres, partió solo.", "不顾父母的担心，儿子独自踏上了环球之旅。"),
+                    "Oya no shinpai o yoso ni, musuko wa hitori de sekai isshū ni shuppatsu shita.")
+            ),
+            usageSituations = mt("News stories, sports comebacks, stubborn characters.", "القصص الإخبارية والرياضة والشخصيات المستقلة.", "Presse, récits.", "Presse, Berichte.", "Noticias y relatos.", "新闻报道、描写特立独行。"),
+            commonMistakes = "Use with nouns (worries, expectations, criticism) — add の after verbs (心配するのをよそに).",
+            exceptions = "Can praise fearless focus OR criticize cold indifference.",
+            similarPatterns = listOf("〜にもかかわらず", "〜をものともせず"),
+            detailedComparison = "をよそに puts others' feelings 'over elsewhere' (よそ = another place).",
+            memoryTip = "よそ means 'somewhere else' — brushing others' worries off to the side!",
+            exercise = exercise("「周囲の反対（＿＿＿）、新製品は予想以上のヒットとなった。」",
+                listOf("をよそに", "にあたって", "に基づいて", "を契機に"), 0,
+                mt("Brushing aside surrounding opposition → をよそに.", "تجاهل معارضة المحيط ← をよそに.", "Ignorant l'opposition → をよそに.", "Trotz Widerstand → をよそに.", "Ignorando la oposición → をよそに.", "不顾周围反对，用をよそに。")),
+            prerequisites = listOf("g_n2_001"),
+            relatedIds = listOf("g_n2_002")
+        )
+    )
+}

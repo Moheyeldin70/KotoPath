@@ -87,7 +87,8 @@ import com.example.domain.JlptLevel
 import com.example.ui.KotoPathViewModel
 import com.example.ui.components.AudioControlBar
 import com.example.ui.components.CompactAudioPair
-import com.example.ui.components.FuriganaText
+import com.example.ui.components.JapaneseReadingText
+import com.example.ui.components.JapaneseWordText
 import com.example.ui.components.JlptBadge
 import com.example.ui.components.PitchAccentChart
 import com.example.ui.theme.JapaneseFontFamily
@@ -306,11 +307,20 @@ fun PronunciationStudioScreen(
                                 }
 
                                 if (sentenceMode) {
-                                    FuriganaText(entry.example.furigana, showFurigana = profile.showFurigana, fontSize = 20.sp)
+                                    JapaneseReadingText(
+                                        annotatedText = entry.example.furigana,
+                                        romaji = entry.example.romaji,
+                                        fontSize = 20.sp,
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    )
                                     Text(entry.example.translations.get(explLang), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                                 } else {
-                                    FuriganaText(entry.furigana, showFurigana = profile.showFurigana, fontSize = 36.sp)
-                                    Text("${entry.reading}  •  ${entry.romaji}", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    JapaneseReadingText(
+                                        annotatedText = entry.furigana,
+                                        romaji = entry.romaji,
+                                        fontSize = 36.sp,
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    )
                                     Text(entry.meanings.get(explLang), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
                                     if (pitchInfo != null) {
                                         PitchAccentChart(pitchInfo)
@@ -510,7 +520,7 @@ fun PronunciationStudioScreen(
                         ) {
                             Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    FuriganaText(sent.furigana, showFurigana = profile.showFurigana, fontSize = 16.sp)
+                                    JapaneseReadingText(sent.furigana, fontSize = 16.sp)
                                     Text(sent.translation.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 CompactAudioPair(audioPlayer = audioPlayer, text = sent.japanese, activeKey = key, isActive = activeKey == key, showRepeat = true)
@@ -568,10 +578,16 @@ fun PronunciationStudioScreen(
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
                                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Text(entry.word, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                            JapaneseWordText(
+                                                word = entry.word,
+                                                reading = entry.reading,
+                                                romaji = entry.romaji,
+                                                annotated = entry.furigana,
+                                                fontSize = 20.sp
+                                            )
                                             JlptBadge(entry.jlptLevel)
                                         }
-                                        Text("${entry.reading} • ${entry.meanings.get(explLang)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text(entry.meanings.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                     CompactAudioPair(audioPlayer = audioPlayer, text = entry.reading, activeKey = key, isActive = activeKey == key, showRepeat = true)
                                 }
@@ -636,12 +652,21 @@ fun PronunciationStudioScreen(
                                 ) {
                                     Icon(Icons.Default.Hearing, contentDescription = "Replay Japanese audio", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(40.dp))
                                 }
-                                Text(
-                                    text = if (picked == null) "Listen carefully and pick the matching meaning" else "${current.word} (${current.reading})",
-                                    fontFamily = JapaneseFontFamily,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    textAlign = TextAlign.Center
-                                )
+                                if (picked == null) {
+                                    Text(
+                                        text = "Listen carefully and pick the matching meaning",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        textAlign = TextAlign.Center
+                                    )
+                                } else {
+                                    JapaneseWordText(
+                                        word = current.word,
+                                        reading = current.reading,
+                                        romaji = current.romaji,
+                                        annotated = current.furigana,
+                                        fontSize = 20.sp
+                                    )
+                                }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     OutlinedButton(onClick = { audioPlayer.play(current.word, slow = false, repeat = 1, activeKey = "aquiz_${current.id}") }) {
                                         Icon(Icons.Rounded.VolumeUp, null, Modifier.size(18.dp))

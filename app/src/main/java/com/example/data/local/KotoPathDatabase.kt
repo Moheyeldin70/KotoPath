@@ -10,10 +10,13 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.domain.BookmarkItem
 import com.example.domain.BookmarkKind
 import com.example.domain.CustomList
 import com.example.domain.GrammarProgress
+import com.example.domain.GrammarStatus
 import com.example.domain.JlptLevel
 import com.example.domain.KanjiProgress
 import com.example.domain.QuizRecord
@@ -122,13 +125,38 @@ data class GrammarProgressEntity(
     val favorite: Boolean,
     val note: String,
     val updatedAtMillis: Long,
-    val synced: Boolean = false
+    val synced: Boolean = false,
+    val status: String = GrammarStatus.NOT_STARTED.name,
+    val known: Boolean = false
 ) {
-    fun toDomain() = GrammarProgress(entryId, completed, masteryPercent, favorite, note, updatedAtMillis)
+    fun toDomain(): GrammarProgress {
+        val resolvedStatus = GrammarStatus.fromName(status).let { s ->
+            if (s == GrammarStatus.NOT_STARTED && completed) GrammarStatus.MASTERED else s
+        }
+        return GrammarProgress(
+            entryId = entryId,
+            completed = completed || resolvedStatus == GrammarStatus.MASTERED,
+            masteryPercent = masteryPercent,
+            favorite = favorite,
+            note = note,
+            updatedAtMillis = updatedAtMillis,
+            status = resolvedStatus,
+            known = known || completed || resolvedStatus.isKnown
+        )
+    }
 
     companion object {
-        fun fromDomain(d: GrammarProgress, synced: Boolean = false) =
-            GrammarProgressEntity(d.entryId, d.completed, d.masteryPercent, d.favorite, d.note, d.updatedAtMillis, synced)
+        fun fromDomain(d: GrammarProgress, synced: Boolean = false) = GrammarProgressEntity(
+            entryId = d.entryId,
+            completed = d.completed,
+            masteryPercent = d.masteryPercent,
+            favorite = d.favorite,
+            note = d.note,
+            updatedAtMillis = d.updatedAtMillis,
+            synced = synced,
+            status = d.status.name,
+            known = d.known
+        )
     }
 }
 
@@ -359,13 +387,21 @@ interface KotoPathDao {
         QuizRecordEntity::class,
         StudyLogEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class KotoPathDatabase : RoomDatabase() {
     abstract fun dao(): KotoPathDao
 
     companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE grammar_progress ADD COLUMN status TEXT NOT NULL DEFAULT 'NOT_STARTED'")
+                db.execSQL("ALTER TABLE grammar_progress ADD COLUMN known INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("UPDATE grammar_progress SET status = 'MASTERED', known = 1 WHERE completed = 1")
+            }
+        }
+
         @Volatile
         private var instance: KotoPathDatabase? = null
 
@@ -375,7 +411,7 @@ abstract class KotoPathDatabase : RoomDatabase() {
                     context.applicationContext,
                     KotoPathDatabase::class.java,
                     "kotopath_local.db"
-                ).fallbackToDestructiveMigration(true).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2).fallbackToDestructiveMigration(true).build().also { instance = it }
             }
         }
     }

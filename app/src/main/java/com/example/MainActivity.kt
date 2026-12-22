@@ -220,7 +220,8 @@ private fun KotoPathApp(
         uiLanguage = profile.uiLanguage,
         explanationLanguage = profile.explanationLanguage,
         fontScale = profile.fontScale,
-        reducedMotion = profile.reducedMotion
+        reducedMotion = profile.reducedMotion,
+        readingDisplayMode = profile.readingDisplayMode
     ) {
         if (!profile.onboardingDone) {
             OnboardingScreen(

@@ -177,3 +177,59 @@ test("Quiz records are immutable after create and customLists enforce bounds", a
     })
   );
 });
+
+test("readingDisplayMode and 5-status grammarProgress validate enums", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE).firestore();
+  const now = new Date(Date.now() - 2000);
+
+  await assertSucceeds(
+    aliceDb.collection("users").doc(ALICE).set(
+      baseProfile({ readingDisplayMode: "FURIGANA_ONLY", showFurigana: true, showRomaji: false })
+    )
+  );
+  await assertSucceeds(
+    aliceDb.collection("users").doc(ALICE).update({
+      readingDisplayMode: "BOTH",
+      showFurigana: true,
+      showRomaji: true,
+      updatedAt: new Date(Date.now() - 500),
+    })
+  );
+  await assertFails(
+    aliceDb.collection("users").doc(ALICE).update({
+      readingDisplayMode: "INVALID_MODE",
+      updatedAt: new Date(Date.now() - 500),
+    })
+  );
+
+  await assertSucceeds(
+    aliceDb.collection("users").doc(ALICE).collection("grammarProgress").doc("g_n5_001").set({
+      entryId: "g_n5_001",
+      completed: false,
+      masteryPercent: 55,
+      favorite: true,
+      note: "Practice SOV order",
+      status: "PRACTICING",
+      known: false,
+      updatedAtMillis: Date.now() - 2000,
+      createdAt: now,
+      updatedAt: now,
+    })
+  );
+  await assertSucceeds(
+    aliceDb.collection("users").doc(ALICE).collection("grammarProgress").doc("g_n5_001").update({
+      status: "MASTERED",
+      completed: true,
+      known: true,
+      masteryPercent: 100,
+      updatedAt: new Date(Date.now() - 500),
+    })
+  );
+  await assertFails(
+    aliceDb.collection("users").doc(ALICE).collection("grammarProgress").doc("g_n5_001").update({
+      status: "BOGUS",
+      updatedAt: new Date(Date.now() - 500),
+    })
+  );
+});
+

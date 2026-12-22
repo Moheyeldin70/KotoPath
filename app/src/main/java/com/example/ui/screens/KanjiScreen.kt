@@ -74,7 +74,8 @@ import com.example.domain.SrsEngine
 import com.example.ui.KotoPathViewModel
 import com.example.ui.components.AudioPlayButton
 import com.example.ui.components.CompactAudioPair
-import com.example.ui.components.FuriganaText
+import com.example.ui.components.JapaneseReadingText
+import com.example.ui.components.JapaneseWordText
 import com.example.ui.components.JlptBadge
 import com.example.ui.components.StatusPill
 import com.example.ui.theme.JapaneseFontFamily
@@ -262,7 +263,11 @@ fun KanjiScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Column(Modifier.weight(1f)) {
-                                        Text("${ex.word} (${ex.reading})", fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                                        JapaneseWordText(
+                                            word = ex.word,
+                                            reading = ex.reading,
+                                            fontSize = 16.sp
+                                        )
                                         Text("${ex.meaning} • ${ex.readingType}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                     CompactAudioPair(
@@ -287,9 +292,9 @@ fun KanjiScreen(
                     ) {
                         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
-                                FuriganaText(
+                                JapaneseReadingText(
                                     annotatedText = selectedKanji.exampleSentence.furigana,
-                                    showFurigana = profile.showFurigana,
+                                    romaji = selectedKanji.exampleSentence.romaji,
                                     fontSize = 16.sp
                                 )
                                 Text(selectedKanji.exampleSentence.translations.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

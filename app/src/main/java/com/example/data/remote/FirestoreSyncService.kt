@@ -8,10 +8,12 @@ import com.example.domain.BookmarkItem
 import com.example.domain.BookmarkKind
 import com.example.domain.CustomList
 import com.example.domain.GrammarProgress
+import com.example.domain.GrammarStatus
 import com.example.domain.JlptLevel
 import com.example.domain.KanjiProgress
 import com.example.domain.NavPosition
 import com.example.domain.QuizRecord
+import com.example.domain.ReadingDisplayMode
 import com.example.domain.SrsStatus
 import com.example.domain.StudyLog
 import com.example.domain.ThemeMode
@@ -83,8 +85,9 @@ class FirestoreSyncService(
                 "dailyReviews" to profile.dailyReviews.coerceIn(5, 1000),
                 "dailyNewKanji" to profile.dailyNewKanji.coerceIn(1, 100),
                 "sessionMinutes" to profile.sessionMinutes.coerceIn(5, 240),
-                "showRomaji" to profile.showRomaji,
-                "showFurigana" to profile.showFurigana,
+                "readingDisplayMode" to profile.readingDisplayMode.name,
+                "showRomaji" to profile.readingDisplayMode.showsRomaji,
+                "showFurigana" to profile.readingDisplayMode.showsFurigana,
                 "fontScale" to profile.fontScale.toDouble().coerceIn(0.8, 1.5),
                 "reducedMotion" to profile.reducedMotion,
                 "streakDays" to profile.streakDays.coerceIn(0, 10000),
@@ -202,6 +205,8 @@ class FirestoreSyncService(
                 "masteryPercent" to item.masteryPercent.coerceIn(0, 100),
                 "favorite" to item.favorite,
                 "note" to item.note.take(1000),
+                "status" to item.status.name,
+                "known" to item.known,
                 "updatedAtMillis" to item.updatedAtMillis.coerceAtLeast(0L),
                 "updatedAt" to FieldValue.serverTimestamp()
             )
@@ -467,8 +472,21 @@ class FirestoreSyncService(
             dailyReviews = ((d["dailyReviews"] as? Number)?.toInt() ?: 60).coerceIn(5, 1000),
             dailyNewKanji = ((d["dailyNewKanji"] as? Number)?.toInt() ?: 5).coerceIn(1, 100),
             sessionMinutes = ((d["sessionMinutes"] as? Number)?.toInt() ?: 20).coerceIn(5, 240),
-            showRomaji = (d["showRomaji"] as? Boolean) ?: true,
-            showFurigana = (d["showFurigana"] as? Boolean) ?: true,
+            readingDisplayMode = ReadingDisplayMode.fromName(d["readingDisplayMode"] as? String)
+                ?: ReadingDisplayMode.fromLegacyFlags(
+                    showFurigana = (d["showFurigana"] as? Boolean) ?: true,
+                    showRomaji = (d["showRomaji"] as? Boolean) ?: false
+                ),
+            showRomaji = (ReadingDisplayMode.fromName(d["readingDisplayMode"] as? String)
+                ?: ReadingDisplayMode.fromLegacyFlags(
+                    showFurigana = (d["showFurigana"] as? Boolean) ?: true,
+                    showRomaji = (d["showRomaji"] as? Boolean) ?: false
+                )).showsRomaji,
+            showFurigana = (ReadingDisplayMode.fromName(d["readingDisplayMode"] as? String)
+                ?: ReadingDisplayMode.fromLegacyFlags(
+                    showFurigana = (d["showFurigana"] as? Boolean) ?: true,
+                    showRomaji = (d["showRomaji"] as? Boolean) ?: false
+                )).showsFurigana,
             fontScale = ((d["fontScale"] as? Number)?.toFloat() ?: 1.0f).coerceIn(0.8f, 1.5f),
             reducedMotion = (d["reducedMotion"] as? Boolean) ?: false,
             streakDays = (d["streakDays"] as? Number)?.toInt() ?: 0,
@@ -526,13 +544,20 @@ class FirestoreSyncService(
     private fun DocumentSnapshot.toGrammarProgress(): GrammarProgress? {
         val d = data ?: return null
         val entryId = (d["entryId"] as? String) ?: id
+        val completed = (d["completed"] as? Boolean) ?: false
+        val status = GrammarStatus.fromName(d["status"] as? String).let { s ->
+            if (s == GrammarStatus.NOT_STARTED && completed) GrammarStatus.MASTERED else s
+        }
+        val known = (d["known"] as? Boolean) ?: (completed || status.isKnown)
         return GrammarProgress(
             entryId = entryId,
-            completed = (d["completed"] as? Boolean) ?: false,
+            completed = completed || status == GrammarStatus.MASTERED,
             masteryPercent = (d["masteryPercent"] as? Number)?.toInt() ?: 0,
             favorite = (d["favorite"] as? Boolean) ?: false,
             note = (d["note"] as? String) ?: "",
-            updatedAtMillis = (d["updatedAtMillis"] as? Number)?.toLong() ?: 0L
+            updatedAtMillis = (d["updatedAtMillis"] as? Number)?.toLong() ?: 0L,
+            status = status,
+            known = known
         )
     }
 

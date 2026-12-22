@@ -1,11 +1,12 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,43 +19,38 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.CompareArrows
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -62,23 +58,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audio.JapaneseAudioPlayer
+import com.example.domain.AppLanguage
 import com.example.domain.BookmarkKind
 import com.example.domain.GrammarComparison
-import com.example.domain.GrammarLesson
+import com.example.domain.GrammarCurriculumAudit
+import com.example.domain.GrammarStatus
 import com.example.domain.JlptLevel
 import com.example.domain.WordComparison
 import com.example.ui.KotoPathViewModel
-import com.example.ui.components.AudioPlayButton
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.animation.animateColorAsState
 import com.example.ui.components.CompactAudioPair
-import com.example.ui.components.FuriganaText
+import com.example.ui.components.EmptyStateCard
+import com.example.ui.components.JapaneseReadingText
 import com.example.ui.components.JlptBadge
 import com.example.ui.theme.JapaneseFontFamily
+import com.example.ui.theme.LocalAppLanguage
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalExplanationLanguage
-import com.example.ui.theme.LocalInfoColor
-import com.example.ui.theme.LocalSuccessColor
+import kotlinx.coroutines.launch
 
 @Composable
 fun GrammarScreen(
@@ -87,18 +83,39 @@ fun GrammarScreen(
     initialTab: Int = 0
 ) {
     val s = LocalAppStrings.current
-    val explLang = LocalExplanationLanguage.current
-    val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val isArabic = LocalAppLanguage.current == AppLanguage.AR
     val grammarProgress by viewModel.grammarProgress.collectAsStateWithLifecycle()
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
 
-    var selectedTab by remember { mutableIntStateOf(initialTab) }
+    var selectedTab by remember { mutableIntStateOf(initialTab.coerceIn(0, 3)) }
     var levelFilter by remember { mutableStateOf<JlptLevel?>(null) }
+    var statusFilter by remember { mutableStateOf<GrammarStatus?>(null) }
+    var searchQuery by remember { mutableStateOf("") }
+    var expandedLessonId by remember { mutableStateOf<String?>(null) }
+    var pendingScrollLessonId by remember { mutableStateOf<String?>(null) }
 
-    val filteredLessons = remember(viewModel.grammar, levelFilter) {
-        viewModel.grammar.filter { levelFilter == null || it.jlptLevel == levelFilter }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+
+    val lessonsById = remember(viewModel.grammar) { viewModel.grammar.associateBy { it.id } }
+    val auditReport = remember(viewModel.grammar) { GrammarCurriculumAudit.audit(viewModel.grammar) }
+
+    val filteredLessons = remember(viewModel.grammar, levelFilter, statusFilter, searchQuery, grammarProgress) {
+        val q = searchQuery.trim().lowercase()
+        viewModel.grammar.filter { lesson ->
+            val levelOk = levelFilter == null || lesson.jlptLevel == levelFilter
+            val statusOk = statusFilter == null ||
+                GrammarCurriculumAudit.effectiveStatus(lesson.id, grammarProgress) == statusFilter
+            val queryOk = q.isEmpty() ||
+                lesson.name.lowercase().contains(q) ||
+                lesson.structure.lowercase().contains(q) ||
+                lesson.topic.lowercase().contains(q) ||
+                AppLanguage.entries.any { lesson.meaning.get(it).lowercase().contains(q) }
+            levelOk && statusOk && queryOk
+        }
     }
+
     val filteredGrammarDiffs = remember(viewModel.grammarComparisons, levelFilter) {
         viewModel.grammarComparisons.filter { levelFilter == null || it.jlptLevel == levelFilter }
     }
@@ -111,6 +128,26 @@ fun GrammarScreen(
     }
     val bookmarkedWordDiffIds = remember(bookmarks) {
         bookmarks.filter { it.kind == BookmarkKind.WORD_DIFF && it.favorite }.map { it.entryId }.toSet()
+    }
+
+    fun jumpToLesson(lessonId: String) {
+        levelFilter = null
+        statusFilter = null
+        searchQuery = ""
+        expandedLessonId = lessonId
+        selectedTab = 1
+        pendingScrollLessonId = lessonId
+    }
+
+    LaunchedEffect(pendingScrollLessonId, selectedTab, filteredLessons) {
+        val targetId = pendingScrollLessonId ?: return@LaunchedEffect
+        if (selectedTab == 1) {
+            val idx = filteredLessons.indexOfFirst { it.id == targetId }
+            if (idx >= 0) {
+                listState.animateScrollToItem(idx)
+            }
+            pendingScrollLessonId = null
+        }
     }
 
     Column(
@@ -126,31 +163,38 @@ fun GrammarScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "${viewModel.grammar.size} ${s.grammarLessons} · ${viewModel.grammarComparisons.size} ${s.grammarDiffs} · ${viewModel.wordComparisons.size} ${s.similarWords}",
+                text = "${viewModel.grammar.size} ${s.grammarLessons} (N5–N1+) · ${viewModel.grammarComparisons.size} ${s.grammarDiffs} · ${viewModel.wordComparisons.size} ${s.similarWords}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
-        PrimaryTabRow(
+        PrimaryScrollableTabRow(
             selectedTabIndex = selectedTab,
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.surface,
+            edgePadding = 12.dp
         ) {
             Tab(
                 selected = selectedTab == 0,
                 onClick = { selectedTab = 0 },
-                text = { Text(s.grammarLessons, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                modifier = Modifier.testTag("grammar_tab_lessons")
+                text = { Text(if (isArabic) "المسار" else "Path", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("grammar_tab_path")
             )
             Tab(
                 selected = selectedTab == 1,
                 onClick = { selectedTab = 1 },
-                text = { Text(s.grammarDiffs, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                modifier = Modifier.testTag("grammar_tab_diffs")
+                text = { Text("${s.grammarLessons} (${viewModel.grammar.size})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("grammar_tab_lessons")
             )
             Tab(
                 selected = selectedTab == 2,
                 onClick = { selectedTab = 2 },
+                text = { Text(s.grammarDiffs, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("grammar_tab_diffs")
+            )
+            Tab(
+                selected = selectedTab == 3,
+                onClick = { selectedTab = 3 },
                 text = { Text(s.similarWords, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag("grammar_tab_similar")
             )
@@ -161,7 +205,7 @@ fun GrammarScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             FilterChip(
@@ -180,47 +224,124 @@ fun GrammarScreen(
             }
         }
 
+        if (selectedTab == 1) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    placeholder = { Text(if (isArabic) "ابحث في القواعد بـ 6 لغات..." else "Search grammar in Japanese or 6 languages...") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    trailingIcon = {
+                        if (searchQuery.isNotEmpty()) {
+                            IconButton(onClick = { searchQuery = "" }) {
+                                Icon(Icons.Default.Clear, contentDescription = "Clear search")
+                            }
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("grammar_search_input")
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    FilterChip(
+                        selected = statusFilter == null,
+                        onClick = { statusFilter = null },
+                        label = { Text(if (isArabic) "كل الحالات" else "All Statuses") }
+                    )
+                    GrammarStatus.entries.forEach { st ->
+                        FilterChip(
+                            selected = statusFilter == st,
+                            onClick = { statusFilter = if (statusFilter == st) null else st },
+                            label = { Text(if (isArabic) st.labelAr else st.labelEn) },
+                            modifier = Modifier.testTag("grammar_status_filter_${st.name.lowercase()}")
+                        )
+                    }
+                }
+            }
+        }
+
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             when (selectedTab) {
-                0 -> items(filteredLessons, key = { it.id }) { lesson ->
-                    val progress = grammarProgress[lesson.id]
-                    GrammarLessonCard(
-                        lesson = lesson,
-                        completed = progress?.completed == true,
-                        favorite = progress?.favorite == true,
-                        savedNote = progress?.note ?: "",
-                        showFurigana = profile.showFurigana,
-                        showRomaji = profile.showRomaji,
-                        audioPlayer = audioPlayer,
-                        activeAudioKey = activeAudioKey,
-                        onToggleCompleted = { viewModel.toggleGrammarCompleted(lesson.id) },
-                        onToggleFavorite = { viewModel.toggleGrammarFavorite(lesson.id) },
-                        onSaveNote = { viewModel.saveGrammarNote(lesson.id, it) }
+                0 -> item(key = "learning_path") {
+                    GrammarLearningPathContent(
+                        lessons = viewModel.grammar,
+                        progressMap = grammarProgress,
+                        auditReport = auditReport,
+                        selectedLevel = levelFilter,
+                        onSelectLevel = { lvl ->
+                            levelFilter = lvl
+                            if (lvl != null) {
+                                selectedTab = 1
+                                scope.launch { listState.scrollToItem(0) }
+                            }
+                        },
+                        onOpenLesson = { jumpToLesson(it) }
                     )
                 }
 
-                1 -> items(filteredGrammarDiffs, key = { it.id }) { diff ->
+                1 -> {
+                    if (filteredLessons.isEmpty()) {
+                        item {
+                            EmptyStateCard(
+                                Icons.Default.Search,
+                                s.noItemsFound,
+                                if (isArabic) "جرب تغيير المستوى أو الحالة أو كلمة البحث." else "Try adjusting the level, status filter, or search query."
+                            )
+                        }
+                    } else {
+                        items(filteredLessons, key = { it.id }) { lesson ->
+                            GrammarLessonCard(
+                                lesson = lesson,
+                                allLessons = viewModel.grammar,
+                                lessonsById = lessonsById,
+                                progress = grammarProgress[lesson.id],
+                                expanded = expandedLessonId == lesson.id,
+                                onToggleExpanded = {
+                                    expandedLessonId = if (expandedLessonId == lesson.id) null else lesson.id
+                                },
+                                audioPlayer = audioPlayer,
+                                activeAudioKey = activeAudioKey,
+                                onSetStatus = { status -> viewModel.setGrammarStatus(lesson.id, status) },
+                                onToggleKnown = { viewModel.toggleGrammarKnown(lesson.id) },
+                                onToggleFavorite = { viewModel.toggleGrammarFavorite(lesson.id) },
+                                onSaveNote = { viewModel.saveGrammarNote(lesson.id, it) },
+                                onJumpToLesson = { jumpToLesson(it) }
+                            )
+                        }
+                    }
+                }
+
+                2 -> items(filteredGrammarDiffs, key = { it.id }) { diff ->
                     GrammarComparisonCard(
                         item = diff,
                         bookmarked = diff.id in bookmarkedGrammarDiffIds,
-                        showFurigana = profile.showFurigana,
-                        showRomaji = profile.showRomaji,
                         audioPlayer = audioPlayer,
                         activeAudioKey = activeAudioKey,
                         onToggleBookmark = { viewModel.toggleBookmark(diff.id, BookmarkKind.GRAMMAR_DIFF) }
                     )
                 }
 
-                2 -> items(filteredWordDiffs, key = { it.id }) { diff ->
+                3 -> items(filteredWordDiffs, key = { it.id }) { diff ->
                     WordComparisonCard(
                         item = diff,
                         bookmarked = diff.id in bookmarkedWordDiffIds,
-                        showFurigana = profile.showFurigana,
-                        showRomaji = profile.showRomaji,
                         audioPlayer = audioPlayer,
                         activeAudioKey = activeAudioKey,
                         onToggleBookmark = { viewModel.toggleBookmark(diff.id, BookmarkKind.WORD_DIFF) }
@@ -233,285 +354,9 @@ fun GrammarScreen(
 }
 
 @Composable
-private fun GrammarLessonCard(
-    lesson: GrammarLesson,
-    completed: Boolean,
-    favorite: Boolean,
-    savedNote: String,
-    showFurigana: Boolean,
-    showRomaji: Boolean,
-    audioPlayer: JapaneseAudioPlayer,
-    activeAudioKey: String?,
-    onToggleCompleted: () -> Unit,
-    onToggleFavorite: () -> Unit,
-    onSaveNote: (String) -> Unit
-) {
-    val s = LocalAppStrings.current
-    val explLang = LocalExplanationLanguage.current
-    var expanded by remember { mutableStateOf(false) }
-    var selectedAnswer by remember { mutableStateOf<Int?>(null) }
-    var noteDraft by remember(savedNote) { mutableStateOf(savedNote) }
-
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        shape = RoundedCornerShape(20.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("grammar_card_${lesson.id}")
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { expanded = !expanded },
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        JlptBadge(lesson.jlptLevel)
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceVariant,
-                            shape = RoundedCornerShape(8.dp)
-                        ) {
-                            Text(
-                                lesson.topic,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = lesson.name,
-                        fontFamily = JapaneseFontFamily,
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = lesson.meaning.get(explLang),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                IconButton(onClick = onToggleFavorite) {
-                    Icon(
-                        if (favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                        contentDescription = s.favorites,
-                        tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                IconButton(onClick = onToggleCompleted) {
-                    Icon(
-                        if (completed) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                        contentDescription = "Mark lesson complete",
-                        tint = if (completed) LocalSuccessColor.current else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Icon(
-                    if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            // Structure pill always visible
-            Spacer(Modifier.height(8.dp))
-            Surface(
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = lesson.structure,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                )
-            }
-
-            AnimatedVisibility(visible = expanded) {
-                Column(
-                    modifier = Modifier.padding(top = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(
-                        text = lesson.explanation.get(explLang),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-
-                    if (!lesson.timelineNote.isNullOrBlank()) {
-                        Surface(
-                            color = LocalInfoColor.current.copy(alpha = 0.10f),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = "Timeline: ${lesson.timelineNote}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = LocalInfoColor.current,
-                                modifier = Modifier.padding(10.dp)
-                            )
-                        }
-                    }
-
-                    // Conjugation Table
-                    Surface(
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Text(
-                                "Conjugation & Register",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            lesson.conjugations.forEachIndexed { idx, row ->
-                                if (idx > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(vertical = 6.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    Text(row.form, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                                    Text(row.polite, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1.2f))
-                                    Text(row.casual, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1.2f))
-                                }
-                            }
-                        }
-                    }
-
-                    // Examples
-                    Text(s.examples, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
-                    lesson.examples.forEachIndexed { exIdx, ex ->
-                        val exKey = "gex_${lesson.id}_$exIdx"
-                        val isPlaying = activeAudioKey == exKey
-                        val bgColor by animateColorAsState(
-                            if (isPlaying) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-                            label = "gExBg"
-                        )
-                        Surface(
-                            color = bgColor,
-                            shape = RoundedCornerShape(14.dp),
-                            border = if (isPlaying) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(12.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    FuriganaText(ex.furigana, showFurigana = showFurigana, fontSize = 16.sp)
-                                    if (showRomaji) {
-                                        Text(ex.romaji, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
-                                    Text(ex.translations.get(explLang), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-                                }
-                                CompactAudioPair(
-                                    audioPlayer = audioPlayer,
-                                    text = ex.japanese,
-                                    activeKey = exKey,
-                                    isActive = isPlaying,
-                                    showRepeat = true
-                                )
-                            }
-                        }
-                    }
-
-                    // Usage, Mistake, Tip
-                    InfoCallout(Icons.Default.Lightbulb, s.mnemonic, lesson.memoryTip)
-                    InfoCallout(Icons.Default.Warning, s.commonMistake, lesson.commonMistakes, isWarning = true)
-
-                    // Mini Exercise
-                    Surface(
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-                        shape = RoundedCornerShape(16.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(12.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text("Quick Practice", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                            Text(lesson.exercise.prompt, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodyLarge)
-                            lesson.exercise.options.forEachIndexed { idx, opt ->
-                                val isPicked = selectedAnswer == idx
-                                val isCorrect = idx == lesson.exercise.correctIndex
-                                val bg = when {
-                                    selectedAnswer == null -> MaterialTheme.colorScheme.surface
-                                    isCorrect -> LocalSuccessColor.current.copy(alpha = 0.18f)
-                                    isPicked -> MaterialTheme.colorScheme.errorContainer
-                                    else -> MaterialTheme.colorScheme.surface
-                                }
-                                Surface(
-                                    color = bg,
-                                    shape = RoundedCornerShape(12.dp),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable { selectedAnswer = idx }
-                                ) {
-                                    Text(
-                                        text = opt,
-                                        fontFamily = JapaneseFontFamily,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp)
-                                    )
-                                }
-                            }
-                            if (selectedAnswer != null) {
-                                Text(
-                                    text = lesson.exercise.explanation.get(explLang),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-
-                    // Personal note
-                    OutlinedTextField(
-                        value = noteDraft,
-                        onValueChange = { noteDraft = it },
-                        label = { Text(s.addNote) },
-                        modifier = Modifier.fillMaxWidth(),
-                        minLines = 2
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = { onSaveNote(noteDraft) },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(s.save)
-                        }
-                        Button(
-                            onClick = onToggleCompleted,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(if (completed) "Completed" else "Mark Complete")
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun GrammarComparisonCard(
     item: GrammarComparison,
     bookmarked: Boolean,
-    showFurigana: Boolean,
-    showRomaji: Boolean,
     audioPlayer: JapaneseAudioPlayer,
     activeAudioKey: String?,
     onToggleBookmark: () -> Unit
@@ -558,8 +403,8 @@ private fun GrammarComparisonCard(
                         CompareBox(title = item.left, body = item.whenLeft.get(explLang), modifier = Modifier.weight(1f))
                         CompareBox(title = item.right, body = item.whenRight.get(explLang), modifier = Modifier.weight(1f))
                     }
-                    InfoCallout(Icons.Default.Lightbulb, "When interchangeable", item.interchangeable)
-                    InfoCallout(Icons.Default.Warning, "Not interchangeable", item.notInterchangeable, isWarning = true)
+                    GrammarInfoCallout(Icons.Default.Lightbulb, "When interchangeable", item.interchangeable)
+                    GrammarInfoCallout(Icons.Default.Warning, "Not interchangeable", item.notInterchangeable, isWarning = true)
                     item.examples.forEachIndexed { exIdx, ex ->
                         val exKey = "gdiff_${item.id}_$exIdx"
                         val isPlaying = activeAudioKey == exKey
@@ -575,10 +420,7 @@ private fun GrammarComparisonCard(
                         ) {
                             Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    FuriganaText(ex.furigana, showFurigana = showFurigana, fontSize = 15.sp)
-                                    if (showRomaji) {
-                                        Text(ex.romaji, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
+                                    JapaneseReadingText(ex.furigana, romaji = ex.romaji, fontSize = 15.sp)
                                     Text(ex.translations.get(explLang), style = MaterialTheme.typography.bodySmall)
                                 }
                                 CompactAudioPair(
@@ -606,8 +448,6 @@ private fun GrammarComparisonCard(
 private fun WordComparisonCard(
     item: WordComparison,
     bookmarked: Boolean,
-    showFurigana: Boolean,
-    showRomaji: Boolean,
     audioPlayer: JapaneseAudioPlayer,
     activeAudioKey: String?,
     onToggleBookmark: () -> Unit
@@ -653,7 +493,7 @@ private fun WordComparisonCard(
 
             AnimatedVisibility(visible = expanded) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-                    InfoCallout(Icons.Default.Lightbulb, "Context & Register", "${item.contextNotes}\n${item.formalityNote}")
+                    GrammarInfoCallout(Icons.Default.Lightbulb, "Context & Register", "${item.contextNotes}\n${item.formalityNote}")
                     item.examples.forEachIndexed { exIdx, ex ->
                         val exKey = "wdiff_${item.id}_$exIdx"
                         val isPlaying = activeAudioKey == exKey
@@ -669,10 +509,7 @@ private fun WordComparisonCard(
                         ) {
                             Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    FuriganaText(ex.furigana, showFurigana = showFurigana, fontSize = 15.sp)
-                                    if (showRomaji) {
-                                        Text(ex.romaji, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
+                                    JapaneseReadingText(ex.furigana, romaji = ex.romaji, fontSize = 15.sp)
                                     Text(ex.translations.get(explLang), style = MaterialTheme.typography.bodySmall)
                                 }
                                 CompactAudioPair(
@@ -685,7 +522,7 @@ private fun WordComparisonCard(
                             }
                         }
                     }
-                    InfoCallout(Icons.Default.Warning, "Common Mistake", item.commonMistakes, isWarning = true)
+                    GrammarInfoCallout(Icons.Default.Warning, "Common Mistake", item.commonMistakes, isWarning = true)
                 }
             }
         }
@@ -703,32 +540,6 @@ private fun CompareBox(title: String, body: String, modifier: Modifier = Modifie
             Text(title, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(4.dp))
             Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
-        }
-    }
-}
-
-@Composable
-private fun InfoCallout(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    title: String,
-    text: String,
-    isWarning: Boolean = false
-) {
-    val bg = if (isWarning) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f) else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-    val fg = if (isWarning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(bg)
-            .padding(10.dp)
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
-            Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
-            Column {
-                Text(title, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = fg)
-                Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
-            }
         }
     }
 }

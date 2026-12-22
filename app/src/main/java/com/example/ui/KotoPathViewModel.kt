@@ -9,6 +9,7 @@ import com.example.domain.BookmarkItem
 import com.example.domain.BookmarkKind
 import com.example.domain.CustomList
 import com.example.domain.GrammarProgress
+import com.example.domain.GrammarStatus
 import com.example.domain.JlptLevel
 import com.example.domain.KanjiProgress
 import com.example.domain.NavPosition
@@ -17,6 +18,7 @@ import com.example.domain.QuizMode
 import com.example.domain.QuizPool
 import com.example.domain.QuizQuestion
 import com.example.domain.QuizRecord
+import com.example.domain.ReadingDisplayMode
 import com.example.domain.ReviewRating
 import com.example.domain.SrsEngine
 import com.example.domain.SrsStatus
@@ -142,6 +144,16 @@ class KotoPathViewModel(
             repository.saveProfile(next)
                 .onSuccess { _syncState.value = if (isGuest) SyncState.LOCAL_ONLY else SyncState.SYNCED }
                 .onFailure { _syncState.value = if (isGuest) SyncState.LOCAL_ONLY else SyncState.OFFLINE }
+        }
+    }
+
+    fun setReadingDisplayMode(mode: ReadingDisplayMode) {
+        updateProfile {
+            it.copy(
+                readingDisplayMode = mode,
+                showFurigana = mode.showsFurigana,
+                showRomaji = mode.showsRomaji
+            )
         }
     }
 
@@ -326,9 +338,55 @@ class KotoPathViewModel(
             val current = grammarProgress.value[entryId] ?: GrammarProgress(entryId = entryId)
             val nextDone = !current.completed
             repository.saveGrammarProgress(
-                current.copy(completed = nextDone, masteryPercent = if (nextDone) 100 else 0)
+                current.copy(
+                    completed = nextDone,
+                    masteryPercent = if (nextDone) 100 else 0,
+                    status = if (nextDone) GrammarStatus.MASTERED else GrammarStatus.NOT_STARTED,
+                    known = nextDone
+                )
             )
             if (nextDone) repository.recordActivity(grammarDelta = 1, minutesDelta = 2)
+        }
+    }
+
+    fun setGrammarStatus(entryId: String, status: GrammarStatus) {
+        viewModelScope.launch {
+            val current = grammarProgress.value[entryId] ?: GrammarProgress(entryId = entryId)
+            val percent = when (status) {
+                GrammarStatus.NOT_STARTED -> 0
+                GrammarStatus.LEARNING -> 25
+                GrammarStatus.PRACTICING -> 55
+                GrammarStatus.UNDER_REVIEW -> 80
+                GrammarStatus.MASTERED -> 100
+            }
+            val wasMastered = current.status == GrammarStatus.MASTERED || current.completed
+            val nowMastered = status == GrammarStatus.MASTERED
+            repository.saveGrammarProgress(
+                current.copy(
+                    completed = nowMastered,
+                    masteryPercent = percent,
+                    status = status,
+                    known = status.isKnown
+                )
+            )
+            if (!wasMastered && nowMastered) {
+                repository.recordActivity(grammarDelta = 1, minutesDelta = 2)
+            }
+        }
+    }
+
+    fun toggleGrammarKnown(entryId: String) {
+        viewModelScope.launch {
+            val current = grammarProgress.value[entryId] ?: GrammarProgress(entryId = entryId)
+            val nowKnown = !(current.known || current.completed || current.status.isKnown)
+            repository.saveGrammarProgress(
+                current.copy(
+                    completed = nowKnown && current.status == GrammarStatus.MASTERED,
+                    masteryPercent = if (nowKnown) maxOf(current.masteryPercent, 80) else 0,
+                    status = if (nowKnown) GrammarStatus.UNDER_REVIEW else GrammarStatus.NOT_STARTED,
+                    known = nowKnown
+                )
+            )
         }
     }
 

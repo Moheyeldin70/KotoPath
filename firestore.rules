@@ -46,6 +46,7 @@ service cloud.firestore {
              data.dailyReviews is int && data.dailyReviews >= 5 && data.dailyReviews <= 1000 &&
              data.dailyNewKanji is int && data.dailyNewKanji >= 1 && data.dailyNewKanji <= 100 &&
              data.sessionMinutes is int && data.sessionMinutes >= 5 && data.sessionMinutes <= 240 &&
+             (!('readingDisplayMode' in data) || data.readingDisplayMode in ['FURIGANA_ONLY', 'ROMAJI_ONLY', 'BOTH', 'NEITHER']) &&
              data.showRomaji is bool &&
              data.showFurigana is bool &&
              data.fontScale is number && data.fontScale >= 0.8 && data.fontScale <= 1.5 &&
@@ -108,6 +109,8 @@ service cloud.firestore {
              data.masteryPercent is int && data.masteryPercent >= 0 && data.masteryPercent <= 100 &&
              data.favorite is bool &&
              data.note is string && data.note.size() <= 1000 &&
+             (!('status' in data) || data.status in ['NOT_STARTED', 'LEARNING', 'PRACTICING', 'UNDER_REVIEW', 'MASTERED']) &&
+             (!('known' in data) || data.known is bool) &&
              data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
              isValidTimestamp(data.createdAt) &&
              isValidTimestamp(data.updatedAt);
@@ -178,7 +181,7 @@ service cloud.firestore {
                          'displayName', 'email', 'photoUrl', 'jlptLevel', 'uiLanguage',
                          'explanationLanguage', 'themeMode', 'accentHex', 'navPosition',
                          'startDestination', 'continueLastPage', 'lastRoute', 'dailyNewVocab',
-                         'dailyReviews', 'dailyNewKanji', 'sessionMinutes', 'showRomaji',
+                         'dailyReviews', 'dailyNewKanji', 'sessionMinutes', 'readingDisplayMode', 'showRomaji',
                          'showFurigana', 'fontScale', 'reducedMotion', 'streakDays',
                          'longestStreak', 'lastStudyDate', 'onboardingDone',
                          'reminderEnabled', 'reminderHour', 'reminderMinute',
@@ -192,7 +195,7 @@ service cloud.firestore {
                          'displayName', 'email', 'photoUrl', 'jlptLevel', 'uiLanguage',
                          'explanationLanguage', 'themeMode', 'accentHex', 'navPosition',
                          'startDestination', 'continueLastPage', 'lastRoute', 'dailyNewVocab',
-                         'dailyReviews', 'dailyNewKanji', 'sessionMinutes', 'showRomaji',
+                         'dailyReviews', 'dailyNewKanji', 'sessionMinutes', 'readingDisplayMode', 'showRomaji',
                          'showFurigana', 'fontScale', 'reducedMotion', 'streakDays',
                          'longestStreak', 'lastStudyDate', 'onboardingDone',
                          'reminderEnabled', 'reminderHour', 'reminderMinute', 'updatedAt'
@@ -261,14 +264,15 @@ service cloud.firestore {
                          ]) &&
                          incoming().keys().hasOnly([
                            'entryId', 'completed', 'masteryPercent', 'favorite', 'note',
-                           'updatedAtMillis', 'createdAt', 'updatedAt'
+                           'status', 'known', 'updatedAtMillis', 'createdAt', 'updatedAt'
                          ]) &&
                          isValidGrammarProgress(incoming(), entryId);
         allow update: if isOwner(userId) && isValidId(entryId) &&
                          isValidGrammarProgress(incoming(), entryId) &&
                          incoming().createdAt == existing().createdAt &&
                          incoming().diff(existing()).affectedKeys().hasOnly([
-                           'completed', 'masteryPercent', 'favorite', 'note', 'updatedAtMillis', 'updatedAt'
+                           'completed', 'masteryPercent', 'favorite', 'note',
+                           'status', 'known', 'updatedAtMillis', 'updatedAt'
                          ]);
         allow delete: if isOwner(userId) && isValidId(entryId);
       }

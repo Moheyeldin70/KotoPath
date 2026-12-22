@@ -47,6 +47,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -66,6 +67,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -73,12 +75,15 @@ import com.example.domain.AppLanguage
 import com.example.domain.AppRoute
 import com.example.domain.JlptLevel
 import com.example.domain.NavPosition
+import com.example.domain.ReadingDisplayMode
 import com.example.domain.SyncState
 import com.example.domain.ThemeMode
 import com.example.notifications.StudyReminderScheduler
 import com.example.ui.KotoPathViewModel
 import com.example.ui.auth.signOut
+import com.example.ui.components.JapaneseReadingText
 import com.example.ui.theme.AccentPresets
+import com.example.ui.theme.LocalAppLanguage
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalSuccessColor
 import com.example.ui.theme.parseHexColor
@@ -457,11 +462,105 @@ fun SettingsScreen(
             }
         }
 
-        // Accessibility & Reading preferences
+        // Dedicated Japanese Reading Display section
+        item {
+            val isArabic = LocalAppLanguage.current == AppLanguage.AR
+            SettingsCard(
+                title = if (isArabic) "عرض القراءة اليابانية" else "Japanese Reading Display"
+            ) {
+                Text(
+                    text = if (isArabic) {
+                        "تطبيق فوري على المفردات والكانجي والقواعد والقراءة والاختبارات والقاموس."
+                    } else {
+                        "Applies immediately across Vocabulary, Kanji, Grammar, Dictionary, Reading, Flashcards, Quizzes, and Pronunciation."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(6.dp))
+                ReadingDisplayMode.entries.forEach { mode ->
+                    val selected = profile.readingDisplayMode == mode
+                    val title = if (isArabic) mode.labelAr else mode.labelEn
+                    val subtitle = when (mode) {
+                        ReadingDisplayMode.FURIGANA_ONLY -> if (isArabic) "موصى به (الافتراضي) — قراءة فوق الكانجي" else "Default · Recommended — readings above kanji"
+                        ReadingDisplayMode.ROMAJI_ONLY -> if (isArabic) "نسخ هيبورن اللاتيني أسفل الجملة فقط" else "Revised Hepburn romanization below Japanese only"
+                        ReadingDisplayMode.BOTH -> if (isArabic) "عرض الفوريغانا والروماجي معاً" else "Shows Furigana above kanji and Hepburn below"
+                        ReadingDisplayMode.NEITHER -> if (isArabic) "النص الياباني فقط للتدريب المتقدم" else "Pure Japanese only for immersion practice"
+                    }
+                    Surface(
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { viewModel.setReadingDisplayMode(mode) }
+                            .testTag("reading_mode_${mode.name.lowercase()}")
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 10.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = selected,
+                                onClick = { viewModel.setReadingDisplayMode(mode) }
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = title,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = subtitle,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("reading_mode_preview")
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = if (isArabic) "معاينة مباشرة" else "Live Preview",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                        JapaneseReadingText(
+                            annotatedText = "毎朝[まいあさ]パンを食[た]べます。",
+                            mode = profile.readingDisplayMode,
+                            fontSize = 18.sp
+                        )
+                        Text(
+                            text = if (isArabic) "أتناول الخبز كل صباح." else "I eat bread every morning.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+
+        // Accessibility preferences
         item {
             SettingsCard(title = s.accessibilityLabel) {
-                ToggleRow(s.furigana, profile.showFurigana) { v -> viewModel.updateProfile { it.copy(showFurigana = v) } }
-                ToggleRow(s.romaji, profile.showRomaji) { v -> viewModel.updateProfile { it.copy(showRomaji = v) } }
                 ToggleRow("Reduced motion", profile.reducedMotion) { v -> viewModel.updateProfile { it.copy(reducedMotion = v) } }
                 Text("Text scale: ${(profile.fontScale * 100).roundToInt()}%", style = MaterialTheme.typography.bodyMedium)
                 Slider(

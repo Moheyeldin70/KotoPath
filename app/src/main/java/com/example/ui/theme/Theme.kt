@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.domain.AppLanguage
+import com.example.domain.ReadingDisplayMode
 import com.example.domain.ThemeMode
 import com.example.i18n.AppStrings
 import com.example.i18n.UiStrings
@@ -77,6 +78,7 @@ val LocalExplanationLanguage = staticCompositionLocalOf { AppLanguage.EN }
 val LocalReducedMotion = staticCompositionLocalOf { false }
 val LocalSuccessColor = staticCompositionLocalOf { LightSuccessGreen }
 val LocalInfoColor = staticCompositionLocalOf { LightIndigoInfo }
+val LocalReadingDisplayMode = staticCompositionLocalOf { ReadingDisplayMode.FURIGANA_ONLY }
 
 fun parseHexColor(hex: String, fallback: Color = LightPrimaryOrange): Color {
     return try {
@@ -210,6 +212,7 @@ fun KotoPathTheme(
     accentHex: String = "#FF6500",
     uiLanguage: AppLanguage = AppLanguage.EN,
     explanationLanguage: AppLanguage = uiLanguage,
+    readingDisplayMode: ReadingDisplayMode = ReadingDisplayMode.FURIGANA_ONLY,
     fontScale: Float = 1.0f,
     reducedMotion: Boolean = false,
     content: @Composable () -> Unit
@@ -231,6 +234,7 @@ fun KotoPathTheme(
         LocalAppStrings provides strings,
         LocalAppLanguage provides uiLanguage,
         LocalExplanationLanguage provides explanationLanguage,
+        LocalReadingDisplayMode provides readingDisplayMode,
         LocalLayoutDirection provides layoutDirection,
         LocalReducedMotion provides reducedMotion,
         LocalSuccessColor provides successColor,
