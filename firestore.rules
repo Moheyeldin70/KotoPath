@@ -1,0 +1,359 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+    function isValidJlpt(level) {
+      return level in ['N5', 'N4', 'N3', 'N2', 'N1', 'BEYOND_N1'];
+    }
+    function isValidLang(lang) {
+      return lang in ['en', 'ar', 'fr', 'de', 'es', 'zh'];
+    }
+    function isValidSrsStatus(s) {
+      return s in ['NEW', 'LEARNING', 'REVIEW', 'MASTERED', 'SUSPENDED'];
+    }
+    function isValidStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidUserProfile(data) {
+      return data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 160)) &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             isValidJlpt(data.jlptLevel) &&
+             isValidLang(data.uiLanguage) &&
+             isValidLang(data.explanationLanguage) &&
+             data.themeMode in ['LIGHT', 'DARK', 'SYSTEM'] &&
+             data.accentHex is string && data.accentHex.matches('^#[0-9A-Fa-f]{6}$') &&
+             data.navPosition in ['BOTTOM', 'TOP', 'LEFT', 'RIGHT'] &&
+             data.startDestination is string && data.startDestination.size() >= 1 && data.startDestination.size() <= 40 &&
+             data.continueLastPage is bool &&
+             data.lastRoute is string && data.lastRoute.size() <= 40 &&
+             data.dailyNewVocab is int && data.dailyNewVocab >= 1 && data.dailyNewVocab <= 200 &&
+             data.dailyReviews is int && data.dailyReviews >= 5 && data.dailyReviews <= 1000 &&
+             data.dailyNewKanji is int && data.dailyNewKanji >= 1 && data.dailyNewKanji <= 100 &&
+             data.sessionMinutes is int && data.sessionMinutes >= 5 && data.sessionMinutes <= 240 &&
+             data.showRomaji is bool &&
+             data.showFurigana is bool &&
+             data.fontScale is number && data.fontScale >= 0.8 && data.fontScale <= 1.5 &&
+             data.reducedMotion is bool &&
+             data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 10000 &&
+             data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000 &&
+             data.lastStudyDate is string && data.lastStudyDate.size() <= 12 &&
+             data.onboardingDone is bool &&
+             (!('reminderEnabled' in data) || data.reminderEnabled is bool) &&
+             (!('reminderHour' in data) || (data.reminderHour is int && data.reminderHour >= 0 && data.reminderHour <= 23)) &&
+             (!('reminderMinute' in data) || (data.reminderMinute is int && data.reminderMinute >= 0 && data.reminderMinute <= 59)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVocabProgress(data, entryId) {
+      return data.entryId == entryId &&
+             data.entryId is string && data.entryId.size() >= 1 && data.entryId.size() <= 128 &&
+             isValidSrsStatus(data.status) &&
+             data.difficulty is number && data.difficulty >= 0 && data.difficulty <= 10 &&
+             data.stability is number && data.stability >= 0 && data.stability <= 36500 &&
+             data.intervalDays is int && data.intervalDays >= 0 && data.intervalDays <= 36500 &&
+             data.easeFactor is number && data.easeFactor >= 1.0 && data.easeFactor <= 5.0 &&
+             data.reps is int && data.reps >= 0 &&
+             data.lapses is int && data.lapses >= 0 &&
+             data.dueAtMillis is int && data.dueAtMillis >= 0 &&
+             data.lastReviewAtMillis is int && data.lastReviewAtMillis >= 0 &&
+             data.favorite is bool &&
+             data.known is bool &&
+             data.note is string && data.note.size() <= 1000 &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidKanjiProgress(data, entryId) {
+      return data.entryId == entryId &&
+             data.entryId is string && data.entryId.size() >= 1 && data.entryId.size() <= 128 &&
+             isValidSrsStatus(data.status) &&
+             data.difficulty is number && data.difficulty >= 0 && data.difficulty <= 10 &&
+             data.stability is number && data.stability >= 0 && data.stability <= 36500 &&
+             data.intervalDays is int && data.intervalDays >= 0 && data.intervalDays <= 36500 &&
+             data.easeFactor is number && data.easeFactor >= 1.0 && data.easeFactor <= 5.0 &&
+             data.reps is int && data.reps >= 0 &&
+             data.lapses is int && data.lapses >= 0 &&
+             data.dueAtMillis is int && data.dueAtMillis >= 0 &&
+             data.lastReviewAtMillis is int && data.lastReviewAtMillis >= 0 &&
+             data.practicedCount is int && data.practicedCount >= 0 &&
+             data.favorite is bool &&
+             data.note is string && data.note.size() <= 1000 &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGrammarProgress(data, entryId) {
+      return data.entryId == entryId &&
+             data.entryId is string && data.entryId.size() >= 1 && data.entryId.size() <= 128 &&
+             data.completed is bool &&
+             data.masteryPercent is int && data.masteryPercent >= 0 && data.masteryPercent <= 100 &&
+             data.favorite is bool &&
+             data.note is string && data.note.size() <= 1000 &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBookmark(data, bookmarkId) {
+      return data.entryId is string && data.entryId.size() >= 1 && data.entryId.size() <= 128 &&
+             data.kind in ['VOCAB', 'KANJI', 'GRAMMAR', 'GRAMMAR_DIFF', 'WORD_DIFF', 'READING'] &&
+             data.favorite is bool &&
+             data.note is string && data.note.size() <= 1000 &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt) &&
+             isValidId(bookmarkId);
+    }
+
+    function isValidCustomList(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+             data.description is string && data.description.size() <= 300 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 32 &&
+             isValidStringList(data.itemIds, 200) &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidQuizRecord(data) {
+      return data.mode is string && data.mode.size() >= 1 && data.mode.size() <= 40 &&
+             isValidJlpt(data.jlptLevel) &&
+             data.score is int && data.score >= 0 && data.score <= 200 &&
+             data.total is int && data.total >= 1 && data.total <= 200 &&
+             data.score <= data.total &&
+             data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100 &&
+             isValidStringList(data.weakIds, 50) &&
+             data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 86400 &&
+             data.completedAtMillis is int && data.completedAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudyLog(data, dateKey) {
+      return data.dateKey == dateKey &&
+             data.dateKey is string && data.dateKey.size() >= 8 && data.dateKey.size() <= 12 &&
+             data.reviewsCompleted is int && data.reviewsCompleted >= 0 && data.reviewsCompleted <= 5000 &&
+             data.newWordsLearned is int && data.newWordsLearned >= 0 && data.newWordsLearned <= 1000 &&
+             data.kanjiPracticed is int && data.kanjiPracticed >= 0 && data.kanjiPracticed <= 1000 &&
+             data.grammarCompleted is int && data.grammarCompleted >= 0 && data.grammarCompleted <= 500 &&
+             data.studyMinutes is int && data.studyMinutes >= 0 && data.studyMinutes <= 1440 &&
+             data.quizzesTaken is int && data.quizzesTaken >= 0 && data.quizzesTaken <= 500 &&
+             data.updatedAtMillis is int && data.updatedAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'displayName', 'jlptLevel', 'uiLanguage', 'explanationLanguage',
+                         'themeMode', 'accentHex', 'navPosition', 'startDestination',
+                         'continueLastPage', 'lastRoute', 'dailyNewVocab', 'dailyReviews',
+                         'dailyNewKanji', 'sessionMinutes', 'showRomaji', 'showFurigana',
+                         'fontScale', 'reducedMotion', 'streakDays', 'longestStreak',
+                         'lastStudyDate', 'onboardingDone', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'displayName', 'email', 'photoUrl', 'jlptLevel', 'uiLanguage',
+                         'explanationLanguage', 'themeMode', 'accentHex', 'navPosition',
+                         'startDestination', 'continueLastPage', 'lastRoute', 'dailyNewVocab',
+                         'dailyReviews', 'dailyNewKanji', 'sessionMinutes', 'showRomaji',
+                         'showFurigana', 'fontScale', 'reducedMotion', 'streakDays',
+                         'longestStreak', 'lastStudyDate', 'onboardingDone',
+                         'reminderEnabled', 'reminderHour', 'reminderMinute',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+      allow update: if isOwner(userId) && isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'photoUrl', 'jlptLevel', 'uiLanguage',
+                         'explanationLanguage', 'themeMode', 'accentHex', 'navPosition',
+                         'startDestination', 'continueLastPage', 'lastRoute', 'dailyNewVocab',
+                         'dailyReviews', 'dailyNewKanji', 'sessionMinutes', 'showRomaji',
+                         'showFurigana', 'fontScale', 'reducedMotion', 'streakDays',
+                         'longestStreak', 'lastStudyDate', 'onboardingDone',
+                         'reminderEnabled', 'reminderHour', 'reminderMinute', 'updatedAt'
+                       ]);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /vocabProgress/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(entryId) &&
+                         incoming().keys().hasAll([
+                           'entryId', 'status', 'difficulty', 'stability', 'intervalDays',
+                           'easeFactor', 'reps', 'lapses', 'dueAtMillis', 'lastReviewAtMillis',
+                           'favorite', 'known', 'note', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'entryId', 'status', 'difficulty', 'stability', 'intervalDays',
+                           'easeFactor', 'reps', 'lapses', 'dueAtMillis', 'lastReviewAtMillis',
+                           'favorite', 'known', 'note', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidVocabProgress(incoming(), entryId);
+        allow update: if isOwner(userId) && isValidId(entryId) &&
+                         isValidVocabProgress(incoming(), entryId) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'status', 'difficulty', 'stability', 'intervalDays', 'easeFactor',
+                           'reps', 'lapses', 'dueAtMillis', 'lastReviewAtMillis',
+                           'favorite', 'known', 'note', 'updatedAtMillis', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+
+      match /kanjiProgress/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(entryId) &&
+                         incoming().keys().hasAll([
+                           'entryId', 'status', 'difficulty', 'stability', 'intervalDays',
+                           'easeFactor', 'reps', 'lapses', 'dueAtMillis', 'lastReviewAtMillis',
+                           'practicedCount', 'favorite', 'note', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'entryId', 'status', 'difficulty', 'stability', 'intervalDays',
+                           'easeFactor', 'reps', 'lapses', 'dueAtMillis', 'lastReviewAtMillis',
+                           'practicedCount', 'favorite', 'note', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidKanjiProgress(incoming(), entryId);
+        allow update: if isOwner(userId) && isValidId(entryId) &&
+                         isValidKanjiProgress(incoming(), entryId) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'status', 'difficulty', 'stability', 'intervalDays', 'easeFactor',
+                           'reps', 'lapses', 'dueAtMillis', 'lastReviewAtMillis',
+                           'practicedCount', 'favorite', 'note', 'updatedAtMillis', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+
+      match /grammarProgress/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(entryId) &&
+                         incoming().keys().hasAll([
+                           'entryId', 'completed', 'masteryPercent', 'favorite', 'note',
+                           'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'entryId', 'completed', 'masteryPercent', 'favorite', 'note',
+                           'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidGrammarProgress(incoming(), entryId);
+        allow update: if isOwner(userId) && isValidId(entryId) &&
+                         isValidGrammarProgress(incoming(), entryId) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'completed', 'masteryPercent', 'favorite', 'note', 'updatedAtMillis', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isOwner(userId) && isValidId(bookmarkId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(bookmarkId) &&
+                         incoming().keys().hasAll([
+                           'entryId', 'kind', 'favorite', 'note', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'entryId', 'kind', 'favorite', 'note', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidBookmark(incoming(), bookmarkId);
+        allow update: if isOwner(userId) && isValidId(bookmarkId) &&
+                         isValidBookmark(incoming(), bookmarkId) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'favorite', 'note', 'updatedAtMillis', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(bookmarkId);
+      }
+
+      match /customLists/{listId} {
+        allow get: if isOwner(userId) && isValidId(listId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(listId) &&
+                         incoming().keys().hasAll([
+                           'title', 'description', 'category', 'itemIds', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'title', 'description', 'category', 'itemIds', 'updatedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCustomList(incoming());
+        allow update: if isOwner(userId) && isValidId(listId) &&
+                         isValidCustomList(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'description', 'category', 'itemIds', 'updatedAtMillis', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(listId);
+      }
+
+      match /quizHistory/{quizId} {
+        allow get: if isOwner(userId) && isValidId(quizId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(quizId) &&
+                         incoming().keys().hasAll([
+                           'mode', 'jlptLevel', 'score', 'total', 'accuracy', 'weakIds',
+                           'durationSeconds', 'completedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'mode', 'jlptLevel', 'score', 'total', 'accuracy', 'weakIds',
+                           'durationSeconds', 'completedAtMillis', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidQuizRecord(incoming());
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(quizId);
+      }
+
+      match /studyLogs/{dateKey} {
+        allow get: if isOwner(userId) && isValidId(dateKey);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(dateKey) &&
+                         incoming().keys().hasAll([
+                           'dateKey', 'reviewsCompleted', 'newWordsLearned', 'kanjiPracticed',
+                           'grammarCompleted', 'studyMinutes', 'quizzesTaken', 'updatedAtMillis',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'dateKey', 'reviewsCompleted', 'newWordsLearned', 'kanjiPracticed',
+                           'grammarCompleted', 'studyMinutes', 'quizzesTaken', 'updatedAtMillis',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidStudyLog(incoming(), dateKey);
+        allow update: if isOwner(userId) && isValidId(dateKey) &&
+                         isValidStudyLog(incoming(), dateKey) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'reviewsCompleted', 'newWordsLearned', 'kanjiPracticed',
+                           'grammarCompleted', 'studyMinutes', 'quizzesTaken', 'updatedAtMillis', 'updatedAt'
+                         ]);
+        allow delete: if isOwner(userId) && isValidId(dateKey);
+      }
+    }
+  }
+}

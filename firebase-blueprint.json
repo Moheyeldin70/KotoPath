@@ -1,0 +1,220 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, study targets, streak counters, and synced UI preferences.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "Learner display name (1..80 chars)." },
+        "email": { "type": "string", "description": "Optional email address (PII, owner-only)." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "jlptLevel": { "type": "string", "enum": ["N5", "N4", "N3", "N2", "N1", "BEYOND_N1"] },
+        "uiLanguage": { "type": "string", "enum": ["en", "ar", "fr", "de", "es", "zh"] },
+        "explanationLanguage": { "type": "string", "enum": ["en", "ar", "fr", "de", "es", "zh"] },
+        "themeMode": { "type": "string", "enum": ["LIGHT", "DARK", "SYSTEM"] },
+        "accentHex": { "type": "string", "description": "Hex accent color string e.g. #FF6500." },
+        "navPosition": { "type": "string", "enum": ["BOTTOM", "TOP", "LEFT", "RIGHT"] },
+        "startDestination": { "type": "string", "description": "Startup screen route identifier." },
+        "continueLastPage": { "type": "boolean" },
+        "lastRoute": { "type": "string" },
+        "dailyNewVocab": { "type": "integer" },
+        "dailyReviews": { "type": "integer" },
+        "dailyNewKanji": { "type": "integer" },
+        "sessionMinutes": { "type": "integer" },
+        "showRomaji": { "type": "boolean" },
+        "showFurigana": { "type": "boolean" },
+        "fontScale": { "type": "number" },
+        "reducedMotion": { "type": "boolean" },
+        "streakDays": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastStudyDate": { "type": "string" },
+        "onboardingDone": { "type": "boolean" },
+        "reminderEnabled": { "type": "boolean" },
+        "reminderHour": { "type": "integer" },
+        "reminderMinute": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "displayName", "jlptLevel", "uiLanguage", "explanationLanguage",
+        "themeMode", "accentHex", "navPosition", "startDestination",
+        "continueLastPage", "lastRoute", "dailyNewVocab", "dailyReviews",
+        "dailyNewKanji", "sessionMinutes", "showRomaji", "showFurigana",
+        "fontScale", "reducedMotion", "streakDays", "longestStreak",
+        "lastStudyDate", "onboardingDone", "createdAt", "updatedAt"
+      ]
+    },
+    "VocabProgress": {
+      "title": "VocabProgress",
+      "description": "Per-user spaced repetition scheduling and mastery state for a vocabulary card.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "LEARNING", "REVIEW", "MASTERED", "SUSPENDED"] },
+        "difficulty": { "type": "number" },
+        "stability": { "type": "number" },
+        "intervalDays": { "type": "integer" },
+        "easeFactor": { "type": "number" },
+        "reps": { "type": "integer" },
+        "lapses": { "type": "integer" },
+        "dueAtMillis": { "type": "integer" },
+        "lastReviewAtMillis": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "known": { "type": "boolean" },
+        "note": { "type": "string" },
+        "updatedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "entryId", "status", "difficulty", "stability", "intervalDays",
+        "easeFactor", "reps", "lapses", "dueAtMillis", "lastReviewAtMillis",
+        "favorite", "known", "note", "updatedAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "KanjiProgress": {
+      "title": "KanjiProgress",
+      "description": "Per-user spaced repetition and tracing mastery state for a Kanji character.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "LEARNING", "REVIEW", "MASTERED", "SUSPENDED"] },
+        "difficulty": { "type": "number" },
+        "stability": { "type": "number" },
+        "intervalDays": { "type": "integer" },
+        "easeFactor": { "type": "number" },
+        "reps": { "type": "integer" },
+        "lapses": { "type": "integer" },
+        "dueAtMillis": { "type": "integer" },
+        "lastReviewAtMillis": { "type": "integer" },
+        "practicedCount": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "note": { "type": "string" },
+        "updatedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "entryId", "status", "difficulty", "stability", "intervalDays",
+        "easeFactor", "reps", "lapses", "dueAtMillis", "lastReviewAtMillis",
+        "practicedCount", "favorite", "note", "updatedAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "GrammarProgress": {
+      "title": "GrammarProgress",
+      "description": "Per-user grammar lesson completion, mastery percent, and personal notes.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "masteryPercent": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "note": { "type": "string" },
+        "updatedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryId", "completed", "masteryPercent", "favorite", "note", "updatedAtMillis", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved comparisons, readings, or curriculum notes.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string" },
+        "kind": { "type": "string", "enum": ["VOCAB", "KANJI", "GRAMMAR", "GRAMMAR_DIFF", "WORD_DIFF", "READING"] },
+        "favorite": { "type": "boolean" },
+        "note": { "type": "string" },
+        "updatedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryId", "kind", "favorite", "note", "updatedAtMillis", "createdAt", "updatedAt"]
+    },
+    "CustomList": {
+      "title": "CustomList",
+      "description": "User-created custom study collections.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "itemIds": { "type": "array" },
+        "updatedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "itemIds", "updatedAtMillis", "createdAt", "updatedAt"]
+    },
+    "QuizRecord": {
+      "title": "QuizRecord",
+      "description": "Historical quiz attempt metrics and weak entry IDs.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string" },
+        "jlptLevel": { "type": "string" },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "accuracy": { "type": "number" },
+        "weakIds": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "completedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mode", "jlptLevel", "score", "total", "accuracy", "weakIds", "durationSeconds", "completedAtMillis", "createdAt", "updatedAt"]
+    },
+    "StudyLog": {
+      "title": "StudyLog",
+      "description": "Daily activity log powering the learning calendar and dashboard charts.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "reviewsCompleted": { "type": "integer" },
+        "newWordsLearned": { "type": "integer" },
+        "kanjiPracticed": { "type": "integer" },
+        "grammarCompleted": { "type": "integer" },
+        "studyMinutes": { "type": "integer" },
+        "quizzesTaken": { "type": "integer" },
+        "updatedAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "reviewsCompleted", "newWordsLearned", "kanjiPracticed", "grammarCompleted", "studyMinutes", "quizzesTaken", "updatedAtMillis", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile, preferences, and streak state."
+    },
+    "/users/{userId}/vocabProgress/{entryId}": {
+      "schema": { "$ref": "#/entities/VocabProgress" },
+      "description": "Per-user vocabulary SRS scheduling and mastery."
+    },
+    "/users/{userId}/kanjiProgress/{entryId}": {
+      "schema": { "$ref": "#/entities/KanjiProgress" },
+      "description": "Per-user kanji SRS and stroke-order practice state."
+    },
+    "/users/{userId}/grammarProgress/{entryId}": {
+      "schema": { "$ref": "#/entities/GrammarProgress" },
+      "description": "Per-user grammar completion status and notes."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Per-user saved comparisons, readings, and notes."
+    },
+    "/users/{userId}/customLists/{listId}": {
+      "schema": { "$ref": "#/entities/CustomList" },
+      "description": "Per-user custom vocabulary and curriculum collections."
+    },
+    "/users/{userId}/quizHistory/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizRecord" },
+      "description": "Per-user quiz attempt history and weak areas."
+    },
+    "/users/{userId}/studyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/StudyLog" },
+      "description": "Per-user daily learning activity log keyed by YYYY-MM-DD."
+    }
+  }
+}

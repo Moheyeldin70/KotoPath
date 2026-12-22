@@ -1,0 +1,332 @@
+package com.example.data.curriculum
+
+import com.example.domain.ExampleSentence
+import com.example.domain.JlptLevel
+import com.example.domain.KanjiEntry
+import com.example.domain.KanjiStroke
+import com.example.domain.MultiText
+import com.example.domain.StrokePoint
+
+/**
+ * Curated Kanji curriculum with normalized stroke-order polylines (0f..1f)
+ * powering animated stroke playback and interactive finger-tracing validation.
+ */
+object KanjiSeed {
+
+    private fun s(vararg pts: Pair<Float, Float>): KanjiStroke =
+        KanjiStroke(pts.map { StrokePoint(it.first, it.second) })
+
+    private fun mt(en: String, ar: String, fr: String, de: String, es: String, zh: String) =
+        MultiText(en, ar, fr, de, es, zh)
+
+    val entries: List<KanjiEntry> = listOf(
+        KanjiEntry(
+            id = "k_n5_001", character = "日",
+            meanings = mt("sun; day", "شمس؛ يوم", "soleil; jour", "Sonne; Tag", "sol; día", "日；太阳"),
+            onyomi = listOf("ニチ", "ジツ"), kunyomi = listOf("ひ", "び", "か"),
+            strokeCount = 4, radical = "日", components = listOf("日"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A square window framing the bright morning sun.", "نافذة مربعة تحيط بالشمس المشرقة.", "Une fenêtre carrée encadrant le soleil.", "Ein Fenster, das die Sonne einrahmt.", "Una ventana enmarcando el sol.", "像一扇窗框住太阳。"),
+            commonConfusions = listOf("目 (eye has 2 middle lines)", "白 (white has top tick)"),
+            exampleVocabIds = listOf("v_n5_005"),
+            exampleSentence = ExampleSentence("今日は晴れています。", "今日[きょう]は晴[は]れています。", "Kyō wa harete imasu.",
+                mt("Today is sunny.", "اليوم مشمس.", "Il fait beau aujourd'hui.", "Heute ist es sonnig.", "Hoy está soleado.", "今天天气晴朗。")),
+            strokes = listOf(
+                s(0.28f to 0.18f, 0.28f to 0.84f),
+                s(0.28f to 0.18f, 0.72f to 0.18f, 0.72f to 0.84f),
+                s(0.28f to 0.50f, 0.72f to 0.50f),
+                s(0.28f to 0.82f, 0.72f to 0.82f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_002", character = "水",
+            meanings = mt("water", "ماء", "eau", "Wasser", "agua", "水"),
+            onyomi = listOf("スイ"), kunyomi = listOf("みず"),
+            strokeCount = 4, radical = "水", components = listOf("水"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A central stream splashing drops left and right.", "مجرى ماء مركزي يتناثر يميناً ويساراً.", "Un ruisseau central avec des éclaboussures.", "Ein Bach mit Spritzern links und rechts.", "Un arroyo salpicando a ambos lados.", "中间水流向两侧溅起水花。"),
+            commonConfusions = listOf("氷 (ice adds a dot on the left)"),
+            exampleVocabIds = listOf("v_n5_004"),
+            exampleSentence = ExampleSentence("水はとても大切です。", "水[みず]はとても大切[たいせつ]です。", "Mizu wa totemo taisetsu desu.",
+                mt("Water is very important.", "الماء مهم جداً.", "L'eau est essentielle.", "Wasser ist sehr wichtig.", "El agua es muy importante.", "水非常重要。")),
+            strokes = listOf(
+                s(0.50f to 0.12f, 0.50f to 0.88f, 0.39f to 0.78f),
+                s(0.18f to 0.42f, 0.38f to 0.42f, 0.17f to 0.76f),
+                s(0.79f to 0.30f, 0.55f to 0.50f),
+                s(0.52f to 0.48f, 0.84f to 0.78f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_003", character = "山",
+            meanings = mt("mountain", "جبل", "montagne", "Berg", "montaña", "山"),
+            onyomi = listOf("サン"), kunyomi = listOf("やま"),
+            strokeCount = 3, radical = "山", components = listOf("山"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("Three peaks standing tall on a ridge.", "ثلاث قمم جبلية شامخة.", "Trois sommets montagneux.", "Drei Berggipfel.", "Tres picos de montaña.", "三座连绵的山峰。"),
+            commonConfusions = listOf("出 (two stacked mountains)"),
+            exampleVocabIds = listOf("v_n5_007"),
+            exampleSentence = ExampleSentence("富士山は美しい山です。", "富士山[ふじさん]は美[うつく]しい山[やま]です。", "Fujisan wa utsukushii yama desu.",
+                mt("Mt. Fuji is a beautiful mountain.", "جبل فوجي جبل جميل.", "Le mont Fuji est magnifique.", "Der Fuji ist ein schöner Berg.", "El monte Fuji es hermoso.", "富士山是一座美丽的山。")),
+            strokes = listOf(
+                s(0.50f to 0.16f, 0.50f to 0.80f),
+                s(0.20f to 0.42f, 0.20f to 0.82f, 0.80f to 0.80f),
+                s(0.80f to 0.38f, 0.80f to 0.85f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_004", character = "人",
+            meanings = mt("person", "شخص؛ إنسان", "personne", "Mensch", "persona", "人"),
+            onyomi = listOf("ジン", "ニン"), kunyomi = listOf("ひと"),
+            strokeCount = 2, radical = "人", components = listOf("人"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("Two legs supporting each other as a person walks.", "ساقان تسند كل منهما الأخرى أثناء المشي.", "Deux jambes qui avancent.", "Zwei Beine beim Gehen.", "Dos piernas caminando.", "相互支撑的两条腿。"),
+            commonConfusions = listOf("入 (enter: right stroke rises higher)"),
+            exampleVocabIds = listOf("v_n5_006"),
+            exampleSentence = ExampleSentence("優しい人に会いました。", "優[やさ]しい人[ひと]に会[あ]いました。", "Yasashii hito ni aimashita.",
+                mt("I met a kind person.", "التقيت بشخص لطيف.", "J'ai rencontré une personne gentille.", "Ich traf einen freundlichen Menschen.", "Conocí a una persona amable.", "我遇到了一个温柔的人。")),
+            strokes = listOf(
+                s(0.52f to 0.14f, 0.44f to 0.46f, 0.28f to 0.72f, 0.14f to 0.86f),
+                s(0.46f to 0.44f, 0.62f to 0.66f, 0.86f to 0.86f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_005", character = "行",
+            meanings = mt("to go; line; row", "يذهب؛ صف", "aller; ligne", "gehen; Zeile", "ir; línea", "去；行"),
+            onyomi = listOf("コウ", "ギョウ"), kunyomi = listOf("い.く", "おこな.う"),
+            strokeCount = 6, radical = "行", components = listOf("彳", "〒"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A crossroads inviting you to step forward.", "مفترق طرق يدعوك للخطو إلى الأمام.", "Un carrefour qui invite à avancer.", "Eine Kreuzung zum Weitergehen.", "Un cruce que invita a avanzar.", "十字路口让人迈步前行。"),
+            commonConfusions = listOf("待 (wait), 街 (town)"),
+            exampleVocabIds = listOf("v_n5_003"),
+            exampleSentence = ExampleSentence("京都へ旅行に行きます。", "京都[きょうと]へ旅行[りょこう]に行[い]きます。", "Kyōto e ryokō ni ikimasu.",
+                mt("I'm going on a trip to Kyoto.", "سأسافر في رحلة إلى كيوتو.", "Je pars en voyage à Kyoto.", "Ich reise nach Kyoto.", "Voy de viaje a Kioto.", "我要去京都旅行。")),
+            strokes = listOf(
+                s(0.36f to 0.18f, 0.16f to 0.36f),
+                s(0.38f to 0.38f, 0.14f to 0.60f),
+                s(0.28f to 0.50f, 0.28f to 0.88f),
+                s(0.48f to 0.24f, 0.80f to 0.24f),
+                s(0.44f to 0.46f, 0.88f to 0.46f),
+                s(0.68f to 0.46f, 0.68f to 0.88f, 0.56f to 0.82f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_006", character = "学",
+            meanings = mt("study; learning; science", "دراسة؛ علم", "étude; science", "Lernen; Wissenschaft", "estudio", "学；学习"),
+            onyomi = listOf("ガク"), kunyomi = listOf("まな.ぶ"),
+            strokeCount = 8, radical = "子", components = listOf("⺍", "冖", "子"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A child (子) under a bright roof (冖) absorbing sparks of wisdom.", "طفل تحت سقف يستقبل شرارات المعرفة.", "Un enfant sous un toit illuminé par le savoir.", "Ein Kind unter einem Dach voller Wissen.", "Un niño bajo un techo aprendiendo.", "屋檐下勤奋学习的孩子。"),
+            commonConfusions = listOf("字 (character has a single dot on top)"),
+            exampleVocabIds = listOf("v_n5_008"),
+            exampleSentence = ExampleSentence("日本語を学ぶのは楽しいです。", "日本語[にほんご]を学[まな]ぶのは楽[たの]しいです。", "Nihongo o manabu no wa tanoshii desu.",
+                mt("Learning Japanese is fun.", "تعلم اليابانية ممتع.", "Apprendre le japonais est amusant.", "Japanisch lernen macht Spaß.", "Aprender japonés es divertido.", "学日语很有趣。")),
+            strokes = listOf(
+                s(0.26f to 0.14f, 0.34f to 0.26f),
+                s(0.48f to 0.12f, 0.52f to 0.26f),
+                s(0.74f to 0.13f, 0.62f to 0.28f),
+                s(0.18f to 0.34f, 0.16f to 0.48f),
+                s(0.18f to 0.34f, 0.84f to 0.34f, 0.78f to 0.46f),
+                s(0.32f to 0.48f, 0.68f to 0.48f, 0.50f to 0.62f),
+                s(0.50f to 0.62f, 0.50f to 0.88f, 0.40f to 0.82f),
+                s(0.16f to 0.68f, 0.86f to 0.68f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_007", character = "先",
+            meanings = mt("ahead; previous; tip", "أمام؛ سابق", "avant; précédent", "vorher; zuerst", "adelante; previo", "先；以前"),
+            onyomi = listOf("セン"), kunyomi = listOf("さき"),
+            strokeCount = 6, radical = "儿", components = listOf("牛", "儿"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("Walking legs stepping forward before everyone else.", "أقدام تخطو إلى الأمام قبل الجميع.", "Des jambes qui avancent devant les autres.", "Beine, die vorausgehen.", "Piernas avanzando delante.", "迈步走在前头。"),
+            commonConfusions = listOf("失 (lose)"),
+            exampleVocabIds = listOf("v_n5_009"),
+            exampleSentence = ExampleSentence("お先に失礼します。", "お先[さき]に失礼[しつれい]します。", "Osaki ni shitsurei shimasu.",
+                mt("Excuse me for leaving before you.", "عذراً لمغادرتي قبلكم.", "Excusez-moi de partir avant vous.", "Entschuldigen Sie, ich gehe schon vor.", "Perdón por irme antes.", "我先告辞了。")),
+            strokes = listOf(
+                s(0.34f to 0.16f, 0.20f to 0.40f),
+                s(0.30f to 0.28f, 0.74f to 0.28f),
+                s(0.50f to 0.12f, 0.50f to 0.52f),
+                s(0.14f to 0.52f, 0.86f to 0.52f),
+                s(0.40f to 0.52f, 0.34f to 0.74f, 0.16f to 0.88f),
+                s(0.58f to 0.52f, 0.58f to 0.82f, 0.82f to 0.82f, 0.84f to 0.72f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_008", character = "食",
+            meanings = mt("eat; food", "أكل؛ طعام", "manger; nourriture", "essen; Speise", "comer; comida", "吃；食"),
+            onyomi = listOf("ショク"), kunyomi = listOf("た.べる"),
+            strokeCount = 9, radical = "食", components = listOf("𠆢", "良"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A roof sheltering a bowl of warm, delicious rice.", "سقف يظلل وعاءً من الأرز الدافئ.", "Un toit abritant un bol de riz.", "Ein Dach über einer Schüssel Reis.", "Un techo cubriendo un tazón de arroz.", "屋顶下盛着美味的饭。"),
+            commonConfusions = listOf("良 (good)"),
+            exampleVocabIds = listOf("v_n5_001"),
+            exampleSentence = ExampleSentence("和食が大好きです。", "和食[わしょく]が大好[だいす]きです。", "Washoku ga daisuki desu.",
+                mt("I love Japanese cuisine.", "أحب الطعام الياباني كثيراً.", "J'adore la cuisine japonaise.", "Ich liebe japanisches Essen.", "Me encanta la comida japonesa.", "我非常喜欢日料。")),
+            strokes = listOf(
+                s(0.50f to 0.10f, 0.14f to 0.38f),
+                s(0.50f to 0.10f, 0.86f to 0.38f),
+                s(0.50f to 0.24f, 0.50f to 0.38f),
+                s(0.30f to 0.38f, 0.70f to 0.38f, 0.68f to 0.62f),
+                s(0.30f to 0.50f, 0.68f to 0.50f),
+                s(0.30f to 0.62f, 0.68f to 0.62f),
+                s(0.30f to 0.38f, 0.30f to 0.86f, 0.52f to 0.78f),
+                s(0.76f to 0.66f, 0.58f to 0.76f),
+                s(0.48f to 0.64f, 0.80f to 0.88f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_009", character = "本",
+            meanings = mt("book; origin; real", "كتاب؛ أصل", "livre; origine", "Buch; Ursprung", "libro; origen", "书；根本"),
+            onyomi = listOf("ホン"), kunyomi = listOf("もと"),
+            strokeCount = 5, radical = "木", components = listOf("木", "一"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A tree (木) with a mark at its root showing the origin.", "شجرة بعلامة عند جذورها تدل على الأصل.", "Un arbre marqué à sa racine.", "Ein Baum mit Markierung an der Wurzel.", "Un árbol marcado en la raíz.", "树木根部做记号表示根本。"),
+            commonConfusions = listOf("木 (tree), 末 (end: top stroke longer)"),
+            exampleVocabIds = listOf("v_n5_011"),
+            exampleSentence = ExampleSentence("日本にいつか行きたいです。", "日本[にほん]にいつか行[い]きたいです。", "Nihon ni itsuka ikitai desu.",
+                mt("I want to visit Japan someday.", "أريد زيارة اليابان يوماً ما.", "Je veux visiter le Japon un jour.", "Ich möchte Japan eines Tages besuchen.", "Quiero ir a Japón algún día.", "我想有一天去日本。")),
+            strokes = listOf(
+                s(0.18f to 0.34f, 0.82f to 0.34f),
+                s(0.50f to 0.12f, 0.50f to 0.88f),
+                s(0.50f to 0.34f, 0.16f to 0.76f),
+                s(0.50f to 0.34f, 0.84f to 0.76f),
+                s(0.30f to 0.70f, 0.70f to 0.70f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_010", character = "心",
+            meanings = mt("heart; mind; spirit", "قلب؛ روح؛ ذهن", "cœur; esprit", "Herz; Geist", "corazón; mente", "心"),
+            onyomi = listOf("シン"), kunyomi = listOf("こころ"),
+            strokeCount = 4, radical = "心", components = listOf("心"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A cradled heart with three rhythmic pulses around it.", "قلب تحتضنه ثلاث نبضات.", "Un cœur avec trois battements.", "Ein Herz mit drei Pulsschlägen.", "Un corazón con tres latidos.", "一颗跃动的心脏。"),
+            commonConfusions = listOf("必 (must: slash crosses heart)"),
+            exampleVocabIds = listOf("v_n4_003"),
+            exampleSentence = ExampleSentence("心が落ち着きました。", "心[こころ]が落[お]ち着[つ]きました。", "Kokoro ga ochitsukimashita.",
+                mt("My mind calmed down.", "هدأ قلبي وبالى.", "Mon esprit s'est apaisé.", "Mein Herz hat sich beruhigt.", "Mi mente se calmó.", "我的心平静了下来。")),
+            strokes = listOf(
+                s(0.18f to 0.52f, 0.14f to 0.74f),
+                s(0.32f to 0.44f, 0.38f to 0.80f, 0.74f to 0.80f, 0.76f to 0.64f),
+                s(0.50f to 0.28f, 0.58f to 0.44f),
+                s(0.76f to 0.38f, 0.88f to 0.58f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n4_001", character = "力",
+            meanings = mt("power; strength", "قوة؛ طاقة", "force; puissance", "Kraft; Stärke", "fuerza; poder", "力；力量"),
+            onyomi = listOf("リョク", "リキ"), kunyomi = listOf("ちから"),
+            strokeCount = 2, radical = "力", components = listOf("力"),
+            jlptLevel = JlptLevel.N4,
+            mnemonic = mt("A flexed strong arm pulling upward with vigor.", "ذراع قوية تنثني بقوة.", "Un bras musclé fléchi.", "Ein angespannter Muskelarm.", "Un brazo fuerte flexionado.", "弯曲发力的强壮手臂。"),
+            commonConfusions = listOf("刀 (sword: top does not stick out)"),
+            exampleVocabIds = listOf("v_n3_005"),
+            exampleSentence = ExampleSentence("継続は力なり。", "継続[けいぞく]は力[ちから]なり。", "Keizoku wa chikara nari.",
+                mt("Persistence is power.", "الاستمرار هو القوة.", "La persévérance est une force.", "Ausdauer ist Stärke.", "La constancia es poder.", "坚持就是力量。")),
+            strokes = listOf(
+                s(0.20f to 0.34f, 0.80f to 0.34f, 0.72f to 0.82f, 0.56f to 0.78f),
+                s(0.50f to 0.14f, 0.44f to 0.52f, 0.18f to 0.86f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n4_002", character = "目",
+            meanings = mt("eye; look; item", "عين؛ هدف", "œil", "Auge", "ojo", "目；眼睛"),
+            onyomi = listOf("モク"), kunyomi = listOf("め"),
+            strokeCount = 5, radical = "目", components = listOf("目"),
+            jlptLevel = JlptLevel.N4,
+            mnemonic = mt("An upright eye showing its eyelids and iris.", "عين عمودية تظهر الجفنين والحدقة.", "Un œil vertical.", "Ein senkrechtes Auge.", "Un ojo vertical.", "竖起来的眼睛。"),
+            commonConfusions = listOf("日 (day has only 1 middle bar)"),
+            exampleVocabIds = listOf("v_n3_003"),
+            exampleSentence = ExampleSentence("目標に向かって進みます。", "目標[もくひょう]に向[む]かって進[すす]みます。", "Mokuhyō ni mukatte susumimasu.",
+                mt("I move forward toward my goal.", "أتقدم نحو هدفي.", "J'avance vers mon objectif.", "Ich gehe auf mein Ziel zu.", "Avanzo hacia mi meta.", "我朝着目标前进。")),
+            strokes = listOf(
+                s(0.30f to 0.14f, 0.30f to 0.86f),
+                s(0.30f to 0.14f, 0.70f to 0.14f, 0.70f to 0.86f),
+                s(0.30f to 0.38f, 0.70f to 0.38f),
+                s(0.30f to 0.62f, 0.70f to 0.62f),
+                s(0.30f to 0.84f, 0.70f to 0.84f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n3_001", character = "中",
+            meanings = mt("middle; inside; center", "وسط؛ داخل", "milieu; dedans", "Mitte; innen", "centro; dentro", "中；中间"),
+            onyomi = listOf("チュウ"), kunyomi = listOf("なか"),
+            strokeCount = 4, radical = "丨", components = listOf("口", "丨"),
+            jlptLevel = JlptLevel.N3,
+            mnemonic = mt("An arrow piercing straight through the exact center.", "سهم يخترق المنتصف بدقة.", "Une flèche traversant le centre.", "Ein Pfeil genau durch die Mitte.", "Una flecha cruzando el centro.", "一箭穿心正中中央。"),
+            commonConfusions = listOf("申 (report)"),
+            exampleVocabIds = listOf("v_n3_005"),
+            exampleSentence = ExampleSentence("今、勉強中です。", "今[いま]、勉強中[べんきょうちゅう]です。", "Ima, benkyō-chū desu.",
+                mt("I'm in the middle of studying right now.", "أنا الآن في منتصف المذاكرة.", "Je suis en train d'étudier.", "Ich bin gerade beim Lernen.", "Estoy estudiando ahora mismo.", "我现在正在学习中。")),
+            strokes = listOf(
+                s(0.20f to 0.32f, 0.24f to 0.64f),
+                s(0.20f to 0.32f, 0.80f to 0.32f, 0.76f to 0.64f),
+                s(0.24f to 0.62f, 0.76f to 0.62f),
+                s(0.50f to 0.10f, 0.50f to 0.90f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n2_001", character = "持",
+            meanings = mt("hold; have; maintain", "يحمل؛ يملك؛ يحافظ", "tenir; posséder", "halten; haben", "sostener; tener", "持；持有"),
+            onyomi = listOf("ジ"), kunyomi = listOf("も.つ"),
+            strokeCount = 9, radical = "扌", components = listOf("扌", "寺"),
+            jlptLevel = JlptLevel.N2,
+            mnemonic = mt("A hand (扌) faithfully holding a temple (寺) treasure.", "يد تحمل كنزاً بثبات.", "Une main tenant fermement un temple.", "Eine Hand, die einen Tempel hält.", "Una mano sosteniendo un templo.", "手稳稳托住寺庙。"),
+            commonConfusions = listOf("待 (wait: uses 彳 instead of 扌)"),
+            exampleVocabIds = listOf("v_n2_001"),
+            exampleSentence = ExampleSentence("自分の意見を持っています。", "自分[じぶん]の意見[いけん]を持[も]っています。", "Jibun no iken o motte imasu.",
+                mt("I have my own opinion.", "لدي رأيي الخاص.", "J'ai ma propre opinion.", "Ich habe meine eigene Meinung.", "Tengo mi propia opinión.", "我有自己的观点。")),
+            strokes = listOf(
+                s(0.12f to 0.34f, 0.38f to 0.34f),
+                s(0.26f to 0.14f, 0.26f to 0.86f, 0.16f to 0.78f),
+                s(0.10f to 0.62f, 0.38f to 0.48f),
+                s(0.46f to 0.28f, 0.82f to 0.28f),
+                s(0.64f to 0.12f, 0.64f to 0.46f),
+                s(0.40f to 0.46f, 0.88f to 0.46f),
+                s(0.42f to 0.62f, 0.86f to 0.62f),
+                s(0.74f to 0.46f, 0.74f to 0.88f, 0.62f to 0.80f),
+                s(0.48f to 0.70f, 0.56f to 0.80f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n1_001", character = "顕",
+            meanings = mt("appear; manifest; prominent", "بارز؛ ظاهر بوضوح", "manifeste; évident", "deutlich; offenbar", "manifiesto", "显；显著"),
+            onyomi = listOf("ケン"), kunyomi = listOf("あき.らか"),
+            strokeCount = 18, radical = "頁", components = listOf("日", "业", "頁"),
+            jlptLevel = JlptLevel.N1,
+            mnemonic = mt("Sun (日) illuminating every head (頁) so truths stand out conspicuously.", "الشمس تضيء الرأس فتظهر الحقائق بوضوح.", "Le soleil éclaire la tête pour révéler la vérité.", "Die Sonne erhellt das Haupt.", "El sol ilumina la cabeza revelando la verdad.", "阳光照耀头顶，真相显现。"),
+            commonConfusions = listOf("願 (wish), 顧 (look back)"),
+            exampleVocabIds = listOf("v_n1_001"),
+            exampleSentence = ExampleSentence("成果が顕著に表れた。", "成果[せいか]が顕著[けんちょ]に表[あらわ]れた。", "Seika ga kencho ni arawareta.",
+                mt("The results appeared conspicuously.", "ظهرت النتائج بوضوح بارز.", "Les résultats sont apparus clairement.", "Die Ergebnisse zeigten sich deutlich.", "Los resultados fueron evidentes.", "成果显著显现。")),
+            strokes = listOf(
+                s(0.16f to 0.18f, 0.42f to 0.18f, 0.42f to 0.44f, 0.16f to 0.44f),
+                s(0.16f to 0.30f, 0.42f to 0.30f),
+                s(0.28f to 0.50f, 0.28f to 0.82f),
+                s(0.12f to 0.84f, 0.46f to 0.78f),
+                s(0.54f to 0.18f, 0.86f to 0.18f),
+                s(0.56f to 0.30f, 0.82f to 0.30f, 0.82f to 0.72f, 0.56f to 0.72f),
+                s(0.54f to 0.82f, 0.88f to 0.86f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n3_002", character = "向",
+            meanings = mt("face; head toward", "يتجه نحو؛ يواجه", "se diriger vers", "sich richten auf", "dirigirse hacia", "向；面对"),
+            onyomi = listOf("コウ"), kunyomi = listOf("む.く", "む.かう"),
+            strokeCount = 6, radical = "口", components = listOf("丿", "冂", "口"),
+            jlptLevel = JlptLevel.N3,
+            mnemonic = mt("A window opening facing out toward a new horizon.", "نافذة تفتح باتجاه أفق جديد.", "Une fenêtre tournée vers l'horizon.", "Ein Fenster zum neuen Horizont.", "Una ventana mirando al horizonte.", "朝向新方向的窗口。"),
+            commonConfusions = listOf("尚 (furthermore)"),
+            exampleVocabIds = listOf("v_n2_002"),
+            exampleSentence = ExampleSentence("前向きに考えましょう。", "前向[まえむ]きに考[かんが]えましょう。", "Maemuki ni kangaemashō.",
+                mt("Let's think positively (forward-facing).", "لنفكر بإيجابية وتفاؤل.", "Pensons positivement.", "Denken wir positiv.", "Pensemos positivamente.", "让我们积极向前看。")),
+            strokes = listOf(
+                s(0.50f to 0.12f, 0.38f to 0.28f),
+                s(0.18f to 0.30f, 0.18f to 0.84f),
+                s(0.18f to 0.30f, 0.82f to 0.30f, 0.82f to 0.84f, 0.70f to 0.78f),
+                s(0.36f to 0.48f, 0.36f to 0.70f),
+                s(0.36f to 0.48f, 0.64f to 0.48f, 0.64f to 0.70f),
+                s(0.36f to 0.68f, 0.64f to 0.68f)
+            )
+        )
+    )
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KotoPath",
+  "description": "Japanese learning studio from JLPT N5 to Beyond N1 with SRS flashcards, kanji stroke practice, grammar academy, dictionary, quizzes, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
