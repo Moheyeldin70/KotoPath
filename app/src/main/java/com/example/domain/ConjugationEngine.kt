@@ -151,7 +151,69 @@ object ConjugationEngine {
         ConjugationVerb("cv_47", "閉める", "しめる", "閉[し]める", VerbGroup.ICHIDAN, JlptLevel.N5,
             mt("to close", "يغلق", "fermer", "schließen", "cerrar", "关闭")),
         ConjugationVerb("cv_48", "掃除する", "そうじする", "掃除[そうじ]する", VerbGroup.IRREGULAR, JlptLevel.N5,
-            mt("to clean", "ينظّف", "nettoyer", "putzen", "limpiar", "打扫"))
+            mt("to clean", "ينظّف", "nettoyer", "putzen", "limpiar", "打扫")),
+        ConjugationVerb("cv_49", "決める", "きめる", "決[き]める", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to decide", "يقرر", "décider", "entscheiden", "decidir", "决定")),
+        ConjugationVerb("cv_50", "変える", "かえる", "変[か]える", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to change (tr.)", "يغيّر", "changer", "ändern", "cambiar", "改变")),
+        ConjugationVerb("cv_51", "変わる", "かわる", "変[か]わる", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to change (intr.)", "يتغيّر", "se transformer", "sich ändern", "cambiarse", "变化")),
+        ConjugationVerb("cv_52", "集める", "あつめる", "集[あつ]める", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to collect", "يجمع", "rassembler", "sammeln", "reunir", "收集")),
+        ConjugationVerb("cv_53", "集まる", "あつまる", "集[あつ]まる", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to gather", "يتجمع", "se réunir", "sich versammeln", "juntarse", "聚集")),
+        ConjugationVerb("cv_54", "見つける", "みつける", "見[み]つける", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to find", "يجد", "trouver", "finden", "encontrar", "找到")),
+        ConjugationVerb("cv_55", "見つかる", "みつかる", "見[み]つかる", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to be found", "يُعثر عليه", "être trouvé", "gefunden werden", "ser hallado", "被找到")),
+        ConjugationVerb("cv_56", "届ける", "とどける", "届[とど]ける", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to deliver", "يوصّل", "livrer", "liefern", "entregar", "送达")),
+        ConjugationVerb("cv_57", "届く", "とどく", "届[とど]く", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to arrive / reach", "يصل (طرد)", "parvenir", "ankommen", "llegar", "到达")),
+        ConjugationVerb("cv_58", "運ぶ", "はこぶ", "運[はこ]ぶ", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to carry / transport", "يحمل؛ ينقل", "transporter", "tragen", "llevar", "搬运")),
+        ConjugationVerb("cv_59", "投げる", "なげる", "投[な]げる", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to throw", "يرمي", "jeter", "werfen", "lanzar", "扔")),
+        ConjugationVerb("cv_60", "笑う", "わらう", "笑[わら]う", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to laugh / smile", "يضحك؛ يبتسم", "rire", "lachen", "reír", "笑")),
+        ConjugationVerb("cv_61", "泣く", "なく", "泣[な]く", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to cry", "يبكي", "pleurer", "weinen", "llorar", "哭")),
+        ConjugationVerb("cv_62", "怒る", "おこる", "怒[おこ]る", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to get angry", "يغضب", "se fâcher", "wütend werden", "enfadarse", "生气")),
+        ConjugationVerb("cv_63", "喜ぶ", "よろこぶ", "喜[よろこ]ぶ", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to be delighted", "يفرح", "se réjouir", "sich freuen", "alegrarse", "高兴")),
+        ConjugationVerb("cv_64", "驚く", "おどろく", "驚[おどろ]く", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to be surprised", "يندهش", "être surpris", "staunen", "sorprenderse", "惊讶")),
+        ConjugationVerb("cv_65", "信じる", "しんじる", "信[しん]じる", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to believe / trust", "يؤمن؛ يثق", "croire", "glauben", "creer", "相信")),
+        ConjugationVerb("cv_66", "守る", "まもる", "守[まも]る", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to protect / obey", "يحمي؛ يلتزم", "protéger", "schützen", "proteger", "守护；遵守")),
+        ConjugationVerb("cv_67", "助ける", "たすける", "助[たす]ける", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to help / save", "يساعد؛ ينقذ", "aider", "helfen", "ayudar", "帮助；救")),
+        ConjugationVerb("cv_68", "治る", "なおる", "治[なお]る", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to heal / recover", "يشفى", "guérir", "heilen", "curarse", "痊愈")),
+        ConjugationVerb("cv_69", "直す", "なおす", "直[なお]す", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to fix / correct", "يصلح؛ يصحح", "réparer", "reparieren", "arreglar", "修理；改正")),
+        ConjugationVerb("cv_70", "落とす", "おとす", "落[お]とす", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to drop / lose", "يسقط؛ يفقد", "laisser tomber", "fallen lassen", "dejar caer", "掉落")),
+        ConjugationVerb("cv_71", "拾う", "ひろう", "拾[ひろ]う", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to pick up", "يلتقط", "ramasser", "aufheben", "recoger", "捡起")),
+        ConjugationVerb("cv_72", "比べる", "くらべる", "比[くら]べる", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to compare", "يقارن", "comparer", "vergleichen", "comparar", "比较")),
+        ConjugationVerb("cv_73", "増える", "ふえる", "増[ふ]える", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to increase", "يزداد", "augmenter", "zunehmen", "aumentar", "增加")),
+        ConjugationVerb("cv_74", "減る", "へる", "減[へ]る", VerbGroup.GODAN, JlptLevel.N4,
+            mt("to decrease", "يقل", "diminuer", "abnehmen", "disminuir", "减少")),
+        ConjugationVerb("cv_75", "慣れる", "なれる", "慣[な]れる", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to get used to", "يعتاد على", "s'habituer", "sich gewöhnen", "acostumbrarse", "习惯")),
+        ConjugationVerb("cv_76", "遅れる", "おくれる", "遅[おく]れる", VerbGroup.ICHIDAN, JlptLevel.N4,
+            mt("to be late", "يتأخر", "être en retard", "zu spät kommen", "llegar tarde", "迟到")),
+        ConjugationVerb("cv_77", "予約する", "よやくする", "予約[よやく]する", VerbGroup.IRREGULAR, JlptLevel.N4,
+            mt("to reserve", "يحجز", "réserver", "reservieren", "reservar", "预订")),
+        ConjugationVerb("cv_78", "紹介する", "しょうかいする", "紹介[しょうかい]する", VerbGroup.IRREGULAR, JlptLevel.N4,
+            mt("to introduce", "يعرّف / يقدّم", "présenter", "vorstellen", "presentar", "介绍")),
+        ConjugationVerb("cv_79", "準備する", "じゅんびする", "準備[じゅんび]する", VerbGroup.IRREGULAR, JlptLevel.N4,
+            mt("to prepare", "يحضّر", "préparer", "vorbereiten", "preparar", "准备"))
     ).sortedBy { it.jlptLevel.rank }
 
     val sentenceOrderItems: List<SentenceOrderItem> = listOf(
@@ -364,6 +426,118 @@ object ConjugationEngine {
             "テレビはあまり見ません。", "テレビはあまり見[み]ません。",
             "Terebi wa amari mimasen.",
             mt("I don't watch TV very often.", "لا أشاهد التلفاز كثيراً.", "Je ne regarde guère la télé.", "Ich sehe kaum fern.", "No veo mucho la tele.", "我不太看电视。")
+        ),
+        SentenceOrderItem(
+            "so_31", JlptLevel.N4,
+            listOf("夏休みに", "北海道へ", "行く", "つもりです。"),
+            "夏休みに北海道へ行くつもりです。", "夏休[なつやす]みに北海道[ほっかいどう]へ行[い]くつもりです。",
+            "Natsuyasumi ni Hokkaidō e iku tsumori desu.",
+            mt("I plan to go to Hokkaido during summer vacation.", "أخطط للذهاب إلى هوكايدو في عطلة الصيف.", "Je compte aller à Hokkaido cet été.", "Ich plane im Sommer nach Hokkaido zu fahren.", "Planeo ir a Hokkaido en vacaciones.", "我打算暑假去北海道。")
+        ),
+        SentenceOrderItem(
+            "so_32", JlptLevel.N4,
+            listOf("今、", "ちょうど", "家を出る", "ところです。"),
+            "今、ちょうど家を出るところです。", "今[いま]、ちょうど家[いえ]を出[で]るところです。",
+            "Ima, chōdo ie o deru tokoro desu.",
+            mt("I am just about to leave the house right now.", "أنا بالضبط على وشك مغادرة المنزل الآن.", "Je sors justement de chez moi.", "Ich verlasse gerade das Haus.", "Justo voy a salir de casa.", "我现在正要出门。")
+        ),
+        SentenceOrderItem(
+            "so_33", JlptLevel.N4,
+            listOf("先週", "新しい", "パソコンを", "買ったばかり", "です。"),
+            "先週新しいパソコンを買ったばかりです。", "先週[せんしゅう]新[あたら]しいパソコンを買[か]ったばかりです。",
+            "Senshū atarashii pasokon o katta bakari desu.",
+            mt("I just bought a new computer last week.", "اشتريت للتو حاسوباً جديداً الأسبوع الماضي.", "Je viens d'acheter un PC la semaine passée.", "Ich habe letzte Woche erst einen PC gekauft.", "Acabo de comprar un ordenador.", "我上周才刚买了新电脑。")
+        ),
+        SentenceOrderItem(
+            "so_34", JlptLevel.N4,
+            listOf("この", "漢字の", "読み方を", "教えて", "いただけませんか。"),
+            "この漢字の読み方を教えていただけませんか。", "この漢字[かんじ]の読[よ]み方[かた]を教[おし]えていただけませんか。",
+            "Kono kanji no yomikata o oshiete itadakemasen ka.",
+            mt("Could you please teach me how to read this kanji?", "هل تتكرم بتعليمي قراءة هذا الكانجي؟", "Pourriez-vous m'apprendre à lire ce kanji ?", "Könnten Sie mir dieses Kanji vorlesen?", "¿Podría enseñarme cómo leer este kanji?", "请问能教我这个汉字怎么读吗？")
+        ),
+        SentenceOrderItem(
+            "so_35", JlptLevel.N4,
+            listOf("医者に", "毎日", "歩くように", "言われ", "ました。"),
+            "医者に毎日歩くように言われました。", "医者[いしゃ]に毎日[まいにち]歩[ある]くように言[い]われました。",
+            "Isha ni mainichi aruku yō ni iwaremashita.",
+            mt("The doctor told me to walk every day.", "نصحني الطبيب بالمشي يومياً.", "Le médecin m'a dit de marcher chaque jour.", "Der Arzt riet mir, täglich zu gehen.", "El médico me dijo que camine cada día.", "医生吩咐我每天走路。")
+        ),
+        SentenceOrderItem(
+            "so_36", JlptLevel.N4,
+            listOf("社長は", "もう", "お帰りに", "なりました。"),
+            "社長はもうお帰りになりました。", "社長[しゃちょう]はもうお帰[かえ]りになりました。",
+            "Shachō wa mō okaeri ni narimashita.",
+            mt("The company president has already gone home.", "لقد عاد رئيس الشركة إلى منزله بالفعل.", "Le président est déjà rentré.", "Der Chef ist schon heimgegangen.", "El presidente ya se fue a casa.", "社长已经回去了。")
+        ),
+        SentenceOrderItem(
+            "so_37", JlptLevel.N4,
+            listOf("お荷物を", "駅まで", "お持ち", "しましょうか。"),
+            "お荷物を駅までお持ちしましょうか。", "お荷物[にもつ]を駅[えき]までお持[も]ちしましょうか。",
+            "Onimotsu o eki made omochi shimashō ka.",
+            mt("Shall I carry your luggage to the station?", "هل أحمل أمتعتك إلى المحطة؟", "Puis-je porter vos bagages à la gare ?", "Soll ich Ihr Gepäck zum Bahnhof tragen?", "¿Le llevo el equipaje a la estación?", "我帮您把行李拿到车站吧？")
+        ),
+        SentenceOrderItem(
+            "so_38", JlptLevel.N4,
+            listOf("朝ご飯を", "食べずに", "学校へ", "行き", "ました。"),
+            "朝ご飯を食べずに学校へ行きました。", "朝[あさ]ご飯[はん]を食[た]べずに学校[がっこう]へ行[い]きました。",
+            "Asagohan o tabezu ni gakkō e ikimashita.",
+            mt("I went to school without eating breakfast.", "ذهبت إلى المدرسة دون تناول الفطور.", "Je suis allé à l'école sans déjeuner.", "Ich ging ohne Frühstück zur Schule.", "Fui a la escuela sin desayunar.", "我没吃早饭就去上学了。")
+        ),
+        SentenceOrderItem(
+            "so_39", JlptLevel.N4,
+            listOf("急いだ", "おかげで", "電車に", "間に合い", "ました。"),
+            "急いだおかげで電車に間に合いました。", "急[いそ]いだおかげで電車[でんしゃ]に間[ま]に合[あ]いました。",
+            "Isoida okage de densha ni maniaimashita.",
+            mt("Thanks to hurrying, I made it in time for the train.", "بفضل الاستعجال لحقت بالقطار.", "En me dépêchant, j'ai eu le train.", "Weil ich eilte, bekam ich den Zug.", "Por darme prisa, alcancé el tren.", "幸亏赶快了，赶上了电车。")
+        ),
+        SentenceOrderItem(
+            "so_40", JlptLevel.N4,
+            listOf("弟は", "新しい", "自転車を", "ほしがって", "います。"),
+            "弟は新しい自転車をほしがっています。", "弟[おとうと]は新[あたら]しい自転車[じてんしゃ]をほしがっています。",
+            "Otōto wa atarashii jitensha o hoshigatte imasu.",
+            mt("My younger brother wants a new bicycle.", "أخي الأصغر يرغب بشدة في دراجة جديدة.", "Mon frère veut un nouveau vélo.", "Mein Bruder wünscht sich ein Fahrrad.", "Mi hermano quiere una bici nueva.", "弟弟很想要一辆新自行车。")
+        ),
+        SentenceOrderItem(
+            "so_41", JlptLevel.N4,
+            listOf("バスは", "十五分", "おきに", "出発", "します。"),
+            "バスは十五分おきに出発します。", "バスは十五分[じゅうごふん]おきに出発[しゅっぱつ]します。",
+            "Basu wa jūgofun oki ni shuppatsu shimasu.",
+            mt("The bus departs every fifteen minutes.", "ينطلق الباص كل ١٥ دقيقة.", "Le bus part toutes les 15 minutes.", "Der Bus fährt alle 15 Minuten.", "El bus sale cada 15 minutos.", "巴士每十五分钟发车一次。")
+        ),
+        SentenceOrderItem(
+            "so_42", JlptLevel.N4,
+            listOf("私が", "寝ている", "間に", "電話が", "ありました。"),
+            "私が寝ている間に電話がありました。", "私[わたし]が寝[ね]ている間[あいだ]に電話[でんわ]がありました。",
+            "Watashi ga nete iru aida ni denwa ga arimashita.",
+            mt("While I was sleeping, there was a phone call.", "بينما كنت نائماً وردني اتصال.", "Pendant mon sommeil, on a appelé.", "Während ich schlief, gab es einen Anruf.", "Mientras dormía, llamaron.", "我睡觉期间来了一通电话。")
+        ),
+        SentenceOrderItem(
+            "so_43", JlptLevel.N4,
+            listOf("日本語が", "上手になる", "ために", "毎日", "話します。"),
+            "日本語が上手になるために毎日話します。", "日本語[にほんご]が上手[じょうず]になるために毎日[まいにち]話[はな]します。",
+            "Nihongo ga jōzu ni naru tame ni mainichi hanashimasu.",
+            mt("I speak every day in order to become good at Japanese.", "أتحدث كل يوم لأتقن اليابانية.", "Je parle chaque jour pour progresser.", "Ich spreche täglich, um besser zu werden.", "Hablo cada día para mejorar.", "为了学好日语，我每天都开口说。")
+        ),
+        SentenceOrderItem(
+            "so_44", JlptLevel.N4,
+            listOf("漢字の", "練習を", "すれば", "読むことが", "できます。"),
+            "漢字の練習をすれば読むことができます。", "漢字[かんじ]の練習[れんしゅう]をすれば読[よ]むことができます。",
+            "Kanji no renshū o sureba yomu koto ga dekimasu.",
+            mt("If you practice kanji, you will be able to read them.", "إذا تدربت على الكانجي ستتمكن من قراءته.", "En pratiquant les kanji, vous saurez les lire.", "Wer Kanji übt, kann sie lesen.", "Si practicas kanji, podrás leerlos.", "只要练习汉字，就能够读懂。")
+        ),
+        SentenceOrderItem(
+            "so_45", JlptLevel.N4,
+            listOf("駅の前に", "みどり", "という", "店が", "あります。"),
+            "駅の前にみどりという店があります。", "駅[えき]の前[まえ]にみどりという店[みせ]があります。",
+            "Eki no mae ni Midori to iu mise ga arimasu.",
+            mt("In front of the station there is a shop called Midori.", "أمام المحطة يوجد متجر يُدعى ميدوري.", "Devant la gare, il y a la boutique Midori.", "Vor dem Bahnhof ist der Laden Midori.", "Frente a la estación hay una tienda llamada Midori.", "车站前面有一家叫“绿”的店。")
+        ),
+        SentenceOrderItem(
+            "so_46", JlptLevel.N4,
+            listOf("もう", "遅いので、", "早く", "寝て", "ください。"),
+            "もう遅いので、早く寝てください。", "もう遅[おそ]いので、早[はや]く寝[ね]てください。",
+            "Mō osoi node, hayaku nete kudasai.",
+            mt("Since it's already late, please go to bed early.", "بما أن الوقت تأخر، من فضلك نم مبكراً.", "Il est tard, couchez-vous tôt svp.", "Es ist spät, bitte früh schlafen gehen.", "Ya es tarde, duerma temprano.", "已经很晚了，请早点睡吧。")
         )
     ).sortedBy { it.jlptLevel.rank }
 

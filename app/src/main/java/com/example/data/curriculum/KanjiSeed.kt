@@ -5,6 +5,7 @@ import com.example.domain.JlptLevel
 import com.example.domain.KanjiEntry
 import com.example.domain.KanjiStroke
 import com.example.domain.MultiText
+import com.example.data.curriculum.kanji.KanjiN4Extra
 import com.example.data.curriculum.kanji.KanjiN5Extra
 import com.example.domain.StrokePoint
 
@@ -791,5 +792,5 @@ object KanjiSeed {
                 s(0.50f to 0.84f, 0.80f to 0.84f)
             )
         )
-    ).let { base -> (base + KanjiN5Extra.entries).sortedBy { it.jlptLevel.rank } }
+    ).let { base -> (base + KanjiN5Extra.entries + KanjiN4Extra.entries).sortedBy { it.jlptLevel.rank } }
 }

@@ -93,8 +93,8 @@ class ConjugationEngineTest {
 
     @Test
     fun sentenceOrderItemsJoinToExactFullSentenceWithAllTranslations() {
-        assertEquals(30, ConjugationEngine.sentenceOrderItems.size)
-        assertEquals(30, ConjugationEngine.sentenceOrderItems.map { it.id }.toSet().size)
+        assertEquals(46, ConjugationEngine.sentenceOrderItems.size)
+        assertEquals(46, ConjugationEngine.sentenceOrderItems.map { it.id }.toSet().size)
         ConjugationEngine.sentenceOrderItems.forEach { item ->
             assertTrue("Need at least 3 fragments in ${item.id}", item.fragments.size >= 3)
             assertEquals("Fragments mismatch fullSentence in ${item.id}", item.fullSentence, item.fragments.joinToString(""))
