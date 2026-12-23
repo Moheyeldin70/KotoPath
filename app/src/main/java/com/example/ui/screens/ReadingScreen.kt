@@ -391,8 +391,8 @@ fun ReadingScreen(
                             .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xB8181412))))
                     )
                     Column(modifier = Modifier.align(Alignment.BottomStart).padding(16.dp)) {
-                        Text("Graded Stories & Audio", style = MaterialTheme.typography.titleLarge, color = Color(0xFFFFF7ED))
-                        Text("Tap any word for instant meaning • Adjustable TTS speed", style = MaterialTheme.typography.bodySmall, color = Color(0xFFEBDCC9))
+                        Text("Graded Stories & Audio (${filteredPassages.size})", style = MaterialTheme.typography.titleLarge, color = Color(0xFFFFF7ED))
+                        Text("Dialogues, news, essays & ${filteredPassages.sumOf { it.questions.size }} checks • Adjustable TTS speed", style = MaterialTheme.typography.bodySmall, color = Color(0xFFEBDCC9))
                     }
                 }
             }

@@ -21,8 +21,8 @@ class QuizAndSearchTest {
 
     @Test
     fun comparisonSeedsIncludeAllRequestedPairs() {
-        assertEquals(10, ComparisonSeed.grammarComparisons.size)
-        assertEquals(6, ComparisonSeed.wordComparisons.size)
+        assertEquals(18, ComparisonSeed.grammarComparisons.size)
+        assertEquals(12, ComparisonSeed.wordComparisons.size)
         assertTrue(ComparisonSeed.grammarComparisons.any { it.left.contains("は") && it.right.contains("が") })
         assertTrue(ComparisonSeed.wordComparisons.any { it.left.contains("聞く") && it.right.contains("聴く") })
     }
@@ -36,9 +36,31 @@ class QuizAndSearchTest {
         assertTrue(JlptLevel.N2 in vocabLevels)
         assertTrue(JlptLevel.N1 in vocabLevels)
         assertTrue(JlptLevel.BEYOND_N1 in vocabLevels)
-        assertTrue(KanjiSeed.entries.size >= 15)
-        assertTrue(GrammarSeed.lessons.size >= 6)
-        assertTrue(ReadingSeed.passages.size >= 4)
+        assertTrue(KanjiSeed.entries.size >= 28)
+        assertEquals(KanjiSeed.entries.size, KanjiSeed.entries.map { it.character }.toSet().size)
+        assertTrue(GrammarSeed.lessons.size >= 156)
+        assertTrue(ReadingSeed.passages.size >= 37)
+        assertEquals(ReadingSeed.passages.size, ReadingSeed.passages.map { it.id }.toSet().size)
+        val readingLevels = ReadingSeed.passages.map { it.jlptLevel }.toSet()
+        JlptLevel.entries.forEach { lvl ->
+            assertTrue("Missing reading passages for $lvl", lvl in readingLevels)
+        }
+        ReadingSeed.passages.forEach { p ->
+            assertTrue("Empty sentences in ${p.id}", p.sentences.isNotEmpty())
+            assertTrue("Expected at least 2 questions in ${p.id}", p.questions.size >= 2)
+            p.sentences.forEach { s ->
+                assertTrue("Missing furigana in ${p.id}", s.furigana.isNotBlank())
+                assertTrue("Missing AR translation in ${p.id}", s.translation.ar.isNotBlank())
+                assertTrue("Missing FR translation in ${p.id}", s.translation.fr.isNotBlank())
+                assertTrue("Missing DE translation in ${p.id}", s.translation.de.isNotBlank())
+                assertTrue("Missing ES translation in ${p.id}", s.translation.es.isNotBlank())
+                assertTrue("Missing ZH translation in ${p.id}", s.translation.zh.isNotBlank())
+            }
+            p.questions.forEach { q ->
+                assertTrue("Invalid correctIndex in ${p.id}", q.correctIndex in q.options.indices)
+                assertTrue("Missing AR explanation in ${p.id}", q.explanation.ar.isNotBlank())
+            }
+        }
     }
 
     @Test
@@ -97,5 +119,95 @@ class QuizAndSearchTest {
         )
         assertTrue(pairs.isNotEmpty())
         assertEquals(pairs.size, pairs.map { it.entryId }.toSet().size)
+    }
+
+    @Test
+    fun sentenceAndSentenceListeningQuizzesGenerateValidItems() {
+        val sentenceQuiz = QuizEngine.generateQuiz(
+            mode = QuizMode.SENTENCES,
+            pool = QuizPool.ALL_LEVEL,
+            level = JlptLevel.N5,
+            count = 12,
+            lang = AppLanguage.AR,
+            vocab = VocabSeed.entries,
+            kanji = KanjiSeed.entries,
+            grammar = GrammarSeed.lessons,
+            readings = ReadingSeed.passages,
+            vocabProgress = emptyMap(),
+            kanjiProgress = emptyMap(),
+            grammarProgress = emptyMap(),
+            seed = 42L
+        )
+        assertEquals(12, sentenceQuiz.size)
+        sentenceQuiz.forEach { q ->
+            assertEquals(4, q.options.size)
+            assertEquals(4, q.options.toSet().size)
+            assertTrue(q.correctIndex in q.options.indices)
+            assertTrue(!q.audioText.isNullOrBlank())
+            assertTrue(!q.annotatedPrompt.isNullOrBlank())
+        }
+
+        val listeningQuiz = QuizEngine.generateQuiz(
+            mode = QuizMode.SENTENCE_LISTENING,
+            pool = QuizPool.ALL_LEVEL,
+            level = JlptLevel.N4,
+            count = 10,
+            lang = AppLanguage.EN,
+            vocab = VocabSeed.entries,
+            kanji = KanjiSeed.entries,
+            grammar = GrammarSeed.lessons,
+            readings = ReadingSeed.passages,
+            vocabProgress = emptyMap(),
+            kanjiProgress = emptyMap(),
+            grammarProgress = emptyMap(),
+            seed = 99L
+        )
+        assertEquals(10, listeningQuiz.size)
+        listeningQuiz.forEach { q ->
+            assertEquals(4, q.options.size)
+            assertTrue(q.annotatedPrompt == null)
+            assertTrue(!q.audioText.isNullOrBlank())
+            assertTrue(q.explanation.contains(q.audioText!!))
+        }
+    }
+
+    @Test
+    fun readingAndMixedQuizzesIncludePassagesAndSentences() {
+        val readingQuiz = QuizEngine.generateQuiz(
+            mode = QuizMode.READING,
+            pool = QuizPool.ALL_LEVEL,
+            level = null,
+            count = 20,
+            lang = AppLanguage.EN,
+            vocab = VocabSeed.entries,
+            kanji = KanjiSeed.entries,
+            grammar = GrammarSeed.lessons,
+            readings = ReadingSeed.passages,
+            vocabProgress = emptyMap(),
+            kanjiProgress = emptyMap(),
+            grammarProgress = emptyMap(),
+            seed = 7L
+        )
+        assertEquals(20, readingQuiz.size)
+        assertTrue(readingQuiz.all { !it.annotatedPrompt.isNullOrBlank() && !it.audioText.isNullOrBlank() })
+
+        val mixedQuiz = QuizEngine.generateQuiz(
+            mode = QuizMode.MIXED,
+            pool = QuizPool.ALL_LEVEL,
+            level = null,
+            count = 10,
+            lang = AppLanguage.AR,
+            vocab = VocabSeed.entries,
+            kanji = KanjiSeed.entries,
+            grammar = GrammarSeed.lessons,
+            readings = ReadingSeed.passages,
+            vocabProgress = emptyMap(),
+            kanjiProgress = emptyMap(),
+            grammarProgress = emptyMap(),
+            seed = 123L
+        )
+        assertEquals(10, mixedQuiz.size)
+        assertTrue("Mixed quiz should include sentence questions", mixedQuiz.any { it.id.startsWith("sq_") })
+        assertTrue("Mixed quiz should include reading questions", mixedQuiz.any { it.id.endsWith("_mix") })
     }
 }

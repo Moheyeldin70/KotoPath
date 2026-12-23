@@ -647,6 +647,168 @@ object GrammarN1 {
                 mt("Describing a lasting personal transformation since returning → てからというもの.", "وصف تغيّر جذري مستمر منذ العودة ← てからというもの.", "Changement durable → てからというもの.", "Dauerhafte Veränderung → てからというもの.", "Cambio duradero → てからというもの.", "描写回国后一直持续的转变用〜てからというもの。")),
             prerequisites = listOf("g_n4_006", "g_n2_014"),
             relatedIds = listOf("g_n2_014")
+        ),
+        lesson(
+            id = "g_n1_018",
+            orderIndex = 18,
+            level = JlptLevel.N1,
+            name = "〜ともなると / 〜ともなれば (Once It Reaches the Level Of)",
+            structure = "Noun / V(dict.) + ともなると / ともなれば",
+            formation = "Attach ともなると or ともなれば to a notable milestone, rank, or season noun",
+            topic = "Condition",
+            meaning = mt(
+                "Once it reaches the level/stage of; when it comes to something as big as.",
+                "حين يصل الأمر إلى مستوى؛ عندما يتعلق الأمر بشيء بهذا الحجم.",
+                "Une fois arrivé au niveau de ; dès qu'il s'agit de.",
+                "Sobald es das Ausmaß von … erreicht.",
+                "Una vez que alcanza el nivel de.",
+                "一旦到了……的地步；如果是……（那么理所当然会……）。"
+            ),
+            explanation = mt(
+                "Emphasizes that reaching a major milestone, high status, or peak season naturally brings corresponding demands, difficulty, or grandeur.",
+                "تؤكد أن بلوغ مرحلة كبرى أو مكانة رفيعة يستتبع بطبيعته متطلبات أو ظروفاً مختلفة تماماً.",
+                "Souligne qu'un stade élevé entraîne naturellement des exigences particulières.",
+                "Hebt hervor, dass ein hohes Niveau besondere Folgen mit sich bringt.",
+                "Destaca que un nivel alto conlleva naturalmente ciertas exigencias.",
+                "强调一旦达到较高阶段、地位或特定时节，自然会伴随相应的难度、规模或变化。"
+            ),
+            politeForm = "部長ともなると、責任の重さが違います。",
+            casualForm = "十二月ともなれば、朝晩かなり冷える。",
+            positiveForm = "世界大会ともなると、選手のレベルが違う。",
+            negativeForm = "プロともなると、ミスは許されない。",
+            conjugations = listOf(
+                conj("Rank", "社長ともなると", "社長ともなると"),
+                conj("Season", "真夏ともなれば", "真夏ともなれば"),
+                conj("Event", "全国規模ともなると", "全国規模ともなると"),
+                conj("Verb", "独立するともなれば", "独立するともなれば")
+            ),
+            examples = listOf(
+                ex("部長ともなると、日々の判断に大きな責任が伴う。", "部長[ぶちょう]ともなると、日々[ひび]の判断[はんだん]に大[おお]きな責任[せきにん]が伴[ともな]う。",
+                    mt("Once you reach department head, daily decisions carry heavy responsibility.", "حين تصبح رئيس قسم، تحمل قراراتك اليومية مسؤولية جسيمة.", "Une fois directeur de service, chaque décision pèse lourd.", "Als Abteilungsleiter trägt jede Entscheidung großes Gewicht.", "Al llegar a jefe de departamento, cada decisión conlleva gran responsabilidad.", "一旦当上部长，每天的判断都伴随着重大责任。"),
+                    "Buchō to mo naru to, hibi no handan ni ōkina sekinin ga tomonau."),
+                ex("十二月ともなれば、北海道では一面の銀世界になる。", "十二月[じゅうにがつ]ともなれば、北海道[ほっかいどう]では一面[いちめん]の銀世界[ぎんせかい]になる。",
+                    mt("By the time December arrives, Hokkaido turns into a blanket of snow.", "مع حلول ديسمبر تتحول هوكايدو إلى عالم أبيض من الثلج.", "En décembre, Hokkaido se couvre de neige.", "Im Dezember versinkt Hokkaido im Schnee.", "Al llegar diciembre, Hokkaido se cubre de nieve.", "一到十二月，北海道就变成一片银装素裹的世界。"),
+                    "Jūnigatsu to mo nareba, Hokkaidō de wa ichimen no ginsekai ni naru.")
+            ),
+            usageSituations = mt("Career discussions, seasonal essays, and describing major events.", "مناقشات المناصب والمقالات الموسمية ووصف الفعاليات الكبرى.", "Carrière, saisons, grands événements.", "Karriere, Jahreszeiten, Großereignisse.", "Carrera, estaciones, grandes eventos.", "讨论职位责任、季节风物及重大赛事。"),
+            commonMistakes = "Don't use for mundane, ordinary states (avoid 学生ともなると for simple basics unless emphasizing maturity).",
+            exceptions = "ともなると and ともなれば are largely interchangeable; ともなれば leans slightly more literary.",
+            similarPatterns = listOf("〜になると", "〜に至っては"),
+            detailedComparison = "〜になると = neutral 'when it becomes'. 〜ともなると adds weight: 'when it reaches something as big/high as X!'.",
+            memoryTip = "と + も + なる + と = 'when it even becomes X, of course things change!'",
+            exercise = exercise("「国家プロジェクト（＿＿＿）、予算の規模も桁違いだ。」",
+                listOf("ともなると", "に至っては", "をよそに", "たりとも"), 0,
+                mt("Emphasize the grand scale of a national project → ともなると.", "إبراز حجم المشروع الوطني ← ともなると.", "Grande échelle → ともなると.", "Großes Ausmaß → ともなると.", "Gran escala → ともなると.", "强调“一旦上升到国家项目级别”用ともなると。")),
+            prerequisites = listOf("g_n2_014"),
+            relatedIds = listOf("g_n1_019")
+        ),
+        lesson(
+            id = "g_n1_019",
+            orderIndex = 19,
+            level = JlptLevel.N1,
+            name = "〜に至っては (When It Comes To — Extreme Case)",
+            structure = "Noun + に至っては / に至っても",
+            formation = "Attach に至っては to a noun highlighting an extreme or worst-case example",
+            topic = "Emphasis",
+            meaning = mt(
+                "When it comes to; as for (singling out an extreme, usually negative case).",
+                "أما فيما يتعلق بـ (إبراز حالة قصوى أو أسوأ مثال).",
+                "En ce qui concerne (cas extrême, souvent négatif).",
+                "Was … betrifft (Extremfall, meist negativ).",
+                "En cuanto a (caso extremo, generalmente negativo).",
+                "至于……；说到……（举出极端或最严重的例子）。"
+            ),
+            explanation = mt(
+                "Used after mentioning general problems to spotlight one extreme case that stands out—almost always in a critical or shocked tone.",
+                "تُستخدم بعد ذكر مشكلات عامة لتسليط الضوء على حالة متطرفة لافتة بنبرة نقدية غالباً.",
+                "Met en relief un cas extrême après un constat général.",
+                "Hebt nach allgemeinen Beispielen einen Extremfall hervor.",
+                "Destaca un caso extremo tras mencionar ejemplos generales.",
+                "在前文列举一般情况后，进一步点出最为极端或令人吃惊的个例（多含批评语气）。"
+            ),
+            politeForm = "彼は返事もせず、謝罪に至っては一言もありませんでした。",
+            casualForm = "部長に至っては会議に出席すらしなかった。",
+            positiveForm = "今年に至っては一度も雪が降っていない。",
+            negativeForm = "一部の店舗に至っては連絡すら取れない状況だ。",
+            conjugations = listOf(
+                conj("Extreme case", "彼に至っては", "彼に至っては"),
+                conj("Extreme year", "昨年に至っては", "昨年に至っては"),
+                conj("Even if (〜ても)", "今に至っても", "今に至っても"),
+                conj("Up to (〜まで)", "細部に至るまで", "細部に至るまで")
+            ),
+            examples = listOf(
+                ex("どの部署も遅れているが、営業部に至っては着手すらしていない。", "どの部署[ぶしょ]も遅[おく]れているが、営業部[えいぎょうぶ]に至[いた]っては着手[ちゃくしゅ]すらしていない。",
+                    mt("Every department is behind, and as for sales, they haven't even started.", "كل الأقسام متأخرة، أما قسم المبيعات فلم يبدأ حتى.", "Tous les services sont en retard ; quant aux ventes, elles n'ont même pas commencé.", "Alle Abteilungen hinken hinterher; der Vertrieb hat nicht einmal begonnen.", "Todos los departamentos van tarde; en cuanto a ventas, ni siquiera ha empezado.", "各部门都延期了，至于销售部甚至连动手都没动。"),
+                    "Dono busho mo okurete iru ga, eigyōbu ni itatte wa chakushu sura shite inai."),
+                ex("最近物価が高いが、野菜に至っては去年の倍の値段だ。", "最近[さいきん]物価[ぶっか]が高[たか]いが、野菜[やさい]に至[いた]っては去年[きょねん]の倍[ばい]の値段[ねだん]だ。",
+                    mt("Prices are high lately, and vegetables are double last year's price.", "الأسعار مرتفعة مؤخراً، أما الخضار فضعف سعر العام الماضي.", "Les prix sont élevés, et les légumes ont doublé par rapport à l'an dernier.", "Alles ist teuer, bei Gemüse zahlt man sogar das Doppelte.", "Los precios están altos y las verduras cuestan el doble.", "最近物价很高，说到蔬菜更是去年的两倍。"),
+                    "Saikin bukka ga takai ga, yasai ni itatte wa kyonen no bai no nedan da.")
+            ),
+            usageSituations = mt("Editorials, formal criticism, audit reports, and highlighting extreme outliers.", "المقالات الافتتاحية والنقد الرسمي وتقارير المراجعة.", "Éditoriaux, critiques, rapports.", "Leitartikel, Kritik, Berichte.", "Editoriales, críticas, informes.", "社论、正式批评及突出极端个例。"),
+            commonMistakes = "Don't confuse 〜に至っては (single extreme case, usually negative) with 〜に至るまで (all the way down to every detail).",
+            exceptions = "Can appear with rare positive extremes when contrasting sheer astonishment.",
+            similarPatterns = listOf("〜に至るまで", "〜ともなると"),
+            detailedComparison = "〜に至るまで covers the whole range through the smallest detail. 〜に至っては zooms onto one shocking outlier.",
+            memoryTip = "至る (reach) + は (contrast) = 'when it reaches THIS extreme case…!'",
+            exercise = exercise("「多くの人が不満を持っているが、彼（＿＿＿）辞表を出してしまった。」",
+                listOf("に至っては", "に至るまで", "を皮切りに", "と相まって"), 0,
+                mt("Spotlight the single extreme case of quitting → に至っては.", "إبراز الحالة القصوى بالاستقالة ← に至っては.", "Cas extrême → に至っては.", "Extremfall → に至っては.", "Caso extremo → に至っては.", "点出“至于他更是辞职了”这一极端例子用に至っては。")),
+            prerequisites = listOf("g_n1_014"),
+            relatedIds = listOf("g_n1_014", "g_n1_018")
+        ),
+        lesson(
+            id = "g_n1_020",
+            orderIndex = 20,
+            level = JlptLevel.N1,
+            name = "〜ないものか (Can't Someone / I Wish)",
+            structure = "V(ない-form) + ものか / ものだろうか",
+            formation = "Attach ものか or ものだろうか to a verb's ない-form (often potential ない)",
+            topic = "Desire",
+            meaning = mt(
+                "I wish there were a way to…; isn't it somehow possible to…?",
+                "ليت هناك طريقة لـ...؛ ألا يمكن بطريقة ما...؟",
+                "N'y aurait-il pas moyen de… ? / Si seulement…",
+                "Gäbe es doch bloß eine Möglichkeit, zu …!",
+                "Ojalá hubiera alguna manera de…",
+                "难道就不能……吗？；真希望能够……。"
+            ),
+            explanation = mt(
+                "Expresses a strong longing or wistful wish for something that currently seems difficult or out of reach.",
+                "تعبّر عن أمنية قوية أو تمنٍّ ملحّ لأمر يبدو صعب المنال في الوقت الحالي.",
+                "Exprime un souhait ardent pour quelque chose de difficile à atteindre.",
+                "Drückt einen sehnlichen Wunsch nach etwas Schwererreichbarem aus.",
+                "Expresa un fuerte deseo por algo difícil de lograr.",
+                "表达对难以实现之事的强烈期盼或感叹。"
+            ),
+            politeForm = "もっと簡単に手続きできないものでしょうか。",
+            casualForm = "何とかならないものか。",
+            positiveForm = "もう一度会えないものだろうか。",
+            negativeForm = "無駄な会議を減らせないものか。",
+            conjugations = listOf(
+                conj("Wistful", "できないものか", "できないものか"),
+                conj("Polite", "ならないものでしょうか", "ならないだろうか"),
+                conj("Potential", "買えないものか", "買えないものか"),
+                conj("Rhetorical", "忘れられるものか", "忘れられるものか")
+            ),
+            examples = listOf(
+                ex("もう少し通勤時間を短くできないものかと考えている。", "もう少[すこ]し通勤[つうきん]時間[じかん]を短[みじか]くできないものかと考[かんが]えている。",
+                    mt("I keep wondering if there isn't a way to shorten my commute a bit.", "أتساءل دائماً إن كان بالإمكان تقصير وقت التنقل قليلاً.", "Je me demande s'il n'y aurait pas moyen de raccourcir mon trajet.", "Ich frage mich, ob ich den Arbeitsweg nicht etwas verkürzen könnte.", "Me pregunto si no habrá forma de acortar mi trayecto.", "我一直在想能不能把通勤时间再缩短一点。"),
+                    "Mō sukoshi tsūkin jikan o mijikaku dekinai mono ka to kangaete iru."),
+                ex("この問題を平和的に解決できないものでしょうか。", "この問題[もんだい]を平和的[へいわてき]に解決[かいけつ]できないものでしょうか。",
+                    mt("Isn't there some way this issue can be resolved peacefully?", "ألا توجد طريقة لحل هذه القضية سلمياً؟", "N'est-il pas possible de résoudre ce problème pacifiquement ?", "Lässt sich dieses Problem nicht friedlich lösen?", "¿No habrá manera de resolver esto pacíficamente?", "难道就不能和平解决这个问题吗？"),
+                    "Kono mondai o heiwateki ni kaiketsu dekinai mono deshō ka.")
+            ),
+            usageSituations = mt("Editorial longing, heartfelt wishes, problem-solving monologues, and polite proposals.", "التمنّي في المقالات والخواطر وحل المشكلات والمقترحات اللطيفة.", "Souhaits, éditoriaux, réflexion.", "Wünsche, Kommentare, Überlegungen.", "Deseos, editoriales, propuestas.", "社论期盼、内心独白及委婉建议。"),
+            commonMistakes = "Watch context! Affirmative 〜るものか means fierce refusal ('As if I would!'), whereas negative 〜ないものか means heartfelt wish!",
+            exceptions = "Often preceded by どうか or 何とか.",
+            similarPatterns = listOf("〜てやまない", "〜たいものだ"),
+            detailedComparison = "〜るものか = emphatic 'NO WAY I will!'. 〜ないものか = hopeful 'I wish it could be!'.",
+            memoryTip = "Positive + ものか = angry refusal. Negative + ものか = gentle longing wish!",
+            exercise = exercise("「なんとか費用を抑え（＿＿＿）と、皆で知恵を絞っている。」",
+                listOf("られないものか", "るものか", "ざるものか", "かねるものか"), 0,
+                mt("Wistful wish 'isn't there a way to keep costs down?' → られないものか.", "تمنّي إيجاد طريقة لخفض التكاليف ← られないものか.", "Souhait → られないものか.", "Wunsch → られないものか.", "Deseo → られないものか.", "期盼“能否控制成本”用否定＋ものか：られないものか。")),
+            prerequisites = listOf("g_n1_016"),
+            relatedIds = listOf("g_n1_005")
         )
     )
 }

@@ -2,43 +2,3208 @@
   "packId": "n2_core",
   "jlptLevel": "N2",
   "schemaVersion": 1,
-  "contentVersion": "2.2.0",
+  "contentVersion": "2.3.0",
   "entries": [
-    {"id":"v_n2_001","word":"維持","kanjiSpelling":"維持","reading":"いじ","furigana":"維持[いじ]","romaji":"iji","meanings":{"en":"maintenance; preservation","ar":"حفاظ؛ صيانة","fr":"maintien","de":"Aufrechterhaltung","es":"mantenimiento","zh":"维持；保持"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Abstract Concepts"],"subcategories":["Management"],"example":{"japanese":"モチベーションを維持するための工夫が必要です。","furigana":"モチベーションを維持[いじ]するための工夫[くふう]が必要[ひつよう]です。","romaji":"Mochibēshon o iji suru tame no kufū ga hitsuyō desu.","translations":{"en":"Creative strategies are needed to maintain motivation.","ar":"نحتاج لأساليب ذكية للحفاظ على الدافع.","fr":"Il faut des astuces pour maintenir sa motivation.","de":"Man braucht Ideen, um die Motivation zu halten.","es":"Se necesitan ideas para mantener la motivación.","zh":"需要想办法维持学习动力。"}},"relatedWords":["保つ"],"synonyms":["継続","保持"],"antonyms":["放棄"],"collocations":["健康を維持する","現状維持"],"usageNote":{"en":"More formal and sustained than 保つ (keep).","ar":"أكثر رسمية من 保つ.","fr":"Plus soutenu que 保つ.","de":"Formeller als 保つ.","es":"Más formal que 保つ.","zh":"比保つ更书面正式。"},"mnemonic":"Tying (維) and holding (持) firmly in place.","commonMistake":"Mixing up 維持 (maintain state) with 支援 (support/aid).","kanjiIds":["k_n2_001"],"tags":["business","abstract"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_002","word":"傾向","kanjiSpelling":"傾向","reading":"けいこう","furigana":"傾向[けいこう]","romaji":"keikō","meanings":{"en":"tendency; trend","ar":"اتجاه؛ ميل","fr":"tendance","de":"Tendenz; Trend","es":"tendencia","zh":"倾向；趋势"},"partOfSpeech":"Noun","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Mathematics & Science","Business & Economics"],"subcategories":["Analysis"],"example":{"japanese":"近年、オンライン学習を選ぶ人が増える傾向にある。","furigana":"近年[きんねん]、オンライン学習[がくしゅう]を選[えら]ぶ人[ひと]が増[ふ]える傾向[けいこう]にある。","romaji":"Kinnen, onrain gakushū o erabu hito ga fueru keikō ni aru.","translations":{"en":"In recent years, there has been a trend toward choosing online learning.","ar":"في السنوات الأخيرة يتزايد الاتجاه لاختيار التعلم عبر الإنترنت.","fr":"Ces dernières années, l'apprentissage en ligne progresse.","de":"In letzter Zeit steigt der Trend zum Online-Lernen.","es":"En los últimos años hay una tendencia hacia el aprendizaje en línea.","zh":"近年来选择在线学习的人呈增加趋势。"}},"relatedWords":["流行"],"synonyms":["動向","トレンド"],"antonyms":[],"collocations":["傾向がある","増加傾向"],"usageNote":{"en":"Very frequent in JLPT reading passages with ～傾向にある.","ar":"شائعة جداً في قراءات JLPT بصيغة ～傾向にある.","fr":"Très fréquent en compréhension JLPT.","de":"Häufig in JLPT-Lesetexten.","es":"Muy común en lecturas JLPT.","zh":"JLPT阅读高频词。"},"mnemonic":"Tilting (傾) toward a certain direction (向).","commonMistake":"Using 傾向 for fashion fads where 流行 is more natural.","kanjiIds":["k_n2_002"],"tags":["analysis","jlpt"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_003","word":"把握","kanjiSpelling":"把握","reading":"はあく","furigana":"把握[はあく]","romaji":"haaku","meanings":{"en":"grasp; full understanding","ar":"استيعاب؛ إلمام تام","fr":"compréhension précise","de":"Erfassen; Überblick","es":"comprensión plena","zh":"把握；掌握"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Formal & Business Japanese"],"subcategories":["Analysis"],"example":{"japanese":"まずは全体の状況を正確に把握してください。","furigana":"まずは全体[ぜんたい]の状況[じょうきょう]を正確[せいかく]に把握[はあく]してください。","romaji":"Mazu wa zentai no jōkyō o seikaku ni haaku shite kudasai.","translations":{"en":"First, please get an accurate grasp of the overall situation.","ar":"أولاً، يرجى استيعاب الوضع العام بدقة.","fr":"Commencez par bien saisir la situation globale.","de":"Erfassen Sie zunächst die Gesamtlage genau.","es":"Primero comprende con precisión la situación general.","zh":"首先请准确把握整体情况。"}},"relatedWords":["理解"],"synonyms":["掌握","理解"],"antonyms":[],"collocations":["状況を把握する","課題を把握する"],"usageNote":{"en":"Stronger than 理解 — implies getting a firm handle on facts/status.","ar":"أقوى من 理解 وتدل على الإحاطة الكاملة بالوضع.","fr":"Plus précis que 理解.","de":"Präziser als 理解.","es":"Más preciso que 理解.","zh":"比理解更强调准确掌握全局。"},"mnemonic":"Both kanji have the hand radical 扌 — literally gripping firmly.","commonMistake":"Using 把握 for emotional empathy (use 共感).","kanjiIds":[],"tags":["business"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_004","word":"妥協","kanjiSpelling":"妥協","reading":"だきょう","furigana":"妥協[だきょう]","romaji":"dakyō","meanings":{"en":"compromise","ar":"تنازل؛ حل وسط","fr":"compromis","de":"Kompromiss","es":"compromiso","zh":"妥协"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Formal & Business Japanese","Politics & Government"],"subcategories":["Negotiation"],"example":{"japanese":"品質については一切妥協しません。","furigana":"品質[ひんしつ]については一切[いっさい]妥協[だきょう]しません。","romaji":"Hinshitsu ni tsuite wa issai dakyō shimasen.","translations":{"en":"We will not compromise at all on quality.","ar":"لا نقبل أي تنازل في الجودة.","fr":"Aucun compromis sur la qualité.","de":"Bei der Qualität machen wir keine Kompromisse.","es":"No hacemos ningún compromiso en calidad.","zh":"在品质方面我们绝不妥协。"}},"relatedWords":["譲歩"],"synonyms":["折衷"],"antonyms":["固執"],"collocations":["妥協点を探る","妥協案"],"usageNote":{"en":"Often carries a slightly negative nuance of settling for less.","ar":"تحمل غالباً ظلاً طفيفاً من القبول بأقل.","fr":"Souvent légèrement péjoratif.","de":"Oft leicht negativ konnotiert.","es":"A menudo ligeramente negativo.","zh":"常略带退让意味。"},"mnemonic":"Reaching peaceful agreement (妥) by cooperating (協).","commonMistake":"Reading *だきょう with wrong pitch; neutral flat pitch.","kanjiIds":[],"tags":["business"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_005","word":"配慮","kanjiSpelling":"配慮","reading":"はいりょ","furigana":"配慮[はいりょ]","romaji":"hairyo","meanings":{"en":"consideration; thoughtfulness","ar":"مراعاة؛ اهتمام بالآخرين","fr":"égard; prévenance","de":"Rücksichtnahme","es":"consideración","zh":"体谅；照顾"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Formal & Business Japanese","categories":["Formal & Business Japanese","Society & Culture","Personality"],"subcategories":["Etiquette"],"example":{"japanese":"周囲への細やかな配慮が信頼につながります。","furigana":"周囲[しゅうい]への細[こま]やかな配慮[はいりょ]が信頼[しんらい]につながります。","romaji":"Shūi e no komayaka na hairyo ga shinrai ni tsunagarimasu.","translations":{"en":"Thoughtful consideration for those around you builds trust.","ar":"المراعاة الدقيقة لمن حولك تبني الثقة.","fr":"La prévenance envers son entourage crée la confiance.","de":"Feinfühlige Rücksicht schafft Vertrauen.","es":"La consideración hacia los demás genera confianza.","zh":"对周围人的细致体贴会建立信任。"}},"relatedWords":["気配り"],"synonyms":["気配り","思いやり"],"antonyms":["無関心"],"collocations":["配慮が行き届く","環境への配慮"],"usageNote":{"en":"Formal counterpart to 気配り (everyday thoughtfulness).","ar":"المقابل الرسمي لـ 気配り.","fr":"Équivalent formel de 気配り.","de":"Formellere Variante von 気配り.","es":"Equivalente formal de 気配り.","zh":"比気配り更正式。"},"mnemonic":"Distributing (配) careful thought (慮) around you.","commonMistake":"Using を instead of へ/に for the recipient of consideration.","kanjiIds":[],"tags":["etiquette"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_006","word":"工夫","kanjiSpelling":"工夫","reading":"くふう","furigana":"工夫[くふう]","romaji":"kufū","meanings":{"en":"ingenuity; clever device/method","ar":"ابتكار؛ تدبير ذكي","fr":"ingéniosité; astuce","de":"Einfallsreichtum","es":"ingenio","zh":"下功夫；巧思"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Abstract Concepts","categories":["Abstract Concepts","Daily Activities"],"subcategories":["Creativity"],"example":{"japanese":"覚え方を工夫すれば、漢字も楽しくなります。","furigana":"覚[おぼ]え方[かた]を工夫[くふう]すれば、漢字[かんじ]も楽[たの]しくなります。","romaji":"Oboekata o kufū sureba, kanji mo tanoshiku narimasu.","translations":{"en":"If you devise clever ways to memorize, even kanji becomes fun.","ar":"إذا ابتكرت طرقاً ذكية للحفظ، سيصبح الكانجي ممتعاً.","fr":"Avec des méthodes ingénieuses, les kanji deviennent ludiques.","de":"Mit kreativen Lerntipps machen sogar Kanji Spaß.","es":"Con métodos ingeniosos hasta el kanji es divertido.","zh":"只要在记忆方法上下功夫，汉字也会变得有趣。"}},"relatedWords":["アイデア"],"synonyms":["創意","知恵"],"antonyms":[],"collocations":["工夫を凝らす","一工夫加える"],"usageNote":{"en":"Watch reading: くふう (ingenuity) vs こうふ (laborer — archaic).","ar":"انتبه للقراءة: くふう وليس *こうふ.","fr":"Attention à la lecture くふう.","de":"Lesung beachten: くふう.","es":"Atención a la lectura くふう.","zh":"注意读作くふう。"},"mnemonic":"A skilled artisan (工) applying effort like a master (夫).","commonMistake":"Reading it with the kanji's usual reading こう.","kanjiIds":[],"tags":["creativity"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_007","word":"実装","kanjiSpelling":"実装","reading":"じっそう","furigana":"実装[じっそう]","romaji":"jissō","meanings":{"en":"implementation (software/hardware)","ar":"تنفيذ برمجي؛ تطبيق","fr":"implémentation","de":"Implementierung","es":"implementación","zh":"实现（软件）"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Programming & Software","categories":["Programming & Software","Technology & Computers"],"subcategories":["Software Engineering"],"example":{"japanese":"新機能の実装が無事に完了しました。","furigana":"新機能[しんきのう]の実装[じっそう]が無事[ぶじ]に完了[かんりょう]しました。","romaji":"Shinkinō no jissō ga buji ni kanryō shimashita.","translations":{"en":"The implementation of the new feature was completed smoothly.","ar":"تم تنفيذ الميزة الجديدة بنجاح.","fr":"L'implémentation de la nouvelle fonctionnalité est terminée.","de":"Die Implementierung der neuen Funktion ist abgeschlossen.","es":"La implementación de la nueva función finalizó sin problemas.","zh":"新功能的实现已顺利完成。"}},"relatedWords":["設計","開発","テスト"],"synonyms":["インプリメント"],"antonyms":[],"collocations":["機能を実装する","実装方法"],"usageNote":{"en":"Standard technical Japanese word for coding a feature from a design spec.","ar":"المصطلح التقني الأساسي لكتابة وتنفيذ الميزات البرمجية.","fr":"Terme technique standard en développement.","de":"Standardbegriff in der Softwareentwicklung.","es":"Término técnico estándar.","zh":"软件开发中“实现某功能”的标准词。"},"mnemonic":"Real (実) + equip/install (装).","commonMistake":"Confusing with 実験 (じっけん, scientific experiment).","kanjiIds":[],"tags":["programming","tech"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_008","word":"検証","kanjiSpelling":"検証","reading":"けんしょう","furigana":"検証[けんしょう]","romaji":"kenshō","meanings":{"en":"verification; validation; inspection","ar":"تحقق؛ فحص وتدقيق","fr":"vérification; validation","de":"Überprüfung; Validierung","es":"verificación; validación","zh":"验证"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Programming & Software","Mathematics & Science"],"subcategories":["Validation"],"example":{"japanese":"仮説を実験で検証してから論文にまとめます。","furigana":"仮説[かせつ]を実験[じっけん]で検証[けんしょう]してから論文[ろんぶん]にまとめます。","romaji":"Kasetsu o jikken de kenshō shite kara ronbun ni matomemasu.","translations":{"en":"After verifying the hypothesis experimentally, I will write it up in a paper.","ar":"سأتحقق من الفرضية بالتجربة ثم أكتبها في الورقة البحثية.","fr":"Après avoir vérifié l'hypothèse, je rédigerai l'article.","de":"Nach der experimentellen Prüfung fasse ich alles im Paper zusammen.","es":"Tras verificar la hipótesis redactaré el artículo.","zh":"用实验验证假说后再整理成论文。"}},"relatedWords":["確認","研究","仮説"],"synonyms":["立証","確認"],"antonyms":[],"collocations":["動作を検証する","検証結果"],"usageNote":{"en":"Stronger and more analytical than everyday 確認 (confirm).","ar":"أكثر دقة وتحليلية من 確認 اليومية.","fr":"Plus rigoureux que 確認.","de":"Analytischer als 確認.","es":"Más riguroso que 確認.","zh":"比確認更强调科学/逻辑验证。"},"mnemonic":"Test (検) + proof (証).","commonMistake":"Confusing with 現象 (げんしょう, phenomenon).","kanjiIds":[],"tags":["academic","programming"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_009","word":"促進","kanjiSpelling":"促進","reading":"そくしん","furigana":"促進[そくしん]","romaji":"sokushin","meanings":{"en":"promotion; acceleration","ar":"تعزيز؛ تسريع","fr":"promotion; accélération","de":"Förderung","es":"promoción; impulso","zh":"促进"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Politics & Government","Academic Vocabulary"],"subcategories":["Policy"],"example":{"japanese":"再生可能エネルギーの利用を促進する。","furigana":"再生可能[さいせいかのう]エネルギーの利用[りよう]を促進[そくしん]する。","romaji":"Saisei kanō enerugī no riyō o sokushin suru.","translations":{"en":"To promote the use of renewable energy.","ar":"تعزيز استخدام الطاقة المتجددة.","fr":"Promouvoir l'utilisation des énergies renouvelables.","de":"Die Nutzung erneuerbarer Energien fördern.","es":"Promover el uso de energía renovable.","zh":"促进可再生能源的利用。"}},"relatedWords":["抑制","普及"],"synonyms":[],"antonyms":["抑制"],"collocations":["利用を促進する"],"usageNote":{"en":"Formal term in policy, economics, and science.","ar":"مصطلح رسمي في السياسة والاقتصاد.","fr":"Terme formel politique/économique.","de":"Formell in Politik und Wirtschaft.","es":"Término formal.","zh":"常见于政策、经济与科技语境。"},"mnemonic":"Urge (促) + advance (進).","commonMistake":"Do not confuse with 広告 (commercial ad).","kanjiIds":[],"tags":["formal","business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_010","word":"抑制","kanjiSpelling":"抑制","reading":"よくせい","furigana":"抑制[よくせい]","romaji":"yokusei","meanings":{"en":"suppression; restraint; control","ar":"كبح؛ ضبط؛ تقليص","fr":"répression; maîtrise","de":"Eindämmung; Hemmung","es":"contención; supresión","zh":"抑制；控制"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Politics & Government","categories":["Politics & Government","Business & Economics","Mathematics & Science"],"subcategories":["Policy"],"example":{"japanese":"物価の上昇を抑制する対策が必要だ。","furigana":"物価[ぶっか]の上昇[じょうしょう]を抑制[よくせい]する対策[たいさく]が必要[ひつよう]だ。","romaji":"Bukka no jōshō o yokusei suru taisaku ga hitsuyō da.","translations":{"en":"Measures are needed to curb rising prices.","ar":"هناك حاجة لإجراءات لكبح ارتفاع الأسعار.","fr":"Des mesures sont nécessaires pour freiner la hausse des prix.","de":"Maßnahmen zur Eindämmung steigender Preise sind nötig.","es":"Se necesitan medidas para contener los precios.","zh":"需要采取措施抑制物价上涨。"}},"relatedWords":["促進"],"synonyms":[],"antonyms":["促進"],"collocations":["コストを抑制する"],"usageNote":{"en":"Pairs naturally with 感情 (emotions), コスト (costs), or インフレ (inflation).","ar":"تقترن بـ 感情 أو コスト أو التضخم.","fr":"Avec émotions, coûts, inflation.","de":"Mit Gefühlen, Kosten, Inflation.","es":"Con emociones, costos, inflación.","zh":"常与感情、成本、通胀搭配。"},"mnemonic":"Press down (抑) + govern (制).","commonMistake":"Remember long せい vowel.","kanjiIds":[],"tags":["formal","policy"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_011","word":"普及","kanjiSpelling":"普及","reading":"ふきゅう","furigana":"普及[ふきゅう]","romaji":"fukyū","meanings":{"en":"widespread adoption; spread","ar":"انتشار واسع؛ شيوع","fr":"diffusion; généralisation","de":"Verbreitung","es":"difusión; popularización","zh":"普及"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Society & Culture","categories":["Society & Culture","Technology & Computers","Media & Information"],"subcategories":["Trends"],"example":{"japanese":"スマートフォンが急速に普及した。","furigana":"スマートフォンが急速[きゅうそく]に普及[ふきゅう]した。","romaji":"Sumātofon ga kyūsoku ni fukyū shita.","translations":{"en":"Smartphones spread rapidly into widespread use.","ar":"انتشرت الهواتف الذكية بسرعة واسعة.","fr":"Les smartphones se sont rapidement répandus.","de":"Smartphones haben sich rasch verbreitet.","es":"Los teléfonos inteligentes se difundieron rápidamente.","zh":"智能手机迅速普及。"}},"relatedWords":["促進","傾向"],"synonyms":[],"antonyms":[],"collocations":["急速に普及する"],"usageNote":{"en":"Usually describes technology, customs, or services reaching the general public.","ar":"غالباً للتقنية أو العادات أو الخدمات.","fr":"Technologies, usages, services.","de":"Technologien, Bräuche, Dienste.","es":"Tecnología, costumbres.","zh":"多指科技、习惯或服务的普及。"},"mnemonic":"Widely (普) + reach (及).","commonMistake":"Remember long きゅう vowel.","kanjiIds":[],"tags":["society","tech"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_012","word":"撤回","kanjiSpelling":"撤回","reading":"てっかい","furigana":"撤回[てっかい]","romaji":"tekkai","meanings":{"en":"withdrawal; retraction","ar":"سحب؛ تراجع عن قرار","fr":"retrait; annulation","de":"Rücknahme; Widerruf","es":"retirada; revocación","zh":"撤回"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Politics & Government","categories":["Politics & Government","Business & Economics","Communication"],"subcategories":["Decisions"],"example":{"japanese":"大臣は先の発言を正式に撤回した。","furigana":"大臣[だいじん]は先[さき]の発言[はつげん]を正式[せいしき]に撤回[てっかい]した。","romaji":"Daijin wa saki no hatsugen o seishiki ni tekkai shita.","translations":{"en":"The minister formally retracted the earlier remark.","ar":"سحب الوزير تصريحه السابق رسمياً.","fr":"Le ministre a officiellement retiré ses propos.","de":"Der Minister nahm seine frühere Aussage formell zurück.","es":"El ministro retiró formalmente su declaración anterior.","zh":"大臣正式撤回了先前的发言。"}},"relatedWords":["妥協"],"synonyms":[],"antonyms":[],"collocations":["発言を撤回する"],"usageNote":{"en":"Used for retracting statements, proposals, or policies.","ar":"لسحب التصريحات أو المقترحات.","fr":"Propos, propositions, politiques.","de":"Aussagen, Anträge, Pläne.","es":"Declaraciones o propuestas.","zh":"用于撤回发言、提案、方针。"},"mnemonic":"Pull back (撤) + return (回) = double k tekkai.","commonMistake":"Remember small っ in てっかい.","kanjiIds":[],"tags":["politics","news"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_013","word":"緩和","kanjiSpelling":"緩和","reading":"かんわ","furigana":"緩和[かんわ]","romaji":"kanwa","meanings":{"en":"easing; relaxation; relief","ar":"تخفيف؛ تلطيف","fr":"allègement; assouplissement","de":"Lockerung; Linderung","es":"alivio; flexibilización","zh":"缓和；放松"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Politics & Government","categories":["Politics & Government","Business & Economics","Health & Body"],"subcategories":["Policy"],"example":{"japanese":"政府は入国制限を段階的に緩和した。","furigana":"政府[せいふ]は入国制限[にゅうこくせいげん]を段階的[だんかいてき]に緩和[かんわ]した。","romaji":"Seifu wa nyūkoku seigen o dankaiteki ni kanwa shita.","translations":{"en":"The government gradually eased entry restrictions.","ar":"خففت الحكومة قيود الدخول تدريجياً.","fr":"Le gouvernement a progressivement assoupli les restrictions.","de":"Die Regierung hat Einreisebeschränkungen gelockert.","es":"El gobierno flexibilizó gradualmente las restricciones.","zh":"政府分阶段放宽了入境限制。"}},"relatedWords":["抑制"],"synonyms":[],"antonyms":[],"collocations":["規制緩和","痛みを緩和する"],"usageNote":{"en":"Used in policy (規制緩和), finance (金融緩和), and medicine (緩和ケア).","ar":"في السياسة والمال والطب.","fr":"Politique, finance et médecine.","de":"Politik, Finanzen, Medizin.","es":"Política, finanzas, medicina.","zh":"常用于放宽规制、金融宽松、姑息治疗。"},"mnemonic":"Slow/gentle (緩) + harmony (和).","commonMistake":"Confusing 緩和 with 解決 (full resolution).","kanjiIds":[],"tags":["formal","policy"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_014","word":"重視","kanjiSpelling":"重視","reading":"じゅうし","furigana":"重視[じゅうし]","romaji":"jūshi","meanings":{"en":"attaching importance to; prioritizing","ar":"إعطاء أولوية؛ إيلاء أهمية","fr":"accorder de l'importance","de":"Wert legen auf","es":"dar importancia a","zh":"重视"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Abstract Concepts","Education & School"],"subcategories":["Values"],"example":{"japanese":"当社では安全性と品質を最も重視しています。","furigana":"当社[とうしゃ]では安全性[あんぜんせい]と品質[ひんしつ]を最[もっと]も重視[じゅうし]しています。","romaji":"Tōsha de wa anzensei to hinshitsu o mottomo jūshi shite imasu.","translations":{"en":"Our company places the highest priority on safety and quality.","ar":"تولي شركتنا الأولوية القصوى للسلامة والجودة.","fr":"Notre entreprise privilégie la sécurité et la qualité.","de":"Unser Unternehmen legt höchsten Wert auf Sicherheit und Qualität.","es":"Nuestra empresa prioriza la seguridad y la calidad.","zh":"本公司最重视安全与品质。"}},"relatedWords":["徹底","配慮"],"synonyms":[],"antonyms":[],"collocations":["品質を重視する"],"usageNote":{"en":"Marks the valued quality with を.","ar":"الشيء المهم يأخذ を.","fr":"Complément avec を.","de":"Objekt mit を.","es":"Objeto con を.","zh":"重视的对象用助词を。"},"mnemonic":"Heavy (重) + view (視) = take seriously.","commonMistake":"Confusing 重視 with 重要 (important adj.).","kanjiIds":[],"tags":["business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_015","word":"徹底","kanjiSpelling":"徹底","reading":"てってい","furigana":"徹底[てってい]","romaji":"tettei","meanings":{"en":"thoroughness; complete enforcement","ar":"إتقان تام؛ تطبيق صارم","fr":"rigueur; application complète","de":"Gründlichkeit; Konsequenz","es":"rigor; cumplimiento estricto","zh":"彻底"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Health & Body","Formal & Business Japanese"],"subcategories":["Execution"],"example":{"japanese":"衛生管理を徹底してください。","furigana":"衛生管理[えいせいかんり]を徹底[てってい]してください。","romaji":"Eisei kanri o tettei shite kudasai.","translations":{"en":"Please ensure thorough hygiene management.","ar":"يرجى الالتزام الصارم بإدارة النظافة.","fr":"Veuillez appliquer strictement les règles d'hygiène.","de":"Bitte sorgen Sie für konsequente Hygiene.","es":"Por favor aplique estrictamente el control de higiene.","zh":"请彻底落实卫生管理。"}},"relatedWords":["重視","検証"],"synonyms":[],"antonyms":[],"collocations":["徹底的に調べる"],"usageNote":{"en":"徹底的 (na-adj) means exhaustive / thorough.","ar":"徹底的 صفة تعني شامل أو جذري.","fr":"徹底的 = exhaustif.","de":"徹底的 = gründlich.","es":"徹底的 = exhaustivo.","zh":"徹底的表示彻底的、全面的。"},"mnemonic":"Penetrate (徹) to the bottom (底).","commonMistake":"Remember small っ in てってい.","kanjiIds":[],"tags":["business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_016","word":"貢献","kanjiSpelling":"貢献","reading":"こうけん","furigana":"貢献[こうけん]","romaji":"kōken","meanings":{"en":"contribution","ar":"مساهمة؛ إسهام","fr":"contribution","de":"Beitrag","es":"contribución","zh":"贡献"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Society & Culture","categories":["Society & Culture","Business & Economics","Academic Vocabulary"],"subcategories":["Impact"],"example":{"japanese":"地域社会の発展に貢献したい。","furigana":"地域社会[ちいきしゃかい]の発展[はってん]に貢献[こうけん]したい。","romaji":"Chiiki shakai no hatten ni kōken shitai.","translations":{"en":"I want to contribute to the development of the local community.","ar":"أريد المساهمة في تطوير المجتمع المحلي.","fr":"Je veux contribuer au développement local.","de":"Ich möchte zur Entwicklung der Gemeinschaft beitragen.","es":"Quiero contribuir al desarrollo de la comunidad.","zh":"我想为当地社会的发展作出贡献。"}},"relatedWords":["責任","努力"],"synonyms":[],"antonyms":[],"collocations":["社会に貢献する"],"usageNote":{"en":"Use に for the goal benefited (社会に貢献する).","ar":"الهدف المستفيد يأخذ に.","fr":"Prend に.","de":"Steht mit に.","es":"Usa に.","zh":"贡献的对象用助词に。"},"mnemonic":"Tribute (貢) + offer (献) = contribute.","commonMistake":"Saying *社会を貢献する instead of に貢献する.","kanjiIds":[],"tags":["society","business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_017","word":"対応","kanjiSpelling":"対応","reading":"たいおう","furigana":"対応[たいおう]","romaji":"taiō","meanings":{"en":"handling; response; compatibility","ar":"تعامل؛ استجابة؛ توافق","fr":"traitement; compatibilité","de":"Umgang; Kompatibilität","es":"gestión; compatibilidad","zh":"应对；兼容"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Technology & Computers","Programming & Software"],"subcategories":["Operations"],"example":{"japanese":"このアプリはタブレットにも完全対応しています。","furigana":"このアプリはタブレットにも完全対応[かんぜんたいおう]しています。","romaji":"Kono apuri wa taburetto ni mo kanzen taiō shite imasu.","translations":{"en":"This app is also fully compatible with tablets.","ar":"هذا التطبيق متوافق بالكامل مع الأجهزة اللوحية أيضاً.","fr":"Cette appli est aussi compatible avec les tablettes.","de":"Diese App ist auch vollständig tabletkompatibel.","es":"Esta app también es totalmente compatible con tabletas.","zh":"此应用也完全兼容平板电脑。"}},"relatedWords":["互換性","実装"],"synonyms":[],"antonyms":[],"collocations":["顧客対応","オフライン対応"],"usageNote":{"en":"Dual core meaning: customer/incident handling & software compatibility.","ar":"معنيان أساسيان: التعامل مع الطلبات والتوافق التقني.","fr":"Double sens : prise en charge et compatibilité.","de":"Doppelbedeutung: Bearbeitung & Kompatibilität.","es":"Doble sentido: atención y compatibilidad.","zh":"兼指“应对处理”与“软件兼容”。"},"mnemonic":"Face (対) + answer (応).","commonMistake":"Use に for what you respond to or support.","kanjiIds":[],"tags":["tech","business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_018","word":"展開","kanjiSpelling":"展開","reading":"てんかい","furigana":"展開[てんかい]","romaji":"tenkai","meanings":{"en":"deployment; expansion; plot twist","ar":"نشر؛ توسّع؛ تطوّر الأحداث","fr":"déploiement; évolution","de":"Entfaltung; Ausbau","es":"desarrollo; despliegue","zh":"展开；部署"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Programming & Software","Media & Information"],"subcategories":["Strategy"],"example":{"japanese":"来年、海外市場へ事業を展開します。","furigana":"来年[らいねん]、海外市場[かいがいしじょう]へ事業[じぎょう]を展開[てんかい]します。","romaji":"Rainen, kaigai shijō e jigyō o tenkai shimasu.","translations":{"en":"Next year we will expand the business into overseas markets.","ar":"في العام القادم سنوسع أعمالنا للأسواق الخارجية.","fr":"L'an prochain nous étendons nos activités à l'étranger.","de":"Nächstes Jahr expandieren wir ins Ausland.","es":"El próximo año expandiremos el negocio al extranjero.","zh":"明年我们将把业务拓展到海外市场。"}},"relatedWords":["開発","拡張"],"synonyms":[],"antonyms":[],"collocations":["海外展開","予想外の展開"],"usageNote":{"en":"Covers story twists (予想外の展開), business rollouts, and software deployment.","ar":"تشمل تطورات القصص وتوسيع الأعمال ونشر البرمجيات.","fr":"Récit, affaires et déploiement logiciel.","de":"Handlung, Geschäft und Software.","es":"Trama, negocio y software.","zh":"用于剧情展开、业务拓展及软件部署。"},"mnemonic":"Unroll (展) + open (開).","commonMistake":"Avoid confusing with 開発 (building from scratch).","kanjiIds":[],"tags":["business","tech"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_019","word":"蓄積","kanjiSpelling":"蓄積","reading":"ちくせき","furigana":"蓄積[ちくせき]","romaji":"chikuseki","meanings":{"en":"accumulation; buildup","ar":"تراكم؛ تجميع","fr":"accumulation","de":"Ansammlung; Aufbau","es":"acumulación","zh":"积累"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Programming & Software","Mathematics & Science"],"subcategories":["Data"],"example":{"japanese":"長年のデータがここに蓄積されています。","furigana":"長年[ながねん]のデータがここに蓄積[ちくせき]されています。","romaji":"Naganen no dēta ga koko ni chikuseki sarete imasu.","translations":{"en":"Years of data have been accumulated here.","ar":"تراكمت بيانات سنوات طويلة هنا.","fr":"Des années de données sont accumulées ici.","de":"Jahrelange Daten sind hier gespeichert.","es":"Años de datos se han acumulado aquí.","zh":"这里积累了多年的数据。"}},"relatedWords":["統合","保存"],"synonyms":[],"antonyms":[],"collocations":["データの蓄積","疲労が蓄積する"],"usageNote":{"en":"Used for knowledge, experience, data, or fatigue (疲労が蓄積する).","ar":"للمعرفة والخبرة والبيانات والإرهاق.","fr":"Savoir, données, fatigue.","de":"Wissen, Daten, Müdigkeit.","es":"Conocimiento, datos, fatiga.","zh":"可用于知识、数据、疲劳的积累。"},"mnemonic":"Store up (蓄) + pile (積).","commonMistake":"Pronounced ちくせき, not *ちょくせき.","kanjiIds":[],"tags":["academic","tech"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_020","word":"統合","kanjiSpelling":"統合","reading":"とうごう","furigana":"統合[とうごう]","romaji":"tōgō","meanings":{"en":"integration; unification","ar":"دمج؛ توحيد؛ تكامل","fr":"intégration; fusion","de":"Integration; Zusammenführung","es":"integración","zh":"整合；统一"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Programming & Software","categories":["Programming & Software","Business & Economics","Academic Vocabulary"],"subcategories":["Architecture"],"example":{"japanese":"二つのデータベースを一つに統合しました。","furigana":"二[ふた]つのデータベースを一[ひと]つに統合[とうごう]しました。","romaji":"Futatsu no dētabēsu o hitotsu ni tōgō shimashita.","translations":{"en":"We unified the two databases into one.","ar":"دمجنا قاعدتي البيانات في قاعدة واحدة.","fr":"Nous avons fusionné les deux bases de données.","de":"Wir haben beide Datenbanken zusammengeführt.","es":"Unificamos las dos bases de datos en una.","zh":"我们将两个数据库整合成了一个。"}},"relatedWords":["実装","構造"],"synonyms":[],"antonyms":[],"collocations":["システム統合","統合テスト"],"usageNote":{"en":"Common in software (API統合, 統合テスト) and business mergers.","ar":"شائعة في البرمجيات والاندماجات التجارية.","fr":"Logiciel et fusions.","de":"Software und Fusionen.","es":"Software y fusiones.","zh":"常用于系统集成与企业合并。"},"mnemonic":"Govern (統) + join (合).","commonMistake":"Remember long とう and ごう.","kanjiIds":[],"tags":["tech","business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_021","word":"互換性","kanjiSpelling":"互換性","reading":"ごかんせい","furigana":"互換性[ごかんせい]","romaji":"gokansei","meanings":{"en":"compatibility; interoperability","ar":"توافقية؛ قابلية التبادل","fr":"compatibilité","de":"Kompatibilität","es":"compatibilidad","zh":"兼容性"},"partOfSpeech":"Noun","jlptLevel":"N2","difficulty":4,"topic":"Programming & Software","categories":["Programming & Software","Technology & Computers"],"subcategories":["Systems"],"example":{"japanese":"旧バージョンとの互換性を保つ設計です。","furigana":"旧[きゅう]バージョンとの互換性[ごかんせい]を保[たも]つ設計[せっけい]です。","romaji":"Kyū bājon to no gokansei o tamotsu sekkei desu.","translations":{"en":"The design maintains backward compatibility with older versions.","ar":"التصميم يحافظ على التوافق مع الإصدارات القديمة.","fr":"La conception préserve la compatibilité descendante.","de":"Das Design wahrt Abwärtskompatibilität.","es":"El diseño mantiene compatibilidad con versiones anteriores.","zh":"该设计保持了对旧版本的兼容性。"}},"relatedWords":["対応","実装"],"synonyms":[],"antonyms":[],"collocations":["後方互換性","互換性を保つ"],"usageNote":{"en":"後方互換性 = backward compatibility.","ar":"後方互換性 تعني التوافق العكسي.","fr":"Rétrocompatibilité.","de":"Abwärtskompatibilität.","es":"Retrocompatibilidad.","zh":"後方互換性＝向后兼容。"},"mnemonic":"Mutual (互) + exchange (換) + nature (性).","commonMistake":"Usually takes と (〜との互換性).","kanjiIds":[],"tags":["tech"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_022","word":"最適化","kanjiSpelling":"最適化","reading":"さいてきか","furigana":"最適化[さいてきか]","romaji":"saitekika","meanings":{"en":"optimization","ar":"تحسين أمثل؛ مواءمة","fr":"optimisation","de":"Optimierung","es":"optimización","zh":"最优化；优化"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Programming & Software","categories":["Programming & Software","Mathematics & Science","Business & Economics"],"subcategories":["Engineering"],"example":{"japanese":"画像サイズを最適化して読み込みを速くした。","furigana":"画像[がぞう]サイズを最適化[さいてきか]して読[よ]み込[こ]みを速[はや]くした。","romaji":"Gazō saizu o saitekika shite yomikomi o hayaku shita.","translations":{"en":"We optimized image sizes to speed up loading.","ar":"قمنا بتحسين أحجام الصور لتسريع التحميل.","fr":"Nous avons optimisé la taille des images.","de":"Wir haben Bildgrößen optimiert.","es":"Optimizamos los tamaños de imagen.","zh":"优化图片尺寸以加快加载。"}},"relatedWords":["改善","効率"],"synonyms":[],"antonyms":[],"collocations":["パフォーマンス最適化"],"usageNote":{"en":"Suffix 化 turns adjectives/nouns into '-ization' processes.","ar":"اللاحقة 化 تحوّل الكلمة إلى عملية.","fr":"Le suffixe 化 exprime un processus.","de":"Suffix 化 = -ierung.","es":"Sufijo 化 = -ización.","zh":"后缀“化”表示……化过程。"},"mnemonic":"Most (最) + suitable (適) + -ize (化).","commonMistake":"Do not confuse with 改善 (general improvement).","kanjiIds":[],"tags":["tech","math"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_023","word":"抽象","kanjiSpelling":"抽象","reading":"ちゅうしょう","furigana":"抽象[ちゅうしょう]","romaji":"chūshō","meanings":{"en":"abstraction; abstract","ar":"تجرّد؛ تجريد","fr":"abstraction","de":"Abstraktion","es":"abstracción","zh":"抽象"},"partOfSpeech":"Noun","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts","Programming & Software"],"subcategories":["Theory"],"example":{"japanese":"抽象的な概念を具体例で説明する。","furigana":"抽象的[ちゅうしょうてき]な概念[がいねん]を具体例[ぐたいれい]で説明[せつめい]する。","romaji":"Chūshōteki na gainen o gutairei de setsumei suru.","translations":{"en":"Explain an abstract concept using concrete examples.","ar":"اشرح المفهوم المجرد بأمثلة ملموسة.","fr":"Expliquer un concept abstrait avec des exemples concrets.","de":"Einen abstrakten Begriff mit Beispielen erklären.","es":"Explicar un concepto abstracto con ejemplos.","zh":"用具体例子解释抽象概念。"}},"relatedWords":["具体"],"synonyms":[],"antonyms":["具体"],"collocations":["抽象的","抽象化"],"usageNote":{"en":"Direct antonym is 具体 (ぐたい, concrete).","ar":"عكسها 具体 (ملموس).","fr":"Antonyme : 具体.","de":"Gegenteil: 具体.","es":"Antónimo: 具体.","zh":"反义词是具体。"},"mnemonic":"Pull out (抽) + image (象) = abstract.","commonMistake":"Remember both ちゅう and しょう are long.","kanjiIds":[],"tags":["academic","tech"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_024","word":"客観","kanjiSpelling":"客観","reading":"きゃっかん","furigana":"客観[きゃっかん]","romaji":"kyakkan","meanings":{"en":"objectivity; objective view","ar":"موضوعية","fr":"objectivité","de":"Objektivität","es":"objetividad","zh":"客观"},"partOfSpeech":"Noun","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts","Media & Information"],"subcategories":["Reasoning"],"example":{"japanese":"データをもとに客観的に分析する。","furigana":"データをもとに客観的[きゃっかんてき]に分析[ぶんせき]する。","romaji":"Dēta o moto ni kyakkanteki ni bunseki suru.","translations":{"en":"Analyze objectively based on data.","ar":"حلّل بموضوعية بناءً على البيانات.","fr":"Analyser objectivement selon les données.","de":"Objektiv anhand von Daten analysieren.","es":"Analizar objetivamente con datos.","zh":"基于数据进行客观分析。"}},"relatedWords":["主観"],"synonyms":[],"antonyms":["主観"],"collocations":["客観的","客観的な事実"],"usageNote":{"en":"Antonym is 主観 (しゅかん, subjectivity).","ar":"عكسها 主観 (ذاتية).","fr":"Antonyme : 主観.","de":"Gegenteil: 主観.","es":"Antónimo: 主観.","zh":"反义词是主観。"},"mnemonic":"Guest/outsider (客) + view (観) = objective!","commonMistake":"Remember the small ゃ and っ in きゃっかん.","kanjiIds":[],"tags":["academic"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_025","word":"主観","kanjiSpelling":"主観","reading":"しゅかん","furigana":"主観[しゅかん]","romaji":"shukan","meanings":{"en":"subjectivity; personal view","ar":"ذاتية؛ رأي شخصي","fr":"subjectivité","de":"Subjektivität","es":"subjetividad","zh":"主观"},"partOfSpeech":"Noun","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts"],"subcategories":["Reasoning"],"example":{"japanese":"主観だけでなく事実も確認すべきだ。","furigana":"主観[しゅかん]だけでなく事実[じじつ]も確認[かくにん]すべきだ。","romaji":"Shukan dake de naku jijitsu mo kakunin subeki da.","translations":{"en":"We should verify facts, not just personal impressions.","ar":"ينبغي التحقق من الحقائق وليس الاكتفاء بالرأي الشخصي.","fr":"Il faut vérifier les faits, pas seulement son point de vue.","de":"Man sollte nicht nur subjektive Eindrücke, sondern auch Fakten prüfen.","es":"Hay que verificar hechos, no solo impresiones.","zh":"不仅要看主观感受，还应核实事实。"}},"relatedWords":["客観"],"synonyms":[],"antonyms":["客観"],"collocations":["主観的な意見"],"usageNote":{"en":"Antonym of 客観 (objective).","ar":"عكس 客観 (موضوعي).","fr":"Contraire de 客観.","de":"Gegenteil von 客観.","es":"Contrario de 客観.","zh":"与客観相对。"},"mnemonic":"Self/host (主) + view (観) = subjective.","commonMistake":"Commonly used as 主観的 (na-adj).","kanjiIds":[],"tags":["academic"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_026","word":"妥当","kanjiSpelling":"妥当","reading":"だとう","furigana":"妥当[だとう]","romaji":"datō","meanings":{"en":"appropriate; valid; reasonable","ar":"منطقي؛ مناسب؛ معقول","fr":"pertinent; raisonnable","de":"angemessen; triftig","es":"razonable; válido","zh":"妥当；合理"},"partOfSpeech":"na-adjective / Noun","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Business & Economics","Abstract Concepts"],"subcategories":["Evaluation"],"example":{"japanese":"その見積もり金額は妥当だと思います。","furigana":"その見積[みつ]もり金額[きんがく]は妥当[だとう]だと思[おも]います。","romaji":"Sono mitsumori kingaku wa datō da to omoimasu.","translations":{"en":"I think that quoted price is reasonable.","ar":"أرى أن المبلغ التقديري منطقي ومعقول.","fr":"Je trouve ce devis raisonnable.","de":"Ich halte diesen Kostenvoranschlag für angemessen.","es":"Creo que ese presupuesto es razonable.","zh":"我认为那个报价是合理的。"}},"relatedWords":["適切","合理"],"synonyms":[],"antonyms":[],"collocations":["妥当な判断","妥当性"],"usageNote":{"en":"Higher register than ちょうどいい / いい for judging arguments or prices.","ar":"أكثر رسمية من ちょうどいい عند تقييم الآراء أو الأسعار.","fr":"Plus formel que ちょうどいい.","de":"Formeller als ちょうどいい.","es":"Más formal que ちょうどいい.","zh":"比普通“合适”更正式。"},"mnemonic":"Settle calmly (妥) + hit the mark (当).","commonMistake":"Saying *妥当い instead of 妥当な.","kanjiIds":[],"tags":["academic","business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_027","word":"懸念","kanjiSpelling":"懸念","reading":"けねん","furigana":"懸念[けねん]","romaji":"kenen","meanings":{"en":"concern; apprehension; worry","ar":"قلق؛ هاجس؛ تخوّف","fr":"préoccupation; inquiétude","de":"Bedenken; Besorgnis","es":"preocupación; inquietud","zh":"担忧；顾虑"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Emotions & Feelings","Formal & Business Japanese"],"subcategories":["Risk"],"example":{"japanese":"供給不足が長期化する懸念があります。","furigana":"供給不足[きょうきゅうぶそく]が長期化[ちょうきか]する懸念[けねん]があります。","romaji":"Kyōkyū busoku ga chōkika suru kenen ga arimasu.","translations":{"en":"There is concern that the supply shortage will drag on.","ar":"هناك قلق من أن يطول أمد نقص الإمدادات.","fr":"On craint que la pénurie ne se prolonge.","de":"Es besteht Sorge, dass der Engpass anhält.","es":"Existe preocupación de que la escasez se prolongue.","zh":"人们担忧供应短缺会长期化。"}},"relatedWords":["心配","問題"],"synonyms":["憂慮","不安"],"antonyms":[],"collocations":["懸念を抱く","懸念事項"],"usageNote":{"en":"More formal than 心配; standard in news and business reports.","ar":"أكثر رسمية من 心配 وشائعة في الأخبار والتقارير.","fr":"Plus formel que 心配.","de":"Formeller als 心配.","es":"Más formal que 心配.","zh":"比心配更正式，多见于新闻与商务报告。"},"mnemonic":"Hang (懸) + thought (念) = a thought hanging over you.","commonMistake":"Do not pronounce 懸念 as *けんねん.","kanjiIds":[],"tags":["business","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_028","word":"兆候","kanjiSpelling":"兆候","reading":"ちょうこう","furigana":"兆候[ちょうこう]","romaji":"chōkō","meanings":{"en":"sign; symptom; omen; indication","ar":"علامة؛ مؤشّر؛ بادرة","fr":"signe; symptôme; indice","de":"Anzeichen; Vorzeichen","es":"signo; indicio; síntoma","zh":"征兆；迹象"},"partOfSpeech":"Noun","jlptLevel":"N2","difficulty":4,"topic":"Abstract Concepts","categories":["Abstract Concepts","Health & Body","Business & Economics"],"subcategories":["Observation"],"example":{"japanese":"景気回復の兆候が見え始めました。","furigana":"景気回復[けいきかいふく]の兆候[ちょうこう]が見[み]え始[はじ]めました。","romaji":"Keiki kaifuku no chōkō ga miehajimemashita.","translations":{"en":"Signs of economic recovery have begun to appear.","ar":"بدأت تظهر بوادر تعافي الاقتصاد.","fr":"Des signes de reprise apparaissent.","de":"Anzeichen einer Erholung zeigen sich.","es":"Han surgido indicios de recuperación.","zh":"经济复苏的迹象开始显现。"}},"relatedWords":["変化","傾向"],"synonyms":["前兆","サイン"],"antonyms":[],"collocations":["回復の兆候","初期の兆候"],"usageNote":{"en":"Used for trends, markets, illnesses, and weather shifts.","ar":"تُستخدم للاتجاهات والأسواق والأمراض.","fr":"Pour tendances et symptômes.","de":"Für Trends und Symptome.","es":"Para tendencias y síntomas.","zh":"用于趋势、市场与症状。"},"mnemonic":"Omen (兆) + wait/watch (候) = sign of what approaches.","commonMistake":"Commonly paired with が見える / が表れる.","kanjiIds":[],"tags":["formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_029","word":"推移","kanjiSpelling":"推移","reading":"すいい","furigana":"推移[すいい]","romaji":"suii","meanings":{"en":"transition; shift; progression (over time)","ar":"تحوّل؛ تدرّج؛ تطوّر زمني","fr":"évolution; transition","de":"Entwicklung; Verlauf","es":"evolución; transición","zh":"推移；演变"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Mathematics & Science","categories":["Mathematics & Science","Business & Economics","Academic Vocabulary"],"subcategories":["Trends"],"example":{"japanese":"過去五年間の売上推移をグラフにしました。","furigana":"過去五年間[かこごねんかん]の売上推移[うりあげすいい]をグラフにしました。","romaji":"Kako gonenkan no uriage suii o gurafu ni shimashita.","translations":{"en":"I plotted the sales trend over the past five years on a graph.","ar":"وضعت مسار المبيعات للسنوات الخمس الماضية في رسم بياني.","fr":"J'ai tracé l'évolution des ventes sur cinq ans.","de":"Ich habe den Umsatzverlauf grafisch dargestellt.","es":"Grafiqué la evolución de ventas de cinco años.","zh":"我将过去五年的销售额变化制成了图表。"}},"relatedWords":["変化","傾向"],"synonyms":["経過","変遷"],"antonyms":[],"collocations":["推移を見守る","人口の推移"],"usageNote":{"en":"Neutral term for tracking metrics, demographics, or situations.","ar":"مصطلح محايد لتتبع المؤشرات والإحصاءات.","fr":"Terme neutre pour les statistiques.","de":"Neutraler Begriff für Verläufe.","es":"Término neutro para estadísticas.","zh":"用于统计数据的中性词。"},"mnemonic":"Push forward (推) + shift (移) = shifting over time.","commonMistake":"Use 推移 for ongoing trajectories rather than one abrupt change.","kanjiIds":[],"tags":["academic","business"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_030","word":"逸脱","kanjiSpelling":"逸脱","reading":"いつだつ","furigana":"逸脱[いつだつ]","romaji":"itsudatsu","meanings":{"en":"deviation; departure (from rules or norms)","ar":"انحراف؛ خروج عن المألوف","fr":"écart; dérogation","de":"Abweichung; Überschreitung","es":"desviación; exceso","zh":"偏离；越轨"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Society & Culture","categories":["Society & Culture","Formal & Business Japanese","Politics & Government"],"subcategories":["Compliance"],"example":{"japanese":"規定から逸脱した行為は認められません。","furigana":"規定[きてい]から逸脱[いつだつ]した行為[こうい]は認[みと]められません。","romaji":"Kitei kara itsudatsu shita kōi wa mitomeraremasen.","translations":{"en":"Actions that deviate from the regulations cannot be permitted.","ar":"لا يُسمح بأي سلوك يخرج عن اللوائح.","fr":"Tout écart aux règles est interdit.","de":"Regelverstöße sind nicht zulässig.","es":"No se permiten actos fuera de la norma.","zh":"不允许偏离规定的行为。"}},"relatedWords":["ルール","基準"],"synonyms":["脱線"],"antonyms":[],"collocations":["常識から逸脱する","規定の逸脱"],"usageNote":{"en":"Takes particle から (〜から逸脱する).","ar":"يُستخدم مع الحرف から.","fr":"Avec la particule から.","de":"Mit der Partikel から.","es":"Con la partícula から.","zh":"常与助词から搭配。"},"mnemonic":"Slip away (逸) + strip off (脱) = stepping out of bounds.","commonMistake":"Not used for neutral detours on a road (use 迂回).","kanjiIds":[],"tags":["formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_031","word":"打開","kanjiSpelling":"打開","reading":"だかい","furigana":"打開[だかい]","romaji":"dakai","meanings":{"en":"breaking through (a deadlock); resolving","ar":"كسر الجمود؛ إيجاد مخرج","fr":"déblocage; issue","de":"Durchbruch; Überwindung","es":"desbloqueo; solución","zh":"打破（僵局）"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Politics & Government","Abstract Concepts"],"subcategories":["Strategy"],"example":{"japanese":"この膠着状態を打開する案が必要です。","furigana":"この膠着状態[こうちゃくじょうたい]を打開[だかい]する案[あん]が必要[ひつよう]です。","romaji":"Kono kōchaku jōtai o dakai suru an ga hitsuyō desu.","translations":{"en":"We need a proposal to break through this stalemate.","ar":"نحتاج إلى مقترح لكسر حالة الجمود هذه.","fr":"Il faut une idée pour sortir de l'impasse.","de":"Wir brauchen eine Lösung für den Stillstand.","es":"Necesitamos un plan para salir del bloqueo.","zh":"我们需要一个打破这一僵局的方案。"}},"relatedWords":["解決","対策"],"synonyms":["突破"],"antonyms":[],"collocations":["現状を打開する","打開策"],"usageNote":{"en":"Almost always paired with negative states like 危機, 現状, or 困難.","ar":"تقترن عادةً بأزمات أو حالات جمود.","fr":"Associé à une impasse ou crise.","de":"Meist mit Krise oder Stillstand.","es":"Asociado a crisis o estancamiento.","zh":"常与僵局、危机、现状等搭配。"},"mnemonic":"Strike (打) + open (開) = striking open a blocked door.","commonMistake":"Do not use 打開 for literally opening a window.","kanjiIds":[],"tags":["business","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_032","word":"模索","kanjiSpelling":"模索","reading":"もさく","furigana":"模索[もさく]","romaji":"mosaku","meanings":{"en":"groping for; searching carefully (a path)","ar":"تلمّس الطريق؛ بحث دؤوب","fr":"recherche; tâtonnement","de":"Suchen; Ausloten","es":"búsqueda a tientas","zh":"摸索；探索"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Business & Economics","Abstract Concepts"],"subcategories":["Problem Solving"],"example":{"japanese":"持続可能な新しい働き方を模索しています。","furigana":"持続可能[じぞくかのう]な新[あたら]しい働[はたら]き方[かた]を模索[もさく]しています。","romaji":"Jizoku kanō na atarashii hatarakikata o mosaku shite imasu.","translations":{"en":"We are exploring sustainable new ways of working.","ar":"نستكشف أساليب عمل جديدة مستدامة.","fr":"Nous cherchons de nouveaux modes de travail durables.","de":"Wir loten nachhaltige Arbeitsmodelle aus.","es":"Buscamos nuevas formas sostenibles de trabajo.","zh":"我们正在摸索可持续的新工作方式。"}},"relatedWords":["検討","調査"],"synonyms":["探求"],"antonyms":[],"collocations":["解決策を模索する","手探り"],"usageNote":{"en":"Implies trial-and-error searching without a clear map yet.","ar":"توحي بالبحث التجريبي دون طريق واضح بعد.","fr":"Implique un tâtonnement.","de":"Impliziert Ausprobieren.","es":"Implica búsqueda exploratoria.","zh":"强调在没有明确答案时的探索尝试。"},"mnemonic":"Pattern/model (模) + search (索) = feeling for a workable model.","commonMistake":"Different from 検索 (database/web search).","kanjiIds":[],"tags":["academic","business"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_033","word":"確立","kanjiSpelling":"確立","reading":"かくりつ","furigana":"確立[かくりつ]","romaji":"kakuritsu","meanings":{"en":"establishment; solidifying (a system/position)","ar":"ترسيخ؛ تأسيس راسخ","fr":"établissement; consolidation","de":"Etablierung; Festigung","es":"establecimiento; consolidación","zh":"确立；建立"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Politics & Government","categories":["Politics & Government","Business & Economics","Technology & Computers"],"subcategories":["Structure"],"example":{"japanese":"迅速に対応できる体制を確立しました。","furigana":"迅速[じんそく]に対応[たいおう]できる体制[たいせい]を確立[かくりつ]しました。","romaji":"Jinsoku ni taiō dekiru taisei o kakuritsu shimashita.","translations":{"en":"We established a system capable of responding swiftly.","ar":"أسسنا منظومة قادرة على الاستجابة السريعة.","fr":"Nous avons mis en place un système réactif.","de":"Wir haben ein schnelles System etabliert.","es":"Establecimos un sistema de respuesta rápida.","zh":"我们确立了能够迅速应对的体制。"}},"relatedWords":["基準","導入"],"synonyms":["樹立","定着"],"antonyms":[],"collocations":["地位を確立する","手法を確立する"],"usageNote":{"en":"Stronger than 設立 (which is founding companies/schools).","ar":"أقوى من 設立 المختصة بإنشاء المؤسسات أو الشركات.","fr":"Plus abstrait que 設立.","de":"Für Systeme, Theorien und Marken.","es":"Para sistemas y principios.","zh":"比設立（创立机构）更侧重制度、理论、地位的确立。"},"mnemonic":"Certain (確) + stand (立) = standing firmly.","commonMistake":"Use 設立 for founding an organization, 確立 for standards/reputation.","kanjiIds":[],"tags":["business","academic"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_034","word":"収束","kanjiSpelling":"収束","reading":"しゅうそく","furigana":"収束[しゅうそく]","romaji":"shūsoku","meanings":{"en":"convergence; settling down; dying down","ar":"تقلّص؛ انحسار؛ تقارب","fr":"convergence; apaisement","de":"Abklingen; Konvergenz","es":"convergencia; contención","zh":"收敛；平息"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Mathematics & Science","categories":["Mathematics & Science","Society & Culture","Health & Body"],"subcategories":["Process"],"example":{"japanese":"議論がようやく一つの方向に収束しました。","furigana":"議論[ぎろん]がようやく一[ひと]つの方向[ほうこう]に収束[しゅうそく]しました。","romaji":"Giron ga yōyaku hitotsu no hōkō ni shūsoku shimashita.","translations":{"en":"The discussion finally converged in a single direction.","ar":"استقرّ النقاش أخيراً في اتجاه واحد.","fr":"Le débat a fini par converger.","de":"Die Diskussion lief schließlich zusammen.","es":"El debate finalmente convergió.","zh":"讨论终于朝一个方向收敛了。"}},"relatedWords":["解決","停止"],"synonyms":["鎮静"],"antonyms":["発散"],"collocations":["事態が収束する","議論が収束する"],"usageNote":{"en":"Used in both mathematics (series converging) and outbreaks/debates.","ar":"تُستخدم في الرياضيات كما في انحسار الأزمات والنقاشات.","fr":"Maths et crises.","de":"Mathematik und Krisen.","es":"Matemáticas y crisis.","zh":"兼用于数学收敛与疫情/争论平息。"},"mnemonic":"Gather in (収) + bundle (束) = pulling loose ends into one bundle.","commonMistake":"Do not confuse with 終息 (complete end).","kanjiIds":[],"tags":["science","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_035","word":"転換","kanjiSpelling":"転換","reading":"てんかん","furigana":"転換[てんかん]","romaji":"tenkan","meanings":{"en":"shift; conversion; turning point","ar":"تحوّل؛ انتقال جذري","fr":"changement de cap; reconversion","de":"Wende; Umstellung","es":"giro; cambio de rumbo","zh":"转变；转换"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N2","difficulty":4,"topic":"Business & Economics","categories":["Business & Economics","Abstract Concepts","Politics & Government"],"subcategories":["Strategy"],"example":{"japanese":"戦略を大きく転換する時期に来ています。","furigana":"戦略[せんりゃく]を大[おお]きく転換[てんかん]する時期[じき]に来[き]ています。","romaji":"Senryaku o ōkiku tenkan suru jiki ni kite imasu.","translations":{"en":"We have reached a time to make a major strategic shift.","ar":"وصلنا إلى مرحلة تتطلب تحولاً استراتيجياً كبيراً.","fr":"Il est temps de changer radicalement de stratégie.","de":"Es ist Zeit für eine Kursänderung.","es":"Es momento de cambiar de estrategia.","zh":"到了大幅转变战略的时期。"}},"relatedWords":["変化","方針"],"synonyms":["移行","切替"],"antonyms":[],"collocations":["方針転換","気分転換"],"usageNote":{"en":"Often denotes a deliberate change of direction or policy.","ar":"غالباً تعبّر عن تغيير مقصود في السياسة أو المسار.","fr":"Changement délibéré.","de":"Bewusster Kurswechsel.","es":"Cambio deliberado.","zh":"常指政策、方针、思维的主动转向。"},"mnemonic":"Turn (転) + swap (換) = rotating into a new course.","commonMistake":"Watch out for homophone 転換 vs medical term 癲癇 (epilepsy).","kanjiIds":[],"tags":["business","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n2_036","word":"柔軟","kanjiSpelling":"柔軟","reading":"じゅうなん","furigana":"柔軟[じゅうなん]","romaji":"jūnan","meanings":{"en":"flexible; adaptable; supple","ar":"مرن؛ قابل للتكيّف","fr":"flexible; souple","de":"flexibel; anpassungsfähig","es":"flexible; adaptable","zh":"灵活；柔软"},"partOfSpeech":"na-adjective","jlptLevel":"N2","difficulty":4,"topic":"Personality","categories":["Personality","Business & Economics","Physical Descriptions"],"subcategories":["Adaptability"],"example":{"japanese":"状況に応じて柔軟に対応することが大切です。","furigana":"状況[じょうきょう]に応[おう]じて柔軟[じゅうなん]に対応[たいおう]することが大切[たいせつ]です。","romaji":"Jōkyō ni ōjite jūnan ni taiō suru koto ga taisetsu desu.","translations":{"en":"It is important to respond flexibly according to the situation.","ar":"من المهم التصرف بمرونة حسب الموقف.","fr":"Il est essentiel de s'adapter avec souplesse.","de":"Flexibles Handeln ist wichtig.","es":"Es vital responder con flexibilidad.","zh":"根据情况灵活应对非常重要。"}},"relatedWords":["柔らかい","対応"],"synonyms":["弾力的"],"antonyms":["硬直"],"collocations":["柔軟な対応","柔軟性"],"usageNote":{"en":"Covers both physical flexibility (柔軟体操) and mindset.","ar":"تشمل المرونة الجسدية ومرونة التفكير.","fr":"Souplesse physique et mentale.","de":"Körperlich und geistig flexibel.","es":"Física y mental.","zh":"兼指身体柔韧与思维灵活。"},"mnemonic":"Gentle (柔) + soft (軟) = double softness and flexibility.","commonMistake":"Always takes な before nouns (柔軟な発想).","kanjiIds":[],"tags":["business","personality"],"jlptEstimated":false,"verificationStatus":"VERIFIED"}
+    {
+      "id": "v_n2_001",
+      "word": "維持",
+      "kanjiSpelling": "維持",
+      "reading": "いじ",
+      "furigana": "維持[いじ]",
+      "romaji": "iji",
+      "meanings": {
+        "en": "maintenance; preservation",
+        "ar": "حفاظ؛ صيانة",
+        "fr": "maintien",
+        "de": "Aufrechterhaltung",
+        "es": "mantenimiento",
+        "zh": "维持；保持"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Management"
+      ],
+      "example": {
+        "japanese": "モチベーションを維持するための工夫が必要です。",
+        "furigana": "モチベーションを維持[いじ]するための工夫[くふう]が必要[ひつよう]です。",
+        "romaji": "Mochibēshon o iji suru tame no kufū ga hitsuyō desu.",
+        "translations": {
+          "en": "Creative strategies are needed to maintain motivation.",
+          "ar": "نحتاج لأساليب ذكية للحفاظ على الدافع.",
+          "fr": "Il faut des astuces pour maintenir sa motivation.",
+          "de": "Man braucht Ideen, um die Motivation zu halten.",
+          "es": "Se necesitan ideas para mantener la motivación.",
+          "zh": "需要想办法维持学习动力。"
+        }
+      },
+      "relatedWords": [
+        "保つ"
+      ],
+      "synonyms": [
+        "継続",
+        "保持"
+      ],
+      "antonyms": [
+        "放棄"
+      ],
+      "collocations": [
+        "健康を維持する",
+        "現状維持"
+      ],
+      "usageNote": {
+        "en": "More formal and sustained than 保つ (keep).",
+        "ar": "أكثر رسمية من 保つ.",
+        "fr": "Plus soutenu que 保つ.",
+        "de": "Formeller als 保つ.",
+        "es": "Más formal que 保つ.",
+        "zh": "比保つ更书面正式。"
+      },
+      "mnemonic": "Tying (維) and holding (持) firmly in place.",
+      "commonMistake": "Mixing up 維持 (maintain state) with 支援 (support/aid).",
+      "kanjiIds": [
+        "k_n2_001"
+      ],
+      "tags": [
+        "business",
+        "abstract"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_002",
+      "word": "傾向",
+      "kanjiSpelling": "傾向",
+      "reading": "けいこう",
+      "furigana": "傾向[けいこう]",
+      "romaji": "keikō",
+      "meanings": {
+        "en": "tendency; trend",
+        "ar": "اتجاه؛ ميل",
+        "fr": "tendance",
+        "de": "Tendenz; Trend",
+        "es": "tendencia",
+        "zh": "倾向；趋势"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Mathematics & Science",
+        "Business & Economics"
+      ],
+      "subcategories": [
+        "Analysis"
+      ],
+      "example": {
+        "japanese": "近年、オンライン学習を選ぶ人が増える傾向にある。",
+        "furigana": "近年[きんねん]、オンライン学習[がくしゅう]を選[えら]ぶ人[ひと]が増[ふ]える傾向[けいこう]にある。",
+        "romaji": "Kinnen, onrain gakushū o erabu hito ga fueru keikō ni aru.",
+        "translations": {
+          "en": "In recent years, there has been a trend toward choosing online learning.",
+          "ar": "في السنوات الأخيرة يتزايد الاتجاه لاختيار التعلم عبر الإنترنت.",
+          "fr": "Ces dernières années, l'apprentissage en ligne progresse.",
+          "de": "In letzter Zeit steigt der Trend zum Online-Lernen.",
+          "es": "En los últimos años hay una tendencia hacia el aprendizaje en línea.",
+          "zh": "近年来选择在线学习的人呈增加趋势。"
+        }
+      },
+      "relatedWords": [
+        "流行"
+      ],
+      "synonyms": [
+        "動向",
+        "トレンド"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "傾向がある",
+        "増加傾向"
+      ],
+      "usageNote": {
+        "en": "Very frequent in JLPT reading passages with ～傾向にある.",
+        "ar": "شائعة جداً في قراءات JLPT بصيغة ～傾向にある.",
+        "fr": "Très fréquent en compréhension JLPT.",
+        "de": "Häufig in JLPT-Lesetexten.",
+        "es": "Muy común en lecturas JLPT.",
+        "zh": "JLPT阅读高频词。"
+      },
+      "mnemonic": "Tilting (傾) toward a certain direction (向).",
+      "commonMistake": "Using 傾向 for fashion fads where 流行 is more natural.",
+      "kanjiIds": [
+        "k_n2_002"
+      ],
+      "tags": [
+        "analysis",
+        "jlpt"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_003",
+      "word": "把握",
+      "kanjiSpelling": "把握",
+      "reading": "はあく",
+      "furigana": "把握[はあく]",
+      "romaji": "haaku",
+      "meanings": {
+        "en": "grasp; full understanding",
+        "ar": "استيعاب؛ إلمام تام",
+        "fr": "compréhension précise",
+        "de": "Erfassen; Überblick",
+        "es": "comprensión plena",
+        "zh": "把握；掌握"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Analysis"
+      ],
+      "example": {
+        "japanese": "まずは全体の状況を正確に把握してください。",
+        "furigana": "まずは全体[ぜんたい]の状況[じょうきょう]を正確[せいかく]に把握[はあく]してください。",
+        "romaji": "Mazu wa zentai no jōkyō o seikaku ni haaku shite kudasai.",
+        "translations": {
+          "en": "First, please get an accurate grasp of the overall situation.",
+          "ar": "أولاً، يرجى استيعاب الوضع العام بدقة.",
+          "fr": "Commencez par bien saisir la situation globale.",
+          "de": "Erfassen Sie zunächst die Gesamtlage genau.",
+          "es": "Primero comprende con precisión la situación general.",
+          "zh": "首先请准确把握整体情况。"
+        }
+      },
+      "relatedWords": [
+        "理解"
+      ],
+      "synonyms": [
+        "掌握",
+        "理解"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "状況を把握する",
+        "課題を把握する"
+      ],
+      "usageNote": {
+        "en": "Stronger than 理解 — implies getting a firm handle on facts/status.",
+        "ar": "أقوى من 理解 وتدل على الإحاطة الكاملة بالوضع.",
+        "fr": "Plus précis que 理解.",
+        "de": "Präziser als 理解.",
+        "es": "Más preciso que 理解.",
+        "zh": "比理解更强调准确掌握全局。"
+      },
+      "mnemonic": "Both kanji have the hand radical 扌 — literally gripping firmly.",
+      "commonMistake": "Using 把握 for emotional empathy (use 共感).",
+      "kanjiIds": [],
+      "tags": [
+        "business"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_004",
+      "word": "妥協",
+      "kanjiSpelling": "妥協",
+      "reading": "だきょう",
+      "furigana": "妥協[だきょう]",
+      "romaji": "dakyō",
+      "meanings": {
+        "en": "compromise",
+        "ar": "تنازل؛ حل وسط",
+        "fr": "compromis",
+        "de": "Kompromiss",
+        "es": "compromiso",
+        "zh": "妥协"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Formal & Business Japanese",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Negotiation"
+      ],
+      "example": {
+        "japanese": "品質については一切妥協しません。",
+        "furigana": "品質[ひんしつ]については一切[いっさい]妥協[だきょう]しません。",
+        "romaji": "Hinshitsu ni tsuite wa issai dakyō shimasen.",
+        "translations": {
+          "en": "We will not compromise at all on quality.",
+          "ar": "لا نقبل أي تنازل في الجودة.",
+          "fr": "Aucun compromis sur la qualité.",
+          "de": "Bei der Qualität machen wir keine Kompromisse.",
+          "es": "No hacemos ningún compromiso en calidad.",
+          "zh": "在品质方面我们绝不妥协。"
+        }
+      },
+      "relatedWords": [
+        "譲歩"
+      ],
+      "synonyms": [
+        "折衷"
+      ],
+      "antonyms": [
+        "固執"
+      ],
+      "collocations": [
+        "妥協点を探る",
+        "妥協案"
+      ],
+      "usageNote": {
+        "en": "Often carries a slightly negative nuance of settling for less.",
+        "ar": "تحمل غالباً ظلاً طفيفاً من القبول بأقل.",
+        "fr": "Souvent légèrement péjoratif.",
+        "de": "Oft leicht negativ konnotiert.",
+        "es": "A menudo ligeramente negativo.",
+        "zh": "常略带退让意味。"
+      },
+      "mnemonic": "Reaching peaceful agreement (妥) by cooperating (協).",
+      "commonMistake": "Reading *だきょう with wrong pitch; neutral flat pitch.",
+      "kanjiIds": [],
+      "tags": [
+        "business"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_005",
+      "word": "配慮",
+      "kanjiSpelling": "配慮",
+      "reading": "はいりょ",
+      "furigana": "配慮[はいりょ]",
+      "romaji": "hairyo",
+      "meanings": {
+        "en": "consideration; thoughtfulness",
+        "ar": "مراعاة؛ اهتمام بالآخرين",
+        "fr": "égard; prévenance",
+        "de": "Rücksichtnahme",
+        "es": "consideración",
+        "zh": "体谅；照顾"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Society & Culture",
+        "Personality"
+      ],
+      "subcategories": [
+        "Etiquette"
+      ],
+      "example": {
+        "japanese": "周囲への細やかな配慮が信頼につながります。",
+        "furigana": "周囲[しゅうい]への細[こま]やかな配慮[はいりょ]が信頼[しんらい]につながります。",
+        "romaji": "Shūi e no komayaka na hairyo ga shinrai ni tsunagarimasu.",
+        "translations": {
+          "en": "Thoughtful consideration for those around you builds trust.",
+          "ar": "المراعاة الدقيقة لمن حولك تبني الثقة.",
+          "fr": "La prévenance envers son entourage crée la confiance.",
+          "de": "Feinfühlige Rücksicht schafft Vertrauen.",
+          "es": "La consideración hacia los demás genera confianza.",
+          "zh": "对周围人的细致体贴会建立信任。"
+        }
+      },
+      "relatedWords": [
+        "気配り"
+      ],
+      "synonyms": [
+        "気配り",
+        "思いやり"
+      ],
+      "antonyms": [
+        "無関心"
+      ],
+      "collocations": [
+        "配慮が行き届く",
+        "環境への配慮"
+      ],
+      "usageNote": {
+        "en": "Formal counterpart to 気配り (everyday thoughtfulness).",
+        "ar": "المقابل الرسمي لـ 気配り.",
+        "fr": "Équivalent formel de 気配り.",
+        "de": "Formellere Variante von 気配り.",
+        "es": "Equivalente formal de 気配り.",
+        "zh": "比気配り更正式。"
+      },
+      "mnemonic": "Distributing (配) careful thought (慮) around you.",
+      "commonMistake": "Using を instead of へ/に for the recipient of consideration.",
+      "kanjiIds": [],
+      "tags": [
+        "etiquette"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_006",
+      "word": "工夫",
+      "kanjiSpelling": "工夫",
+      "reading": "くふう",
+      "furigana": "工夫[くふう]",
+      "romaji": "kufū",
+      "meanings": {
+        "en": "ingenuity; clever device/method",
+        "ar": "ابتكار؛ تدبير ذكي",
+        "fr": "ingéniosité; astuce",
+        "de": "Einfallsreichtum",
+        "es": "ingenio",
+        "zh": "下功夫；巧思"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Abstract Concepts",
+      "categories": [
+        "Abstract Concepts",
+        "Daily Activities"
+      ],
+      "subcategories": [
+        "Creativity"
+      ],
+      "example": {
+        "japanese": "覚え方を工夫すれば、漢字も楽しくなります。",
+        "furigana": "覚[おぼ]え方[かた]を工夫[くふう]すれば、漢字[かんじ]も楽[たの]しくなります。",
+        "romaji": "Oboekata o kufū sureba, kanji mo tanoshiku narimasu.",
+        "translations": {
+          "en": "If you devise clever ways to memorize, even kanji becomes fun.",
+          "ar": "إذا ابتكرت طرقاً ذكية للحفظ، سيصبح الكانجي ممتعاً.",
+          "fr": "Avec des méthodes ingénieuses, les kanji deviennent ludiques.",
+          "de": "Mit kreativen Lerntipps machen sogar Kanji Spaß.",
+          "es": "Con métodos ingeniosos hasta el kanji es divertido.",
+          "zh": "只要在记忆方法上下功夫，汉字也会变得有趣。"
+        }
+      },
+      "relatedWords": [
+        "アイデア"
+      ],
+      "synonyms": [
+        "創意",
+        "知恵"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "工夫を凝らす",
+        "一工夫加える"
+      ],
+      "usageNote": {
+        "en": "Watch reading: くふう (ingenuity) vs こうふ (laborer — archaic).",
+        "ar": "انتبه للقراءة: くふう وليس *こうふ.",
+        "fr": "Attention à la lecture くふう.",
+        "de": "Lesung beachten: くふう.",
+        "es": "Atención a la lectura くふう.",
+        "zh": "注意读作くふう。"
+      },
+      "mnemonic": "A skilled artisan (工) applying effort like a master (夫).",
+      "commonMistake": "Reading it with the kanji's usual reading こう.",
+      "kanjiIds": [],
+      "tags": [
+        "creativity"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_007",
+      "word": "実装",
+      "kanjiSpelling": "実装",
+      "reading": "じっそう",
+      "furigana": "実装[じっそう]",
+      "romaji": "jissō",
+      "meanings": {
+        "en": "implementation (software/hardware)",
+        "ar": "تنفيذ برمجي؛ تطبيق",
+        "fr": "implémentation",
+        "de": "Implementierung",
+        "es": "implementación",
+        "zh": "实现（软件）"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Programming & Software",
+      "categories": [
+        "Programming & Software",
+        "Technology & Computers"
+      ],
+      "subcategories": [
+        "Software Engineering"
+      ],
+      "example": {
+        "japanese": "新機能の実装が無事に完了しました。",
+        "furigana": "新機能[しんきのう]の実装[じっそう]が無事[ぶじ]に完了[かんりょう]しました。",
+        "romaji": "Shinkinō no jissō ga buji ni kanryō shimashita.",
+        "translations": {
+          "en": "The implementation of the new feature was completed smoothly.",
+          "ar": "تم تنفيذ الميزة الجديدة بنجاح.",
+          "fr": "L'implémentation de la nouvelle fonctionnalité est terminée.",
+          "de": "Die Implementierung der neuen Funktion ist abgeschlossen.",
+          "es": "La implementación de la nueva función finalizó sin problemas.",
+          "zh": "新功能的实现已顺利完成。"
+        }
+      },
+      "relatedWords": [
+        "設計",
+        "開発",
+        "テスト"
+      ],
+      "synonyms": [
+        "インプリメント"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "機能を実装する",
+        "実装方法"
+      ],
+      "usageNote": {
+        "en": "Standard technical Japanese word for coding a feature from a design spec.",
+        "ar": "المصطلح التقني الأساسي لكتابة وتنفيذ الميزات البرمجية.",
+        "fr": "Terme technique standard en développement.",
+        "de": "Standardbegriff in der Softwareentwicklung.",
+        "es": "Término técnico estándar.",
+        "zh": "软件开发中“实现某功能”的标准词。"
+      },
+      "mnemonic": "Real (実) + equip/install (装).",
+      "commonMistake": "Confusing with 実験 (じっけん, scientific experiment).",
+      "kanjiIds": [],
+      "tags": [
+        "programming",
+        "tech"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_008",
+      "word": "検証",
+      "kanjiSpelling": "検証",
+      "reading": "けんしょう",
+      "furigana": "検証[けんしょう]",
+      "romaji": "kenshō",
+      "meanings": {
+        "en": "verification; validation; inspection",
+        "ar": "تحقق؛ فحص وتدقيق",
+        "fr": "vérification; validation",
+        "de": "Überprüfung; Validierung",
+        "es": "verificación; validación",
+        "zh": "验证"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Programming & Software",
+        "Mathematics & Science"
+      ],
+      "subcategories": [
+        "Validation"
+      ],
+      "example": {
+        "japanese": "仮説を実験で検証してから論文にまとめます。",
+        "furigana": "仮説[かせつ]を実験[じっけん]で検証[けんしょう]してから論文[ろんぶん]にまとめます。",
+        "romaji": "Kasetsu o jikken de kenshō shite kara ronbun ni matomemasu.",
+        "translations": {
+          "en": "After verifying the hypothesis experimentally, I will write it up in a paper.",
+          "ar": "سأتحقق من الفرضية بالتجربة ثم أكتبها في الورقة البحثية.",
+          "fr": "Après avoir vérifié l'hypothèse, je rédigerai l'article.",
+          "de": "Nach der experimentellen Prüfung fasse ich alles im Paper zusammen.",
+          "es": "Tras verificar la hipótesis redactaré el artículo.",
+          "zh": "用实验验证假说后再整理成论文。"
+        }
+      },
+      "relatedWords": [
+        "確認",
+        "研究",
+        "仮説"
+      ],
+      "synonyms": [
+        "立証",
+        "確認"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "動作を検証する",
+        "検証結果"
+      ],
+      "usageNote": {
+        "en": "Stronger and more analytical than everyday 確認 (confirm).",
+        "ar": "أكثر دقة وتحليلية من 確認 اليومية.",
+        "fr": "Plus rigoureux que 確認.",
+        "de": "Analytischer als 確認.",
+        "es": "Más riguroso que 確認.",
+        "zh": "比確認更强调科学/逻辑验证。"
+      },
+      "mnemonic": "Test (検) + proof (証).",
+      "commonMistake": "Confusing with 現象 (げんしょう, phenomenon).",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "programming"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_009",
+      "word": "促進",
+      "kanjiSpelling": "促進",
+      "reading": "そくしん",
+      "furigana": "促進[そくしん]",
+      "romaji": "sokushin",
+      "meanings": {
+        "en": "promotion; acceleration",
+        "ar": "تعزيز؛ تسريع",
+        "fr": "promotion; accélération",
+        "de": "Förderung",
+        "es": "promoción; impulso",
+        "zh": "促进"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Politics & Government",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Policy"
+      ],
+      "example": {
+        "japanese": "再生可能エネルギーの利用を促進する。",
+        "furigana": "再生可能[さいせいかのう]エネルギーの利用[りよう]を促進[そくしん]する。",
+        "romaji": "Saisei kanō enerugī no riyō o sokushin suru.",
+        "translations": {
+          "en": "To promote the use of renewable energy.",
+          "ar": "تعزيز استخدام الطاقة المتجددة.",
+          "fr": "Promouvoir l'utilisation des énergies renouvelables.",
+          "de": "Die Nutzung erneuerbarer Energien fördern.",
+          "es": "Promover el uso de energía renovable.",
+          "zh": "促进可再生能源的利用。"
+        }
+      },
+      "relatedWords": [
+        "抑制",
+        "普及"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "抑制"
+      ],
+      "collocations": [
+        "利用を促進する"
+      ],
+      "usageNote": {
+        "en": "Formal term in policy, economics, and science.",
+        "ar": "مصطلح رسمي في السياسة والاقتصاد.",
+        "fr": "Terme formel politique/économique.",
+        "de": "Formell in Politik und Wirtschaft.",
+        "es": "Término formal.",
+        "zh": "常见于政策、经济与科技语境。"
+      },
+      "mnemonic": "Urge (促) + advance (進).",
+      "commonMistake": "Do not confuse with 広告 (commercial ad).",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_010",
+      "word": "抑制",
+      "kanjiSpelling": "抑制",
+      "reading": "よくせい",
+      "furigana": "抑制[よくせい]",
+      "romaji": "yokusei",
+      "meanings": {
+        "en": "suppression; restraint; control",
+        "ar": "كبح؛ ضبط؛ تقليص",
+        "fr": "répression; maîtrise",
+        "de": "Eindämmung; Hemmung",
+        "es": "contención; supresión",
+        "zh": "抑制；控制"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Business & Economics",
+        "Mathematics & Science"
+      ],
+      "subcategories": [
+        "Policy"
+      ],
+      "example": {
+        "japanese": "物価の上昇を抑制する対策が必要だ。",
+        "furigana": "物価[ぶっか]の上昇[じょうしょう]を抑制[よくせい]する対策[たいさく]が必要[ひつよう]だ。",
+        "romaji": "Bukka no jōshō o yokusei suru taisaku ga hitsuyō da.",
+        "translations": {
+          "en": "Measures are needed to curb rising prices.",
+          "ar": "هناك حاجة لإجراءات لكبح ارتفاع الأسعار.",
+          "fr": "Des mesures sont nécessaires pour freiner la hausse des prix.",
+          "de": "Maßnahmen zur Eindämmung steigender Preise sind nötig.",
+          "es": "Se necesitan medidas para contener los precios.",
+          "zh": "需要采取措施抑制物价上涨。"
+        }
+      },
+      "relatedWords": [
+        "促進"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "促進"
+      ],
+      "collocations": [
+        "コストを抑制する"
+      ],
+      "usageNote": {
+        "en": "Pairs naturally with 感情 (emotions), コスト (costs), or インフレ (inflation).",
+        "ar": "تقترن بـ 感情 أو コスト أو التضخم.",
+        "fr": "Avec émotions, coûts, inflation.",
+        "de": "Mit Gefühlen, Kosten, Inflation.",
+        "es": "Con emociones, costos, inflación.",
+        "zh": "常与感情、成本、通胀搭配。"
+      },
+      "mnemonic": "Press down (抑) + govern (制).",
+      "commonMistake": "Remember long せい vowel.",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "policy"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_011",
+      "word": "普及",
+      "kanjiSpelling": "普及",
+      "reading": "ふきゅう",
+      "furigana": "普及[ふきゅう]",
+      "romaji": "fukyū",
+      "meanings": {
+        "en": "widespread adoption; spread",
+        "ar": "انتشار واسع؛ شيوع",
+        "fr": "diffusion; généralisation",
+        "de": "Verbreitung",
+        "es": "difusión; popularización",
+        "zh": "普及"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Technology & Computers",
+        "Media & Information"
+      ],
+      "subcategories": [
+        "Trends"
+      ],
+      "example": {
+        "japanese": "スマートフォンが急速に普及した。",
+        "furigana": "スマートフォンが急速[きゅうそく]に普及[ふきゅう]した。",
+        "romaji": "Sumātofon ga kyūsoku ni fukyū shita.",
+        "translations": {
+          "en": "Smartphones spread rapidly into widespread use.",
+          "ar": "انتشرت الهواتف الذكية بسرعة واسعة.",
+          "fr": "Les smartphones se sont rapidement répandus.",
+          "de": "Smartphones haben sich rasch verbreitet.",
+          "es": "Los teléfonos inteligentes se difundieron rápidamente.",
+          "zh": "智能手机迅速普及。"
+        }
+      },
+      "relatedWords": [
+        "促進",
+        "傾向"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "急速に普及する"
+      ],
+      "usageNote": {
+        "en": "Usually describes technology, customs, or services reaching the general public.",
+        "ar": "غالباً للتقنية أو العادات أو الخدمات.",
+        "fr": "Technologies, usages, services.",
+        "de": "Technologien, Bräuche, Dienste.",
+        "es": "Tecnología, costumbres.",
+        "zh": "多指科技、习惯或服务的普及。"
+      },
+      "mnemonic": "Widely (普) + reach (及).",
+      "commonMistake": "Remember long きゅう vowel.",
+      "kanjiIds": [],
+      "tags": [
+        "society",
+        "tech"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_012",
+      "word": "撤回",
+      "kanjiSpelling": "撤回",
+      "reading": "てっかい",
+      "furigana": "撤回[てっかい]",
+      "romaji": "tekkai",
+      "meanings": {
+        "en": "withdrawal; retraction",
+        "ar": "سحب؛ تراجع عن قرار",
+        "fr": "retrait; annulation",
+        "de": "Rücknahme; Widerruf",
+        "es": "retirada; revocación",
+        "zh": "撤回"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Business & Economics",
+        "Communication"
+      ],
+      "subcategories": [
+        "Decisions"
+      ],
+      "example": {
+        "japanese": "大臣は先の発言を正式に撤回した。",
+        "furigana": "大臣[だいじん]は先[さき]の発言[はつげん]を正式[せいしき]に撤回[てっかい]した。",
+        "romaji": "Daijin wa saki no hatsugen o seishiki ni tekkai shita.",
+        "translations": {
+          "en": "The minister formally retracted the earlier remark.",
+          "ar": "سحب الوزير تصريحه السابق رسمياً.",
+          "fr": "Le ministre a officiellement retiré ses propos.",
+          "de": "Der Minister nahm seine frühere Aussage formell zurück.",
+          "es": "El ministro retiró formalmente su declaración anterior.",
+          "zh": "大臣正式撤回了先前的发言。"
+        }
+      },
+      "relatedWords": [
+        "妥協"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "発言を撤回する"
+      ],
+      "usageNote": {
+        "en": "Used for retracting statements, proposals, or policies.",
+        "ar": "لسحب التصريحات أو المقترحات.",
+        "fr": "Propos, propositions, politiques.",
+        "de": "Aussagen, Anträge, Pläne.",
+        "es": "Declaraciones o propuestas.",
+        "zh": "用于撤回发言、提案、方针。"
+      },
+      "mnemonic": "Pull back (撤) + return (回) = double k tekkai.",
+      "commonMistake": "Remember small っ in てっかい.",
+      "kanjiIds": [],
+      "tags": [
+        "politics",
+        "news"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_013",
+      "word": "緩和",
+      "kanjiSpelling": "緩和",
+      "reading": "かんわ",
+      "furigana": "緩和[かんわ]",
+      "romaji": "kanwa",
+      "meanings": {
+        "en": "easing; relaxation; relief",
+        "ar": "تخفيف؛ تلطيف",
+        "fr": "allègement; assouplissement",
+        "de": "Lockerung; Linderung",
+        "es": "alivio; flexibilización",
+        "zh": "缓和；放松"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Business & Economics",
+        "Health & Body"
+      ],
+      "subcategories": [
+        "Policy"
+      ],
+      "example": {
+        "japanese": "政府は入国制限を段階的に緩和した。",
+        "furigana": "政府[せいふ]は入国制限[にゅうこくせいげん]を段階的[だんかいてき]に緩和[かんわ]した。",
+        "romaji": "Seifu wa nyūkoku seigen o dankaiteki ni kanwa shita.",
+        "translations": {
+          "en": "The government gradually eased entry restrictions.",
+          "ar": "خففت الحكومة قيود الدخول تدريجياً.",
+          "fr": "Le gouvernement a progressivement assoupli les restrictions.",
+          "de": "Die Regierung hat Einreisebeschränkungen gelockert.",
+          "es": "El gobierno flexibilizó gradualmente las restricciones.",
+          "zh": "政府分阶段放宽了入境限制。"
+        }
+      },
+      "relatedWords": [
+        "抑制"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "規制緩和",
+        "痛みを緩和する"
+      ],
+      "usageNote": {
+        "en": "Used in policy (規制緩和), finance (金融緩和), and medicine (緩和ケア).",
+        "ar": "في السياسة والمال والطب.",
+        "fr": "Politique, finance et médecine.",
+        "de": "Politik, Finanzen, Medizin.",
+        "es": "Política, finanzas, medicina.",
+        "zh": "常用于放宽规制、金融宽松、姑息治疗。"
+      },
+      "mnemonic": "Slow/gentle (緩) + harmony (和).",
+      "commonMistake": "Confusing 緩和 with 解決 (full resolution).",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "policy"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_014",
+      "word": "重視",
+      "kanjiSpelling": "重視",
+      "reading": "じゅうし",
+      "furigana": "重視[じゅうし]",
+      "romaji": "jūshi",
+      "meanings": {
+        "en": "attaching importance to; prioritizing",
+        "ar": "إعطاء أولوية؛ إيلاء أهمية",
+        "fr": "accorder de l'importance",
+        "de": "Wert legen auf",
+        "es": "dar importancia a",
+        "zh": "重视"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Abstract Concepts",
+        "Education & School"
+      ],
+      "subcategories": [
+        "Values"
+      ],
+      "example": {
+        "japanese": "当社では安全性と品質を最も重視しています。",
+        "furigana": "当社[とうしゃ]では安全性[あんぜんせい]と品質[ひんしつ]を最[もっと]も重視[じゅうし]しています。",
+        "romaji": "Tōsha de wa anzensei to hinshitsu o mottomo jūshi shite imasu.",
+        "translations": {
+          "en": "Our company places the highest priority on safety and quality.",
+          "ar": "تولي شركتنا الأولوية القصوى للسلامة والجودة.",
+          "fr": "Notre entreprise privilégie la sécurité et la qualité.",
+          "de": "Unser Unternehmen legt höchsten Wert auf Sicherheit und Qualität.",
+          "es": "Nuestra empresa prioriza la seguridad y la calidad.",
+          "zh": "本公司最重视安全与品质。"
+        }
+      },
+      "relatedWords": [
+        "徹底",
+        "配慮"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "品質を重視する"
+      ],
+      "usageNote": {
+        "en": "Marks the valued quality with を.",
+        "ar": "الشيء المهم يأخذ を.",
+        "fr": "Complément avec を.",
+        "de": "Objekt mit を.",
+        "es": "Objeto con を.",
+        "zh": "重视的对象用助词を。"
+      },
+      "mnemonic": "Heavy (重) + view (視) = take seriously.",
+      "commonMistake": "Confusing 重視 with 重要 (important adj.).",
+      "kanjiIds": [],
+      "tags": [
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_015",
+      "word": "徹底",
+      "kanjiSpelling": "徹底",
+      "reading": "てってい",
+      "furigana": "徹底[てってい]",
+      "romaji": "tettei",
+      "meanings": {
+        "en": "thoroughness; complete enforcement",
+        "ar": "إتقان تام؛ تطبيق صارم",
+        "fr": "rigueur; application complète",
+        "de": "Gründlichkeit; Konsequenz",
+        "es": "rigor; cumplimiento estricto",
+        "zh": "彻底"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Health & Body",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Execution"
+      ],
+      "example": {
+        "japanese": "衛生管理を徹底してください。",
+        "furigana": "衛生管理[えいせいかんり]を徹底[てってい]してください。",
+        "romaji": "Eisei kanri o tettei shite kudasai.",
+        "translations": {
+          "en": "Please ensure thorough hygiene management.",
+          "ar": "يرجى الالتزام الصارم بإدارة النظافة.",
+          "fr": "Veuillez appliquer strictement les règles d'hygiène.",
+          "de": "Bitte sorgen Sie für konsequente Hygiene.",
+          "es": "Por favor aplique estrictamente el control de higiene.",
+          "zh": "请彻底落实卫生管理。"
+        }
+      },
+      "relatedWords": [
+        "重視",
+        "検証"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "徹底的に調べる"
+      ],
+      "usageNote": {
+        "en": "徹底的 (na-adj) means exhaustive / thorough.",
+        "ar": "徹底的 صفة تعني شامل أو جذري.",
+        "fr": "徹底的 = exhaustif.",
+        "de": "徹底的 = gründlich.",
+        "es": "徹底的 = exhaustivo.",
+        "zh": "徹底的表示彻底的、全面的。"
+      },
+      "mnemonic": "Penetrate (徹) to the bottom (底).",
+      "commonMistake": "Remember small っ in てってい.",
+      "kanjiIds": [],
+      "tags": [
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_016",
+      "word": "貢献",
+      "kanjiSpelling": "貢献",
+      "reading": "こうけん",
+      "furigana": "貢献[こうけん]",
+      "romaji": "kōken",
+      "meanings": {
+        "en": "contribution",
+        "ar": "مساهمة؛ إسهام",
+        "fr": "contribution",
+        "de": "Beitrag",
+        "es": "contribución",
+        "zh": "贡献"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Business & Economics",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Impact"
+      ],
+      "example": {
+        "japanese": "地域社会の発展に貢献したい。",
+        "furigana": "地域社会[ちいきしゃかい]の発展[はってん]に貢献[こうけん]したい。",
+        "romaji": "Chiiki shakai no hatten ni kōken shitai.",
+        "translations": {
+          "en": "I want to contribute to the development of the local community.",
+          "ar": "أريد المساهمة في تطوير المجتمع المحلي.",
+          "fr": "Je veux contribuer au développement local.",
+          "de": "Ich möchte zur Entwicklung der Gemeinschaft beitragen.",
+          "es": "Quiero contribuir al desarrollo de la comunidad.",
+          "zh": "我想为当地社会的发展作出贡献。"
+        }
+      },
+      "relatedWords": [
+        "責任",
+        "努力"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "社会に貢献する"
+      ],
+      "usageNote": {
+        "en": "Use に for the goal benefited (社会に貢献する).",
+        "ar": "الهدف المستفيد يأخذ に.",
+        "fr": "Prend に.",
+        "de": "Steht mit に.",
+        "es": "Usa に.",
+        "zh": "贡献的对象用助词に。"
+      },
+      "mnemonic": "Tribute (貢) + offer (献) = contribute.",
+      "commonMistake": "Saying *社会を貢献する instead of に貢献する.",
+      "kanjiIds": [],
+      "tags": [
+        "society",
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_017",
+      "word": "対応",
+      "kanjiSpelling": "対応",
+      "reading": "たいおう",
+      "furigana": "対応[たいおう]",
+      "romaji": "taiō",
+      "meanings": {
+        "en": "handling; response; compatibility",
+        "ar": "تعامل؛ استجابة؛ توافق",
+        "fr": "traitement; compatibilité",
+        "de": "Umgang; Kompatibilität",
+        "es": "gestión; compatibilidad",
+        "zh": "应对；兼容"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Technology & Computers",
+        "Programming & Software"
+      ],
+      "subcategories": [
+        "Operations"
+      ],
+      "example": {
+        "japanese": "このアプリはタブレットにも完全対応しています。",
+        "furigana": "このアプリはタブレットにも完全対応[かんぜんたいおう]しています。",
+        "romaji": "Kono apuri wa taburetto ni mo kanzen taiō shite imasu.",
+        "translations": {
+          "en": "This app is also fully compatible with tablets.",
+          "ar": "هذا التطبيق متوافق بالكامل مع الأجهزة اللوحية أيضاً.",
+          "fr": "Cette appli est aussi compatible avec les tablettes.",
+          "de": "Diese App ist auch vollständig tabletkompatibel.",
+          "es": "Esta app también es totalmente compatible con tabletas.",
+          "zh": "此应用也完全兼容平板电脑。"
+        }
+      },
+      "relatedWords": [
+        "互換性",
+        "実装"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "顧客対応",
+        "オフライン対応"
+      ],
+      "usageNote": {
+        "en": "Dual core meaning: customer/incident handling & software compatibility.",
+        "ar": "معنيان أساسيان: التعامل مع الطلبات والتوافق التقني.",
+        "fr": "Double sens : prise en charge et compatibilité.",
+        "de": "Doppelbedeutung: Bearbeitung & Kompatibilität.",
+        "es": "Doble sentido: atención y compatibilidad.",
+        "zh": "兼指“应对处理”与“软件兼容”。"
+      },
+      "mnemonic": "Face (対) + answer (応).",
+      "commonMistake": "Use に for what you respond to or support.",
+      "kanjiIds": [],
+      "tags": [
+        "tech",
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_018",
+      "word": "展開",
+      "kanjiSpelling": "展開",
+      "reading": "てんかい",
+      "furigana": "展開[てんかい]",
+      "romaji": "tenkai",
+      "meanings": {
+        "en": "deployment; expansion; plot twist",
+        "ar": "نشر؛ توسّع؛ تطوّر الأحداث",
+        "fr": "déploiement; évolution",
+        "de": "Entfaltung; Ausbau",
+        "es": "desarrollo; despliegue",
+        "zh": "展开；部署"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Programming & Software",
+        "Media & Information"
+      ],
+      "subcategories": [
+        "Strategy"
+      ],
+      "example": {
+        "japanese": "来年、海外市場へ事業を展開します。",
+        "furigana": "来年[らいねん]、海外市場[かいがいしじょう]へ事業[じぎょう]を展開[てんかい]します。",
+        "romaji": "Rainen, kaigai shijō e jigyō o tenkai shimasu.",
+        "translations": {
+          "en": "Next year we will expand the business into overseas markets.",
+          "ar": "في العام القادم سنوسع أعمالنا للأسواق الخارجية.",
+          "fr": "L'an prochain nous étendons nos activités à l'étranger.",
+          "de": "Nächstes Jahr expandieren wir ins Ausland.",
+          "es": "El próximo año expandiremos el negocio al extranjero.",
+          "zh": "明年我们将把业务拓展到海外市场。"
+        }
+      },
+      "relatedWords": [
+        "開発",
+        "拡張"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "海外展開",
+        "予想外の展開"
+      ],
+      "usageNote": {
+        "en": "Covers story twists (予想外の展開), business rollouts, and software deployment.",
+        "ar": "تشمل تطورات القصص وتوسيع الأعمال ونشر البرمجيات.",
+        "fr": "Récit, affaires et déploiement logiciel.",
+        "de": "Handlung, Geschäft und Software.",
+        "es": "Trama, negocio y software.",
+        "zh": "用于剧情展开、业务拓展及软件部署。"
+      },
+      "mnemonic": "Unroll (展) + open (開).",
+      "commonMistake": "Avoid confusing with 開発 (building from scratch).",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "tech"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_019",
+      "word": "蓄積",
+      "kanjiSpelling": "蓄積",
+      "reading": "ちくせき",
+      "furigana": "蓄積[ちくせき]",
+      "romaji": "chikuseki",
+      "meanings": {
+        "en": "accumulation; buildup",
+        "ar": "تراكم؛ تجميع",
+        "fr": "accumulation",
+        "de": "Ansammlung; Aufbau",
+        "es": "acumulación",
+        "zh": "积累"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Programming & Software",
+        "Mathematics & Science"
+      ],
+      "subcategories": [
+        "Data"
+      ],
+      "example": {
+        "japanese": "長年のデータがここに蓄積されています。",
+        "furigana": "長年[ながねん]のデータがここに蓄積[ちくせき]されています。",
+        "romaji": "Naganen no dēta ga koko ni chikuseki sarete imasu.",
+        "translations": {
+          "en": "Years of data have been accumulated here.",
+          "ar": "تراكمت بيانات سنوات طويلة هنا.",
+          "fr": "Des années de données sont accumulées ici.",
+          "de": "Jahrelange Daten sind hier gespeichert.",
+          "es": "Años de datos se han acumulado aquí.",
+          "zh": "这里积累了多年的数据。"
+        }
+      },
+      "relatedWords": [
+        "統合",
+        "保存"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "データの蓄積",
+        "疲労が蓄積する"
+      ],
+      "usageNote": {
+        "en": "Used for knowledge, experience, data, or fatigue (疲労が蓄積する).",
+        "ar": "للمعرفة والخبرة والبيانات والإرهاق.",
+        "fr": "Savoir, données, fatigue.",
+        "de": "Wissen, Daten, Müdigkeit.",
+        "es": "Conocimiento, datos, fatiga.",
+        "zh": "可用于知识、数据、疲劳的积累。"
+      },
+      "mnemonic": "Store up (蓄) + pile (積).",
+      "commonMistake": "Pronounced ちくせき, not *ちょくせき.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "tech"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_020",
+      "word": "統合",
+      "kanjiSpelling": "統合",
+      "reading": "とうごう",
+      "furigana": "統合[とうごう]",
+      "romaji": "tōgō",
+      "meanings": {
+        "en": "integration; unification",
+        "ar": "دمج؛ توحيد؛ تكامل",
+        "fr": "intégration; fusion",
+        "de": "Integration; Zusammenführung",
+        "es": "integración",
+        "zh": "整合；统一"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Programming & Software",
+      "categories": [
+        "Programming & Software",
+        "Business & Economics",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Architecture"
+      ],
+      "example": {
+        "japanese": "二つのデータベースを一つに統合しました。",
+        "furigana": "二[ふた]つのデータベースを一[ひと]つに統合[とうごう]しました。",
+        "romaji": "Futatsu no dētabēsu o hitotsu ni tōgō shimashita.",
+        "translations": {
+          "en": "We unified the two databases into one.",
+          "ar": "دمجنا قاعدتي البيانات في قاعدة واحدة.",
+          "fr": "Nous avons fusionné les deux bases de données.",
+          "de": "Wir haben beide Datenbanken zusammengeführt.",
+          "es": "Unificamos las dos bases de datos en una.",
+          "zh": "我们将两个数据库整合成了一个。"
+        }
+      },
+      "relatedWords": [
+        "実装",
+        "構造"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "システム統合",
+        "統合テスト"
+      ],
+      "usageNote": {
+        "en": "Common in software (API統合, 統合テスト) and business mergers.",
+        "ar": "شائعة في البرمجيات والاندماجات التجارية.",
+        "fr": "Logiciel et fusions.",
+        "de": "Software und Fusionen.",
+        "es": "Software y fusiones.",
+        "zh": "常用于系统集成与企业合并。"
+      },
+      "mnemonic": "Govern (統) + join (合).",
+      "commonMistake": "Remember long とう and ごう.",
+      "kanjiIds": [],
+      "tags": [
+        "tech",
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_021",
+      "word": "互換性",
+      "kanjiSpelling": "互換性",
+      "reading": "ごかんせい",
+      "furigana": "互換性[ごかんせい]",
+      "romaji": "gokansei",
+      "meanings": {
+        "en": "compatibility; interoperability",
+        "ar": "توافقية؛ قابلية التبادل",
+        "fr": "compatibilité",
+        "de": "Kompatibilität",
+        "es": "compatibilidad",
+        "zh": "兼容性"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Programming & Software",
+      "categories": [
+        "Programming & Software",
+        "Technology & Computers"
+      ],
+      "subcategories": [
+        "Systems"
+      ],
+      "example": {
+        "japanese": "旧バージョンとの互換性を保つ設計です。",
+        "furigana": "旧[きゅう]バージョンとの互換性[ごかんせい]を保[たも]つ設計[せっけい]です。",
+        "romaji": "Kyū bājon to no gokansei o tamotsu sekkei desu.",
+        "translations": {
+          "en": "The design maintains backward compatibility with older versions.",
+          "ar": "التصميم يحافظ على التوافق مع الإصدارات القديمة.",
+          "fr": "La conception préserve la compatibilité descendante.",
+          "de": "Das Design wahrt Abwärtskompatibilität.",
+          "es": "El diseño mantiene compatibilidad con versiones anteriores.",
+          "zh": "该设计保持了对旧版本的兼容性。"
+        }
+      },
+      "relatedWords": [
+        "対応",
+        "実装"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "後方互換性",
+        "互換性を保つ"
+      ],
+      "usageNote": {
+        "en": "後方互換性 = backward compatibility.",
+        "ar": "後方互換性 تعني التوافق العكسي.",
+        "fr": "Rétrocompatibilité.",
+        "de": "Abwärtskompatibilität.",
+        "es": "Retrocompatibilidad.",
+        "zh": "後方互換性＝向后兼容。"
+      },
+      "mnemonic": "Mutual (互) + exchange (換) + nature (性).",
+      "commonMistake": "Usually takes と (〜との互換性).",
+      "kanjiIds": [],
+      "tags": [
+        "tech"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_022",
+      "word": "最適化",
+      "kanjiSpelling": "最適化",
+      "reading": "さいてきか",
+      "furigana": "最適化[さいてきか]",
+      "romaji": "saitekika",
+      "meanings": {
+        "en": "optimization",
+        "ar": "تحسين أمثل؛ مواءمة",
+        "fr": "optimisation",
+        "de": "Optimierung",
+        "es": "optimización",
+        "zh": "最优化；优化"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Programming & Software",
+      "categories": [
+        "Programming & Software",
+        "Mathematics & Science",
+        "Business & Economics"
+      ],
+      "subcategories": [
+        "Engineering"
+      ],
+      "example": {
+        "japanese": "画像サイズを最適化して読み込みを速くした。",
+        "furigana": "画像[がぞう]サイズを最適化[さいてきか]して読[よ]み込[こ]みを速[はや]くした。",
+        "romaji": "Gazō saizu o saitekika shite yomikomi o hayaku shita.",
+        "translations": {
+          "en": "We optimized image sizes to speed up loading.",
+          "ar": "قمنا بتحسين أحجام الصور لتسريع التحميل.",
+          "fr": "Nous avons optimisé la taille des images.",
+          "de": "Wir haben Bildgrößen optimiert.",
+          "es": "Optimizamos los tamaños de imagen.",
+          "zh": "优化图片尺寸以加快加载。"
+        }
+      },
+      "relatedWords": [
+        "改善",
+        "効率"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "パフォーマンス最適化"
+      ],
+      "usageNote": {
+        "en": "Suffix 化 turns adjectives/nouns into '-ization' processes.",
+        "ar": "اللاحقة 化 تحوّل الكلمة إلى عملية.",
+        "fr": "Le suffixe 化 exprime un processus.",
+        "de": "Suffix 化 = -ierung.",
+        "es": "Sufijo 化 = -ización.",
+        "zh": "后缀“化”表示……化过程。"
+      },
+      "mnemonic": "Most (最) + suitable (適) + -ize (化).",
+      "commonMistake": "Do not confuse with 改善 (general improvement).",
+      "kanjiIds": [],
+      "tags": [
+        "tech",
+        "math"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_023",
+      "word": "抽象",
+      "kanjiSpelling": "抽象",
+      "reading": "ちゅうしょう",
+      "furigana": "抽象[ちゅうしょう]",
+      "romaji": "chūshō",
+      "meanings": {
+        "en": "abstraction; abstract",
+        "ar": "تجرّد؛ تجريد",
+        "fr": "abstraction",
+        "de": "Abstraktion",
+        "es": "abstracción",
+        "zh": "抽象"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts",
+        "Programming & Software"
+      ],
+      "subcategories": [
+        "Theory"
+      ],
+      "example": {
+        "japanese": "抽象的な概念を具体例で説明する。",
+        "furigana": "抽象的[ちゅうしょうてき]な概念[がいねん]を具体例[ぐたいれい]で説明[せつめい]する。",
+        "romaji": "Chūshōteki na gainen o gutairei de setsumei suru.",
+        "translations": {
+          "en": "Explain an abstract concept using concrete examples.",
+          "ar": "اشرح المفهوم المجرد بأمثلة ملموسة.",
+          "fr": "Expliquer un concept abstrait avec des exemples concrets.",
+          "de": "Einen abstrakten Begriff mit Beispielen erklären.",
+          "es": "Explicar un concepto abstracto con ejemplos.",
+          "zh": "用具体例子解释抽象概念。"
+        }
+      },
+      "relatedWords": [
+        "具体"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "具体"
+      ],
+      "collocations": [
+        "抽象的",
+        "抽象化"
+      ],
+      "usageNote": {
+        "en": "Direct antonym is 具体 (ぐたい, concrete).",
+        "ar": "عكسها 具体 (ملموس).",
+        "fr": "Antonyme : 具体.",
+        "de": "Gegenteil: 具体.",
+        "es": "Antónimo: 具体.",
+        "zh": "反义词是具体。"
+      },
+      "mnemonic": "Pull out (抽) + image (象) = abstract.",
+      "commonMistake": "Remember both ちゅう and しょう are long.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "tech"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_024",
+      "word": "客観",
+      "kanjiSpelling": "客観",
+      "reading": "きゃっかん",
+      "furigana": "客観[きゃっかん]",
+      "romaji": "kyakkan",
+      "meanings": {
+        "en": "objectivity; objective view",
+        "ar": "موضوعية",
+        "fr": "objectivité",
+        "de": "Objektivität",
+        "es": "objetividad",
+        "zh": "客观"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts",
+        "Media & Information"
+      ],
+      "subcategories": [
+        "Reasoning"
+      ],
+      "example": {
+        "japanese": "データをもとに客観的に分析する。",
+        "furigana": "データをもとに客観的[きゃっかんてき]に分析[ぶんせき]する。",
+        "romaji": "Dēta o moto ni kyakkanteki ni bunseki suru.",
+        "translations": {
+          "en": "Analyze objectively based on data.",
+          "ar": "حلّل بموضوعية بناءً على البيانات.",
+          "fr": "Analyser objectivement selon les données.",
+          "de": "Objektiv anhand von Daten analysieren.",
+          "es": "Analizar objetivamente con datos.",
+          "zh": "基于数据进行客观分析。"
+        }
+      },
+      "relatedWords": [
+        "主観"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "主観"
+      ],
+      "collocations": [
+        "客観的",
+        "客観的な事実"
+      ],
+      "usageNote": {
+        "en": "Antonym is 主観 (しゅかん, subjectivity).",
+        "ar": "عكسها 主観 (ذاتية).",
+        "fr": "Antonyme : 主観.",
+        "de": "Gegenteil: 主観.",
+        "es": "Antónimo: 主観.",
+        "zh": "反义词是主観。"
+      },
+      "mnemonic": "Guest/outsider (客) + view (観) = objective!",
+      "commonMistake": "Remember the small ゃ and っ in きゃっかん.",
+      "kanjiIds": [],
+      "tags": [
+        "academic"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_025",
+      "word": "主観",
+      "kanjiSpelling": "主観",
+      "reading": "しゅかん",
+      "furigana": "主観[しゅかん]",
+      "romaji": "shukan",
+      "meanings": {
+        "en": "subjectivity; personal view",
+        "ar": "ذاتية؛ رأي شخصي",
+        "fr": "subjectivité",
+        "de": "Subjektivität",
+        "es": "subjetividad",
+        "zh": "主观"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Reasoning"
+      ],
+      "example": {
+        "japanese": "主観だけでなく事実も確認すべきだ。",
+        "furigana": "主観[しゅかん]だけでなく事実[じじつ]も確認[かくにん]すべきだ。",
+        "romaji": "Shukan dake de naku jijitsu mo kakunin subeki da.",
+        "translations": {
+          "en": "We should verify facts, not just personal impressions.",
+          "ar": "ينبغي التحقق من الحقائق وليس الاكتفاء بالرأي الشخصي.",
+          "fr": "Il faut vérifier les faits, pas seulement son point de vue.",
+          "de": "Man sollte nicht nur subjektive Eindrücke, sondern auch Fakten prüfen.",
+          "es": "Hay que verificar hechos, no solo impresiones.",
+          "zh": "不仅要看主观感受，还应核实事实。"
+        }
+      },
+      "relatedWords": [
+        "客観"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "客観"
+      ],
+      "collocations": [
+        "主観的な意見"
+      ],
+      "usageNote": {
+        "en": "Antonym of 客観 (objective).",
+        "ar": "عكس 客観 (موضوعي).",
+        "fr": "Contraire de 客観.",
+        "de": "Gegenteil von 客観.",
+        "es": "Contrario de 客観.",
+        "zh": "与客観相对。"
+      },
+      "mnemonic": "Self/host (主) + view (観) = subjective.",
+      "commonMistake": "Commonly used as 主観的 (na-adj).",
+      "kanjiIds": [],
+      "tags": [
+        "academic"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_026",
+      "word": "妥当",
+      "kanjiSpelling": "妥当",
+      "reading": "だとう",
+      "furigana": "妥当[だとう]",
+      "romaji": "datō",
+      "meanings": {
+        "en": "appropriate; valid; reasonable",
+        "ar": "منطقي؛ مناسب؛ معقول",
+        "fr": "pertinent; raisonnable",
+        "de": "angemessen; triftig",
+        "es": "razonable; válido",
+        "zh": "妥当；合理"
+      },
+      "partOfSpeech": "na-adjective / Noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Business & Economics",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Evaluation"
+      ],
+      "example": {
+        "japanese": "その見積もり金額は妥当だと思います。",
+        "furigana": "その見積[みつ]もり金額[きんがく]は妥当[だとう]だと思[おも]います。",
+        "romaji": "Sono mitsumori kingaku wa datō da to omoimasu.",
+        "translations": {
+          "en": "I think that quoted price is reasonable.",
+          "ar": "أرى أن المبلغ التقديري منطقي ومعقول.",
+          "fr": "Je trouve ce devis raisonnable.",
+          "de": "Ich halte diesen Kostenvoranschlag für angemessen.",
+          "es": "Creo que ese presupuesto es razonable.",
+          "zh": "我认为那个报价是合理的。"
+        }
+      },
+      "relatedWords": [
+        "適切",
+        "合理"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "妥当な判断",
+        "妥当性"
+      ],
+      "usageNote": {
+        "en": "Higher register than ちょうどいい / いい for judging arguments or prices.",
+        "ar": "أكثر رسمية من ちょうどいい عند تقييم الآراء أو الأسعار.",
+        "fr": "Plus formel que ちょうどいい.",
+        "de": "Formeller als ちょうどいい.",
+        "es": "Más formal que ちょうどいい.",
+        "zh": "比普通“合适”更正式。"
+      },
+      "mnemonic": "Settle calmly (妥) + hit the mark (当).",
+      "commonMistake": "Saying *妥当い instead of 妥当な.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_027",
+      "word": "懸念",
+      "kanjiSpelling": "懸念",
+      "reading": "けねん",
+      "furigana": "懸念[けねん]",
+      "romaji": "kenen",
+      "meanings": {
+        "en": "concern; apprehension; worry",
+        "ar": "قلق؛ هاجس؛ تخوّف",
+        "fr": "préoccupation; inquiétude",
+        "de": "Bedenken; Besorgnis",
+        "es": "preocupación; inquietud",
+        "zh": "担忧；顾虑"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Emotions & Feelings",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Risk"
+      ],
+      "example": {
+        "japanese": "供給不足が長期化する懸念があります。",
+        "furigana": "供給不足[きょうきゅうぶそく]が長期化[ちょうきか]する懸念[けねん]があります。",
+        "romaji": "Kyōkyū busoku ga chōkika suru kenen ga arimasu.",
+        "translations": {
+          "en": "There is concern that the supply shortage will drag on.",
+          "ar": "هناك قلق من أن يطول أمد نقص الإمدادات.",
+          "fr": "On craint que la pénurie ne se prolonge.",
+          "de": "Es besteht Sorge, dass der Engpass anhält.",
+          "es": "Existe preocupación de que la escasez se prolongue.",
+          "zh": "人们担忧供应短缺会长期化。"
+        }
+      },
+      "relatedWords": [
+        "心配",
+        "問題"
+      ],
+      "synonyms": [
+        "憂慮",
+        "不安"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "懸念を抱く",
+        "懸念事項"
+      ],
+      "usageNote": {
+        "en": "More formal than 心配; standard in news and business reports.",
+        "ar": "أكثر رسمية من 心配 وشائعة في الأخبار والتقارير.",
+        "fr": "Plus formel que 心配.",
+        "de": "Formeller als 心配.",
+        "es": "Más formal que 心配.",
+        "zh": "比心配更正式，多见于新闻与商务报告。"
+      },
+      "mnemonic": "Hang (懸) + thought (念) = a thought hanging over you.",
+      "commonMistake": "Do not pronounce 懸念 as *けんねん.",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_028",
+      "word": "兆候",
+      "kanjiSpelling": "兆候",
+      "reading": "ちょうこう",
+      "furigana": "兆候[ちょうこう]",
+      "romaji": "chōkō",
+      "meanings": {
+        "en": "sign; symptom; omen; indication",
+        "ar": "علامة؛ مؤشّر؛ بادرة",
+        "fr": "signe; symptôme; indice",
+        "de": "Anzeichen; Vorzeichen",
+        "es": "signo; indicio; síntoma",
+        "zh": "征兆；迹象"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Abstract Concepts",
+      "categories": [
+        "Abstract Concepts",
+        "Health & Body",
+        "Business & Economics"
+      ],
+      "subcategories": [
+        "Observation"
+      ],
+      "example": {
+        "japanese": "景気回復の兆候が見え始めました。",
+        "furigana": "景気回復[けいきかいふく]の兆候[ちょうこう]が見[み]え始[はじ]めました。",
+        "romaji": "Keiki kaifuku no chōkō ga miehajimemashita.",
+        "translations": {
+          "en": "Signs of economic recovery have begun to appear.",
+          "ar": "بدأت تظهر بوادر تعافي الاقتصاد.",
+          "fr": "Des signes de reprise apparaissent.",
+          "de": "Anzeichen einer Erholung zeigen sich.",
+          "es": "Han surgido indicios de recuperación.",
+          "zh": "经济复苏的迹象开始显现。"
+        }
+      },
+      "relatedWords": [
+        "変化",
+        "傾向"
+      ],
+      "synonyms": [
+        "前兆",
+        "サイン"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "回復の兆候",
+        "初期の兆候"
+      ],
+      "usageNote": {
+        "en": "Used for trends, markets, illnesses, and weather shifts.",
+        "ar": "تُستخدم للاتجاهات والأسواق والأمراض.",
+        "fr": "Pour tendances et symptômes.",
+        "de": "Für Trends und Symptome.",
+        "es": "Para tendencias y síntomas.",
+        "zh": "用于趋势、市场与症状。"
+      },
+      "mnemonic": "Omen (兆) + wait/watch (候) = sign of what approaches.",
+      "commonMistake": "Commonly paired with が見える / が表れる.",
+      "kanjiIds": [],
+      "tags": [
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_029",
+      "word": "推移",
+      "kanjiSpelling": "推移",
+      "reading": "すいい",
+      "furigana": "推移[すいい]",
+      "romaji": "suii",
+      "meanings": {
+        "en": "transition; shift; progression (over time)",
+        "ar": "تحوّل؛ تدرّج؛ تطوّر زمني",
+        "fr": "évolution; transition",
+        "de": "Entwicklung; Verlauf",
+        "es": "evolución; transición",
+        "zh": "推移；演变"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Mathematics & Science",
+      "categories": [
+        "Mathematics & Science",
+        "Business & Economics",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Trends"
+      ],
+      "example": {
+        "japanese": "過去五年間の売上推移をグラフにしました。",
+        "furigana": "過去五年間[かこごねんかん]の売上推移[うりあげすいい]をグラフにしました。",
+        "romaji": "Kako gonenkan no uriage suii o gurafu ni shimashita.",
+        "translations": {
+          "en": "I plotted the sales trend over the past five years on a graph.",
+          "ar": "وضعت مسار المبيعات للسنوات الخمس الماضية في رسم بياني.",
+          "fr": "J'ai tracé l'évolution des ventes sur cinq ans.",
+          "de": "Ich habe den Umsatzverlauf grafisch dargestellt.",
+          "es": "Grafiqué la evolución de ventas de cinco años.",
+          "zh": "我将过去五年的销售额变化制成了图表。"
+        }
+      },
+      "relatedWords": [
+        "変化",
+        "傾向"
+      ],
+      "synonyms": [
+        "経過",
+        "変遷"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "推移を見守る",
+        "人口の推移"
+      ],
+      "usageNote": {
+        "en": "Neutral term for tracking metrics, demographics, or situations.",
+        "ar": "مصطلح محايد لتتبع المؤشرات والإحصاءات.",
+        "fr": "Terme neutre pour les statistiques.",
+        "de": "Neutraler Begriff für Verläufe.",
+        "es": "Término neutro para estadísticas.",
+        "zh": "用于统计数据的中性词。"
+      },
+      "mnemonic": "Push forward (推) + shift (移) = shifting over time.",
+      "commonMistake": "Use 推移 for ongoing trajectories rather than one abrupt change.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "business"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_030",
+      "word": "逸脱",
+      "kanjiSpelling": "逸脱",
+      "reading": "いつだつ",
+      "furigana": "逸脱[いつだつ]",
+      "romaji": "itsudatsu",
+      "meanings": {
+        "en": "deviation; departure (from rules or norms)",
+        "ar": "انحراف؛ خروج عن المألوف",
+        "fr": "écart; dérogation",
+        "de": "Abweichung; Überschreitung",
+        "es": "desviación; exceso",
+        "zh": "偏离；越轨"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Formal & Business Japanese",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Compliance"
+      ],
+      "example": {
+        "japanese": "規定から逸脱した行為は認められません。",
+        "furigana": "規定[きてい]から逸脱[いつだつ]した行為[こうい]は認[みと]められません。",
+        "romaji": "Kitei kara itsudatsu shita kōi wa mitomeraremasen.",
+        "translations": {
+          "en": "Actions that deviate from the regulations cannot be permitted.",
+          "ar": "لا يُسمح بأي سلوك يخرج عن اللوائح.",
+          "fr": "Tout écart aux règles est interdit.",
+          "de": "Regelverstöße sind nicht zulässig.",
+          "es": "No se permiten actos fuera de la norma.",
+          "zh": "不允许偏离规定的行为。"
+        }
+      },
+      "relatedWords": [
+        "ルール",
+        "基準"
+      ],
+      "synonyms": [
+        "脱線"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "常識から逸脱する",
+        "規定の逸脱"
+      ],
+      "usageNote": {
+        "en": "Takes particle から (〜から逸脱する).",
+        "ar": "يُستخدم مع الحرف から.",
+        "fr": "Avec la particule から.",
+        "de": "Mit der Partikel から.",
+        "es": "Con la partícula から.",
+        "zh": "常与助词から搭配。"
+      },
+      "mnemonic": "Slip away (逸) + strip off (脱) = stepping out of bounds.",
+      "commonMistake": "Not used for neutral detours on a road (use 迂回).",
+      "kanjiIds": [],
+      "tags": [
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_031",
+      "word": "打開",
+      "kanjiSpelling": "打開",
+      "reading": "だかい",
+      "furigana": "打開[だかい]",
+      "romaji": "dakai",
+      "meanings": {
+        "en": "breaking through (a deadlock); resolving",
+        "ar": "كسر الجمود؛ إيجاد مخرج",
+        "fr": "déblocage; issue",
+        "de": "Durchbruch; Überwindung",
+        "es": "desbloqueo; solución",
+        "zh": "打破（僵局）"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Politics & Government",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Strategy"
+      ],
+      "example": {
+        "japanese": "この膠着状態を打開する案が必要です。",
+        "furigana": "この膠着状態[こうちゃくじょうたい]を打開[だかい]する案[あん]が必要[ひつよう]です。",
+        "romaji": "Kono kōchaku jōtai o dakai suru an ga hitsuyō desu.",
+        "translations": {
+          "en": "We need a proposal to break through this stalemate.",
+          "ar": "نحتاج إلى مقترح لكسر حالة الجمود هذه.",
+          "fr": "Il faut une idée pour sortir de l'impasse.",
+          "de": "Wir brauchen eine Lösung für den Stillstand.",
+          "es": "Necesitamos un plan para salir del bloqueo.",
+          "zh": "我们需要一个打破这一僵局的方案。"
+        }
+      },
+      "relatedWords": [
+        "解決",
+        "対策"
+      ],
+      "synonyms": [
+        "突破"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "現状を打開する",
+        "打開策"
+      ],
+      "usageNote": {
+        "en": "Almost always paired with negative states like 危機, 現状, or 困難.",
+        "ar": "تقترن عادةً بأزمات أو حالات جمود.",
+        "fr": "Associé à une impasse ou crise.",
+        "de": "Meist mit Krise oder Stillstand.",
+        "es": "Asociado a crisis o estancamiento.",
+        "zh": "常与僵局、危机、现状等搭配。"
+      },
+      "mnemonic": "Strike (打) + open (開) = striking open a blocked door.",
+      "commonMistake": "Do not use 打開 for literally opening a window.",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_032",
+      "word": "模索",
+      "kanjiSpelling": "模索",
+      "reading": "もさく",
+      "furigana": "模索[もさく]",
+      "romaji": "mosaku",
+      "meanings": {
+        "en": "groping for; searching carefully (a path)",
+        "ar": "تلمّس الطريق؛ بحث دؤوب",
+        "fr": "recherche; tâtonnement",
+        "de": "Suchen; Ausloten",
+        "es": "búsqueda a tientas",
+        "zh": "摸索；探索"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Business & Economics",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Problem Solving"
+      ],
+      "example": {
+        "japanese": "持続可能な新しい働き方を模索しています。",
+        "furigana": "持続可能[じぞくかのう]な新[あたら]しい働[はたら]き方[かた]を模索[もさく]しています。",
+        "romaji": "Jizoku kanō na atarashii hatarakikata o mosaku shite imasu.",
+        "translations": {
+          "en": "We are exploring sustainable new ways of working.",
+          "ar": "نستكشف أساليب عمل جديدة مستدامة.",
+          "fr": "Nous cherchons de nouveaux modes de travail durables.",
+          "de": "Wir loten nachhaltige Arbeitsmodelle aus.",
+          "es": "Buscamos nuevas formas sostenibles de trabajo.",
+          "zh": "我们正在摸索可持续的新工作方式。"
+        }
+      },
+      "relatedWords": [
+        "検討",
+        "調査"
+      ],
+      "synonyms": [
+        "探求"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "解決策を模索する",
+        "手探り"
+      ],
+      "usageNote": {
+        "en": "Implies trial-and-error searching without a clear map yet.",
+        "ar": "توحي بالبحث التجريبي دون طريق واضح بعد.",
+        "fr": "Implique un tâtonnement.",
+        "de": "Impliziert Ausprobieren.",
+        "es": "Implica búsqueda exploratoria.",
+        "zh": "强调在没有明确答案时的探索尝试。"
+      },
+      "mnemonic": "Pattern/model (模) + search (索) = feeling for a workable model.",
+      "commonMistake": "Different from 検索 (database/web search).",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "business"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_033",
+      "word": "確立",
+      "kanjiSpelling": "確立",
+      "reading": "かくりつ",
+      "furigana": "確立[かくりつ]",
+      "romaji": "kakuritsu",
+      "meanings": {
+        "en": "establishment; solidifying (a system/position)",
+        "ar": "ترسيخ؛ تأسيس راسخ",
+        "fr": "établissement; consolidation",
+        "de": "Etablierung; Festigung",
+        "es": "establecimiento; consolidación",
+        "zh": "确立；建立"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Business & Economics",
+        "Technology & Computers"
+      ],
+      "subcategories": [
+        "Structure"
+      ],
+      "example": {
+        "japanese": "迅速に対応できる体制を確立しました。",
+        "furigana": "迅速[じんそく]に対応[たいおう]できる体制[たいせい]を確立[かくりつ]しました。",
+        "romaji": "Jinsoku ni taiō dekiru taisei o kakuritsu shimashita.",
+        "translations": {
+          "en": "We established a system capable of responding swiftly.",
+          "ar": "أسسنا منظومة قادرة على الاستجابة السريعة.",
+          "fr": "Nous avons mis en place un système réactif.",
+          "de": "Wir haben ein schnelles System etabliert.",
+          "es": "Establecimos un sistema de respuesta rápida.",
+          "zh": "我们确立了能够迅速应对的体制。"
+        }
+      },
+      "relatedWords": [
+        "基準",
+        "導入"
+      ],
+      "synonyms": [
+        "樹立",
+        "定着"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "地位を確立する",
+        "手法を確立する"
+      ],
+      "usageNote": {
+        "en": "Stronger than 設立 (which is founding companies/schools).",
+        "ar": "أقوى من 設立 المختصة بإنشاء المؤسسات أو الشركات.",
+        "fr": "Plus abstrait que 設立.",
+        "de": "Für Systeme, Theorien und Marken.",
+        "es": "Para sistemas y principios.",
+        "zh": "比設立（创立机构）更侧重制度、理论、地位的确立。"
+      },
+      "mnemonic": "Certain (確) + stand (立) = standing firmly.",
+      "commonMistake": "Use 設立 for founding an organization, 確立 for standards/reputation.",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "academic"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_034",
+      "word": "収束",
+      "kanjiSpelling": "収束",
+      "reading": "しゅうそく",
+      "furigana": "収束[しゅうそく]",
+      "romaji": "shūsoku",
+      "meanings": {
+        "en": "convergence; settling down; dying down",
+        "ar": "تقلّص؛ انحسار؛ تقارب",
+        "fr": "convergence; apaisement",
+        "de": "Abklingen; Konvergenz",
+        "es": "convergencia; contención",
+        "zh": "收敛；平息"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Mathematics & Science",
+      "categories": [
+        "Mathematics & Science",
+        "Society & Culture",
+        "Health & Body"
+      ],
+      "subcategories": [
+        "Process"
+      ],
+      "example": {
+        "japanese": "議論がようやく一つの方向に収束しました。",
+        "furigana": "議論[ぎろん]がようやく一[ひと]つの方向[ほうこう]に収束[しゅうそく]しました。",
+        "romaji": "Giron ga yōyaku hitotsu no hōkō ni shūsoku shimashita.",
+        "translations": {
+          "en": "The discussion finally converged in a single direction.",
+          "ar": "استقرّ النقاش أخيراً في اتجاه واحد.",
+          "fr": "Le débat a fini par converger.",
+          "de": "Die Diskussion lief schließlich zusammen.",
+          "es": "El debate finalmente convergió.",
+          "zh": "讨论终于朝一个方向收敛了。"
+        }
+      },
+      "relatedWords": [
+        "解決",
+        "停止"
+      ],
+      "synonyms": [
+        "鎮静"
+      ],
+      "antonyms": [
+        "発散"
+      ],
+      "collocations": [
+        "事態が収束する",
+        "議論が収束する"
+      ],
+      "usageNote": {
+        "en": "Used in both mathematics (series converging) and outbreaks/debates.",
+        "ar": "تُستخدم في الرياضيات كما في انحسار الأزمات والنقاشات.",
+        "fr": "Maths et crises.",
+        "de": "Mathematik und Krisen.",
+        "es": "Matemáticas y crisis.",
+        "zh": "兼用于数学收敛与疫情/争论平息。"
+      },
+      "mnemonic": "Gather in (収) + bundle (束) = pulling loose ends into one bundle.",
+      "commonMistake": "Do not confuse with 終息 (complete end).",
+      "kanjiIds": [],
+      "tags": [
+        "science",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_035",
+      "word": "転換",
+      "kanjiSpelling": "転換",
+      "reading": "てんかん",
+      "furigana": "転換[てんかん]",
+      "romaji": "tenkan",
+      "meanings": {
+        "en": "shift; conversion; turning point",
+        "ar": "تحوّل؛ انتقال جذري",
+        "fr": "changement de cap; reconversion",
+        "de": "Wende; Umstellung",
+        "es": "giro; cambio de rumbo",
+        "zh": "转变；转换"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Abstract Concepts",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Strategy"
+      ],
+      "example": {
+        "japanese": "戦略を大きく転換する時期に来ています。",
+        "furigana": "戦略[せんりゃく]を大[おお]きく転換[てんかん]する時期[じき]に来[き]ています。",
+        "romaji": "Senryaku o ōkiku tenkan suru jiki ni kite imasu.",
+        "translations": {
+          "en": "We have reached a time to make a major strategic shift.",
+          "ar": "وصلنا إلى مرحلة تتطلب تحولاً استراتيجياً كبيراً.",
+          "fr": "Il est temps de changer radicalement de stratégie.",
+          "de": "Es ist Zeit für eine Kursänderung.",
+          "es": "Es momento de cambiar de estrategia.",
+          "zh": "到了大幅转变战略的时期。"
+        }
+      },
+      "relatedWords": [
+        "変化",
+        "方針"
+      ],
+      "synonyms": [
+        "移行",
+        "切替"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "方針転換",
+        "気分転換"
+      ],
+      "usageNote": {
+        "en": "Often denotes a deliberate change of direction or policy.",
+        "ar": "غالباً تعبّر عن تغيير مقصود في السياسة أو المسار.",
+        "fr": "Changement délibéré.",
+        "de": "Bewusster Kurswechsel.",
+        "es": "Cambio deliberado.",
+        "zh": "常指政策、方针、思维的主动转向。"
+      },
+      "mnemonic": "Turn (転) + swap (換) = rotating into a new course.",
+      "commonMistake": "Watch out for homophone 転換 vs medical term 癲癇 (epilepsy).",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_036",
+      "word": "柔軟",
+      "kanjiSpelling": "柔軟",
+      "reading": "じゅうなん",
+      "furigana": "柔軟[じゅうなん]",
+      "romaji": "jūnan",
+      "meanings": {
+        "en": "flexible; adaptable; supple",
+        "ar": "مرن؛ قابل للتكيّف",
+        "fr": "flexible; souple",
+        "de": "flexibel; anpassungsfähig",
+        "es": "flexible; adaptable",
+        "zh": "灵活；柔软"
+      },
+      "partOfSpeech": "na-adjective",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Personality",
+      "categories": [
+        "Personality",
+        "Business & Economics",
+        "Physical Descriptions"
+      ],
+      "subcategories": [
+        "Adaptability"
+      ],
+      "example": {
+        "japanese": "状況に応じて柔軟に対応することが大切です。",
+        "furigana": "状況[じょうきょう]に応[おう]じて柔軟[じゅうなん]に対応[たいおう]することが大切[たいせつ]です。",
+        "romaji": "Jōkyō ni ōjite jūnan ni taiō suru koto ga taisetsu desu.",
+        "translations": {
+          "en": "It is important to respond flexibly according to the situation.",
+          "ar": "من المهم التصرف بمرونة حسب الموقف.",
+          "fr": "Il est essentiel de s'adapter avec souplesse.",
+          "de": "Flexibles Handeln ist wichtig.",
+          "es": "Es vital responder con flexibilidad.",
+          "zh": "根据情况灵活应对非常重要。"
+        }
+      },
+      "relatedWords": [
+        "柔らかい",
+        "対応"
+      ],
+      "synonyms": [
+        "弾力的"
+      ],
+      "antonyms": [
+        "硬直"
+      ],
+      "collocations": [
+        "柔軟な対応",
+        "柔軟性"
+      ],
+      "usageNote": {
+        "en": "Covers both physical flexibility (柔軟体操) and mindset.",
+        "ar": "تشمل المرونة الجسدية ومرونة التفكير.",
+        "fr": "Souplesse physique et mentale.",
+        "de": "Körperlich und geistig flexibel.",
+        "es": "Física y mental.",
+        "zh": "兼指身体柔韧与思维灵活。"
+      },
+      "mnemonic": "Gentle (柔) + soft (軟) = double softness and flexibility.",
+      "commonMistake": "Always takes な before nouns (柔軟な発想).",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "personality"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_037",
+      "word": "措置",
+      "kanjiSpelling": "措置",
+      "reading": "そち",
+      "furigana": "措置[そち]",
+      "romaji": "sochi",
+      "meanings": {
+        "en": "measure; step; action",
+        "ar": "إجراء؛ تدبير",
+        "fr": "mesure; disposition",
+        "de": "Maßnahme",
+        "es": "medida; disposición",
+        "zh": "措施；处置"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Policy"
+      ],
+      "example": {
+        "japanese": "政府は物価上昇に対して緊急措置を講じた。",
+        "furigana": "政府[せいふ]は物価[ぶっか]上昇[じょうしょう]に対[たい]して緊急[きんきゅう]措置[そち]を講[こう]じた。",
+        "romaji": "Seifu wa bukka jōshō ni taishite kinkyū sochi o kōjita.",
+        "translations": {
+          "en": "The government took emergency measures against rising prices.",
+          "ar": "اتخذت الحكومة إجراءات طارئة لمواجهة ارتفاع الأسعار.",
+          "fr": "Le gouvernement a pris des mesures d'urgence contre la hausse des prix.",
+          "de": "Die Regierung ergriff Notmaßnahmen gegen die Preissteigerungen.",
+          "es": "El gobierno tomó medidas de emergencia ante la subida de precios.",
+          "zh": "政府针对物价上涨采取了紧急措施。"
+        }
+      },
+      "relatedWords": [
+        "対策",
+        "対応"
+      ],
+      "synonyms": [
+        "対策"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "緊急措置",
+        "法的措置"
+      ],
+      "usageNote": {
+        "en": "Pairs naturally with を講じる (take measures) or を取る.",
+        "ar": "تقترن كثيراً بـ を講じる أو を取る.",
+        "fr": "Se construit souvent avec を講じる.",
+        "de": "Wird häufig mit を講じる verwendet.",
+        "es": "Suele usarse con を講じる.",
+        "zh": "常与 を講じる 搭配使用。"
+      },
+      "mnemonic": "Place (措) + put in order (置) = formal action step.",
+      "commonMistake": "Pronounced そち, not もち.",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_038",
+      "word": "遂行",
+      "kanjiSpelling": "遂行",
+      "reading": "すいこう",
+      "furigana": "遂行[すいこう]",
+      "romaji": "suikō",
+      "meanings": {
+        "en": "execution; accomplishment",
+        "ar": "تنفيذ؛ إنجاز",
+        "fr": "exécution; accomplissement",
+        "de": "Ausführung; Durchführung",
+        "es": "ejecución; cumplimiento",
+        "zh": "执行；履行"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Operations"
+      ],
+      "example": {
+        "japanese": "与えられた任務を最後まで責任を持って遂行する。",
+        "furigana": "与[あた]えられた任務[にんむ]を最後[さいご]まで責任[せきにん]を持[も]って遂行[すいこう]する。",
+        "romaji": "Ataerareta ninmu o saigo made sekinin o motte suikō suru.",
+        "translations": {
+          "en": "I will responsibly carry out the assigned mission to the end.",
+          "ar": "سأنفّذ المهمة الموكلة إليّ بمسؤولية حتى النهاية.",
+          "fr": "J'accomplirai la mission confiée avec responsabilité jusqu'au bout.",
+          "de": "Ich werde die übertragene Aufgabe verantwortungsvoll zu Ende führen.",
+          "es": "Cumpliré la misión asignada con responsabilidad hasta el final.",
+          "zh": "我将负责任地把分派的任务执行到底。"
+        }
+      },
+      "relatedWords": [
+        "実行",
+        "履行"
+      ],
+      "synonyms": [
+        "実行"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "任務を遂行する",
+        "業務遂行"
+      ],
+      "usageNote": {
+        "en": "Stronger and more formal than 実行 or こなす.",
+        "ar": "أكثر رسمية من 実行.",
+        "fr": "Plus soutenu que 実行.",
+        "de": "Formeller als 実行.",
+        "es": "Más formal que 実行.",
+        "zh": "比 実行 更书面正式。"
+      },
+      "mnemonic": "Accomplish (遂) + go (行) = carry through to completion.",
+      "commonMistake": "Reads すいこう (not とこう).",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "business"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_039",
+      "word": "妥結",
+      "kanjiSpelling": "妥結",
+      "reading": "だけつ",
+      "furigana": "妥結[だけつ]",
+      "romaji": "daketsu",
+      "meanings": {
+        "en": "reaching an agreement; settlement",
+        "ar": "توصّل إلى اتفاق؛ تسوية",
+        "fr": "accord; règlement",
+        "de": "Einigung; Abschluss",
+        "es": "acuerdo; resolución",
+        "zh": "达成协议；妥协解决"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Negotiation"
+      ],
+      "example": {
+        "japanese": "長時間の交渉の末、労使間の合意が妥結した。",
+        "furigana": "長時間[ちょうじかん]の交渉[こうしょう]の末[すえ]、労使間[ろうしかん]の合意[ごうい]が妥結[だけつ]した。",
+        "romaji": "Chōjikan no kōshō no sue, rōshikan no gōi ga daketsu shita.",
+        "translations": {
+          "en": "After lengthy negotiations, labor and management reached an agreement.",
+          "ar": "بعد مفاوضات طويلة، تم التوصل إلى اتفاق بين العمال والإدارة.",
+          "fr": "Après de longues négociations, un accord a été conclu.",
+          "de": "Nach langen Verhandlungen kam es zu einer Einigung.",
+          "es": "Tras largas negociaciones, se alcanzó un acuerdo.",
+          "zh": "经过长时间谈判，劳资双方终于达成协议。"
+        }
+      },
+      "relatedWords": [
+        "妥協",
+        "交渉"
+      ],
+      "synonyms": [
+        "合意"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "交渉が妥結する",
+        "妥結に至る"
+      ],
+      "usageNote": {
+        "en": "Shares 妥 with 妥協 (compromise) and 結 with 結果/締結.",
+        "ar": "تشترك في 妥 مع 妥協 وفي 結 مع 締結.",
+        "fr": "Partage 妥 (compromis) et 結 (conclure).",
+        "de": "Verwandt mit 妥協 und 締結.",
+        "es": "Relacionada con 妥協 y 締結.",
+        "zh": "与 妥協、締結 同一词源。"
+      },
+      "mnemonic": "Compromise (妥) + tie knot (結) = sealed deal.",
+      "commonMistake": "Used for formal negotiations, not casual plans.",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "politics"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_040",
+      "word": "均等",
+      "kanjiSpelling": "均等",
+      "reading": "きんとう",
+      "furigana": "均等[きんとう]",
+      "romaji": "kintō",
+      "meanings": {
+        "en": "equal; even; uniform",
+        "ar": "متساوٍ؛ متوازن",
+        "fr": "égal; uniforme",
+        "de": "gleichmäßig; gleich",
+        "es": "equitativo; uniforme",
+        "zh": "均等；平等"
+      },
+      "partOfSpeech": "Na-adjective / Noun",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Abstract Concepts",
+      "categories": [
+        "Abstract Concepts",
+        "Mathematics & Science",
+        "Society & Culture"
+      ],
+      "subcategories": [
+        "Distribution"
+      ],
+      "example": {
+        "japanese": "作業の負担を全員に均等に配分した。",
+        "furigana": "作業[さぎょう]の負担[ふたん]を全員[ぜんいん]に均等[きんとう]に配分[はいぶん]した。",
+        "romaji": "Sagyō no futan o zen'in ni kintō ni haibun shita.",
+        "translations": {
+          "en": "The workload was distributed evenly among everyone.",
+          "ar": "تم توزيع عبء العمل بالتساوي على الجميع.",
+          "fr": "La charge de travail a été répartie équitablement entre tous.",
+          "de": "Die Arbeitslast wurde gleichmäßig auf alle verteilt.",
+          "es": "La carga de trabajo se repartió de manera uniforme entre todos.",
+          "zh": "工作负担已均等地分配给每个人。"
+        }
+      },
+      "relatedWords": [
+        "平等",
+        "配分"
+      ],
+      "synonyms": [
+        "均一",
+        "平等"
+      ],
+      "antonyms": [
+        "不均等"
+      ],
+      "collocations": [
+        "機会均等",
+        "均等に配分"
+      ],
+      "usageNote": {
+        "en": "Commonly used as 均等に (evenly) or 均等割.",
+        "ar": "تُستخدم كثيراً بصيغة 均等に.",
+        "fr": "S'utilise souvent avec に (均等に).",
+        "de": "Häufig als Adverb 均等に.",
+        "es": "Frecuente como 均等に.",
+        "zh": "常作 均等に 使用。"
+      },
+      "mnemonic": "Average/even (均) + equal rank (等).",
+      "commonMistake": "Distinct from 平等 (social/human equality).",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "math"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_041",
+      "word": "乖離",
+      "kanjiSpelling": "乖離",
+      "reading": "かいり",
+      "furigana": "乖離[かいり]",
+      "romaji": "kairi",
+      "meanings": {
+        "en": "divergence; discrepancy; gap",
+        "ar": "تباين؛ فجوة؛ انحراف",
+        "fr": "écart; divergence",
+        "de": "Abweichung; Kluft",
+        "es": "divergencia; brecha",
+        "zh": "背离；差距"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Business & Economics",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Analysis"
+      ],
+      "example": {
+        "japanese": "理論上の予測と実際のデータが大きく乖離している。",
+        "furigana": "理論上[りろんじょう]の予測[よそく]と実際[じっさい]のデータが大[おお]きく乖離[かいり]している。",
+        "romaji": "Rironjō no yosoku to jissai no dēta ga ōkiku kairi shite iru.",
+        "translations": {
+          "en": "The theoretical prediction diverges significantly from the actual data.",
+          "ar": "يتباين التوقع النظري كثيراً مع البيانات الفعلية.",
+          "fr": "La prévision théorique diverge fortement des données réelles.",
+          "de": "Die theoretische Vorhersage weicht stark von den realen Daten ab.",
+          "es": "La predicción teórica diverge notablemente de los datos reales.",
+          "zh": "理论预测与实际数据存在很大背离。"
+        }
+      },
+      "relatedWords": [
+        "隔たり",
+        "格差"
+      ],
+      "synonyms": [
+        "隔たり",
+        "離反"
+      ],
+      "antonyms": [
+        "一致"
+      ],
+      "collocations": [
+        "価格乖離",
+        "現実との乖離"
+      ],
+      "usageNote": {
+        "en": "High-register word for a gap between two benchmarks.",
+        "ar": "مصطلح أكاديمي رفيع لوصف الفجوة بين معيارين.",
+        "fr": "Terme soutenu pour un écart entre deux valeurs.",
+        "de": "Gehobener Begriff für eine Kluft.",
+        "es": "Término formal para una brecha.",
+        "zh": "书面语，指两者之间出现较大偏差。"
+      },
+      "mnemonic": "Contrary (乖) + separate (離) = drifting apart.",
+      "commonMistake": "Use 乖離が激しい or 乖離が生じる; 離 is read り.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "finance"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_042",
+      "word": "遮断",
+      "kanjiSpelling": "遮断",
+      "reading": "しゃだん",
+      "furigana": "遮断[しゃだん]",
+      "romaji": "shadan",
+      "meanings": {
+        "en": "cutting off; blocking; shutting off",
+        "ar": "قطع؛ حجب؛ عزل",
+        "fr": "coupure; blocage",
+        "de": "Unterbrechung; Abschirmung",
+        "es": "corte; bloqueo",
+        "zh": "切断；隔断"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Technology & Computers",
+      "categories": [
+        "Technology & Computers",
+        "Abstract Concepts",
+        "Transportation"
+      ],
+      "subcategories": [
+        "Security"
+      ],
+      "example": {
+        "japanese": "異常を検知したため、外部からの通信を遮断した。",
+        "furigana": "異常[いじょう]を検知[けんち]したため、外部[がいぶ]からの通信[つうしん]を遮断[しゃだん]した。",
+        "romaji": "Ijō o kenchi shita tame, gaibu kara no tsūshin o shadan shita.",
+        "translations": {
+          "en": "Because an anomaly was detected, external communications were cut off.",
+          "ar": "نظراً لاكتشاف خلل، تم قطع الاتصالات الخارجية.",
+          "fr": "Une anomalie ayant été détectée, les communications externes ont été coupées.",
+          "de": "Da eine Anomalie erkannt wurde, wurde die externe Kommunikation gekappt.",
+          "es": "Al detectarse una anomalía, se cortaron las comunicaciones externas.",
+          "zh": "由于检测到异常，已切断外部通信。"
+        }
+      },
+      "relatedWords": [
+        "接続",
+        "停止"
+      ],
+      "synonyms": [
+        "封鎖",
+        "切断"
+      ],
+      "antonyms": [
+        "接続"
+      ],
+      "collocations": [
+        "電源を遮断する",
+        "遮断機"
+      ],
+      "usageNote": {
+        "en": "Also seen in 遮断機 (railroad crossing gate).",
+        "ar": "تظهر أيضاً في 遮断機 (حاجز السكة الحديدية).",
+        "fr": "On la retrouve dans 遮断機 (barrière de passage à niveau).",
+        "de": "Auch in 遮断機 (Bahnschranke).",
+        "es": "También en 遮断機 (barrera).",
+        "zh": "也见于 遮断機（道口栏杆）。"
+      },
+      "mnemonic": "Intercept (遮) + sever (断) = block completely.",
+      "commonMistake": "Reading is しゃだん, not さえだん.",
+      "kanjiIds": [],
+      "tags": [
+        "tech",
+        "safety"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_043",
+      "word": "履行",
+      "kanjiSpelling": "履行",
+      "reading": "りこう",
+      "furigana": "履行[りこう]",
+      "romaji": "rikō",
+      "meanings": {
+        "en": "fulfillment; performance (of duty/contract)",
+        "ar": "الوفاء بالتزام؛ تنفيذ عقد",
+        "fr": "exécution; respect (d'un contrat)",
+        "de": "Erfüllung (einer Pflicht)",
+        "es": "cumplimiento (de contrato)",
+        "zh": "履行；执行"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Business & Economics",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Legal"
+      ],
+      "example": {
+        "japanese": "双方は締結した契約の義務を誠実に履行する。",
+        "furigana": "双方[そうほう]は締結[ていけつ]した契約[けいやく]の義務[ぎむ]を誠実[せいじつ]に履行[りこう]する。",
+        "romaji": "Sōhō wa teiketsu shita keiyaku no gimu o seijitsu ni rikō suru.",
+        "translations": {
+          "en": "Both parties shall faithfully fulfill their obligations under the contract.",
+          "ar": "يلتزم الطرفان بأداء التزامات العقد المبرم بأمانة.",
+          "fr": "Les deux parties exécuteront loyalement les obligations du contrat.",
+          "de": "Beide Parteien erfüllen die vertraglichen Pflichten gewissenhaft.",
+          "es": "Ambas partes cumplirán fielmente las obligaciones del contrato.",
+          "zh": "双方将诚实履行已签订合同的义务。"
+        }
+      },
+      "relatedWords": [
+        "契約",
+        "義務"
+      ],
+      "synonyms": [
+        "実行",
+        "達成"
+      ],
+      "antonyms": [
+        "違反"
+      ],
+      "collocations": [
+        "契約履行",
+        "義務を履行する"
+      ],
+      "usageNote": {
+        "en": "Standard legal/contractual term; opposite is 不履行 (breach).",
+        "ar": "مصطلح قانوني قياسي، وعكسه 不履行.",
+        "fr": "Terme juridique courant ; contraire : 不履行.",
+        "de": "Juristischer Fachbegriff; Gegenteil: 不履行.",
+        "es": "Término legal; opuesto: 不履行.",
+        "zh": "法律及合同常用词，反义词为 不履行。"
+      },
+      "mnemonic": "Put on/tread (履) + go (行) = walk the talk.",
+      "commonMistake": "Don't confuse with 利口 (clever) — same reading りこう!",
+      "kanjiIds": [],
+      "tags": [
+        "legal",
+        "business"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_044",
+      "word": "遵守",
+      "kanjiSpelling": "遵守",
+      "reading": "じゅんしゅ",
+      "furigana": "遵守[じゅんしゅ]",
+      "romaji": "junshu",
+      "meanings": {
+        "en": "observance; compliance; adherence",
+        "ar": "امتثال؛ التزام بـ",
+        "fr": "respect; conformité",
+        "de": "Einhaltung; Befolgung",
+        "es": "cumplimiento; observancia",
+        "zh": "遵守；奉行"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Business & Economics",
+        "Society & Culture"
+      ],
+      "subcategories": [
+        "Rules"
+      ],
+      "example": {
+        "japanese": "すべての社員は情報セキュリティ規定を遵守すべきだ。",
+        "furigana": "すべての社員[しゃいん]は情報[じょうほう]セキュリティ規定[きてい]を遵守[じゅんしゅ]すべきだ。",
+        "romaji": "Subete no shain wa jōhō sekyuriti kitei o junshu subeki da.",
+        "translations": {
+          "en": "All employees should comply with the information security policy.",
+          "ar": "يجب على جميع الموظفين الالتزام بسياسة أمن المعلومات.",
+          "fr": "Tous les employés doivent respecter la politique de sécurité informatique.",
+          "de": "Alle Mitarbeitenden müssen die Informationssicherheitsrichtlinie einhalten.",
+          "es": "Todos los empleados deben cumplir la política de seguridad de la información.",
+          "zh": "所有员工都应遵守信息安全规定。"
+        }
+      },
+      "relatedWords": [
+        "違反",
+        "規定"
+      ],
+      "synonyms": [
+        "順守",
+        "厳守"
+      ],
+      "antonyms": [
+        "違反"
+      ],
+      "collocations": [
+        "法令遵守",
+        "規則を遵守する"
+      ],
+      "usageNote": {
+        "en": "Frequently written 順守 in newspapers (jōyō substitute).",
+        "ar": "تُكتب أحياناً 順守 في الصحف.",
+        "fr": "Parfois écrit 順守 dans la presse.",
+        "de": "In Zeitungen oft 順守 geschrieben.",
+        "es": "En prensa suele escribirse 順守.",
+        "zh": "报刊中也常写作 順守。"
+      },
+      "mnemonic": "Respect/follow (遵) + guard (守) = keep the rules.",
+      "commonMistake": "Can be written 遵守 or 順守 with the same reading.",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "legal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_045",
+      "word": "迅速",
+      "kanjiSpelling": "迅速",
+      "reading": "じんそく",
+      "furigana": "迅速[じんそく]",
+      "romaji": "jinsoku",
+      "meanings": {
+        "en": "swift; prompt; rapid",
+        "ar": "سريع؛ فوري",
+        "fr": "rapide; prompt",
+        "de": "rasch; prompt",
+        "es": "rápido; pronto",
+        "zh": "迅速；敏捷"
+      },
+      "partOfSpeech": "Na-adjective",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Business & Economics",
+        "Communication"
+      ],
+      "subcategories": [
+        "Speed"
+      ],
+      "example": {
+        "japanese": "迅速な対応のおかげで、被害を最小限に抑えられた。",
+        "furigana": "迅速[じんそく]な対応[たいおう]のおかげで、被害[ひがい]を最小限[さいしょうげん]に抑[おさ]えられた。",
+        "romaji": "Jinsoku na taiō no okage de, higai o saishōgen ni osaerareta.",
+        "translations": {
+          "en": "Thanks to the prompt response, damage was kept to a minimum.",
+          "ar": "بفضل الاستجابة السريعة، أُبقيت الأضرار عند حدها الأدنى.",
+          "fr": "Grâce à une réaction rapide, les dégâts ont été limités.",
+          "de": "Dank der raschen Reaktion blieb der Schaden gering.",
+          "es": "Gracias a la rápida respuesta, el daño se mantuvo al mínimo.",
+          "zh": "多亏反应迅速，损失得以控制在最低限度。"
+        }
+      },
+      "relatedWords": [
+        "対応",
+        "急ぐ"
+      ],
+      "synonyms": [
+        "素早い",
+        "俊敏"
+      ],
+      "antonyms": [
+        "緩慢"
+      ],
+      "collocations": [
+        "迅速な対応",
+        "迅速に処理する"
+      ],
+      "usageNote": {
+        "en": "Polite, formal equivalent of 速い in business notices.",
+        "ar": "مرادف رسمي ومهذب لـ 速い.",
+        "fr": "Équivalent formel de 速い.",
+        "de": "Formelles Pendant zu 速い.",
+        "es": "Equivalente formal de 速い.",
+        "zh": "速い 的正式书面语表达。"
+      },
+      "mnemonic": "Fast (迅) + speedy (速) = double fast!",
+      "commonMistake": "Use 迅速な + noun or 迅速に + verb (not 迅速だ at casual dinner).",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_046",
+      "word": "包括",
+      "kanjiSpelling": "包括",
+      "reading": "ほうかつ",
+      "furigana": "包括[ほうかつ]",
+      "romaji": "hōkatsu",
+      "meanings": {
+        "en": "inclusion; comprehensiveness",
+        "ar": "شمول؛ إحاطة",
+        "fr": "inclusion; globalité",
+        "de": "Einbeziehung; Umfassung",
+        "es": "inclusión; carácter integral",
+        "zh": "包括；涵盖"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 3,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Business & Economics",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Scope"
+      ],
+      "example": {
+        "japanese": "この計画は環境と経済の双方を包括的に見直すものだ。",
+        "furigana": "この計画[けいかく]は環境[かんきょう]と経済[けいざい]の双方[そうほう]を包括的[ほうかつてき]に見直[みなお]すものだ。",
+        "romaji": "Kono keikaku wa kankyō to keizai no sōhō o hōkatsuteki ni minaosu mono da.",
+        "translations": {
+          "en": "This plan comprehensively reviews both the environment and the economy.",
+          "ar": "تراجع هذه الخطة كلّاً من البيئة والاقتصاد بشكل شامل.",
+          "fr": "Ce plan réexamine globalement l'environnement et l'économie.",
+          "de": "Dieser Plan überprüft Umwelt und Wirtschaft umfassend.",
+          "es": "Este plan revisa integralmente tanto el medio ambiente como la economía.",
+          "zh": "该计划对环境与经济两方面进行全面审查。"
+        }
+      },
+      "relatedWords": [
+        "網羅",
+        "統合"
+      ],
+      "synonyms": [
+        "網羅",
+        "包含"
+      ],
+      "antonyms": [
+        "限定"
+      ],
+      "collocations": [
+        "包括的支援",
+        "包括協定"
+      ],
+      "usageNote": {
+        "en": "Very common as 包括的(な) = comprehensive, holistic.",
+        "ar": "ترد كثيراً بصيغة 包括的 (شامل).",
+        "fr": "Très fréquent sous la forme 包括的 (global).",
+        "de": "Häufig als 包括的 (umfassend).",
+        "es": "Muy común como 包括的 (integral).",
+        "zh": "常作 包括的（全面的、统筹的）使用。"
+      },
+      "mnemonic": "Wrap (包) + tie together (括) = encompass everything.",
+      "commonMistake": "Takes 〜的 for adjective usage: 包括的な支援.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "policy"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    }
   ]
 }

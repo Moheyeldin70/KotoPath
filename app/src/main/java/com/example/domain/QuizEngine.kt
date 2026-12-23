@@ -45,11 +45,43 @@ object QuizEngine {
             QuizMode.GRAMMAR -> {
                 questions += buildGrammarQuestions(filteredGrammar, lang, count, rng)
             }
+            QuizMode.SENTENCES -> {
+                questions += buildSentenceQuestions(
+                    vocab = filteredVocab,
+                    allVocab = vocab,
+                    grammar = filteredGrammar,
+                    allGrammar = grammar,
+                    readings = readings,
+                    level = level,
+                    excludedIds = excludedIds,
+                    lang = lang,
+                    count = count,
+                    rng = rng,
+                    listening = false
+                )
+            }
+            QuizMode.SENTENCE_LISTENING -> {
+                questions += buildSentenceQuestions(
+                    vocab = filteredVocab,
+                    allVocab = vocab,
+                    grammar = filteredGrammar,
+                    allGrammar = grammar,
+                    readings = readings,
+                    level = level,
+                    excludedIds = excludedIds,
+                    lang = lang,
+                    count = count,
+                    rng = rng,
+                    listening = true
+                )
+            }
             QuizMode.READING -> {
                 val eligibleReadings = readings.filter {
                     (level == null || it.jlptLevel == level) && it.id !in excludedIds
                 }.ifEmpty { readings.filter { it.id !in excludedIds } }
                 eligibleReadings.shuffled(rng).forEach { passage ->
+                    val passageText = passage.sentences.joinToString("\n") { it.japanese }
+                    val passageFurigana = passage.sentences.joinToString("\n") { it.furigana }
                     passage.questions.forEachIndexed { idx, q ->
                         if (questions.size < count) {
                             questions += QuizQuestion(
@@ -57,22 +89,64 @@ object QuizEngine {
                                 entryId = passage.id,
                                 promptTitle = passage.title,
                                 promptSubtitle = q.question.get(lang),
-                                audioText = passage.sentences.joinToString(" ") { it.japanese },
+                                audioText = passageText,
                                 options = q.options,
                                 correctIndex = q.correctIndex,
-                                explanation = q.explanation.get(lang)
+                                explanation = q.explanation.get(lang),
+                                annotatedPrompt = passageFurigana
                             )
                         }
                     }
                 }
             }
             QuizMode.MIXED -> {
-                val vCount = maxOf(1, count / 2)
-                val kCount = maxOf(1, count / 4)
-                val gCount = maxOf(1, count - vCount - kCount)
+                val sCount = if (count >= 5) maxOf(1, count / 4) else 0
+                val rCount = if (count >= 5) 1 else 0
+                val remaining = (count - sCount - rCount).coerceAtLeast(1)
+                val vCount = maxOf(1, remaining / 2)
+                val kCount = maxOf(1, remaining / 4)
+                val gCount = maxOf(0, remaining - vCount - kCount)
                 questions += buildVocabQuestions(filteredVocab, vocab, lang, vCount, rng)
                 questions += buildKanjiQuestions(filteredKanji, kanji, lang, kCount, rng)
-                questions += buildGrammarQuestions(filteredGrammar, lang, gCount, rng)
+                if (gCount > 0) {
+                    questions += buildGrammarQuestions(filteredGrammar, lang, gCount, rng)
+                }
+                if (sCount > 0) {
+                    questions += buildSentenceQuestions(
+                        vocab = filteredVocab,
+                        allVocab = vocab,
+                        grammar = filteredGrammar,
+                        allGrammar = grammar,
+                        readings = readings,
+                        level = level,
+                        excludedIds = excludedIds,
+                        lang = lang,
+                        count = sCount,
+                        rng = rng,
+                        listening = false
+                    )
+                }
+                if (rCount > 0) {
+                    val eligibleReadings = readings.filter {
+                        (level == null || it.jlptLevel == level) && it.id !in excludedIds
+                    }.ifEmpty { readings.filter { it.id !in excludedIds } }
+                    eligibleReadings.shuffled(rng).firstOrNull()?.let { passage ->
+                        val q = passage.questions.firstOrNull()
+                        if (q != null) {
+                            questions += QuizQuestion(
+                                id = "${passage.id}_mix",
+                                entryId = passage.id,
+                                promptTitle = passage.title,
+                                promptSubtitle = q.question.get(lang),
+                                audioText = passage.sentences.joinToString("\n") { it.japanese },
+                                options = q.options,
+                                correctIndex = q.correctIndex,
+                                explanation = q.explanation.get(lang),
+                                annotatedPrompt = passage.sentences.joinToString("\n") { it.furigana }
+                            )
+                        }
+                    }
+                }
                 questions.shuffle(rng)
             }
         }
@@ -276,6 +350,121 @@ object QuizEngine {
                 options = lesson.exercise.options,
                 correctIndex = lesson.exercise.correctIndex,
                 explanation = lesson.exercise.explanation.get(lang)
+            )
+        }
+    }
+
+    private data class SentenceCandidate(
+        val id: String,
+        val entryId: String,
+        val japanese: String,
+        val furigana: String,
+        val romaji: String,
+        val translation: String,
+        val sourceLabel: String,
+        val levelLabel: String
+    )
+
+    private fun buildSentenceQuestions(
+        vocab: List<VocabEntry>,
+        allVocab: List<VocabEntry>,
+        grammar: List<GrammarLesson>,
+        allGrammar: List<GrammarLesson>,
+        readings: List<ReadingPassage>,
+        level: JlptLevel?,
+        excludedIds: Set<String>,
+        lang: AppLanguage,
+        count: Int,
+        rng: Random,
+        listening: Boolean
+    ): List<QuizQuestion> {
+        fun collectCandidates(
+            vList: List<VocabEntry>,
+            gList: List<GrammarLesson>,
+            rList: List<ReadingPassage>
+        ): List<SentenceCandidate> = buildList {
+            rList.forEach { p ->
+                p.sentences.forEachIndexed { i, s ->
+                    add(
+                        SentenceCandidate(
+                            id = "${p.id}_s$i",
+                            entryId = p.id,
+                            japanese = s.japanese,
+                            furigana = s.furigana,
+                            romaji = "",
+                            translation = s.translation.get(lang),
+                            sourceLabel = p.title,
+                            levelLabel = p.jlptLevel.label
+                        )
+                    )
+                }
+            }
+            gList.forEach { g ->
+                g.examples.forEachIndexed { i, ex ->
+                    add(
+                        SentenceCandidate(
+                            id = "${g.id}_e$i",
+                            entryId = g.id,
+                            japanese = ex.japanese,
+                            furigana = ex.furigana,
+                            romaji = ex.romaji,
+                            translation = ex.translations.get(lang),
+                            sourceLabel = g.name.substringBefore(" ("),
+                            levelLabel = g.jlptLevel.label
+                        )
+                    )
+                }
+            }
+            vList.forEach { v ->
+                if (v.example.japanese.isNotBlank()) {
+                    add(
+                        SentenceCandidate(
+                            id = "${v.id}_ex",
+                            entryId = v.id,
+                            japanese = v.example.japanese,
+                            furigana = v.example.furigana.ifBlank { v.example.japanese },
+                            romaji = v.example.romaji,
+                            translation = v.example.translations.get(lang),
+                            sourceLabel = v.word,
+                            levelLabel = v.jlptLevel.label
+                        )
+                    )
+                }
+            }
+        }.filter { it.japanese.isNotBlank() && it.translation.isNotBlank() }
+            .distinctBy { it.japanese }
+
+        val eligibleReadings = readings.filter {
+            (level == null || it.jlptLevel == level) && it.id !in excludedIds
+        }
+        val poolCandidates = collectCandidates(vocab, grammar, eligibleReadings)
+            .ifEmpty { collectCandidates(allVocab, allGrammar, readings.filter { it.id !in excludedIds }) }
+        if (poolCandidates.isEmpty()) return emptyList()
+
+        val allTranslationsPool = collectCandidates(allVocab, allGrammar, readings)
+        return poolCandidates.shuffled(rng).take(count).map { cand ->
+            val distractors = allTranslationsPool
+                .filter { it.translation != cand.translation }
+                .shuffled(rng)
+                .map { it.translation }
+                .distinct()
+                .take(3)
+            val options = (distractors + cand.translation).shuffled(rng)
+            QuizQuestion(
+                id = (if (listening) "slq_" else "sq_") + cand.id,
+                entryId = cand.entryId,
+                promptTitle = if (listening) "🔊" else cand.japanese,
+                promptSubtitle = if (listening) "${cand.levelLabel} · Listen & choose the meaning" else "${cand.levelLabel} · ${cand.sourceLabel}",
+                audioText = cand.japanese,
+                options = options,
+                correctIndex = options.indexOf(cand.translation),
+                explanation = buildString {
+                    append(cand.japanese)
+                    if (cand.romaji.isNotBlank()) append("\n${cand.romaji}")
+                    append("\n${cand.translation}")
+                },
+                annotatedPrompt = if (listening) null else cand.furigana,
+                romajiPrompt = if (listening || cand.romaji.isBlank()) null else cand.romaji
             )
         }
     }

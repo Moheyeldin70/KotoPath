@@ -127,6 +127,17 @@ object PitchAccentData {
         "v_n5_010" to info("えき", 1),         // エき [1] Atamadaka
         "v_n5_011" to info("ほん", 1),         // ホん [1] Atamadaka
         "v_n5_012" to info("じかん", 0),       // じカン [0] Heiban
+        "v_n5_013" to info("こんにちは", 5),   // こンニチワ [5] Odaka
+        "v_n5_014" to info("おはよう", 0),     // おハヨウ [0] Heiban
+        "v_n5_015" to info("こんばんは", 5),   // こンバンワ [5] Odaka
+        "v_n5_016" to info("ありがとう", 2),   // あリがとう [2] Nakadaka
+        "v_n5_017" to info("すみません", 4),   // すミマセん [4] Nakadaka
+        "v_n5_024" to info("きょう", 1),       // キョウ [1] Atamadaka
+        "v_n5_025" to info("きのう", 2),       // きノう [2] Nakadaka
+        "v_n5_026" to info("あした", 3),       // あシタ [3] Odaka
+        "v_n5_027" to info("げつようび", 3),   // げツヨうび [3] Nakadaka
+        "v_n5_028" to info("にちようび", 3),   // にチヨうび [3] Nakadaka
+        "v_n5_030" to info("かぞく", 1),       // カぞく [1] Atamadaka
         // N4
         "v_n4_001" to info("けいけん", 0),     // けイケン [0] Heiban
         "v_n4_002" to info("やくそく", 0),     // やクソク [0] Heiban
@@ -136,6 +147,15 @@ object PitchAccentData {
         "v_n4_006" to info("そうだん", 0),     // そウダン [0] Heiban
         "v_n4_007" to info("つづける", 0),     // つヅケル [0] Heiban
         "v_n4_008" to info("せつめい", 0),     // せツメイ [0] Heiban
+        "v_n4_012" to info("よやく", 0),       // よヤク [0] Heiban
+        "v_n4_013" to info("ちゅうもん", 0),   // ちュウモン [0] Heiban
+        "v_n4_014" to info("ねだん", 0),       // ねダン [0] Heiban
+        "v_n4_016" to info("あんぜん", 0),     // あンゼン [0] Heiban
+        "v_n4_017" to info("きけん", 0),       // きケン [0] Heiban
+        "v_n4_022" to info("けっこん", 0),     // けッコン [0] Heiban
+        "v_n4_023" to info("きもち", 0),       // きモチ [0] Heiban
+        "v_n4_026" to info("ていねい", 1),     // テいねい [1] Atamadaka
+        "v_n4_029" to info("れんらく", 0),     // れンラク [0] Heiban
         // N3
         "v_n3_001" to info("えいきょう", 0),   // えイキョウ [0] Heiban
         "v_n3_002" to info("かくにん", 0),     // かクニン [0] Heiban
@@ -143,6 +163,14 @@ object PitchAccentData {
         "v_n3_004" to info("いんしょう", 0),   // いンショウ [0] Heiban
         "v_n3_005" to info("しゅうちゅう", 0), // しュウチュウ [0] Heiban
         "v_n3_006" to info("ひょうげん", 3),   // ひョウゲん [3] Nakadaka
+        "v_n3_007" to info("かいはつ", 0),     // かイハツ [0] Heiban
+        "v_n3_009" to info("かんきょう", 0),   // かンキョウ [0] Heiban
+        "v_n3_010" to info("けんきゅう", 0),   // けンキュウ [0] Heiban
+        "v_n3_015" to info("じょうほう", 0),   // じョウホウ [0] Heiban
+        "v_n3_016" to info("けんこう", 0),     // けンコウ [0] Heiban
+        "v_n3_019" to info("かんしゃ", 1),     // カんしゃ [1] Atamadaka
+        "v_n3_021" to info("せきにん", 0),     // せキニン [0] Heiban
+        "v_n3_030" to info("どりょく", 1),     // ドりょく [1] Atamadaka
         // N2
         "v_n2_001" to info("いじ", 1),         // イじ [1] Atamadaka
         "v_n2_002" to info("けいこう", 0),     // けイコウ [0] Heiban
@@ -150,13 +178,20 @@ object PitchAccentData {
         "v_n2_004" to info("だきょう", 0),     // だキョウ [0] Heiban
         "v_n2_005" to info("はいりょ", 1),     // ハいりょ [1] Atamadaka
         "v_n2_006" to info("くふう", 0),       // くフウ [0] Heiban
+        "v_n2_011" to info("ふきゅう", 0),     // ふキュウ [0] Heiban
+        "v_n2_014" to info("じゅうし", 1),     // ジュうし [1] Atamadaka
+        "v_n2_017" to info("たいおう", 0),     // たイオウ [0] Heiban
         // N1
         "v_n1_001" to info("けんちょ", 1),     // ケんちょ [1] Atamadaka
         "v_n1_002" to info("だいごみ", 3),     // だイゴみ [3] Nakadaka
         "v_n1_004" to info("ふっしょく", 0),   // ふッショク [0] Heiban
+        "v_n1_012" to info("ふかん", 0),       // ふカン [0] Heiban
+        "v_n1_015" to info("せんれん", 0),     // せンレン [0] Heiban
         // Beyond N1
         "v_n1p_001" to info("こもれび", 0),    // こモレビ [0] Heiban
-        "v_n1p_004" to info("そんたく", 0)     // そンタク [0] Heiban
+        "v_n1p_004" to info("そんたく", 0),    // そンタク [0] Heiban
+        "v_n1p_007" to info("ふぜい", 1),      // フぜい [1] Atamadaka
+        "v_n1p_010" to info("ほんね", 0)       // ほンネ [0] Heiban
     )
 
     fun forVocab(id: String): PitchAccentInfo? = byVocabId[id]
@@ -192,6 +227,41 @@ object PitchAccentData {
             KanjiReadingExample("銀行", "ぎんこう", "bank", "Onyomi"),
             KanjiReadingExample("行く", "いく", "to go", "Kunyomi"),
             KanjiReadingExample("行う", "おこなう", "to carry out", "Kunyomi")
+        ),
+        "k_n5_006" to listOf(
+            KanjiReadingExample("学校", "がっこう", "school", "Onyomi"),
+            KanjiReadingExample("大学", "だいがく", "university", "Onyomi"),
+            KanjiReadingExample("学ぶ", "まなぶ", "to learn", "Kunyomi")
+        ),
+        "k_n5_007" to listOf(
+            KanjiReadingExample("先生", "せんせい", "teacher", "Onyomi"),
+            KanjiReadingExample("先週", "せんしゅう", "last week", "Onyomi"),
+            KanjiReadingExample("先に", "さきに", "ahead / first", "Kunyomi")
+        ),
+        "k_n5_008" to listOf(
+            KanjiReadingExample("食事", "しょくじ", "meal", "Onyomi"),
+            KanjiReadingExample("食堂", "しょくどう", "cafeteria", "Onyomi"),
+            KanjiReadingExample("食べる", "たべる", "to eat", "Kunyomi")
+        ),
+        "k_n5_009" to listOf(
+            KanjiReadingExample("本", "ほん", "book", "Onyomi"),
+            KanjiReadingExample("本当", "ほんとう", "really / truth", "Onyomi"),
+            KanjiReadingExample("山本", "やまもと", "Yamamoto (surname)", "Kunyomi")
+        ),
+        "k_n5_010" to listOf(
+            KanjiReadingExample("安心", "あんしん", "relief", "Onyomi"),
+            KanjiReadingExample("中心", "ちゅうしん", "center", "Onyomi"),
+            KanjiReadingExample("心", "こころ", "heart / mind", "Kunyomi")
+        ),
+        "k_n4_001" to listOf(
+            KanjiReadingExample("協力", "きょうりょく", "cooperation", "Onyomi"),
+            KanjiReadingExample("実力", "じつりょく", "real ability", "Onyomi"),
+            KanjiReadingExample("力", "ちから", "strength / power", "Kunyomi")
+        ),
+        "k_n4_002" to listOf(
+            KanjiReadingExample("目的", "もくてき", "purpose", "Onyomi"),
+            KanjiReadingExample("目標", "もくひょう", "goal / target", "Onyomi"),
+            KanjiReadingExample("目", "め", "eye", "Kunyomi")
         )
     )
 

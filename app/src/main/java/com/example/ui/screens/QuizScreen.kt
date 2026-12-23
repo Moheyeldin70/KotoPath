@@ -96,7 +96,7 @@ fun QuizScreen(
     var selectedPool by remember { mutableStateOf(QuizPool.ALL_LEVEL) }
     var selectedLevel by remember { mutableStateOf<JlptLevel?>(profile.jlptLevel) }
     var selectedListId by remember { mutableStateOf<String?>(null) }
-    var questionCount by remember { mutableFloatStateOf(8f) }
+    var questionCount by remember { mutableFloatStateOf(10f) }
 
     // Quiz Runner state
     var currentIndex by remember { mutableIntStateOf(0) }
@@ -334,17 +334,48 @@ fun QuizScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         if (!q.annotatedPrompt.isNullOrBlank()) {
-                            JapaneseReadingText(
-                                annotatedText = q.annotatedPrompt,
-                                romaji = q.romajiPrompt,
-                                fontSize = 30.sp,
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            )
+                            val promptLen = q.annotatedPrompt.length
+                            val isMultiLine = q.annotatedPrompt.contains('\n')
+                            val promptFontSize = when {
+                                isMultiLine || promptLen > 85 -> 16.sp
+                                promptLen > 24 -> 20.sp
+                                else -> 30.sp
+                            }
+                            if (isMultiLine) {
+                                Text(
+                                    text = q.promptTitle,
+                                    fontFamily = JapaneseFontFamily,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textAlign = TextAlign.Center
+                                )
+                                Column(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    horizontalAlignment = Alignment.Start
+                                ) {
+                                    q.annotatedPrompt.split('\n').filter { it.isNotBlank() }.forEach { line ->
+                                        JapaneseReadingText(
+                                            annotatedText = line,
+                                            fontSize = promptFontSize,
+                                            horizontalAlignment = Alignment.Start
+                                        )
+                                    }
+                                }
+                            } else {
+                                JapaneseReadingText(
+                                    annotatedText = q.annotatedPrompt,
+                                    romaji = q.romajiPrompt,
+                                    fontSize = promptFontSize,
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                )
+                            }
                         } else {
+                            val titleStyle = if (q.promptTitle.length > 18) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium
                             Text(
                                 text = q.promptTitle,
                                 fontFamily = JapaneseFontFamily,
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = titleStyle,
                                 textAlign = TextAlign.Center
                             )
                         }
@@ -473,10 +504,14 @@ fun QuizScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         QuizMode.entries.forEach { mode ->
+                            val chipLabel = when (mode) {
+                                QuizMode.SENTENCE_LISTENING -> "SENTENCE AUDIO"
+                                else -> mode.name.replace("_", " ")
+                            }
                             FilterChip(
                                 selected = selectedMode == mode,
                                 onClick = { selectedMode = mode },
-                                label = { Text(mode.name.replace("_", " ")) },
+                                label = { Text(chipLabel) },
                                 modifier = Modifier.testTag("quiz_mode_${mode.name.lowercase()}")
                             )
                         }
@@ -530,8 +565,8 @@ fun QuizScreen(
                     Slider(
                         value = questionCount,
                         onValueChange = { questionCount = it },
-                        valueRange = 4f..15f,
-                        steps = 10
+                        valueRange = 4f..20f,
+                        steps = 15
                     )
 
                     Button(

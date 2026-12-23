@@ -723,6 +723,168 @@ object GrammarN2 {
                 mt("Warning of a serious mistake if careless → 〜かねない.", "تحذير من خطر حدوث خطأ جسيم ← 〜かねない.", "Risque d'erreur grave → 〜かねない.", "Gefahr eines Fehlers → 〜かねない.", "Riesgo de error grave → 〜かねない.", "警告疏忽可能导致严重失误用〜かねない。")),
             prerequisites = listOf("g_n5_010", "g_n3_003"),
             relatedIds = listOf("g_n3_003", "g_n2_011")
+        ),
+        lesson(
+            id = "g_n2_020",
+            orderIndex = 20,
+            level = JlptLevel.N2,
+            name = "〜を問わず (Regardless Of / Irrespective Of)",
+            structure = "Noun + を問わず",
+            formation = "Attach を問わず directly to a noun expressing a pair, range, or category",
+            topic = "Concession",
+            meaning = mt(
+                "Regardless of; without asking about; irrespective of.",
+                "بغض النظر عن؛ دون اعتبار لـ.",
+                "Indépendamment de ; sans distinction de.",
+                "Unabhängig von; ungeachtet.",
+                "Independientemente de; sin importar.",
+                "不论……；不管……（书面正式表达）。"
+            ),
+            explanation = mt(
+                "Formal expression common in job postings, rules, and announcements meaning a condition or category makes no difference.",
+                "تعبير رسمي شائع في إعلانات الوظائف واللوائح يعني أن الشرط أو الفئة لا تشكل فرقاً.",
+                "Expression formelle fréquente dans les annonces d'emploi et règlements.",
+                "Formeller Ausdruck in Stellenanzeigen und Richtlinien.",
+                "Expresión formal frecuente en ofertas de empleo y normas.",
+                "多用于招聘启事、规章制度与通告，表示不受某种条件或类别限制。"
+            ),
+            politeForm = "年齢や経験を問わず、どなたでも応募できます。",
+            casualForm = "昼夜を問わず営業している。",
+            positiveForm = "国内外を問わず、多くのファンが訪れます。",
+            negativeForm = "理由のいかんを問わず、遅刻は認めません。",
+            conjugations = listOf(
+                conj("Scope", "男女を問わず", "男女を問わず"),
+                conj("Time", "昼夜を問わず", "昼夜を問わず"),
+                conj("Origin", "国籍を問わず", "国籍を問わず"),
+                conj("Formal", "理由を問わず", "理由を問わず")
+            ),
+            examples = listOf(
+                ex("この講座は、年齢や性別を問わず誰でも参加できます。", "この講座[こうざ]は、年齢[ねんれい]や性別[せいべつ]を問[と]わず誰[だれ]でも参加[さんか]できます。",
+                    mt("Anyone can join this course regardless of age or gender.", "يمكن للجميع المشاركة في هذه الدورة بغض النظر عن العمر أو الجنس.", "Tout le monde peut suivre ce cours, quel que soit l'âge ou le sexe.", "Jeder kann unabhängig von Alter oder Geschlecht teilnehmen.", "Cualquiera puede participar sin importar edad ni género.", "本课程不论年龄性别，任何人都可以参加。"),
+                    "Kono kōza wa, nenrei ya seibetsu o towazu dare demo sanka dekimasu."),
+                ex("そのコンビニは昼夜を問わず開いていて便利です。", "そのコンビニは昼夜[ちゅうや]を問[と]わず開[あ]いていて便利[べんり]です。",
+                    mt("That convenience store is open day and night, which is convenient.", "ذلك المتجر مفتوح ليلاً ونهاراً مما يجعله مريحاً.", "Cette supérette est ouverte jour et nuit, c'est pratique.", "Dieser Laden ist Tag und Nacht geöffnet.", "Esa tienda abre día y noche, es muy práctica.", "那家便利店不分昼夜营业，非常方便。"),
+                    "Sono konbini wa chūya o towazu aite ite benri desu.")
+            ),
+            usageSituations = mt("Job ads, public notices, eligibility criteria, and formal rules.", "إعلانات الوظائف والبيانات العامة وشروط القبول.", "Offres d'emploi, règlements.", "Stellenanzeigen, Regeln.", "Ofertas laborales, avisos.", "招聘启事、报名条件、规章通告。"),
+            commonMistakes = "Only attach to nouns (not directly to verbs); pair contrasts like 晴雨を問わず or 経験の有無を問わず.",
+            exceptions = "Derived from the classical negative of 問う (without asking/questioning).",
+            similarPatterns = listOf("〜にかかわらず", "〜いかんによらず"),
+            detailedComparison = "〜を問わず takes only nouns and means 'without asking about'. 〜にかかわらず works with verbs too (行く行かないにかかわらず).",
+            memoryTip = "問わ(ask) + ず(without) = 'without even asking about it!'.",
+            exercise = exercise("「この仕事は、経験の有無（＿＿＿）ご応募いただけます。」",
+                listOf("を問わず", "に限らず", "に応じて", "に基づいて"), 0,
+                mt("Meaning 'regardless of whether you have experience' → を問わず.", "بغض النظر عن توفر الخبرة ← を問わず.", "Sans distinction → を問わず.", "Unabhängig von → を問わず.", "Sin importar → を問わず.", "表示“不论是否有经验”用を問わず。")),
+            prerequisites = listOf("g_n2_018"),
+            relatedIds = listOf("g_n1_010")
+        ),
+        lesson(
+            id = "g_n2_021",
+            orderIndex = 21,
+            level = JlptLevel.N2,
+            name = "〜かねる (Cannot / Unable To — Polite)",
+            structure = "V(ます-stem) + かねる",
+            formation = "Attach かねる to the ます-stem of a verb (often in humble お〜しかねる form)",
+            topic = "Polite Refusal",
+            meaning = mt(
+                "Be unable to; find it difficult to (polite business refusal).",
+                "لا يمكن؛ يصعب عليّ (رفض رسمي ومهذب في الأعمال).",
+                "Être dans l'incapacité de (refus poli).",
+                "Nicht können; außerstande sein (höfliche Ablehnung).",
+                "No poder; verse imposibilitado (negativa cortés).",
+                "难以……；不便……（商务礼貌拒绝）。"
+            ),
+            explanation = mt(
+                "A refined way to refuse requests in customer service, banking, or corporate emails without sounding harsh like 〜できません.",
+                "أسلوب مهذب لرفض الطلبات في خدمة العملاء والشركات بدلاً من الصيغة الحادة 〜できません.",
+                "Manière polie de refuser une demande en contexte professionnel.",
+                "Höfliche Ablehnung im Kundenservice und Geschäftsleben.",
+                "Forma cortés de rechazar peticiones en ámbitos profesionales.",
+                "在客服、商务邮件中委婉拒绝请求的表达，比〜できません更得体。"
+            ),
+            politeForm = "そのご質問にはお答えしかねます。",
+            casualForm = "ちょっと引き受けかねる。",
+            positiveForm = "ご要望に沿いかねます。",
+            negativeForm = "その点については同意しかねます。",
+            conjugations = listOf(
+                conj("Customer service", "お答えしかねます", "答えかねる"),
+                conj("Refund refusal", "返品はお受けしかねます", "受けかねる"),
+                conj("Disagreement", "賛成しかねます", "賛成しかねる"),
+                conj("Past", "判断しかねました", "判断しかねた")
+            ),
+            examples = listOf(
+                ex("個人情報のため、お電話ではお答えしかねます。", "個人情報[こじんじょうほう]のため、お電話[でんわ]ではお答[こた]えしかねます。",
+                    mt("Due to privacy policy, we cannot answer that over the phone.", "نظراً لخصوصية البيانات، يتعذّر علينا الإجابة عبر الهاتف.", "Pour des raisons de confidentialité, nous ne pouvons répondre par téléphone.", "Aus Datenschutzgründen können wir telefonisch keine Auskunft geben.", "Por privacidad, no podemos responder por teléfono.", "因涉及个人信息，不便在电话中予以答复。"),
+                    "Kojin jōhō no tame, o-denwa de wa o-kotae shikanemasu."),
+                ex("条件が厳しすぎるため、この契約には同意しかねる。", "条件[じょうけん]が厳[きび]しすぎるため、この契約[けいやく]には同意[どうい]しかねる。",
+                    mt("Because the terms are too strict, I cannot agree to this contract.", "نظراً لصرامة الشروط، لا أستطيع الموافقة على هذا العقد.", "Les conditions étant trop strictes, je ne peux accepter ce contrat.", "Da die Bedingungen zu streng sind, kann ich nicht zustimmen.", "Como las condiciones son demasiado estrictas, no puedo aceptar.", "由于条件过于苛刻，我难以同意这份合同。"),
+                    "Jōken ga kibishisugiru tame, kono keiyaku ni wa dōi shikaneru.")
+            ),
+            usageSituations = mt("Customer support, formal business declines, legal notices, and polite disagreement.", "دعم العملاء واعتذارات العمل الرسمية والاختلاف المهذب.", "Support client, refus professionnels.", "Kundenservice, geschäftliche Absagen.", "Atención al cliente, negativas formales.", "客服应答、商务拒信、礼貌反对。"),
+            commonMistakes = "Never confuse 〜かねる (polite refusal) with 〜かねない (danger of something bad happening)!",
+            exceptions = "Almost always paired with voluntary human actions (お答えする, 同意する, 判断する).",
+            similarPatterns = listOf("〜かねない", "〜がたい"),
+            detailedComparison = "〜かねる = 'we regretfully cannot'. 〜かねない = 'there is a risk it might happen'.",
+            memoryTip = "Affirmative 〜かねる is a polite 'NO'; negative 〜かねない is a warning 'MIGHT!'.",
+            exercise = exercise("「申し訳ありませんが、返品には応じ（＿＿＿）。」",
+                listOf("かねます", "かねません", "にすぎません", "ざるを得ません"), 0,
+                mt("Polite business refusal uses 〜かねます.", "الرفض الرسمي المهذب يستخدم 〜かねます.", "Refus poli → 〜かねます.", "Höfliche Absage → 〜かねます.", "Negativa cortés → 〜かねます.", "商务礼貌拒绝用〜かねます。")),
+            prerequisites = listOf("g_n2_019"),
+            relatedIds = listOf("g_n2_019")
+        ),
+        lesson(
+            id = "g_n2_022",
+            orderIndex = 22,
+            level = JlptLevel.N2,
+            name = "〜つつある (Gradually Becoming / In the Process Of)",
+            structure = "V(ます-stem) + つつある",
+            formation = "Attach つつある to the ます-stem of a verb expressing change or progression",
+            topic = "Aspect",
+            meaning = mt(
+                "In the process of; gradually becoming; steadily changing.",
+                "في طور؛ يتجه تدريجياً نحو التغيّر.",
+                "Être en train de ; évoluer progressivement vers.",
+                "Im Begriff sein; sich allmählich entwickeln.",
+                "Estar en proceso de; ir cambiando gradualmente.",
+                "正在逐渐……；处于……的过程中。"
+            ),
+            explanation = mt(
+                "Formal written counterpart to 〜てきている / 〜ている, describing a macro trend or slow ongoing transformation.",
+                "المقابل الرسمي المكتوب لـ 〜てきている لوصف تغيّر تدريجي أو اتجاه عام مستمر.",
+                "Équivalent formel de 〜てきている pour une évolution progressive.",
+                "Formelles Pendant zu 〜てきている für laufende Veränderungen.",
+                "Equivalente formal de 〜てきている para un cambio gradual.",
+                "〜てきている的书面正式表达，常用于描述正在持续推进的宏观变化或趋势。"
+            ),
+            politeForm = "景気は少しずつ回復しつつあります。",
+            casualForm = "状況が変わりつつある。",
+            positiveForm = "再生可能エネルギーが普及しつつある。",
+            negativeForm = "事態はまだ安定しつつあるとは言えない。",
+            conjugations = listOf(
+                conj("Recovery", "回復しつつある", "回復しつつある"),
+                conj("Change", "変化しつつある", "変化しつつある"),
+                conj("Disappear", "消えつつある", "消えつつある"),
+                conj("Polite", "進みつつあります", "進みつつある")
+            ),
+            examples = listOf(
+                ex("地域の伝統的な文化が、徐々に失われつつある。", "地域[ちいき]の伝統的[でんとうてき]な文化[ぶんか]が、徐々[じょじょ]に失[うしな]われつつある。",
+                    mt("Local traditional culture is gradually being lost.", "تتلاشى الثقافة التقليدية المحلية تدريجياً.", "La culture traditionnelle locale disparaît peu à peu.", "Die lokale Tradition geht allmählich verloren.", "La cultura tradicional local se está perdiendo poco a poco.", "当地的传统文化正在逐渐消失。"),
+                    "Chiiki no dentōteki na bunka ga, jojo ni ushinawaretsutsu aru."),
+                ex("AI技術の進歩により、働き方が大きく変わりつつあります。", "AI技術[ぎじゅつ]の進歩[しんぽ]により、働[はたら]き方[かた]が大[おお]きく変[か]わりつつあります。",
+                    mt("Due to advances in AI, the way we work is steadily changing.", "بفضل تقدّم تقنيات الذكاء الاصطناعي تتغير أساليب العمل تدريجياً.", "Avec les progrès de l'IA, nos méthodes de travail évoluent.", "Durch KI-Fortschritte wandelt sich die Arbeitswelt stetig.", "Gracias al avance de la IA, la forma de trabajar está cambiando.", "随着AI技术进步，工作方式正在发生深刻变化。"),
+                    "AI gijutsu no shinpo ni yori, hatarakikata ga ōkiku kawaritsutsu arimasu.")
+            ),
+            usageSituations = mt("Economic reports, news analysis, environmental essays, and social commentary.", "التقارير الاقتصادية وتحليلات الأخبار والمقالات البيئية والاجتماعية.", "Rapports économiques, presse, essais.", "Wirtschaftsberichte, Presse, Essays.", "Informes económicos, prensa, ensayos.", "经济报告、新闻评论、环境及社会趋势分析。"),
+            commonMistakes = "Use only with change-of-state verbs (変わる, 増える, 消える), never instant states (ある, 知っている).",
+            exceptions = "Often paired with adverbs like 徐々 (gradually) or 少しずつ.",
+            similarPatterns = listOf("〜てきている", "〜つつ"),
+            detailedComparison = "〜つつ = 'while doing A, do B'. 〜つつある = 'gradually in the midst of changing'.",
+            memoryTip = "つつ (ongoing) + ある (exists) = 'that change is actively underway right now!'.",
+            exercise = exercise("「長い工事がようやく終わりに（＿＿＿）。」",
+                listOf("近づきつつある", "近づきつつない", "近づくつつある", "近づいてつつある"), 0,
+                mt("Attach つつある to the ます-stem 近づき.", "أضف つつある إلى جذع ます (近づき).", "Base ます 近づき + つつある.", "ます-Stamm 近づき + つつある.", "Raíz ます 近づき + つつある.", "接つつある需用ます形词干：近づきつつある。")),
+            prerequisites = listOf("g_n2_003"),
+            relatedIds = listOf("g_n3_015", "g_n2_003")
         )
     )
 }

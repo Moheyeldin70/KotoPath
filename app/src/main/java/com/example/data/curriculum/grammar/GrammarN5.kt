@@ -1381,6 +1381,168 @@ object GrammarN5 {
                 mt("Match both verbs with た-form + り: 片付けたり...話したりしました.", "كل فعل يُحوّل إلى صيغة た + り.", "Utiliser la forme た + り.", "た-Form + り für beide Verben.", "Forma た + り en ambos verbos.", "列举动作需前后均用た形＋り。")),
             prerequisites = listOf("g_n5_016"),
             relatedIds = listOf("g_n5_007", "g_n5_015")
+        ),
+        lesson(
+            id = "g_n5_035",
+            orderIndex = 35,
+            level = JlptLevel.N5,
+            name = "〜てから (After Doing)",
+            structure = "V(て-form) + から",
+            formation = "Take the て-form of the first action verb and attach から before the next action",
+            topic = "Conjunctions",
+            meaning = mt(
+                "After doing A, do B (sequential order emphasizing completion).",
+                "بعد فعل (أ)، افعل (ب) مع التأكيد على إتمام الفعل الأول.",
+                "Après avoir fait A, faire B.",
+                "Nachdem man A getan hat, tut man B.",
+                "Después de hacer A, hacer B.",
+                "做完A之后再做B（强调先后顺序）。"
+            ),
+            explanation = mt(
+                "Use 〜てから when action B strictly follows the completion of action A. Unlike plain 〜て, it clearly highlights 'only after finishing A'.",
+                "تُستخدم 〜てから عندما يأتي الفعل (ب) بعد إتمام الفعل (أ) بشكل واضح، وهي أشد تحديداً للترتيب الزمني من 〜て وحدها.",
+                "Utilisez 〜てから lorsque B suit clairement l'achèvement de A.",
+                "Verwenden Sie 〜てから, wenn B erst nach Abschluss von A erfolgt.",
+                "Use 〜てから cuando B ocurre claramente tras terminar A.",
+                "用〜てから强调动作A彻底完成后才接着做动作B。"
+            ),
+            politeForm = "手を洗ってから、食べます。",
+            casualForm = "手を洗ってから、食べる。",
+            positiveForm = "宿題をしてから、遊びました。",
+            negativeForm = "確認してからでないと、送れません。",
+            conjugations = listOf(
+                conj("Sequence", "食べてから行きます", "食べてから行く"),
+                conj("Past", "起きてから勉強しました", "起きてから勉強した"),
+                conj("Duration since", "日本に来てから一年です", "日本に来てから一年だ"),
+                conj("Rule/Order", "予約してから来てください", "予約してから来て")
+            ),
+            examples = listOf(
+                ex("手を洗ってから、ご飯を食べてください。", "手[て]を洗[あら]ってから、ご飯[はん]を食[た]べてください。",
+                    mt("Please wash your hands before eating.", "من فضلك اغسل يديك قبل أن تأكل.", "Lavez-vous les mains avant de manger.", "Bitte waschen Sie sich vor dem Essen die Hände.", "Por favor lávate las manos antes de comer.", "请先洗手再吃饭。"),
+                    "Te o aratte kara, gohan o tabete kudasai."),
+                ex("日本に来てから、毎日日本語を話しています。", "日本[にほん]に来[き]てから、毎日[まいにち]日本語[にほんご]を話[はな]しています。",
+                    mt("Ever since coming to Japan, I speak Japanese every day.", "منذ مجيئي إلى اليابان أتحدث اليابانية كل يوم.", "Depuis mon arrivée au Japon, je parle japonais chaque jour.", "Seit ich in Japan bin, spreche ich täglich Japanisch.", "Desde que llegué a Japón hablo japonés cada día.", "来日本之后，我每天都在说日语。"),
+                    "Nihon ni kite kara, mainichi Nihongo o hanashite imasu.")
+            ),
+            usageSituations = mt("Giving step-by-step instructions, describing daily routines, and stating how long since a milestone.", "إعطاء تعليمات متسلسلة ووصف الروتين اليومي والمدة منذ حدث معين.", "Consignes, routines quotidiennes, durée.", "Anweisungen, Tagesablauf, Zeitraum.", "Instrucciones, rutinas, duración.", "说明步骤、日常作息及某事件后的时长。"),
+            commonMistakes = "Do not stack multiple 〜てから clauses in one sentence; use 〜て for earlier steps and 〜てから only at the key pivot.",
+            exceptions = "Also means 'since (an event)' when paired with a time span: 卒業してから三年.",
+            similarPatterns = listOf("〜たあとで", "〜て"),
+            detailedComparison = "〜てから focuses on the direct prerequisite step (and can mean 'since'). 〜たあとで neutrally marks 'after' with nouns or verbs.",
+            memoryTip = "て-form + から ('from' that completed step onward!).",
+            exercise = exercise("「お風呂に（＿＿＿）、すぐ寝ました。」",
+                listOf("入ってから", "入るから", "入るとから", "入らないで"), 0,
+                mt("Use て-form + から to express 'after taking a bath'.", "استخدم صيغة て + から للتعبير عن (بعد).", "Forme て + から.", "て-Form + から.", "Forma て + から.", "表示“做完……之后”用て形＋から。")),
+            prerequisites = listOf("g_n5_015"),
+            relatedIds = listOf("g_n4_006", "g_n1_017")
+        ),
+        lesson(
+            id = "g_n5_036",
+            orderIndex = 36,
+            level = JlptLevel.N5,
+            name = "〜ないで (Without Doing)",
+            structure = "V(ない-form) + で",
+            formation = "Take the plain negative ない-form of a verb and add で",
+            topic = "Negation",
+            meaning = mt(
+                "Without doing A, do B; or please don't do A (〜ないでください).",
+                "دون فعل (أ) افعل (ب)؛ أو من فضلك لا تفعل (أ).",
+                "Sans faire A, faire B ; ou veuillez ne pas faire A.",
+                "Ohne A zu tun, B tun; oder bitte nicht A tun.",
+                "Sin hacer A, hacer B; o por favor no hagas A.",
+                "不做A而做B；或请不要做A（〜ないでください）。"
+            ),
+            explanation = mt(
+                "Attach で directly to the ない-form to describe doing one action without doing another. Adding ください forms a polite negative request.",
+                "أضف で مباشرة إلى صيغة ない لوصف فعل شيء دون فعل آخر. ومع ください تصبح طلباً مهذباً بعدم فعل شيء.",
+                "Ajoutez で à la forme ない pour exprimer l'absence d'action ou une demande négative polie.",
+                "Hängen Sie で an die ない-Form an, um eine Handlung ohne eine andere auszudrücken.",
+                "Añada で a la forma ない para expresar 'sin hacer' o pedir cortésmente no hacer algo.",
+                "在ない形后接で表示“不做某事而做另一事”；接ください表示礼貌请求不要做某事。"
+            ),
+            politeForm = "砂糖を入れないで、飲みます。",
+            casualForm = "砂糖を入れないで、飲む。",
+            positiveForm = "朝ごはんを食べないで出かけました。",
+            negativeForm = "ここで写真を撮らないでください。",
+            conjugations = listOf(
+                conj("Without doing", "見ないで書きます", "見ないで書く"),
+                conj("Polite request", "忘れないでください", "忘れないで"),
+                conj("Instead of A", "行かないで電話する", "行かないで電話する"),
+                conj("With ず (formal)", "食べずに出かける", "食べずに出かける")
+            ),
+            examples = listOf(
+                ex("今朝は朝ご飯を食べないで学校へ行きました。", "今朝[けさ]は朝[あさ]ご飯[はん]を食[た]べないで学校[がっこう]へ行[い]きました。",
+                    mt("This morning I went to school without eating breakfast.", "هذا الصباح ذهبت إلى المدرسة دون تناول الفطور.", "Ce matin je suis allé à l'école sans petit-déjeuner.", "Heute Morgen ging ich ohne Frühstück zur Schule.", "Esta mañana fui a la escuela sin desayunar.", "今天早上没吃早饭就去学校了。"),
+                    "Kesa wa asagohan o tabenaide gakkō e ikimashita."),
+                ex("ここにゴミを捨てないでください。", "ここにゴミを捨[す]てないでください。",
+                    mt("Please do not throw trash here.", "من فضلك لا ترمِ القمامة هنا.", "Veuillez ne pas jeter d'ordures ici.", "Bitte werfen Sie hier keinen Müll hin.", "Por favor no tires basura aquí.", "请不要在这里扔垃圾。"),
+                    "Koko ni gomi o sutenaide kudasai.")
+            ),
+            usageSituations = mt("Polite signs, daily habits, and describing unexpected omissions.", "اللافتات المهذبة والعادات اليومية ووصف الأفعال المتروكة.", "Panneaux polis, habitudes.", "Höfliche Hinweise, Gewohnheiten.", "Avisos corteses, hábitos.", "礼貌提示牌、日常习惯与说明省略的动作。"),
+            commonMistakes = "Don't confuse 〜ないで (without doing / request) with 〜なくて (cause/reason, e.g., 分からなくて困った).",
+            exceptions = "The literary written equivalent is 〜ずに (e.g., 言わずに).",
+            similarPatterns = listOf("〜なくて", "〜ずに"),
+            detailedComparison = "〜ないで means 'without doing A (do B instead)'. 〜なくて usually links a negative reason or state to a result.",
+            memoryTip = "ないで = 'not doing it, go ahead with the next action!'",
+            exercise = exercise("「辞書を（＿＿＿）、この文章を読んでみてください。」",
+                listOf("見ないで", "見なくて", "見てから", "見ないと"), 0,
+                mt("Use ない + で for 'without looking at the dictionary'.", "استخدم ない + で بمعنى (دون النظر).", "Utiliser ない + で.", "ない + で für „ohne“.", "Usar ない + で para 'sin'.", "表示“不查词典”用ない＋で。")),
+            prerequisites = listOf("g_n5_014"),
+            relatedIds = listOf("g_n5_018", "g_n5_020")
+        ),
+        lesson(
+            id = "g_n5_037",
+            orderIndex = 37,
+            level = JlptLevel.N5,
+            name = "〜に行く / 〜に来る (Go / Come To Do)",
+            structure = "V(ます-stem) / Action Noun + に + 行く / 来る / 帰る",
+            formation = "Drop ます from a verb (or use an action noun like 買い物) and attach に + motion verb",
+            topic = "Motion",
+            meaning = mt(
+                "Go / come / return in order to do something.",
+                "الذهاب / المجيء / العودة لغرض فعل شيء ما.",
+                "Aller / venir / rentrer pour faire quelque chose.",
+                "Gehen / kommen / zurückkehren, um etwas zu tun.",
+                "Ir / venir / volver para hacer algo.",
+                "去／来／回（某处）做某事（表示移动目的）。"
+            ),
+            explanation = mt(
+                "The particle に marks the purpose of movement when followed by 行く, 来る, or 帰る. Use either a verb's ます-stem (食べに行く) or a verbal noun (買い物に行く).",
+                "تشير الأداة に هنا إلى غرض الحركة مع أفعال مثل 行く و来る و帰る، وتأتي بعد جذع ます أو اسم نشاط.",
+                "La particule に indique le but du déplacement avec 行く, 来る ou 帰る.",
+                "Die Partikel に markiert den Zweck einer Bewegung mit 行く, 来る oder 帰る.",
+                "La partícula に indica el propósito del desplazamiento con 行く, 来る o 帰る.",
+                "助词に接在ます形词干或动作性名词后，与行く、来る、帰る搭配表示移动的目的。"
+            ),
+            politeForm = "駅へ友達を迎えに行きます。",
+            casualForm = "駅へ友達を迎えに行く。",
+            positiveForm = "京都へ紅葉を見に行きました。",
+            negativeForm = "今日は買い物に行きません。",
+            conjugations = listOf(
+                conj("Go to do", "食べに行きます", "食べに行く"),
+                conj("Come to do", "遊びに来ました", "遊びに来た"),
+                conj("Return to do", "ご飯を食べに帰る", "ご飯を食べに帰る"),
+                conj("With noun", "散歩に行きます", "散歩に行く")
+            ),
+            examples = listOf(
+                ex("昼休みにパンを買いに行きます。", "昼休[ひるやす]みにパンを買[か]いに行[い]きます。",
+                    mt("I am going to buy bread during lunch break.", "سأذهب لشراء الخبز في استراحة الغداء.", "Je vais acheter du pain à la pause déjeuner.", "Ich gehe in der Mittagspause Brot kaufen.", "Voy a comprar pan en la pausa del almuerzo.", "午休时我去买面包。"),
+                    "Hiruyasumi ni pan o kai ni ikimasu."),
+                ex("週末、友達がうちに遊びに来ます。", "週末[しゅうまつ]、友達[ともだち]がうちに遊[あそ]びに来[き]ます。",
+                    mt("This weekend, a friend is coming over to hang out.", "في عطلة نهاية الأسبوع سيأتي صديقي للزيارة.", "Ce week-end, un ami vient chez moi.", "Am Wochenende kommt ein Freund zu Besuch.", "Este fin de semana un amigo viene a casa.", "周末朋友要来我家玩。"),
+                    "Shūmatsu, tomodachi ga uchi ni asobi ni kimasu.")
+            ),
+            usageSituations = mt("Everyday errands, travel itineraries, and inviting friends over.", "المشاوير اليومية وخطط السفر ودعوة الأصدقاء.", "Courses, voyages, invitations.", "Besorgungen, Reisen, Einladungen.", "Recados, viajes, invitaciones.", "日常办事、旅行安排及邀请朋友。"),
+            commonMistakes = "Never put する before に with action nouns (say 買い物に行く, NOT 買い物しに行く).",
+            exceptions = "Can attach に to simple non-suru nouns like 旅行に行く (go on a trip) or コンサートに行く.",
+            similarPatterns = listOf("〜ために", "〜ように"),
+            detailedComparison = "〜に行く is short and strictly for movement verbs. 〜ために expresses broader purpose with any verb.",
+            memoryTip = "Goal marker に points straight to the activity you're moving toward!",
+            exercise = exercise("「日曜日、公園へ桜を（＿＿＿）行きました。」",
+                listOf("見に", "見るに", "見てに", "見たに"), 0,
+                mt("Use the ます-stem 見 + に before 行きました.", "استخدم جذع ます (見) + に قبل 行きました.", "Base ます (見) + に.", "ます-Stamm 見 + に.", "Raíz ます (見) + に.", "目的表达用ます形词干見＋に。")),
+            prerequisites = listOf("g_n5_006", "g_n5_010"),
+            relatedIds = listOf("g_n3_012")
         )
     )
 }

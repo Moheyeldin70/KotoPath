@@ -478,6 +478,171 @@ object GrammarBeyondN1 {
             prerequisites = listOf("g_n1_007", "g_n1p_003"),
             relatedIds = listOf("g_n1_007", "g_n1p_010"),
             classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_013",
+            orderIndex = 13,
+            level = JlptLevel.BEYOND_N1,
+            name = "〜まじき (Unbecoming Of / Unforgivable For)",
+            structure = "V(dict.) / する + まじき + Noun",
+            formation = "Attach the classical negative auxiliary まじき to dictionary-form verbs (or する/ある)",
+            topic = "Moral Judgment",
+            meaning = mt(
+                "Must never do; utterly unbecoming of; unforgivable for someone in a role.",
+                "لا يليق مطلقاً بـ؛ غير مقبول لمن يشغل هذا المنصب.",
+                "Indigne de ; impardonnable pour.",
+                "Unvereinbar mit; unverzeihlich für.",
+                "Indigno de; imperdonable para.",
+                "绝不该……；有失……身份（古典强烈谴责）。"
+            ),
+            explanation = mt(
+                "Classical modifier derived from まじ, delivering harsh moral condemnation against actions that betray one's profession or ethics (e.g., 教師としてあるまじき行為).",
+                "أداة كلاسيكية تفيد الإدانة الأخلاقية الشديدة لتصرف يخالف أخلاقيات المهنة أو المنصب.",
+                "Modificateur classique exprimant une condamnation morale sévère.",
+                "Klassische Form zur scharfen moralischen Verurteilung.",
+                "Modificador clásico que expresa dura condena moral.",
+                "源自古典助动词まじ，常用于严厉谴责违背职业道德或身份的行为（如あるまじき行為）。"
+            ),
+            politeForm = "それは教育者としてあるまじき発言です。",
+            casualForm = "許すまじき裏切りだ。",
+            positiveForm = "人としてあるまじき行為である。",
+            negativeForm = "プロにあるまじき不注意だった。",
+            conjugations = listOf(
+                conj("Fixed classic", "あるまじき行為", "あるまじき行為"),
+                conj("Unforgivable", "許すまじき罪", "許すまじき罪"),
+                conj("Neglect", "見過ごすまじき点", "見過ごすまじき点"),
+                conj("With する", "するまじき発言", "するまじき発言")
+            ),
+            examples = listOf(
+                ex("顧客情報を漏らすなど、専門家としてあるまじき行為だ。", "顧客[こきゃく]情報[じょうほう]を漏[も]らすなど、専門家[せんもんか]としてあるまじき行為[こうい]だ。",
+                    mt("Leaking customer data is utterly unbecoming of a specialist.", "تسريب بيانات العملاء تصرّف لا يليق إطلاقاً بمتخصص.", "Divulguer des données clients est indigne d'un spécialiste.", "Kundendaten preiszugeben ist eines Fachmanns unwürdig.", "Filtrar datos de clientes es indigno de un especialista.", "泄露客户信息是有失专业身份的行为。"),
+                    "Kokyaku jōhō o morasu nado, senmonka toshite arumajiki kōi da."),
+                ex("いかなる理由があろうと、許すまじき行為である。", "いかなる理由[りゆう]があろうと、許[ゆる]すまじき行為[こうい]である。",
+                    mt("Whatever the reason, it is an unforgivable act.", "مهما كان السبب، فهو عمل لا يُغتفر.", "Quelle qu'en soit la raison, c'est un acte impardonnable.", "Ungeachtet des Grundes ist das unverzeihlich.", "Sea cual sea la razón, es un acto imperdonable.", "无论有何理由，都是不可原谅的行为。"),
+                    "Ikanaru riyū ga arō to, yurusu majiki kōi de aru.")
+            ),
+            usageSituations = mt("Editorial condemnation, legal/ethical rulings, historical drama, and stern criticism.", "الإدانة في الافتتاحيات والأحكام الأخلاقية والدراما التاريخية.", "Éditoriaux, éthique, drame historique.", "Leitartikel, Ethik, historische Dramen.", "Editoriales, ética, drama histórico.", "社论谴责、职业伦理批判、历史剧台词。"),
+            commonMistakes = "Always goes before a noun (行為, 発言, 態度, 罪); never ends a modern sentence directly as 〜まじき。",
+            exceptions = "Almost always seen in set phrases あるまじき and 許すまじき.",
+            similarPatterns = listOf("〜べからず", "〜てはいけない"),
+            detailedComparison = "〜べからず = formal ban/edict ('must not'). 〜まじき = moral indictment modifying a noun ('unforgivable act').",
+            memoryTip = "あるまじき = 'should NOT even exist in this role!'.",
+            exercise = exercise("「医師として（＿＿＿）怠慢であり、厳正な処分が下された。」",
+                listOf("あるまじき", "なるまじき", "べからず", "やまない"), 0,
+                mt("Classic moral condemnation before noun 怠慢 → あるまじき.", "إدانة أخلاقية قبل اسم 怠慢 ← あるまじき.", "Condamnation morale → あるまじき.", "Moralisches Urteil → あるまじき.", "Condena moral → あるまじき.", "修饰名词表示“作为医生绝不该有的疏忽”用あるまじき。")),
+            prerequisites = listOf("g_n1p_003"),
+            relatedIds = listOf("g_n1p_003", "g_n1p_010"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_014",
+            orderIndex = 14,
+            level = JlptLevel.BEYOND_N1,
+            name = "〜の極み (The Height / Pinnacle Of)",
+            structure = "Noun (Emotion / Quality) + の極み",
+            formation = "Attach の極み to abstract nouns like 幸甚, 贅沢, 遺憾, 退屈, or 光栄",
+            topic = "Emphasis",
+            meaning = mt(
+                "The height of; the pinnacle of; extreme (formal/literary).",
+                "قمة؛ ذروة؛ منتهى (أسلوب أدبي ورسمي).",
+                "Le comble de ; l'apogée de.",
+                "Der Gipfel an; das Höchstmaß an.",
+                "El colmo de; la cima de.",
+                "……之极；至高的……（书面高雅表达）。"
+            ),
+            explanation = mt(
+                "Elevated noun-phrase counterpart to 〜極まりない, crowning abstract nouns such as joy, honor, regret, or extravagance.",
+                "صيغة اسمية راقية تقابل 〜極まりない لإبراز ذروة المشاعر أو الصفات المجردة.",
+                "Équivalent nominal soutenu de 〜極まりない pour le summum d'un sentiment ou d'une qualité.",
+                "Gehobenes nominales Gegenstück zu 〜極まりない.",
+                "Equivalente nominal elevado de 〜極まりない.",
+                "〜極まりない的名词化文雅表达，常用于表达极致的荣誉、遗憾、奢侈或愉悦。"
+            ),
+            politeForm = "お招きに預かり、光栄の極みでございます。",
+            casualForm = "まさに贅沢の極みだ。",
+            positiveForm = "ご満足いただけましたら幸甚の極みです。",
+            negativeForm = "信頼を裏切るなど、遺憾の極みである。",
+            conjugations = listOf(
+                conj("Honor", "光栄の極み", "光栄の極み"),
+                conj("Regret", "遺憾の極み", "遺憾の極み"),
+                conj("Luxury", "贅沢の極み", "贅沢の極み"),
+                conj("Gratitude", "感激の極み", "感激の極み")
+            ),
+            examples = listOf(
+                ex("このような栄誉ある賞をいただき、光栄の極みです。", "このような栄誉[えいよ]ある賞[しょう]をいただき、光栄[こうえい]の極[きわ]みです。",
+                    mt("Receiving such a prestigious award is the pinnacle of honor.", "تسلّم هذه الجائزة المرموقة هو غاية الشرف.", "Recevoir un prix aussi prestigieux est un honneur suprême.", "Diese Auszeichnung zu erhalten ist die höchste Ehre.", "Recibir este premio es el máximo honor.", "获颁如此崇高的奖项，实属无上荣幸。"),
+                    "Kono yō na eiyo aru shō o itadaki, kōei no kiwami desu."),
+                ex("温泉に入って郷土料理を味わうのは、まさに贅沢の極みだ。", "温泉[おんせん]に入[はい]って郷土[きょうど]料理[りょうり]を味[あじ]わうのは、まさに贅沢[ぜいたく]の極[きわ]みだ。",
+                    mt("Soaking in a hot spring and savoring local cuisine is sheer luxury.", "الاستجمام في الينابيع الساخنة وتذوق المأكولات المحلية قمة الترف.", "Profiter d'une source chaude et de la cuisine locale est le comble du luxe.", "Therme und Regionalküche zu genießen ist purer Luxus.", "Disfrutar de aguas termales y comida local es puro lujo.", "泡着温泉品尝乡土料理，简直是极致享受。"),
+                    "Onsen ni haitte kyōdo ryōri o ajiwau no wa, masani zeitaku no kiwami da.")
+            ),
+            usageSituations = mt("Award speeches, formal letters, travel reviews, and dramatic commentary.", "خطابات التكريم والرسائل الرسمية والتعليقات الأدبية.", "Discours, lettres formelles, récits.", "Dankesreden, formelle Briefe, Kommentare.", "Discursos, cartas formales, crónicas.", "颁奖致辞、正式书信、美食旅行赞叹与社论。"),
+            commonMistakes = "Use with nouns only (光栄の極み), not な-adjectives directly (say 無礼極まりない instead of 無礼なの極み).",
+            exceptions = "Very idiomatic with 幸い/幸甚, 光栄, 遺憾, 贅沢, 退屈.",
+            similarPatterns = listOf("〜極まりない", "〜至極"),
+            detailedComparison = "〜極まりない acts as an adjective predicate. 〜の極み frames the extreme emotion as a majestic noun.",
+            memoryTip = "極 (extreme/pole) + み = 'the very summit peak!'",
+            exercise = exercise("「多くの先輩方に支えられ、優勝できたことは感激の（＿＿＿）です。」",
+                listOf("極み", "限り", "至り", "あまり"), 0,
+                mt("Set literary phrase 感激の極み = the height of emotion/gratitude.", "التعبير الأدبي 感激の極み = قمة التأثّر والامتنان.", "Expression figée : 感激の極み.", "Feste Wendung: 感激の極み.", "Expresión fija: 感激の極み.", "固定表达感激の極み，表示“感激之极”。")),
+            prerequisites = listOf("g_n1_006"),
+            relatedIds = listOf("g_n1_006"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_015",
+            orderIndex = 15,
+            level = JlptLevel.BEYOND_N1,
+            name = "〜とて (Even If / Even — Classical)",
+            structure = "Noun / Plain form / V(た) + とて",
+            formation = "Attach とて to nouns, plain clauses, or interrogatives (誰とて, いかなる理由とて)",
+            topic = "Concession",
+            meaning = mt(
+                "Even; even if; not even (elevated classical equivalent of 〜ても / 〜としても).",
+                "حتى؛ حتى لو (مقابل كلاسيكي رفيع لـ 〜ても).",
+                "Même ; quand bien même (forme classique soutenue).",
+                "Selbst; selbst wenn (klassisch-gehoben).",
+                "Incluso; aun si (forma clásica elevada).",
+                "即使……也；哪怕是……（古典书面语）。"
+            ),
+            explanation = mt(
+                "Archaic literary particle adding gravitas to concession, especially common in formal writing and set phrases such as 誰とて (no matter who) or 一瞬とて (not even an instant).",
+                "أداة كلاسيكية تمنح أسلوب الشرط المعارض وقاراً، وترد كثيراً مع 誰とて و一瞬とて.",
+                "Particule littéraire donnant de la solennité à la concession.",
+                "Gehobene literarische Partikel für Konzessivsätze.",
+                "Partícula clásica que aporta solemnidad a la concesión.",
+                "文雅的古典助词，用于强调让步，常见于誰とて、一瞬とて等固定搭配。"
+            ),
+            politeForm = "いかなる天才とて、努力なしに成功は収められません。",
+            casualForm = "たとえ雨とて、予定は変更しない。",
+            positiveForm = "誰とて失敗を恐れるものである。",
+            negativeForm = "一時とて油断は許されない。",
+            conjugations = listOf(
+                conj("Anyone", "誰とて〜ない", "誰とて〜ない"),
+                conj("Even a moment", "一瞬とて", "一瞬とて"),
+                conj("Even a king", "王とて", "王とて"),
+                conj("Even if said", "〜したとて", "〜したとて")
+            ),
+            examples = listOf(
+                ex("どれほど優れた専門家とて、将来のすべてを見通すことはできない。", "どれほど優[すぐ]れた専門家[せんもんか]とて、将来[しょうらい]のすべてを見通[みとお]すことはできない。",
+                    mt("No matter how brilliant an expert may be, they cannot foresee everything.", "مهما كان الخبير بارعاً، لا يمكنه التنبؤ بكل ما في المستقبل.", "Aussi brillant soit-il, nul expert ne peut tout prévoir.", "Selbst der beste Experte kann nicht alles vorhersehen.", "Por brillante que sea un experto, no puede preverlo todo.", "无论多么出色的专家，也无法预见未来的一切。"),
+                    "Dorehodo sugureta senmonka tote, shōrai no subete o mitōsu koto wa dekinai."),
+                ex("戦いの最中は、一瞬とて気を緩めることはできない。", "戦[たたか]いの最中[さいちゅう]は、一瞬[いっしゅん]とて気[き]を緩[ゆる]めることはできない。",
+                    mt("In the heat of battle, one cannot let their guard down for even an instant.", "في خضم المعركة لا يجوز الغفلة ولو للحظة واحدة.", "Au cœur de la bataille, on ne peut relâcher son attention un seul instant.", "Im Gefecht darf man keine Sekunde unachtsam sein.", "En plena batalla no se puede bajar la guardia ni un instante.", "在激战之中，哪怕一瞬间也不能松懈。"),
+                    "Tatakai no saichū wa, isshun tote ki o yurumeru koto wa dekinai.")
+            ),
+            usageSituations = mt("Literature, proverbs, philosophical essays, and solemn speeches.", "الأدب والأمثال والمقالات الفلسفية والخطابات المهيبة.", "Littérature, proverbes, essais.", "Literatur, Sprichwörter, Essays.", "Literatura, proverbios, ensayos.", "文学作品、格言、哲学随笔及庄重致辞。"),
+            commonMistakes = "Avoid in everyday casual speech; sounds overly theatrical outside formal prose or quoted proverbs.",
+            exceptions = "Also occasionally expresses a quotation/reason ('thinking that…') in pure classical texts.",
+            similarPatterns = listOf("〜といえども", "〜たりとも"),
+            detailedComparison = "〜といえども = formal 'even though X is true'. 〜とて = crisper poetic 'even X / even for a moment'.",
+            memoryTip = "Classic contraction of として/といっても → sharp, stately 〜とて!",
+            exercise = exercise("「どれほど準備を重ねた（＿＿＿）、本番で何が起こるか分からない。」",
+                listOf("とて", "に足る", "まじき", "の極み"), 0,
+                mt("Classical concession 'even if you prepare endlessly' → とて.", "أسلوب استدراك كلاسيكي (حتى لو) ← とて.", "Concession classique → とて.", "Klassische Konzession → とて.", "Concesión clásica → とて.", "古典让步“即使反复准备”用とて。")),
+            prerequisites = listOf("g_n1p_008"),
+            relatedIds = listOf("g_n1p_008", "g_n1_009"),
+            classification = GrammarClassification.PEDAGOGICAL
         )
     )
 }

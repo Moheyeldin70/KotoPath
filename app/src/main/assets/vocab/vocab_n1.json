@@ -2,31 +2,2096 @@
   "packId": "n1_core",
   "jlptLevel": "N1",
   "schemaVersion": 1,
-  "contentVersion": "2.2.0",
+  "contentVersion": "2.3.0",
   "entries": [
-    {"id":"v_n1_001","word":"顕著","kanjiSpelling":"顕著","reading":"けんちょ","furigana":"顕著[けんちょ]","romaji":"kencho","meanings":{"en":"remarkable; striking; conspicuous","ar":"ملحوظ؛ بارز","fr":"remarquable; frappant","de":"auffallend; deutlich","es":"notable; marcado","zh":"显著"},"partOfSpeech":"Na-adjective","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts"],"subcategories":["Evaluation"],"example":{"japanese":"ここ数年でリモートワークの普及が顕著になってきた。","furigana":"ここ数年[すうねん]でリモートワークの普及[ふきゅう]が顕著[けんちょ]になってきた。","romaji":"Koko sūnen de rimōtowāku no fukyū ga kencho ni natte kita.","translations":{"en":"In the past few years, the spread of remote work has become striking.","ar":"في السنوات الأخيرة أصبح انتشار العمل عن بعد ملحوظاً.","fr":"La diffusion du télétravail est devenue frappante.","de":"Die Verbreitung von Remote-Arbeit ist deutlich sichtbar.","es":"La difusión del teletrabajo se ha vuelto notable.","zh":"近几年远程办公的普及变得十分显著。"}},"relatedWords":["著しい"],"synonyms":["明白","著しい"],"antonyms":["微細"],"collocations":["顕著な差","顕著に表れる"],"usageNote":{"en":"Preferred in academic papers, news reports, and essays.","ar":"يُفضل استخدامها في الأبحاث والتقارير الإخبارية.","fr":"Employé dans les textes académiques et presse.","de":"Vor allem in Fach- und Pressetexten.","es":"Frecuente en textos académicos.","zh":"多用于学术论文和新闻报道。"},"mnemonic":"Manifest (顕) and written prominently (著).","commonMistake":"Using it for casual everyday compliments where すごい fits.","kanjiIds":["k_n1_001"],"tags":["academic","jlpt"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_002","word":"醍醐味","kanjiSpelling":"醍醐味","reading":"だいごみ","furigana":"醍醐味[だいごみ]","romaji":"daigomi","meanings":{"en":"true charm; finest essence; real thrill","ar":"المتعة الحقيقية؛ الجوهر","fr":"véritable charme","de":"wahrer Genuss","es":"verdadero encanto","zh":"精髓；真正乐趣"},"partOfSpeech":"Noun","jlptLevel":"N1","difficulty":5,"topic":"Society & Culture","categories":["Society & Culture","Idioms & Expressions"],"subcategories":["Aesthetics"],"example":{"japanese":"原作者の言葉のまま読めるのが語学の醍醐味だ。","furigana":"原作者[げんさくしゃ]の言葉[ことば]のまま読[よ]めるのが語学[ごがく]の醍醐味[だいごみ]だ。","romaji":"Gensakusha no kotoba no mama yomeru no ga gogaku no daigomi da.","translations":{"en":"Reading an author's original words is the true thrill of learning languages.","ar":"قراءة كلمات الكاتب الأصلية هي المتعة الحقيقية لتعلم اللغات.","fr":"Lire l'œuvre en version originale est le vrai charme des langues.","de":"Im Original lesen zu können ist der wahre Reiz des Sprachenlernens.","es":"Leer al autor en original es el verdadero encanto de los idiomas.","zh":"能读到原作者原话正是学习语言的精髓。"}},"relatedWords":["魅力","面白み"],"synonyms":["妙味","真髄"],"antonyms":[],"collocations":["旅の醍醐味","最大の醍醐味"],"usageNote":{"en":"Originates from Buddhist texts describing 醍醐, the purest clarified butter.","ar":"أصلها من نصوص تصف أنقى درجات الزبدة المصفاة.","fr":"Vient du terme bouddhique désignant le beurre purifié.","de":"Stammt aus buddhistischen Schriften.","es":"Proviene de textos budistas antiguos.","zh":"源于佛教五味中最上乘的“醍醐”。"},"mnemonic":"The richest flavor (味) saved for those who persist.","commonMistake":"Confusing it with 風味 (literal food flavor).","kanjiIds":[],"tags":["culture","idiom"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_003","word":"余儀なくされる","kanjiSpelling":"余儀なくされる","reading":"よぎなくされる","furigana":"余儀[よぎ]なくされる","romaji":"yogi naku sareru","meanings":{"en":"to be forced/compelled to","ar":"يُضطر إلى","fr":"être contraint de","de":"gezwungen sein zu","es":"verse obligado a","zh":"被迫"},"partOfSpeech":"Expression","jlptLevel":"N1","difficulty":5,"topic":"Formal & Business Japanese","categories":["Formal & Business Japanese","Media & Information","Politics & Government"],"subcategories":["News"],"example":{"japanese":"悪天候のため、イベントの中止を余儀なくされた。","furigana":"悪天候[あくてんこう]のため、イベントの中止[ちゅうし]を余儀[よぎ]なくされた。","romaji":"Akutenkō no tame, ibento no chūshi o yogi naku sareta.","translations":{"en":"Due to bad weather, they were forced to cancel the event.","ar":"بسبب سوء الطقس اضطروا لإلغاء الفعالية.","fr":"Le mauvais temps les a contraints à annuler.","de":"Wegen schlechten Wetters musste die Veranstaltung abgesagt werden.","es":"Por el mal tiempo se vieron obligados a cancelar.","zh":"由于天气恶劣，活动被迫取消。"}},"relatedWords":["やむを得ず"],"synonyms":["強いられる"],"antonyms":["自発的に"],"collocations":["変更を余儀なくされる","撤退を余儀なくされる"],"usageNote":{"en":"High-register journalistic expression for unavoidable external pressure.","ar":"تعبير صحفي رفيع للضرورات القاهرة.","fr":"Registre journalistique soutenu.","de":"Gehobene Pressesprache.","es":"Registro periodístico formal.","zh":"高级新闻与公文表达。"},"mnemonic":"No other option (余儀なし) left to you.","commonMistake":"Using it with trivial personal choices.","kanjiIds":[],"tags":["news","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_004","word":"払拭","kanjiSpelling":"払拭","reading":"ふっしょく","furigana":"払拭[ふっしょく]","romaji":"fusshoku","meanings":{"en":"wiping out; dispelling (doubts/fears)","ar":"تبديد؛ إزالة تامة","fr":"dissiper; balayer","de":"ausräumen; vertreiben","es":"disipar","zh":"消除；抹去"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Abstract Concepts","categories":["Abstract Concepts","Formal & Business Japanese"],"subcategories":["Formal Verbs"],"example":{"japanese":"丁寧な説明によって消費者の不安を払拭した。","furigana":"丁寧[ていねい]な説明[せつめい]によって消費者[しょうひしゃ]の不安[ふあん]を払拭[ふっしょく]した。","romaji":"Teinei na setsumei ni yotte shōhisha no fuan o fusshoku shita.","translations":{"en":"Clear explanations dispelled consumers' anxieties.","ar":"أزال الشرح الدقيق مخاوف المستهلكين.","fr":"Les explications ont dissipé les craintes.","de":"Die klare Erklärung räumte die Ängste aus.","es":"La explicación disipó la inquietud.","zh":"详尽的说明消除了消费者的不安。"}},"relatedWords":["解消"],"synonyms":["一掃","除去"],"antonyms":["増幅"],"collocations":["懸念を払拭する","悪印象を払拭する"],"usageNote":{"en":"Always takes abstract negatives like 不安, 懸念, 誤解, 偏見.","ar":"تُستخدم مع المشاعر السلبية المجردة كالقلق وسوء الفهم.","fr":"S'emploie avec crainte, doute, préjugé.","de":"Für abstrakte Negatives wie Zweifel oder Angst.","es":"Se usa con dudas, miedos o prejuicios.","zh":"常搭配不安、担忧、误解、偏见。"},"mnemonic":"Sweep away (払) and wipe clean (拭) with both hands.","commonMistake":"Reading *はらいしき instead of ふっしょく.","kanjiIds":[],"tags":["formal","jlpt"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_005","word":"汎用性","kanjiSpelling":"汎用性","reading":"はんようせい","furigana":"汎用性[はんようせい]","romaji":"han'yōsei","meanings":{"en":"versatility; generality; multi-purpose nature","ar":"تعدد الاستخدامات؛ المرونة العامة","fr":"polyvalence","de":"Vielseitigkeit","es":"versatilidad","zh":"通用性"},"partOfSpeech":"Noun","jlptLevel":"N1","difficulty":5,"topic":"Programming & Software","categories":["Programming & Software","Technology & Computers","Academic Vocabulary"],"subcategories":["Architecture"],"example":{"japanese":"汎用性の高いライブラリを選ぶと保守が楽になります。","furigana":"汎用性[はんようせい]の高[たか]いライブラリを選[えら]ぶと保守[ほしゅ]が楽[らく]になります。","romaji":"Han'yōsei no takai raiburari o erabu to hoshu ga raku ni narimasu.","translations":{"en":"Choosing a versatile library makes maintenance easier.","ar":"اختيار مكتبة متعددة الاستخدامات يسهل الصيانة.","fr":"Choisir une bibliothèque polyvalente facilite la maintenance.","de":"Eine vielseitige Bibliothek erleichtert die Wartung.","es":"Elegir una librería versátil facilita el mantenimiento.","zh":"选择通用性高的库会让维护更轻松。"}},"relatedWords":["設計","実装","拡張性"],"synonyms":["柔軟性"],"antonyms":["専用"],"collocations":["汎用性が高い","汎用的な設計"],"usageNote":{"en":"Frequent in engineering reviews and technical writing.","ar":"شائعة جداً في المراجعات الهندسية والوثائق التقنية.","fr":"Fréquent en documentation technique.","de":"Häufig in Fachliteratur.","es":"Frecuente en ingeniería.","zh":"技术评审与架构文档常见词。"},"mnemonic":"Broad/pan- (汎) + use (用) + nature (性).","commonMistake":"Pronouncing *ばんようせい instead of はんようせい.","kanjiIds":[],"tags":["programming","tech"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_006","word":"網羅","kanjiSpelling":"網羅","reading":"もうら","furigana":"網羅[もうら]","romaji":"mōra","meanings":{"en":"comprehensive coverage; exhaustion","ar":"شمولية تامة؛ تغطية كاملة","fr":"couverture exhaustive","de":"lückenlose Abdeckung","es":"cobertura exhaustiva","zh":"网罗；全面涵盖"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts"],"subcategories":["Completeness"],"example":{"japanese":"この辞書は基礎から専門用語まで幅広く網羅している。","furigana":"この辞書[じしょ]は基礎[きそ]から専門用語[せんもんようご]まで幅広[はばひろ]く網羅[もうら]している。","romaji":"Kono jisho wa kiso kara senmon yōgo made habahiroku mōra shite iru.","translations":{"en":"This dictionary comprehensively covers terms from basics to specialist vocabulary.","ar":"يغطي هذا القاموس بشكل شامل المصطلحات من الأساسيات حتى التخصص.","fr":"Ce dictionnaire couvre tout, des bases aux termes techniques.","de":"Dieses Wörterbuch deckt alles von Grundlagen bis Fachtermini ab.","es":"Este diccionario abarca desde lo básico hasta términos técnicos.","zh":"这本词典广泛涵盖了从基础到专业的词汇。"}},"relatedWords":["包括","完全"],"synonyms":["包含","カバー"],"antonyms":["抜粋"],"collocations":["全体を網羅する","網羅的な調査"],"usageNote":{"en":"Often used as the na-adjective 網羅的 (exhaustive/comprehensive).","ar":"تُستخدم كثيراً كصفة na بصيغة 網羅的.","fr":"Souvent employé en 網羅的 (exhaustif).","de":"Oft als 網羅的 (umfassend).","es":"Frecuente como 網羅的.","zh":"常用作な形容词網羅的（全面的）。"},"mnemonic":"Casting both a net (網) and a snare (羅) to catch everything.","commonMistake":"Reading *あみら instead of もうら.","kanjiIds":[],"tags":["academic","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_007","word":"刷新","kanjiSpelling":"刷新","reading":"さっしん","furigana":"刷新[さっしん]","romaji":"sasshin","meanings":{"en":"complete overhaul; renewal","ar":"تجديد جذري؛ تحديث شامل","fr":"refonte totale","de":"Grundüberholung","es":"renovación total","zh":"革新；全面翻新"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Business & Economics","categories":["Business & Economics","Programming & Software","Politics & Government"],"subcategories":["Transformation"],"example":{"japanese":"学習カリキュラムを全面的に刷新した。","furigana":"学習[がくしゅう]カリキュラムを全面的[ぜんめんてき]に刷新[さっしん]した。","romaji":"Gakushū karikyuramu o zenmenteki ni sasshin shita.","translations":{"en":"We completely overhauled the learning curriculum.","ar":"أعدنا تجديد المنهج التعليمي بالكامل.","fr":"Nous avons entièrement refondu le programme.","de":"Wir haben den Lehrplan komplett erneuert.","es":"Renovamos por completo el plan de estudios.","zh":"我们全面革新了学习课程。"}},"relatedWords":["改善","変更"],"synonyms":[],"antonyms":[],"collocations":["全面刷新","デザインを刷新する"],"usageNote":{"en":"Stronger than 更新 (update) — implies sweeping structural renewal.","ar":"أقوى من 更新 وتعني تجديداً جذرياً شاملاً.","fr":"Plus fort que 更新.","de":"Stärker als 更新.","es":"Más fuerte que 更新.","zh":"比更新语气更强，指彻底革新。"},"mnemonic":"Brush away (刷) + make new (新).","commonMistake":"Remember the small っ in さっしん.","kanjiIds":[],"tags":["formal","business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_008","word":"踏襲","kanjiSpelling":"踏襲","reading":"とうしゅう","furigana":"踏襲[とうしゅう]","romaji":"tōshū","meanings":{"en":"following established precedent","ar":"السير على النهج السابق","fr":"perpétuation","de":"Übernahme (Tradition)","es":"continuidad","zh":"沿袭"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Politics & Government","categories":["Politics & Government","Society & Culture","Business & Economics"],"subcategories":["Tradition"],"example":{"japanese":"前任者の方針を踏襲することにした。","furigana":"前任者[ぜんにんしゃ]の方針[ほうしん]を踏襲[とうしゅう]することにした。","romaji":"Zenninsha no hōshin o tōshū suru koto ni shita.","translations":{"en":"We decided to follow the predecessor's policy.","ar":"قررنا مواصلة نهج المسؤول السابق.","fr":"Nous avons décidé de suivre la ligne précédente.","de":"Wir folgen der bisherigen Richtlinie.","es":"Decidimos seguir la política anterior.","zh":"我们决定沿袭前任的方针。"}},"relatedWords":["刷新","継承"],"synonyms":[],"antonyms":["刷新"],"collocations":["方針を踏襲する"],"usageNote":{"en":"Often contrasted with 刷新 (overhaul).","ar":"غالباً تُقابل كلمة 刷新.","fr":"Souvent opposé à 刷新.","de":"Oft im Gegensatz zu 刷新.","es":"Opuesto a 刷新.","zh":"常与刷新相对。"},"mnemonic":"Step in footprints (踏) + inherit (襲).","commonMistake":"Often read wrong — double-check とうしゅう.","kanjiIds":[],"tags":["formal"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_009","word":"凌駕","kanjiSpelling":"凌駕","reading":"りょうが","furigana":"凌駕[りょうが]","romaji":"ryōga","meanings":{"en":"surpassing; outclassing","ar":"يتفوّق على؛ يتجاوز بمراحل","fr":"surpasser","de":"übertreffen","es":"superar","zh":"凌驾；超越"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Abstract Concepts","categories":["Abstract Concepts","Academic Vocabulary","Media & Information"],"subcategories":["Excellence"],"example":{"japanese":"新作は前作の記録を大きく凌駕した。","furigana":"新作[しんさく]は前作[ぜんさく]の記録[きろく]を大[おお]きく凌駕[りょうが]した。","romaji":"Shinsaku wa zensaku no kiroku o ōkiku ryōga shita.","translations":{"en":"The new release far surpassed the previous record.","ar":"تجاوز الإصدار الجديد الرقم القياسي السابق بكثير.","fr":"Le nouvel opus a largement surpassé le précédent.","de":"Das neue Werk übertraf den Vorgänger deutlich.","es":"La nueva obra superó ampliamente a la anterior.","zh":"新作大幅超越了前作纪录。"}},"relatedWords":["上回る"],"synonyms":[],"antonyms":[],"collocations":["期待を凌駕する"],"usageNote":{"en":"Elevated literary synonym for 超える / 上回る.","ar":"مرادف أدبي رفيع لـ 超える.","fr":"Synonyme soutenu de 超える.","de":"Gehobener als 超える.","es":"Más literario que 超える.","zh":"书面语，语气比超える更庄重。"},"mnemonic":"Tower over (凌) + ride past (駕).","commonMistake":"Rarely used in casual conversation.","kanjiIds":[],"tags":["literary"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_010","word":"懐疑","kanjiSpelling":"懐疑","reading":"かいぎ","furigana":"懐疑[かいぎ]","romaji":"kaigi","meanings":{"en":"skepticism; doubt","ar":"تشكيك؛ ارتياب","fr":"scepticisme","de":"Skepsis","es":"escepticismo","zh":"怀疑；质疑"},"partOfSpeech":"Noun","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts","Politics & Government"],"subcategories":["Philosophy"],"example":{"japanese":"その結論に懐疑的な意見も多い。","furigana":"その結論[けつろん]に懐疑的[かいぎてき]な意見[いけん]も多[おお]い。","romaji":"Sono ketsuron ni kaigiteki na iken mo ōi.","translations":{"en":"Many opinions remain skeptical of that conclusion.","ar":"توجد آراء عديدة متشككة في تلك النتيجة.","fr":"Beaucoup restent sceptiques face à cette conclusion.","de":"Viele stehen diesem Schluss skeptisch gegenüber.","es":"Muchos son escépticos ante esa conclusión.","zh":"不少人对该结论持怀疑态度。"}},"relatedWords":["疑い"],"synonyms":[],"antonyms":[],"collocations":["懐疑的な目","懐疑論"],"usageNote":{"en":"Usually used as 懐疑的 (skeptical) or 懐疑論 (skepticism).","ar":"غالباً بصيغة 懐疑的.","fr":"Souvent 懐疑的.","de":"Meist 懐疑的.","es":"Suele ser 懐疑的.","zh":"常以懐疑的、懐疑論出现。"},"mnemonic":"Hold in bosom (懐) + doubt (疑).","commonMistake":"Don't confuse with 会議 (meeting — different kanji!).","kanjiIds":[],"tags":["academic"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_011","word":"矜持","kanjiSpelling":"矜持","reading":"きょうじ","furigana":"矜持[きょうじ]","romaji":"kyōji","meanings":{"en":"pride; self-respect","ar":"اعتزاز بالنفس؛ كبرياء نبيل","fr":"fierté; dignité","de":"Stolz; Selbstachtung","es":"orgullo; dignidad","zh":"矜持；自豪"},"partOfSpeech":"Noun","jlptLevel":"N1","difficulty":5,"topic":"Personality","categories":["Personality","Abstract Concepts","Formal & Business Japanese"],"subcategories":["Character"],"example":{"japanese":"職人としての矜持を胸に仕事をする。","furigana":"職人[しょくにん]としての矜持[きょうじ]を胸[むね]に仕事[しごと]をする。","romaji":"Shokunin to shite no kyōji o mune ni shigoto o suru.","translations":{"en":"To work with the quiet pride of a craftsperson.","ar":"يعمل بروح الاعتزاز المهني كحرفي.","fr":"Travailler avec la fierté d'un artisan.","de":"Mit dem Stolz eines Handwerkers arbeiten.","es":"Trabajar con el orgullo de un artesano.","zh":"怀着匠人的自豪感工作。"}},"relatedWords":["誇り"],"synonyms":[],"antonyms":[],"collocations":["矜持を持つ","プロの矜持"],"usageNote":{"en":"Also traditionally read きんじ, though きょうじ is standard today.","ar":"تُقرأ أيضاً きんじ، لكن きょうじ هي الشائعة.","fr":"Aussi lu きんじ.","de":"Auch きんじ gelesen.","es":"También leído きんじ.","zh":"也读きんじ，现代多读きょうじ。"},"mnemonic":"Remember both readings: きょうじ (modern) / きんじ.","commonMistake":"Confusing 矜持 with 単なる自慢 (boasting).","kanjiIds":[],"tags":["literary"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_012","word":"俯瞰","kanjiSpelling":"俯瞰","reading":"ふかん","furigana":"俯瞰[ふかん]","romaji":"fukan","meanings":{"en":"bird's-eye view; holistic perspective","ar":"نظرة شاملة من أعلى","fr":"vue d'ensemble","de":"Vogelperspektive","es":"vista panorámica","zh":"俯瞰；全局视角"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts","Business & Economics"],"subcategories":["Strategy"],"example":{"japanese":"問題全体を俯瞰して考える必要がある。","furigana":"問題全体[もんだいぜんたい]を俯瞰[ふかん]して考[かんが]える必要[ひつよう]がある。","romaji":"Mondai zentai o fukan shite kangaeru hitsuyō ga aru.","translations":{"en":"We need to step back and view the whole issue from above.","ar":"نحتاج للتفكير في المشكلة بنظرة شاملة من الأعلى.","fr":"Il faut prendre du recul sur l'ensemble du problème.","de":"Man muss das Gesamtproblem aus der Vogelperspektive betrachten.","es":"Debemos ver todo el problema con perspectiva global.","zh":"需要从全局视角俯瞰整个问题。"}},"relatedWords":["視点","分析"],"synonyms":[],"antonyms":[],"collocations":["俯瞰的に見る","全体を俯瞰する"],"usageNote":{"en":"Literal aerial view AND figurative big-picture strategy.","ar":"نظرة جوية حرفية ومجازية للاستراتيجية الشاملة.","fr":"Vue aérienne et vision stratégique.","de":"Luftbild und strategischer Überblick.","es":"Vista aérea y estratégica.","zh":"兼指高处俯瞰与全局洞察。"},"mnemonic":"Bow head (俯) + look down/survey (瞰).","commonMistake":"Both kanji are tricky — learn as a pair!","kanjiIds":[],"tags":["academic","business"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_013","word":"陳腐","kanjiSpelling":"陳腐","reading":"ちんぷ","furigana":"陳腐[ちんぷ]","romaji":"chinpu","meanings":{"en":"cliché; trite; hackneyed","ar":"مبتذل؛ مكرّر؛ باهت","fr":"banal; éculé","de":"abgedroschen; banal","es":"trillado; banal","zh":"陈腐；老套"},"partOfSpeech":"na-adjective","jlptLevel":"N1","difficulty":5,"topic":"Media & Information","categories":["Media & Information","Abstract Concepts","Academic Vocabulary"],"subcategories":["Critique"],"example":{"japanese":"陳腐な表現を避けて自分の言葉で書こう。","furigana":"陳腐[ちんぷ]な表現[ひょうげん]を避[さ]けて自分[じぶん]の言葉[ことば]で書[か]こう。","romaji":"Chinpu na hyōgen o sakete jibun no kotoba de kakō.","translations":{"en":"Avoid cliché expressions and write in your own words.","ar":"تجنب التعابير المبتذلة واكتب بأسلوبك الخاص.","fr":"Évitez les clichés et écrivez avec vos mots.","de":"Vermeide abgedroschene Floskeln.","es":"Evita expresiones trilladas y escribe con tus palabras.","zh":"避免陈词滥调，用自己的话写作。"}},"relatedWords":["ありふれた"],"synonyms":[],"antonyms":[],"collocations":["陳腐な表現","陳腐化する"],"usageNote":{"en":"Strong literary critique word for stale ideas or phrases.","ar":"كلمة نقدية للأفكار المكررة والمستهلكة.","fr":"Terme critique pour idées usées.","de":"Kritikwort für Klischees.","es":"Término crítico para clichés.","zh":"评论陈旧观点或表达的高级词。"},"mnemonic":"Old/displayed (陳) + rotten (腐) = stale cliché.","commonMistake":"Saying *陳腐い instead of 陳腐な.","kanjiIds":[],"tags":["literary"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_014","word":"緻密","kanjiSpelling":"緻密","reading":"ちみつ","furigana":"緻密[ちみつ]","romaji":"chimitsu","meanings":{"en":"intricate; meticulous; precise","ar":"دقيق متقن؛ محكم التفاصيل","fr":"minutieux; précis","de":"akribisch; fein","es":"minucioso; preciso","zh":"致密；周密"},"partOfSpeech":"na-adjective","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Programming & Software","Physical Descriptions"],"subcategories":["Quality"],"example":{"japanese":"この小説は緻密な構成で高く評価されている。","furigana":"この小説[しょうせつ]は緻密[ちみつ]な構成[こうせい]で高[たか]く評価[ひょうか]されている。","romaji":"Kono shōsetsu wa chimitsu na kōsei de takaku hyōka sarete iru.","translations":{"en":"This novel is praised for its intricate structure.","ar":"تُمدح هذه الرواية لبنائها الدقيق المحكم.","fr":"Ce roman est loué pour sa structure minutieuse.","de":"Dieser Roman wird für seinen feinen Aufbau gelobt.","es":"Esta novela destaca por su estructura minuciosa.","zh":"这部小说因结构致密而备受赞誉。"}},"relatedWords":["丁寧","正確"],"synonyms":[],"antonyms":[],"collocations":["緻密な計算","緻密な設計"],"usageNote":{"en":"Used for woven texture, scientific design, plans, or storytelling.","ar":"للنسيج والتصاميم الدقيقة والخطط والروايات.","fr":"Tissu, design, plans, récits.","de":"Struktur, Planung, Literatur.","es":"Diseño, planes, novelas.","zh":"可用于规划、设计、描写细致周密。"},"mnemonic":"Fine silk (緻) + dense (密).","commonMistake":"Remember NA-adjective: 緻密な計画.","kanjiIds":[],"tags":["literary","academic"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_015","word":"洗練","kanjiSpelling":"洗練","reading":"せんれん","furigana":"洗練[せんれん]","romaji":"senren","meanings":{"en":"refined; polished; sophisticated","ar":"مصقول؛ راقٍ؛ أنيق","fr":"raffiné; élégant","de":"verfeinert; geschliffen","es":"refinado; pulido","zh":"洗练；精致"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Society & Culture","categories":["Society & Culture","Physical Descriptions","Media & Information"],"subcategories":["Aesthetics"],"example":{"japanese":"洗練されたデザインが利用者に好評だ。","furigana":"洗練[せんれん]されたデザインが見[み]やすく好評[こうひょう]だ。","romaji":"Senren sareta dezain ga miyasuku kōhyō da.","translations":{"en":"The refined design is easy to read and well received.","ar":"التصميم المصقول أنيق وسهل القراءة ونال إعجاب المستخدمين.","fr":"Le design épuré et raffiné est très apprécié.","de":"Das elegante Design kommt sehr gut an.","es":"El diseño refinado es muy valorado.","zh":"精致洗练的设计深受好评。"}},"relatedWords":["上品","美しい"],"synonyms":[],"antonyms":[],"collocations":["洗練された文章","洗練されたUI"],"usageNote":{"en":"Almost always appears in passive modifier form 洗練された.","ar":"غالباً تأتي بصيغة 洗練された.","fr":"Presque toujours 洗練された.","de":"Fast immer 洗練された.","es":"Casi siempre 洗練された.","zh":"最常以洗練された（精致的）使用。"},"mnemonic":"Wash (洗) + polish/knead (練) = perfected elegance.","commonMistake":"Use 洗練された instead of bare 洗練な.","kanjiIds":[],"tags":["aesthetic"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_016","word":"齟齬","kanjiSpelling":"齟齬","reading":"そご","furigana":"齟齬[そご]","romaji":"sogo","meanings":{"en":"discrepancy; mismatch; friction","ar":"تضارب؛ تباين؛ عدم تطابق","fr":"incohérence; désaccord","de":"Widerspruch; Diskrepanz","es":"discrepancia","zh":"齟齬；抵触；分歧"},"partOfSpeech":"Noun","jlptLevel":"N1","difficulty":5,"topic":"Formal & Business Japanese","categories":["Formal & Business Japanese","Communication","Academic Vocabulary"],"subcategories":["Alignment"],"example":{"japanese":"認識の齟齬を防ぐため書面で共有した。","furigana":"認識[にんしき]の齟齬[そご]を防[ふせ]ぐため書面[しょめん]で共有[きょうゆう]した。","romaji":"Ninshiki no sogo o fusegu tame shomen de kyōyū shita.","translations":{"en":"We shared it in writing to prevent any mismatch in understanding.","ar":"شاركناه كتابياً لمنع أي تضارب في الفهم.","fr":"Nous l'avons écrit pour éviter tout malentendu.","de":"Wir haben es schriftlich geteilt, um Missverständnisse zu vermeiden.","es":"Lo compartimos por escrito para evitar discrepancias.","zh":"为避免认知分歧，我们以书面形式共享。"}},"relatedWords":["矛盾","誤解"],"synonyms":[],"antonyms":[],"collocations":["認識の齟齬","齟齬が生じる"],"usageNote":{"en":"Often written in kana as そご in general media.","ar":"تُكتب كثيراً بالهيراغانا そご.","fr":"Souvent écrit そご.","de":"Oft in Kana そご.","es":"A menudo en kana そご.","zh":"媒体中也常写作假名そご。"},"mnemonic":"Uneven teeth (歯) clashing = mismatch!","commonMistake":"Very formal — in casual chat say すれ違い.","kanjiIds":[],"tags":["formal"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_017","word":"頓挫","kanjiSpelling":"頓挫","reading":"とんざ","furigana":"頓挫[とんざ]","romaji":"tonza","meanings":{"en":"setback; stalling; falling through","ar":"تعثّر؛ توقّف مفاجئ","fr":"échec; blocage","de":"Scheitern; Stockung","es":"estancamiento; revés","zh":"受挫；搁浅"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Business & Economics","categories":["Business & Economics","Politics & Government"],"subcategories":["Outcomes"],"example":{"japanese":"資金不足で計画が途中で頓挫した。","furigana":"資金不足[しきんぶそく]で計画[けいかく]が途中[とちゅう]で頓挫[とんざ]した。","romaji":"Shikin busoku de keikaku ga tochū de tonza shita.","translations":{"en":"The plan stalled midway due to a lack of funding.","ar":"تعثّرت الخطة في منتصفها بسبب نقص التمويل.","fr":"Le projet a capoté faute de financement.","de":"Der Plan scheiterte unterwegs aus Geldmangel.","es":"El plan se estancó por falta de fondos.","zh":"因资金不足计划中途受挫。"}},"relatedWords":["失敗","中止"],"synonyms":[],"antonyms":[],"collocations":["計画が頓挫する"],"usageNote":{"en":"Describes ambitious plans halting suddenly mid-execution.","ar":"تصف توقف خطط كبيرة فجأة.","fr":"Projets stoppés net.","de":"Projekte, die ins Stocken geraten.","es":"Planes detenidos de golpe.","zh":"多指计划或谈判中途突然搁浅。"},"mnemonic":"Stumble (頓) + break/frustrate (挫).","commonMistake":"Stronger and more formal than 失敗する.","kanjiIds":[],"tags":["business","news"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_018","word":"不可欠","kanjiSpelling":"不可欠","reading":"ふかけつ","furigana":"不可欠[ふかけつ]","romaji":"fukaketsu","meanings":{"en":"indispensable; essential","ar":"لا غنى عنه؛ جوهري","fr":"indispensable","de":"unverzichtbar","es":"indispensable","zh":"不可或缺"},"partOfSpeech":"na-adjective / Noun","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Business & Economics","Abstract Concepts"],"subcategories":["Necessity"],"example":{"japanese":"地道な復習は言語習得に不可欠だ。","furigana":"地道[じみち]な復習[ふくしゅう]は言語習得[げんごしゅうとく]に不可欠[ふかけつ]だ。","romaji":"Jimichi na fukushū wa gengo shūtoku ni fukaketsu da.","translations":{"en":"Steady review is indispensable for language acquisition.","ar":"المراجعة المستمرة أمر لا غنى عنه لاكتساب اللغة.","fr":"La révision régulière est indispensable.","de":"Regelmäßiges Wiederholen ist unverzichtbar.","es":"El repaso constante es indispensable.","zh":"踏实的复习对语言习得不可或缺。"}},"relatedWords":["必要","重要"],"synonyms":[],"antonyms":[],"collocations":["不可欠な要素","成功に不可欠"],"usageNote":{"en":"Stronger, formal upgrade of 必要 (necessary).","ar":"صيغة رسمية أقوى من 必要.","fr":"Plus fort que 必要.","de":"Stärker als 必要.","es":"Más fuerte que 必要.","zh":"比必要语气更强、更书面。"},"mnemonic":"Not (不) + possible (可) + omit (欠) = cannot be left out!","commonMistake":"Mark the goal with に (成功に不可欠).","kanjiIds":[],"tags":["academic"],"jlptEstimated":true,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_019","word":"示唆","kanjiSpelling":"示唆","reading":"しさ","furigana":"示唆[しさ]","romaji":"shisa","meanings":{"en":"suggestion; hint; implication","ar":"إشارة ضمنية؛ إيحاء","fr":"suggestion; implication","de":"Hinweis; Andeutung","es":"insinuación; indicio","zh":"暗示；启示"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Communication","Formal & Business Japanese"],"subcategories":["Analysis"],"example":{"japanese":"このデータは新たな可能性を示唆しています。","furigana":"このデータは新[あら]たな可能性[かのうせい]を示唆[しさ]しています。","romaji":"Kono dēta wa arata na kanōsei o shisa shite imasu.","translations":{"en":"This data suggests a new possibility.","ar":"تشير هذه البيانات إلى إمكانية جديدة.","fr":"Ces données suggèrent une nouvelle piste.","de":"Diese Daten deuten eine neue Möglichkeit an.","es":"Estos datos sugieren una nueva posibilidad.","zh":"这些数据暗示了新的可能性。"}},"relatedWords":["分析","結論"],"synonyms":["暗示","提示"],"antonyms":[],"collocations":["示唆に富む","示唆を与える"],"usageNote":{"en":"Much more scholarly than 提案 (proposal) or ヒント.","ar":"أكثر أكاديمية بكثير من 提案 أو ヒント.","fr":"Soutenu et académique.","de":"Wissenschaftlicher Begriff.","es":"Término académico.","zh":"书面学术词，意为间接提示或表明。"},"mnemonic":"Show (示) + instigate/prompt (唆) = hinting indirectly.","commonMistake":"Common mistake: misreading 唆 as *けん (correct: さ).","kanjiIds":[],"tags":["academic","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_020","word":"咀嚼","kanjiSpelling":"咀嚼","reading":"そしゃく","furigana":"咀嚼[そしゃく]","romaji":"soshaku","meanings":{"en":"chewing; digesting (ideas thoroughly)","ar":"مضغ؛ استيعاب عميق","fr":"mastication; assimilation","de":"Kauen; Durchdringen","es":"masticación; asimilación","zh":"咀嚼；消化理解"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts","Health & Body"],"subcategories":["Comprehension"],"example":{"japanese":"内容を自分の言葉で咀嚼して説明してください。","furigana":"内容[ないよう]を自分[じぶん]の言葉[ことば]で咀嚼[そしゃく]して説明[せつめい]してください。","romaji":"Naiyō o jibun no kotoba de soshaku shite setsumei shite kudasai.","translations":{"en":"Please digest the content and explain it in your own words.","ar":"استوعب المحتوى جيّداً واشرحه بأسلوبك الخاص.","fr":"Assimilez le contenu et reformulez-le.","de":"Durchdringen Sie den Inhalt und erklären Sie ihn.","es":"Asimila el contenido y explícalo con tus palabras.","zh":"请把内容消化理解后用自己的话说明。"}},"relatedWords":["理解","解釈"],"synonyms":["消化","噛み砕く"],"antonyms":[],"collocations":["情報を咀嚼する","咀嚼力"],"usageNote":{"en":"Literally chewing food; figuratively internalizing complex info.","ar":"حرفياً المضغ، ومجازياً هضم الأفكار والمعلومات.","fr":"Sens propre et figuré.","de":"Wörtlich und bildlich.","es":"Literal y figurado.","zh":"本义咀嚼食物，引申为反复消化理解。"},"mnemonic":"Both kanji carry the mouth radical 口!","commonMistake":"Pronounced そしゃく (watch the unusual kanji 咀嚼).","kanjiIds":[],"tags":["academic","literary"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_021","word":"峻別","kanjiSpelling":"峻別","reading":"しゅんべつ","furigana":"峻別[しゅんべつ]","romaji":"shunbetsu","meanings":{"en":"strict distinction; sharp separation","ar":"تمييز صارم؛ فصل حاسم","fr":"distinction stricte","de":"strikte Trennung","es":"distinción estricta","zh":"严格区分；峻别"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Politics & Government","Abstract Concepts"],"subcategories":["Logic"],"example":{"japanese":"事実と推測は峻別して議論すべきです。","furigana":"事実[じじつ]と推測[すいそく]は峻別[しゅんべつ]して議論[ぎろん]すべきです。","romaji":"Jijitsu to suisoku wa shunbetsu shite giron subeki desu.","translations":{"en":"Facts and speculation should be sharply distinguished in debate.","ar":"يجب الفصل بصرامة بين الحقائق والتكهنات أثناء النقاش.","fr":"Faits et spéculations doivent être strictement distingués.","de":"Fakten und Spekulation müssen klar getrennt werden.","es":"Hechos y especulaciones deben distinguirse estrictamente.","zh":"讨论时应严格区分事实与推测。"}},"relatedWords":["区別","客観"],"synonyms":["厳別"],"antonyms":[],"collocations":["公私を峻別する","事実と意見を峻別する"],"usageNote":{"en":"Stronger and more formal than 区別 (ordinary distinction).","ar":"أقوى وأكثر رسمية من 区別.","fr":"Plus strict que 区別.","de":"Strenger als 区別.","es":"Más riguroso que 区別.","zh":"比区別更强调毫不混淆的严格划分。"},"mnemonic":"Steep/strict (峻) + divide (別) = drawing a sharp cliff between two things.","commonMistake":"Use sparingly in essays and formal discourse.","kanjiIds":[],"tags":["academic","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_022","word":"帰結","kanjiSpelling":"帰結","reading":"きけつ","furigana":"帰結[きけつ]","romaji":"kiketsu","meanings":{"en":"logical consequence; outcome; conclusion","ar":"نتيجة حتمية؛ مآل منطقي","fr":"conséquence logique","de":"Folgerung; Ergebnis","es":"consecuencia lógica","zh":"归结；必然结果"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Academic Vocabulary","categories":["Academic Vocabulary","Abstract Concepts","Politics & Government"],"subcategories":["Reasoning"],"example":{"japanese":"それは長年の怠慢の必然的な帰結です。","furigana":"それは長年[ながねん]の怠慢[たいまん]の必然的[ひつぜんてき]な帰結[きけつ]です。","romaji":"Sore wa naganen no taiman no hitsuzenteki na kiketsu desu.","translations":{"en":"That is the inevitable consequence of years of negligence.","ar":"تلك هي النتيجة الحتمية لسنوات من الإهمال.","fr":"C'est la conséquence inévitable de négligences.","de":"Das ist die unausweichliche Folge.","es":"Es la consecuencia inevitable de años de descuido.","zh":"那是长期懈怠的必然归结。"}},"relatedWords":["結果","結論"],"synonyms":["結末"],"antonyms":[],"collocations":["必然的な帰結","論理的帰結"],"usageNote":{"en":"Emphasizes causal inevitability, more formal than 結果.","ar":"تؤكد على حتمية النتيجة كأثر منطقي.","fr":"Insiste sur la causalité.","de":"Betont Zwangsläufigkeit.","es":"Subraya la causalidad.","zh":"比結果更强调因果推导的必然性。"},"mnemonic":"Return (帰) + tie/conclude (結) = where reasoning finally lands.","commonMistake":"Common phrase: 当然の帰結 / 論理的帰結.","kanjiIds":[],"tags":["academic","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_023","word":"喚起","kanjiSpelling":"喚起","reading":"かんき","furigana":"喚起[かんき]","romaji":"kanki","meanings":{"en":"evoking; arousing; calling attention to","ar":"إثارة؛ استحضار؛ لفت الانتباه","fr":"susciter; éveiller","de":"hervorrufen; wecken","es":"suscitar; evocar","zh":"唤起；引起"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Media & Information","categories":["Media & Information","Communication","Politics & Government"],"subcategories":["Public"],"example":{"japanese":"防災意識を喚起するキャンペーンが始まった。","furigana":"防災意識[ぼうさいいしき]を喚起[かんき]するキャンペーンが始[はじ]まった。","romaji":"Bōsai ishiki o kanki suru kyanpēn ga hajimatta.","translations":{"en":"A campaign to raise disaster-prevention awareness has begun.","ar":"انطلقت حملة للتوعية بالوقاية من الكوارث.","fr":"Une campagne de sensibilisation a débuté.","de":"Eine Kampagne zur Sensibilisierung startete.","es":"Comenzó una campaña para concienciar sobre desastres.","zh":"唤起防灾意识的宣传活动开始了。"}},"relatedWords":["意識","関心"],"synonyms":["呼び起こす"],"antonyms":[],"collocations":["注意を喚起する","関心を喚起する"],"usageNote":{"en":"Very common in journalism: 注意を喚起する (issue a warning/caution).","ar":"شائعة جداً في الإعلام: 注意を喚起する (التحذير/التنبيه).","fr":"Très fréquent dans les médias.","de":"Häufig in Medien.","es":"Común en prensa.","zh":"新闻常见搭配：注意を喚起する（提醒注意）。"},"mnemonic":"Shout/call (喚) + rise (起) = calling awareness to awaken.","commonMistake":"Do not confuse with 換気 (ventilation, same reading かんき!).","kanjiIds":[],"tags":["media","formal"],"jlptEstimated":false,"verificationStatus":"VERIFIED"},
-    {"id":"v_n1_024","word":"醸成","kanjiSpelling":"醸成","reading":"じょうせい","furigana":"醸成[じょうせい]","romaji":"jōsei","meanings":{"en":"fostering; cultivating (atmosphere/culture)","ar":"تربية؛ إنضاج؛ إرساء مناخ","fr":"cultiver; instaurer","de":"fördern; schaffen","es":"fomentar; cultivar","zh":"酿成；培育（氛围）"},"partOfSpeech":"Noun / Suru verb","jlptLevel":"N1","difficulty":5,"topic":"Society & Culture","categories":["Society & Culture","Formal & Business Japanese","Academic Vocabulary"],"subcategories":["Culture"],"example":{"japanese":"多様な意見を尊重する風土を醸成したい。","furigana":"多様[たよう]な意見[いけん]を尊重[そんちょう]する風土[ふうど]を醸成[じょうせい]したい。","romaji":"Tayō na iken o sonchō suru fūdo o jōsei shitai.","translations":{"en":"We want to foster a culture that respects diverse opinions.","ar":"نريد ترسيخ ثقافة تحترم الآراء المتنوعة.","fr":"Nous voulons cultiver un climat d'ouverture.","de":"Wir möchten eine Kultur des Respekts fördern.","es":"Queremos fomentar una cultura de respeto.","zh":"我们希望培育尊重多元意见的氛围。"}},"relatedWords":["文化","信頼"],"synonyms":["育成","形成"],"antonyms":[],"collocations":["風土を醸成する","機運を醸成する"],"usageNote":{"en":"Literally brewing/fermenting; metaphor for slow cultural growth.","ar":"حرفياً التخمير، ومجازياً بناء المناخ الثقافي تدريجياً.","fr":"Image du brassage lent.","de":"Metapher des Reifens.","es":"Metáfora de fermentación.","zh":"本义酿造，引申为逐步培育氛围、意识。"},"mnemonic":"Brew (醸) + form (成) = letting culture slowly ferment into shape.","commonMistake":"Takes abstract objects like 気運, 信頼, 風土, 意識.","kanjiIds":[],"tags":["formal","academic"],"jlptEstimated":false,"verificationStatus":"VERIFIED"}
+    {
+      "id": "v_n1_001",
+      "word": "顕著",
+      "kanjiSpelling": "顕著",
+      "reading": "けんちょ",
+      "furigana": "顕著[けんちょ]",
+      "romaji": "kencho",
+      "meanings": {
+        "en": "remarkable; striking; conspicuous",
+        "ar": "ملحوظ؛ بارز",
+        "fr": "remarquable; frappant",
+        "de": "auffallend; deutlich",
+        "es": "notable; marcado",
+        "zh": "显著"
+      },
+      "partOfSpeech": "Na-adjective",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Evaluation"
+      ],
+      "example": {
+        "japanese": "ここ数年でリモートワークの普及が顕著になってきた。",
+        "furigana": "ここ数年[すうねん]でリモートワークの普及[ふきゅう]が顕著[けんちょ]になってきた。",
+        "romaji": "Koko sūnen de rimōtowāku no fukyū ga kencho ni natte kita.",
+        "translations": {
+          "en": "In the past few years, the spread of remote work has become striking.",
+          "ar": "في السنوات الأخيرة أصبح انتشار العمل عن بعد ملحوظاً.",
+          "fr": "La diffusion du télétravail est devenue frappante.",
+          "de": "Die Verbreitung von Remote-Arbeit ist deutlich sichtbar.",
+          "es": "La difusión del teletrabajo se ha vuelto notable.",
+          "zh": "近几年远程办公的普及变得十分显著。"
+        }
+      },
+      "relatedWords": [
+        "著しい"
+      ],
+      "synonyms": [
+        "明白",
+        "著しい"
+      ],
+      "antonyms": [
+        "微細"
+      ],
+      "collocations": [
+        "顕著な差",
+        "顕著に表れる"
+      ],
+      "usageNote": {
+        "en": "Preferred in academic papers, news reports, and essays.",
+        "ar": "يُفضل استخدامها في الأبحاث والتقارير الإخبارية.",
+        "fr": "Employé dans les textes académiques et presse.",
+        "de": "Vor allem in Fach- und Pressetexten.",
+        "es": "Frecuente en textos académicos.",
+        "zh": "多用于学术论文和新闻报道。"
+      },
+      "mnemonic": "Manifest (顕) and written prominently (著).",
+      "commonMistake": "Using it for casual everyday compliments where すごい fits.",
+      "kanjiIds": [
+        "k_n1_001"
+      ],
+      "tags": [
+        "academic",
+        "jlpt"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_002",
+      "word": "醍醐味",
+      "kanjiSpelling": "醍醐味",
+      "reading": "だいごみ",
+      "furigana": "醍醐味[だいごみ]",
+      "romaji": "daigomi",
+      "meanings": {
+        "en": "true charm; finest essence; real thrill",
+        "ar": "المتعة الحقيقية؛ الجوهر",
+        "fr": "véritable charme",
+        "de": "wahrer Genuss",
+        "es": "verdadero encanto",
+        "zh": "精髓；真正乐趣"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Idioms & Expressions"
+      ],
+      "subcategories": [
+        "Aesthetics"
+      ],
+      "example": {
+        "japanese": "原作者の言葉のまま読めるのが語学の醍醐味だ。",
+        "furigana": "原作者[げんさくしゃ]の言葉[ことば]のまま読[よ]めるのが語学[ごがく]の醍醐味[だいごみ]だ。",
+        "romaji": "Gensakusha no kotoba no mama yomeru no ga gogaku no daigomi da.",
+        "translations": {
+          "en": "Reading an author's original words is the true thrill of learning languages.",
+          "ar": "قراءة كلمات الكاتب الأصلية هي المتعة الحقيقية لتعلم اللغات.",
+          "fr": "Lire l'œuvre en version originale est le vrai charme des langues.",
+          "de": "Im Original lesen zu können ist der wahre Reiz des Sprachenlernens.",
+          "es": "Leer al autor en original es el verdadero encanto de los idiomas.",
+          "zh": "能读到原作者原话正是学习语言的精髓。"
+        }
+      },
+      "relatedWords": [
+        "魅力",
+        "面白み"
+      ],
+      "synonyms": [
+        "妙味",
+        "真髄"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "旅の醍醐味",
+        "最大の醍醐味"
+      ],
+      "usageNote": {
+        "en": "Originates from Buddhist texts describing 醍醐, the purest clarified butter.",
+        "ar": "أصلها من نصوص تصف أنقى درجات الزبدة المصفاة.",
+        "fr": "Vient du terme bouddhique désignant le beurre purifié.",
+        "de": "Stammt aus buddhistischen Schriften.",
+        "es": "Proviene de textos budistas antiguos.",
+        "zh": "源于佛教五味中最上乘的“醍醐”。"
+      },
+      "mnemonic": "The richest flavor (味) saved for those who persist.",
+      "commonMistake": "Confusing it with 風味 (literal food flavor).",
+      "kanjiIds": [],
+      "tags": [
+        "culture",
+        "idiom"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_003",
+      "word": "余儀なくされる",
+      "kanjiSpelling": "余儀なくされる",
+      "reading": "よぎなくされる",
+      "furigana": "余儀[よぎ]なくされる",
+      "romaji": "yogi naku sareru",
+      "meanings": {
+        "en": "to be forced/compelled to",
+        "ar": "يُضطر إلى",
+        "fr": "être contraint de",
+        "de": "gezwungen sein zu",
+        "es": "verse obligado a",
+        "zh": "被迫"
+      },
+      "partOfSpeech": "Expression",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Media & Information",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "News"
+      ],
+      "example": {
+        "japanese": "悪天候のため、イベントの中止を余儀なくされた。",
+        "furigana": "悪天候[あくてんこう]のため、イベントの中止[ちゅうし]を余儀[よぎ]なくされた。",
+        "romaji": "Akutenkō no tame, ibento no chūshi o yogi naku sareta.",
+        "translations": {
+          "en": "Due to bad weather, they were forced to cancel the event.",
+          "ar": "بسبب سوء الطقس اضطروا لإلغاء الفعالية.",
+          "fr": "Le mauvais temps les a contraints à annuler.",
+          "de": "Wegen schlechten Wetters musste die Veranstaltung abgesagt werden.",
+          "es": "Por el mal tiempo se vieron obligados a cancelar.",
+          "zh": "由于天气恶劣，活动被迫取消。"
+        }
+      },
+      "relatedWords": [
+        "やむを得ず"
+      ],
+      "synonyms": [
+        "強いられる"
+      ],
+      "antonyms": [
+        "自発的に"
+      ],
+      "collocations": [
+        "変更を余儀なくされる",
+        "撤退を余儀なくされる"
+      ],
+      "usageNote": {
+        "en": "High-register journalistic expression for unavoidable external pressure.",
+        "ar": "تعبير صحفي رفيع للضرورات القاهرة.",
+        "fr": "Registre journalistique soutenu.",
+        "de": "Gehobene Pressesprache.",
+        "es": "Registro periodístico formal.",
+        "zh": "高级新闻与公文表达。"
+      },
+      "mnemonic": "No other option (余儀なし) left to you.",
+      "commonMistake": "Using it with trivial personal choices.",
+      "kanjiIds": [],
+      "tags": [
+        "news",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_004",
+      "word": "払拭",
+      "kanjiSpelling": "払拭",
+      "reading": "ふっしょく",
+      "furigana": "払拭[ふっしょく]",
+      "romaji": "fusshoku",
+      "meanings": {
+        "en": "wiping out; dispelling (doubts/fears)",
+        "ar": "تبديد؛ إزالة تامة",
+        "fr": "dissiper; balayer",
+        "de": "ausräumen; vertreiben",
+        "es": "disipar",
+        "zh": "消除；抹去"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Abstract Concepts",
+      "categories": [
+        "Abstract Concepts",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Formal Verbs"
+      ],
+      "example": {
+        "japanese": "丁寧な説明によって消費者の不安を払拭した。",
+        "furigana": "丁寧[ていねい]な説明[せつめい]によって消費者[しょうひしゃ]の不安[ふあん]を払拭[ふっしょく]した。",
+        "romaji": "Teinei na setsumei ni yotte shōhisha no fuan o fusshoku shita.",
+        "translations": {
+          "en": "Clear explanations dispelled consumers' anxieties.",
+          "ar": "أزال الشرح الدقيق مخاوف المستهلكين.",
+          "fr": "Les explications ont dissipé les craintes.",
+          "de": "Die klare Erklärung räumte die Ängste aus.",
+          "es": "La explicación disipó la inquietud.",
+          "zh": "详尽的说明消除了消费者的不安。"
+        }
+      },
+      "relatedWords": [
+        "解消"
+      ],
+      "synonyms": [
+        "一掃",
+        "除去"
+      ],
+      "antonyms": [
+        "増幅"
+      ],
+      "collocations": [
+        "懸念を払拭する",
+        "悪印象を払拭する"
+      ],
+      "usageNote": {
+        "en": "Always takes abstract negatives like 不安, 懸念, 誤解, 偏見.",
+        "ar": "تُستخدم مع المشاعر السلبية المجردة كالقلق وسوء الفهم.",
+        "fr": "S'emploie avec crainte, doute, préjugé.",
+        "de": "Für abstrakte Negatives wie Zweifel oder Angst.",
+        "es": "Se usa con dudas, miedos o prejuicios.",
+        "zh": "常搭配不安、担忧、误解、偏见。"
+      },
+      "mnemonic": "Sweep away (払) and wipe clean (拭) with both hands.",
+      "commonMistake": "Reading *はらいしき instead of ふっしょく.",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "jlpt"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_005",
+      "word": "汎用性",
+      "kanjiSpelling": "汎用性",
+      "reading": "はんようせい",
+      "furigana": "汎用性[はんようせい]",
+      "romaji": "han'yōsei",
+      "meanings": {
+        "en": "versatility; generality; multi-purpose nature",
+        "ar": "تعدد الاستخدامات؛ المرونة العامة",
+        "fr": "polyvalence",
+        "de": "Vielseitigkeit",
+        "es": "versatilidad",
+        "zh": "通用性"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Programming & Software",
+      "categories": [
+        "Programming & Software",
+        "Technology & Computers",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Architecture"
+      ],
+      "example": {
+        "japanese": "汎用性の高いライブラリを選ぶと保守が楽になります。",
+        "furigana": "汎用性[はんようせい]の高[たか]いライブラリを選[えら]ぶと保守[ほしゅ]が楽[らく]になります。",
+        "romaji": "Han'yōsei no takai raiburari o erabu to hoshu ga raku ni narimasu.",
+        "translations": {
+          "en": "Choosing a versatile library makes maintenance easier.",
+          "ar": "اختيار مكتبة متعددة الاستخدامات يسهل الصيانة.",
+          "fr": "Choisir une bibliothèque polyvalente facilite la maintenance.",
+          "de": "Eine vielseitige Bibliothek erleichtert die Wartung.",
+          "es": "Elegir una librería versátil facilita el mantenimiento.",
+          "zh": "选择通用性高的库会让维护更轻松。"
+        }
+      },
+      "relatedWords": [
+        "設計",
+        "実装",
+        "拡張性"
+      ],
+      "synonyms": [
+        "柔軟性"
+      ],
+      "antonyms": [
+        "専用"
+      ],
+      "collocations": [
+        "汎用性が高い",
+        "汎用的な設計"
+      ],
+      "usageNote": {
+        "en": "Frequent in engineering reviews and technical writing.",
+        "ar": "شائعة جداً في المراجعات الهندسية والوثائق التقنية.",
+        "fr": "Fréquent en documentation technique.",
+        "de": "Häufig in Fachliteratur.",
+        "es": "Frecuente en ingeniería.",
+        "zh": "技术评审与架构文档常见词。"
+      },
+      "mnemonic": "Broad/pan- (汎) + use (用) + nature (性).",
+      "commonMistake": "Pronouncing *ばんようせい instead of はんようせい.",
+      "kanjiIds": [],
+      "tags": [
+        "programming",
+        "tech"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_006",
+      "word": "網羅",
+      "kanjiSpelling": "網羅",
+      "reading": "もうら",
+      "furigana": "網羅[もうら]",
+      "romaji": "mōra",
+      "meanings": {
+        "en": "comprehensive coverage; exhaustion",
+        "ar": "شمولية تامة؛ تغطية كاملة",
+        "fr": "couverture exhaustive",
+        "de": "lückenlose Abdeckung",
+        "es": "cobertura exhaustiva",
+        "zh": "网罗；全面涵盖"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Completeness"
+      ],
+      "example": {
+        "japanese": "この辞書は基礎から専門用語まで幅広く網羅している。",
+        "furigana": "この辞書[じしょ]は基礎[きそ]から専門用語[せんもんようご]まで幅広[はばひろ]く網羅[もうら]している。",
+        "romaji": "Kono jisho wa kiso kara senmon yōgo made habahiroku mōra shite iru.",
+        "translations": {
+          "en": "This dictionary comprehensively covers terms from basics to specialist vocabulary.",
+          "ar": "يغطي هذا القاموس بشكل شامل المصطلحات من الأساسيات حتى التخصص.",
+          "fr": "Ce dictionnaire couvre tout, des bases aux termes techniques.",
+          "de": "Dieses Wörterbuch deckt alles von Grundlagen bis Fachtermini ab.",
+          "es": "Este diccionario abarca desde lo básico hasta términos técnicos.",
+          "zh": "这本词典广泛涵盖了从基础到专业的词汇。"
+        }
+      },
+      "relatedWords": [
+        "包括",
+        "完全"
+      ],
+      "synonyms": [
+        "包含",
+        "カバー"
+      ],
+      "antonyms": [
+        "抜粋"
+      ],
+      "collocations": [
+        "全体を網羅する",
+        "網羅的な調査"
+      ],
+      "usageNote": {
+        "en": "Often used as the na-adjective 網羅的 (exhaustive/comprehensive).",
+        "ar": "تُستخدم كثيراً كصفة na بصيغة 網羅的.",
+        "fr": "Souvent employé en 網羅的 (exhaustif).",
+        "de": "Oft als 網羅的 (umfassend).",
+        "es": "Frecuente como 網羅的.",
+        "zh": "常用作な形容词網羅的（全面的）。"
+      },
+      "mnemonic": "Casting both a net (網) and a snare (羅) to catch everything.",
+      "commonMistake": "Reading *あみら instead of もうら.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_007",
+      "word": "刷新",
+      "kanjiSpelling": "刷新",
+      "reading": "さっしん",
+      "furigana": "刷新[さっしん]",
+      "romaji": "sasshin",
+      "meanings": {
+        "en": "complete overhaul; renewal",
+        "ar": "تجديد جذري؛ تحديث شامل",
+        "fr": "refonte totale",
+        "de": "Grundüberholung",
+        "es": "renovación total",
+        "zh": "革新；全面翻新"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Programming & Software",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Transformation"
+      ],
+      "example": {
+        "japanese": "学習カリキュラムを全面的に刷新した。",
+        "furigana": "学習[がくしゅう]カリキュラムを全面的[ぜんめんてき]に刷新[さっしん]した。",
+        "romaji": "Gakushū karikyuramu o zenmenteki ni sasshin shita.",
+        "translations": {
+          "en": "We completely overhauled the learning curriculum.",
+          "ar": "أعدنا تجديد المنهج التعليمي بالكامل.",
+          "fr": "Nous avons entièrement refondu le programme.",
+          "de": "Wir haben den Lehrplan komplett erneuert.",
+          "es": "Renovamos por completo el plan de estudios.",
+          "zh": "我们全面革新了学习课程。"
+        }
+      },
+      "relatedWords": [
+        "改善",
+        "変更"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "全面刷新",
+        "デザインを刷新する"
+      ],
+      "usageNote": {
+        "en": "Stronger than 更新 (update) — implies sweeping structural renewal.",
+        "ar": "أقوى من 更新 وتعني تجديداً جذرياً شاملاً.",
+        "fr": "Plus fort que 更新.",
+        "de": "Stärker als 更新.",
+        "es": "Más fuerte que 更新.",
+        "zh": "比更新语气更强，指彻底革新。"
+      },
+      "mnemonic": "Brush away (刷) + make new (新).",
+      "commonMistake": "Remember the small っ in さっしん.",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_008",
+      "word": "踏襲",
+      "kanjiSpelling": "踏襲",
+      "reading": "とうしゅう",
+      "furigana": "踏襲[とうしゅう]",
+      "romaji": "tōshū",
+      "meanings": {
+        "en": "following established precedent",
+        "ar": "السير على النهج السابق",
+        "fr": "perpétuation",
+        "de": "Übernahme (Tradition)",
+        "es": "continuidad",
+        "zh": "沿袭"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Society & Culture",
+        "Business & Economics"
+      ],
+      "subcategories": [
+        "Tradition"
+      ],
+      "example": {
+        "japanese": "前任者の方針を踏襲することにした。",
+        "furigana": "前任者[ぜんにんしゃ]の方針[ほうしん]を踏襲[とうしゅう]することにした。",
+        "romaji": "Zenninsha no hōshin o tōshū suru koto ni shita.",
+        "translations": {
+          "en": "We decided to follow the predecessor's policy.",
+          "ar": "قررنا مواصلة نهج المسؤول السابق.",
+          "fr": "Nous avons décidé de suivre la ligne précédente.",
+          "de": "Wir folgen der bisherigen Richtlinie.",
+          "es": "Decidimos seguir la política anterior.",
+          "zh": "我们决定沿袭前任的方针。"
+        }
+      },
+      "relatedWords": [
+        "刷新",
+        "継承"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "刷新"
+      ],
+      "collocations": [
+        "方針を踏襲する"
+      ],
+      "usageNote": {
+        "en": "Often contrasted with 刷新 (overhaul).",
+        "ar": "غالباً تُقابل كلمة 刷新.",
+        "fr": "Souvent opposé à 刷新.",
+        "de": "Oft im Gegensatz zu 刷新.",
+        "es": "Opuesto a 刷新.",
+        "zh": "常与刷新相对。"
+      },
+      "mnemonic": "Step in footprints (踏) + inherit (襲).",
+      "commonMistake": "Often read wrong — double-check とうしゅう.",
+      "kanjiIds": [],
+      "tags": [
+        "formal"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_009",
+      "word": "凌駕",
+      "kanjiSpelling": "凌駕",
+      "reading": "りょうが",
+      "furigana": "凌駕[りょうが]",
+      "romaji": "ryōga",
+      "meanings": {
+        "en": "surpassing; outclassing",
+        "ar": "يتفوّق على؛ يتجاوز بمراحل",
+        "fr": "surpasser",
+        "de": "übertreffen",
+        "es": "superar",
+        "zh": "凌驾；超越"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Abstract Concepts",
+      "categories": [
+        "Abstract Concepts",
+        "Academic Vocabulary",
+        "Media & Information"
+      ],
+      "subcategories": [
+        "Excellence"
+      ],
+      "example": {
+        "japanese": "新作は前作の記録を大きく凌駕した。",
+        "furigana": "新作[しんさく]は前作[ぜんさく]の記録[きろく]を大[おお]きく凌駕[りょうが]した。",
+        "romaji": "Shinsaku wa zensaku no kiroku o ōkiku ryōga shita.",
+        "translations": {
+          "en": "The new release far surpassed the previous record.",
+          "ar": "تجاوز الإصدار الجديد الرقم القياسي السابق بكثير.",
+          "fr": "Le nouvel opus a largement surpassé le précédent.",
+          "de": "Das neue Werk übertraf den Vorgänger deutlich.",
+          "es": "La nueva obra superó ampliamente a la anterior.",
+          "zh": "新作大幅超越了前作纪录。"
+        }
+      },
+      "relatedWords": [
+        "上回る"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "期待を凌駕する"
+      ],
+      "usageNote": {
+        "en": "Elevated literary synonym for 超える / 上回る.",
+        "ar": "مرادف أدبي رفيع لـ 超える.",
+        "fr": "Synonyme soutenu de 超える.",
+        "de": "Gehobener als 超える.",
+        "es": "Más literario que 超える.",
+        "zh": "书面语，语气比超える更庄重。"
+      },
+      "mnemonic": "Tower over (凌) + ride past (駕).",
+      "commonMistake": "Rarely used in casual conversation.",
+      "kanjiIds": [],
+      "tags": [
+        "literary"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_010",
+      "word": "懐疑",
+      "kanjiSpelling": "懐疑",
+      "reading": "かいぎ",
+      "furigana": "懐疑[かいぎ]",
+      "romaji": "kaigi",
+      "meanings": {
+        "en": "skepticism; doubt",
+        "ar": "تشكيك؛ ارتياب",
+        "fr": "scepticisme",
+        "de": "Skepsis",
+        "es": "escepticismo",
+        "zh": "怀疑；质疑"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Philosophy"
+      ],
+      "example": {
+        "japanese": "その結論に懐疑的な意見も多い。",
+        "furigana": "その結論[けつろん]に懐疑的[かいぎてき]な意見[いけん]も多[おお]い。",
+        "romaji": "Sono ketsuron ni kaigiteki na iken mo ōi.",
+        "translations": {
+          "en": "Many opinions remain skeptical of that conclusion.",
+          "ar": "توجد آراء عديدة متشككة في تلك النتيجة.",
+          "fr": "Beaucoup restent sceptiques face à cette conclusion.",
+          "de": "Viele stehen diesem Schluss skeptisch gegenüber.",
+          "es": "Muchos son escépticos ante esa conclusión.",
+          "zh": "不少人对该结论持怀疑态度。"
+        }
+      },
+      "relatedWords": [
+        "疑い"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "懐疑的な目",
+        "懐疑論"
+      ],
+      "usageNote": {
+        "en": "Usually used as 懐疑的 (skeptical) or 懐疑論 (skepticism).",
+        "ar": "غالباً بصيغة 懐疑的.",
+        "fr": "Souvent 懐疑的.",
+        "de": "Meist 懐疑的.",
+        "es": "Suele ser 懐疑的.",
+        "zh": "常以懐疑的、懐疑論出现。"
+      },
+      "mnemonic": "Hold in bosom (懐) + doubt (疑).",
+      "commonMistake": "Don't confuse with 会議 (meeting — different kanji!).",
+      "kanjiIds": [],
+      "tags": [
+        "academic"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_011",
+      "word": "矜持",
+      "kanjiSpelling": "矜持",
+      "reading": "きょうじ",
+      "furigana": "矜持[きょうじ]",
+      "romaji": "kyōji",
+      "meanings": {
+        "en": "pride; self-respect",
+        "ar": "اعتزاز بالنفس؛ كبرياء نبيل",
+        "fr": "fierté; dignité",
+        "de": "Stolz; Selbstachtung",
+        "es": "orgullo; dignidad",
+        "zh": "矜持；自豪"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Personality",
+      "categories": [
+        "Personality",
+        "Abstract Concepts",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Character"
+      ],
+      "example": {
+        "japanese": "職人としての矜持を胸に仕事をする。",
+        "furigana": "職人[しょくにん]としての矜持[きょうじ]を胸[むね]に仕事[しごと]をする。",
+        "romaji": "Shokunin to shite no kyōji o mune ni shigoto o suru.",
+        "translations": {
+          "en": "To work with the quiet pride of a craftsperson.",
+          "ar": "يعمل بروح الاعتزاز المهني كحرفي.",
+          "fr": "Travailler avec la fierté d'un artisan.",
+          "de": "Mit dem Stolz eines Handwerkers arbeiten.",
+          "es": "Trabajar con el orgullo de un artesano.",
+          "zh": "怀着匠人的自豪感工作。"
+        }
+      },
+      "relatedWords": [
+        "誇り"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "矜持を持つ",
+        "プロの矜持"
+      ],
+      "usageNote": {
+        "en": "Also traditionally read きんじ, though きょうじ is standard today.",
+        "ar": "تُقرأ أيضاً きんじ، لكن きょうじ هي الشائعة.",
+        "fr": "Aussi lu きんじ.",
+        "de": "Auch きんじ gelesen.",
+        "es": "También leído きんじ.",
+        "zh": "也读きんじ，现代多读きょうじ。"
+      },
+      "mnemonic": "Remember both readings: きょうじ (modern) / きんじ.",
+      "commonMistake": "Confusing 矜持 with 単なる自慢 (boasting).",
+      "kanjiIds": [],
+      "tags": [
+        "literary"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_012",
+      "word": "俯瞰",
+      "kanjiSpelling": "俯瞰",
+      "reading": "ふかん",
+      "furigana": "俯瞰[ふかん]",
+      "romaji": "fukan",
+      "meanings": {
+        "en": "bird's-eye view; holistic perspective",
+        "ar": "نظرة شاملة من أعلى",
+        "fr": "vue d'ensemble",
+        "de": "Vogelperspektive",
+        "es": "vista panorámica",
+        "zh": "俯瞰；全局视角"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts",
+        "Business & Economics"
+      ],
+      "subcategories": [
+        "Strategy"
+      ],
+      "example": {
+        "japanese": "問題全体を俯瞰して考える必要がある。",
+        "furigana": "問題全体[もんだいぜんたい]を俯瞰[ふかん]して考[かんが]える必要[ひつよう]がある。",
+        "romaji": "Mondai zentai o fukan shite kangaeru hitsuyō ga aru.",
+        "translations": {
+          "en": "We need to step back and view the whole issue from above.",
+          "ar": "نحتاج للتفكير في المشكلة بنظرة شاملة من الأعلى.",
+          "fr": "Il faut prendre du recul sur l'ensemble du problème.",
+          "de": "Man muss das Gesamtproblem aus der Vogelperspektive betrachten.",
+          "es": "Debemos ver todo el problema con perspectiva global.",
+          "zh": "需要从全局视角俯瞰整个问题。"
+        }
+      },
+      "relatedWords": [
+        "視点",
+        "分析"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "俯瞰的に見る",
+        "全体を俯瞰する"
+      ],
+      "usageNote": {
+        "en": "Literal aerial view AND figurative big-picture strategy.",
+        "ar": "نظرة جوية حرفية ومجازية للاستراتيجية الشاملة.",
+        "fr": "Vue aérienne et vision stratégique.",
+        "de": "Luftbild und strategischer Überblick.",
+        "es": "Vista aérea y estratégica.",
+        "zh": "兼指高处俯瞰与全局洞察。"
+      },
+      "mnemonic": "Bow head (俯) + look down/survey (瞰).",
+      "commonMistake": "Both kanji are tricky — learn as a pair!",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "business"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_013",
+      "word": "陳腐",
+      "kanjiSpelling": "陳腐",
+      "reading": "ちんぷ",
+      "furigana": "陳腐[ちんぷ]",
+      "romaji": "chinpu",
+      "meanings": {
+        "en": "cliché; trite; hackneyed",
+        "ar": "مبتذل؛ مكرّر؛ باهت",
+        "fr": "banal; éculé",
+        "de": "abgedroschen; banal",
+        "es": "trillado; banal",
+        "zh": "陈腐；老套"
+      },
+      "partOfSpeech": "na-adjective",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Media & Information",
+      "categories": [
+        "Media & Information",
+        "Abstract Concepts",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Critique"
+      ],
+      "example": {
+        "japanese": "陳腐な表現を避けて自分の言葉で書こう。",
+        "furigana": "陳腐[ちんぷ]な表現[ひょうげん]を避[さ]けて自分[じぶん]の言葉[ことば]で書[か]こう。",
+        "romaji": "Chinpu na hyōgen o sakete jibun no kotoba de kakō.",
+        "translations": {
+          "en": "Avoid cliché expressions and write in your own words.",
+          "ar": "تجنب التعابير المبتذلة واكتب بأسلوبك الخاص.",
+          "fr": "Évitez les clichés et écrivez avec vos mots.",
+          "de": "Vermeide abgedroschene Floskeln.",
+          "es": "Evita expresiones trilladas y escribe con tus palabras.",
+          "zh": "避免陈词滥调，用自己的话写作。"
+        }
+      },
+      "relatedWords": [
+        "ありふれた"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "陳腐な表現",
+        "陳腐化する"
+      ],
+      "usageNote": {
+        "en": "Strong literary critique word for stale ideas or phrases.",
+        "ar": "كلمة نقدية للأفكار المكررة والمستهلكة.",
+        "fr": "Terme critique pour idées usées.",
+        "de": "Kritikwort für Klischees.",
+        "es": "Término crítico para clichés.",
+        "zh": "评论陈旧观点或表达的高级词。"
+      },
+      "mnemonic": "Old/displayed (陳) + rotten (腐) = stale cliché.",
+      "commonMistake": "Saying *陳腐い instead of 陳腐な.",
+      "kanjiIds": [],
+      "tags": [
+        "literary"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_014",
+      "word": "緻密",
+      "kanjiSpelling": "緻密",
+      "reading": "ちみつ",
+      "furigana": "緻密[ちみつ]",
+      "romaji": "chimitsu",
+      "meanings": {
+        "en": "intricate; meticulous; precise",
+        "ar": "دقيق متقن؛ محكم التفاصيل",
+        "fr": "minutieux; précis",
+        "de": "akribisch; fein",
+        "es": "minucioso; preciso",
+        "zh": "致密；周密"
+      },
+      "partOfSpeech": "na-adjective",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Programming & Software",
+        "Physical Descriptions"
+      ],
+      "subcategories": [
+        "Quality"
+      ],
+      "example": {
+        "japanese": "この小説は緻密な構成で高く評価されている。",
+        "furigana": "この小説[しょうせつ]は緻密[ちみつ]な構成[こうせい]で高[たか]く評価[ひょうか]されている。",
+        "romaji": "Kono shōsetsu wa chimitsu na kōsei de takaku hyōka sarete iru.",
+        "translations": {
+          "en": "This novel is praised for its intricate structure.",
+          "ar": "تُمدح هذه الرواية لبنائها الدقيق المحكم.",
+          "fr": "Ce roman est loué pour sa structure minutieuse.",
+          "de": "Dieser Roman wird für seinen feinen Aufbau gelobt.",
+          "es": "Esta novela destaca por su estructura minuciosa.",
+          "zh": "这部小说因结构致密而备受赞誉。"
+        }
+      },
+      "relatedWords": [
+        "丁寧",
+        "正確"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "緻密な計算",
+        "緻密な設計"
+      ],
+      "usageNote": {
+        "en": "Used for woven texture, scientific design, plans, or storytelling.",
+        "ar": "للنسيج والتصاميم الدقيقة والخطط والروايات.",
+        "fr": "Tissu, design, plans, récits.",
+        "de": "Struktur, Planung, Literatur.",
+        "es": "Diseño, planes, novelas.",
+        "zh": "可用于规划、设计、描写细致周密。"
+      },
+      "mnemonic": "Fine silk (緻) + dense (密).",
+      "commonMistake": "Remember NA-adjective: 緻密な計画.",
+      "kanjiIds": [],
+      "tags": [
+        "literary",
+        "academic"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_015",
+      "word": "洗練",
+      "kanjiSpelling": "洗練",
+      "reading": "せんれん",
+      "furigana": "洗練[せんれん]",
+      "romaji": "senren",
+      "meanings": {
+        "en": "refined; polished; sophisticated",
+        "ar": "مصقول؛ راقٍ؛ أنيق",
+        "fr": "raffiné; élégant",
+        "de": "verfeinert; geschliffen",
+        "es": "refinado; pulido",
+        "zh": "洗练；精致"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Physical Descriptions",
+        "Media & Information"
+      ],
+      "subcategories": [
+        "Aesthetics"
+      ],
+      "example": {
+        "japanese": "洗練されたデザインが利用者に好評だ。",
+        "furigana": "洗練[せんれん]されたデザインが見[み]やすく好評[こうひょう]だ。",
+        "romaji": "Senren sareta dezain ga miyasuku kōhyō da.",
+        "translations": {
+          "en": "The refined design is easy to read and well received.",
+          "ar": "التصميم المصقول أنيق وسهل القراءة ونال إعجاب المستخدمين.",
+          "fr": "Le design épuré et raffiné est très apprécié.",
+          "de": "Das elegante Design kommt sehr gut an.",
+          "es": "El diseño refinado es muy valorado.",
+          "zh": "精致洗练的设计深受好评。"
+        }
+      },
+      "relatedWords": [
+        "上品",
+        "美しい"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "洗練された文章",
+        "洗練されたUI"
+      ],
+      "usageNote": {
+        "en": "Almost always appears in passive modifier form 洗練された.",
+        "ar": "غالباً تأتي بصيغة 洗練された.",
+        "fr": "Presque toujours 洗練された.",
+        "de": "Fast immer 洗練された.",
+        "es": "Casi siempre 洗練された.",
+        "zh": "最常以洗練された（精致的）使用。"
+      },
+      "mnemonic": "Wash (洗) + polish/knead (練) = perfected elegance.",
+      "commonMistake": "Use 洗練された instead of bare 洗練な.",
+      "kanjiIds": [],
+      "tags": [
+        "aesthetic"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_016",
+      "word": "齟齬",
+      "kanjiSpelling": "齟齬",
+      "reading": "そご",
+      "furigana": "齟齬[そご]",
+      "romaji": "sogo",
+      "meanings": {
+        "en": "discrepancy; mismatch; friction",
+        "ar": "تضارب؛ تباين؛ عدم تطابق",
+        "fr": "incohérence; désaccord",
+        "de": "Widerspruch; Diskrepanz",
+        "es": "discrepancia",
+        "zh": "齟齬；抵触；分歧"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Communication",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Alignment"
+      ],
+      "example": {
+        "japanese": "認識の齟齬を防ぐため書面で共有した。",
+        "furigana": "認識[にんしき]の齟齬[そご]を防[ふせ]ぐため書面[しょめん]で共有[きょうゆう]した。",
+        "romaji": "Ninshiki no sogo o fusegu tame shomen de kyōyū shita.",
+        "translations": {
+          "en": "We shared it in writing to prevent any mismatch in understanding.",
+          "ar": "شاركناه كتابياً لمنع أي تضارب في الفهم.",
+          "fr": "Nous l'avons écrit pour éviter tout malentendu.",
+          "de": "Wir haben es schriftlich geteilt, um Missverständnisse zu vermeiden.",
+          "es": "Lo compartimos por escrito para evitar discrepancias.",
+          "zh": "为避免认知分歧，我们以书面形式共享。"
+        }
+      },
+      "relatedWords": [
+        "矛盾",
+        "誤解"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "認識の齟齬",
+        "齟齬が生じる"
+      ],
+      "usageNote": {
+        "en": "Often written in kana as そご in general media.",
+        "ar": "تُكتب كثيراً بالهيراغانا そご.",
+        "fr": "Souvent écrit そご.",
+        "de": "Oft in Kana そご.",
+        "es": "A menudo en kana そご.",
+        "zh": "媒体中也常写作假名そご。"
+      },
+      "mnemonic": "Uneven teeth (歯) clashing = mismatch!",
+      "commonMistake": "Very formal — in casual chat say すれ違い.",
+      "kanjiIds": [],
+      "tags": [
+        "formal"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_017",
+      "word": "頓挫",
+      "kanjiSpelling": "頓挫",
+      "reading": "とんざ",
+      "furigana": "頓挫[とんざ]",
+      "romaji": "tonza",
+      "meanings": {
+        "en": "setback; stalling; falling through",
+        "ar": "تعثّر؛ توقّف مفاجئ",
+        "fr": "échec; blocage",
+        "de": "Scheitern; Stockung",
+        "es": "estancamiento; revés",
+        "zh": "受挫；搁浅"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Outcomes"
+      ],
+      "example": {
+        "japanese": "資金不足で計画が途中で頓挫した。",
+        "furigana": "資金不足[しきんぶそく]で計画[けいかく]が途中[とちゅう]で頓挫[とんざ]した。",
+        "romaji": "Shikin busoku de keikaku ga tochū de tonza shita.",
+        "translations": {
+          "en": "The plan stalled midway due to a lack of funding.",
+          "ar": "تعثّرت الخطة في منتصفها بسبب نقص التمويل.",
+          "fr": "Le projet a capoté faute de financement.",
+          "de": "Der Plan scheiterte unterwegs aus Geldmangel.",
+          "es": "El plan se estancó por falta de fondos.",
+          "zh": "因资金不足计划中途受挫。"
+        }
+      },
+      "relatedWords": [
+        "失敗",
+        "中止"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "計画が頓挫する"
+      ],
+      "usageNote": {
+        "en": "Describes ambitious plans halting suddenly mid-execution.",
+        "ar": "تصف توقف خطط كبيرة فجأة.",
+        "fr": "Projets stoppés net.",
+        "de": "Projekte, die ins Stocken geraten.",
+        "es": "Planes detenidos de golpe.",
+        "zh": "多指计划或谈判中途突然搁浅。"
+      },
+      "mnemonic": "Stumble (頓) + break/frustrate (挫).",
+      "commonMistake": "Stronger and more formal than 失敗する.",
+      "kanjiIds": [],
+      "tags": [
+        "business",
+        "news"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_018",
+      "word": "不可欠",
+      "kanjiSpelling": "不可欠",
+      "reading": "ふかけつ",
+      "furigana": "不可欠[ふかけつ]",
+      "romaji": "fukaketsu",
+      "meanings": {
+        "en": "indispensable; essential",
+        "ar": "لا غنى عنه؛ جوهري",
+        "fr": "indispensable",
+        "de": "unverzichtbar",
+        "es": "indispensable",
+        "zh": "不可或缺"
+      },
+      "partOfSpeech": "na-adjective / Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Business & Economics",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Necessity"
+      ],
+      "example": {
+        "japanese": "地道な復習は言語習得に不可欠だ。",
+        "furigana": "地道[じみち]な復習[ふくしゅう]は言語習得[げんごしゅうとく]に不可欠[ふかけつ]だ。",
+        "romaji": "Jimichi na fukushū wa gengo shūtoku ni fukaketsu da.",
+        "translations": {
+          "en": "Steady review is indispensable for language acquisition.",
+          "ar": "المراجعة المستمرة أمر لا غنى عنه لاكتساب اللغة.",
+          "fr": "La révision régulière est indispensable.",
+          "de": "Regelmäßiges Wiederholen ist unverzichtbar.",
+          "es": "El repaso constante es indispensable.",
+          "zh": "踏实的复习对语言习得不可或缺。"
+        }
+      },
+      "relatedWords": [
+        "必要",
+        "重要"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [
+        "不可欠な要素",
+        "成功に不可欠"
+      ],
+      "usageNote": {
+        "en": "Stronger, formal upgrade of 必要 (necessary).",
+        "ar": "صيغة رسمية أقوى من 必要.",
+        "fr": "Plus fort que 必要.",
+        "de": "Stärker als 必要.",
+        "es": "Más fuerte que 必要.",
+        "zh": "比必要语气更强、更书面。"
+      },
+      "mnemonic": "Not (不) + possible (可) + omit (欠) = cannot be left out!",
+      "commonMistake": "Mark the goal with に (成功に不可欠).",
+      "kanjiIds": [],
+      "tags": [
+        "academic"
+      ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_019",
+      "word": "示唆",
+      "kanjiSpelling": "示唆",
+      "reading": "しさ",
+      "furigana": "示唆[しさ]",
+      "romaji": "shisa",
+      "meanings": {
+        "en": "suggestion; hint; implication",
+        "ar": "إشارة ضمنية؛ إيحاء",
+        "fr": "suggestion; implication",
+        "de": "Hinweis; Andeutung",
+        "es": "insinuación; indicio",
+        "zh": "暗示；启示"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Communication",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Analysis"
+      ],
+      "example": {
+        "japanese": "このデータは新たな可能性を示唆しています。",
+        "furigana": "このデータは新[あら]たな可能性[かのうせい]を示唆[しさ]しています。",
+        "romaji": "Kono dēta wa arata na kanōsei o shisa shite imasu.",
+        "translations": {
+          "en": "This data suggests a new possibility.",
+          "ar": "تشير هذه البيانات إلى إمكانية جديدة.",
+          "fr": "Ces données suggèrent une nouvelle piste.",
+          "de": "Diese Daten deuten eine neue Möglichkeit an.",
+          "es": "Estos datos sugieren una nueva posibilidad.",
+          "zh": "这些数据暗示了新的可能性。"
+        }
+      },
+      "relatedWords": [
+        "分析",
+        "結論"
+      ],
+      "synonyms": [
+        "暗示",
+        "提示"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "示唆に富む",
+        "示唆を与える"
+      ],
+      "usageNote": {
+        "en": "Much more scholarly than 提案 (proposal) or ヒント.",
+        "ar": "أكثر أكاديمية بكثير من 提案 أو ヒント.",
+        "fr": "Soutenu et académique.",
+        "de": "Wissenschaftlicher Begriff.",
+        "es": "Término académico.",
+        "zh": "书面学术词，意为间接提示或表明。"
+      },
+      "mnemonic": "Show (示) + instigate/prompt (唆) = hinting indirectly.",
+      "commonMistake": "Common mistake: misreading 唆 as *けん (correct: さ).",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_020",
+      "word": "咀嚼",
+      "kanjiSpelling": "咀嚼",
+      "reading": "そしゃく",
+      "furigana": "咀嚼[そしゃく]",
+      "romaji": "soshaku",
+      "meanings": {
+        "en": "chewing; digesting (ideas thoroughly)",
+        "ar": "مضغ؛ استيعاب عميق",
+        "fr": "mastication; assimilation",
+        "de": "Kauen; Durchdringen",
+        "es": "masticación; asimilación",
+        "zh": "咀嚼；消化理解"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts",
+        "Health & Body"
+      ],
+      "subcategories": [
+        "Comprehension"
+      ],
+      "example": {
+        "japanese": "内容を自分の言葉で咀嚼して説明してください。",
+        "furigana": "内容[ないよう]を自分[じぶん]の言葉[ことば]で咀嚼[そしゃく]して説明[せつめい]してください。",
+        "romaji": "Naiyō o jibun no kotoba de soshaku shite setsumei shite kudasai.",
+        "translations": {
+          "en": "Please digest the content and explain it in your own words.",
+          "ar": "استوعب المحتوى جيّداً واشرحه بأسلوبك الخاص.",
+          "fr": "Assimilez le contenu et reformulez-le.",
+          "de": "Durchdringen Sie den Inhalt und erklären Sie ihn.",
+          "es": "Asimila el contenido y explícalo con tus palabras.",
+          "zh": "请把内容消化理解后用自己的话说明。"
+        }
+      },
+      "relatedWords": [
+        "理解",
+        "解釈"
+      ],
+      "synonyms": [
+        "消化",
+        "噛み砕く"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "情報を咀嚼する",
+        "咀嚼力"
+      ],
+      "usageNote": {
+        "en": "Literally chewing food; figuratively internalizing complex info.",
+        "ar": "حرفياً المضغ، ومجازياً هضم الأفكار والمعلومات.",
+        "fr": "Sens propre et figuré.",
+        "de": "Wörtlich und bildlich.",
+        "es": "Literal y figurado.",
+        "zh": "本义咀嚼食物，引申为反复消化理解。"
+      },
+      "mnemonic": "Both kanji carry the mouth radical 口!",
+      "commonMistake": "Pronounced そしゃく (watch the unusual kanji 咀嚼).",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "literary"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_021",
+      "word": "峻別",
+      "kanjiSpelling": "峻別",
+      "reading": "しゅんべつ",
+      "furigana": "峻別[しゅんべつ]",
+      "romaji": "shunbetsu",
+      "meanings": {
+        "en": "strict distinction; sharp separation",
+        "ar": "تمييز صارم؛ فصل حاسم",
+        "fr": "distinction stricte",
+        "de": "strikte Trennung",
+        "es": "distinción estricta",
+        "zh": "严格区分；峻别"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Politics & Government",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Logic"
+      ],
+      "example": {
+        "japanese": "事実と推測は峻別して議論すべきです。",
+        "furigana": "事実[じじつ]と推測[すいそく]は峻別[しゅんべつ]して議論[ぎろん]すべきです。",
+        "romaji": "Jijitsu to suisoku wa shunbetsu shite giron subeki desu.",
+        "translations": {
+          "en": "Facts and speculation should be sharply distinguished in debate.",
+          "ar": "يجب الفصل بصرامة بين الحقائق والتكهنات أثناء النقاش.",
+          "fr": "Faits et spéculations doivent être strictement distingués.",
+          "de": "Fakten und Spekulation müssen klar getrennt werden.",
+          "es": "Hechos y especulaciones deben distinguirse estrictamente.",
+          "zh": "讨论时应严格区分事实与推测。"
+        }
+      },
+      "relatedWords": [
+        "区別",
+        "客観"
+      ],
+      "synonyms": [
+        "厳別"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "公私を峻別する",
+        "事実と意見を峻別する"
+      ],
+      "usageNote": {
+        "en": "Stronger and more formal than 区別 (ordinary distinction).",
+        "ar": "أقوى وأكثر رسمية من 区別.",
+        "fr": "Plus strict que 区別.",
+        "de": "Strenger als 区別.",
+        "es": "Más riguroso que 区別.",
+        "zh": "比区別更强调毫不混淆的严格划分。"
+      },
+      "mnemonic": "Steep/strict (峻) + divide (別) = drawing a sharp cliff between two things.",
+      "commonMistake": "Use sparingly in essays and formal discourse.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_022",
+      "word": "帰結",
+      "kanjiSpelling": "帰結",
+      "reading": "きけつ",
+      "furigana": "帰結[きけつ]",
+      "romaji": "kiketsu",
+      "meanings": {
+        "en": "logical consequence; outcome; conclusion",
+        "ar": "نتيجة حتمية؛ مآل منطقي",
+        "fr": "conséquence logique",
+        "de": "Folgerung; Ergebnis",
+        "es": "consecuencia lógica",
+        "zh": "归结；必然结果"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Reasoning"
+      ],
+      "example": {
+        "japanese": "それは長年の怠慢の必然的な帰結です。",
+        "furigana": "それは長年[ながねん]の怠慢[たいまん]の必然的[ひつぜんてき]な帰結[きけつ]です。",
+        "romaji": "Sore wa naganen no taiman no hitsuzenteki na kiketsu desu.",
+        "translations": {
+          "en": "That is the inevitable consequence of years of negligence.",
+          "ar": "تلك هي النتيجة الحتمية لسنوات من الإهمال.",
+          "fr": "C'est la conséquence inévitable de négligences.",
+          "de": "Das ist die unausweichliche Folge.",
+          "es": "Es la consecuencia inevitable de años de descuido.",
+          "zh": "那是长期懈怠的必然归结。"
+        }
+      },
+      "relatedWords": [
+        "結果",
+        "結論"
+      ],
+      "synonyms": [
+        "結末"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "必然的な帰結",
+        "論理的帰結"
+      ],
+      "usageNote": {
+        "en": "Emphasizes causal inevitability, more formal than 結果.",
+        "ar": "تؤكد على حتمية النتيجة كأثر منطقي.",
+        "fr": "Insiste sur la causalité.",
+        "de": "Betont Zwangsläufigkeit.",
+        "es": "Subraya la causalidad.",
+        "zh": "比結果更强调因果推导的必然性。"
+      },
+      "mnemonic": "Return (帰) + tie/conclude (結) = where reasoning finally lands.",
+      "commonMistake": "Common phrase: 当然の帰結 / 論理的帰結.",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_023",
+      "word": "喚起",
+      "kanjiSpelling": "喚起",
+      "reading": "かんき",
+      "furigana": "喚起[かんき]",
+      "romaji": "kanki",
+      "meanings": {
+        "en": "evoking; arousing; calling attention to",
+        "ar": "إثارة؛ استحضار؛ لفت الانتباه",
+        "fr": "susciter; éveiller",
+        "de": "hervorrufen; wecken",
+        "es": "suscitar; evocar",
+        "zh": "唤起；引起"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Media & Information",
+      "categories": [
+        "Media & Information",
+        "Communication",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Public"
+      ],
+      "example": {
+        "japanese": "防災意識を喚起するキャンペーンが始まった。",
+        "furigana": "防災意識[ぼうさいいしき]を喚起[かんき]するキャンペーンが始[はじ]まった。",
+        "romaji": "Bōsai ishiki o kanki suru kyanpēn ga hajimatta.",
+        "translations": {
+          "en": "A campaign to raise disaster-prevention awareness has begun.",
+          "ar": "انطلقت حملة للتوعية بالوقاية من الكوارث.",
+          "fr": "Une campagne de sensibilisation a débuté.",
+          "de": "Eine Kampagne zur Sensibilisierung startete.",
+          "es": "Comenzó una campaña para concienciar sobre desastres.",
+          "zh": "唤起防灾意识的宣传活动开始了。"
+        }
+      },
+      "relatedWords": [
+        "意識",
+        "関心"
+      ],
+      "synonyms": [
+        "呼び起こす"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "注意を喚起する",
+        "関心を喚起する"
+      ],
+      "usageNote": {
+        "en": "Very common in journalism: 注意を喚起する (issue a warning/caution).",
+        "ar": "شائعة جداً في الإعلام: 注意を喚起する (التحذير/التنبيه).",
+        "fr": "Très fréquent dans les médias.",
+        "de": "Häufig in Medien.",
+        "es": "Común en prensa.",
+        "zh": "新闻常见搭配：注意を喚起する（提醒注意）。"
+      },
+      "mnemonic": "Shout/call (喚) + rise (起) = calling awareness to awaken.",
+      "commonMistake": "Do not confuse with 換気 (ventilation, same reading かんき!).",
+      "kanjiIds": [],
+      "tags": [
+        "media",
+        "formal"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_024",
+      "word": "醸成",
+      "kanjiSpelling": "醸成",
+      "reading": "じょうせい",
+      "furigana": "醸成[じょうせい]",
+      "romaji": "jōsei",
+      "meanings": {
+        "en": "fostering; cultivating (atmosphere/culture)",
+        "ar": "تربية؛ إنضاج؛ إرساء مناخ",
+        "fr": "cultiver; instaurer",
+        "de": "fördern; schaffen",
+        "es": "fomentar; cultivar",
+        "zh": "酿成；培育（氛围）"
+      },
+      "partOfSpeech": "Noun / Suru verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Formal & Business Japanese",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Culture"
+      ],
+      "example": {
+        "japanese": "多様な意見を尊重する風土を醸成したい。",
+        "furigana": "多様[たよう]な意見[いけん]を尊重[そんちょう]する風土[ふうど]を醸成[じょうせい]したい。",
+        "romaji": "Tayō na iken o sonchō suru fūdo o jōsei shitai.",
+        "translations": {
+          "en": "We want to foster a culture that respects diverse opinions.",
+          "ar": "نريد ترسيخ ثقافة تحترم الآراء المتنوعة.",
+          "fr": "Nous voulons cultiver un climat d'ouverture.",
+          "de": "Wir möchten eine Kultur des Respekts fördern.",
+          "es": "Queremos fomentar una cultura de respeto.",
+          "zh": "我们希望培育尊重多元意见的氛围。"
+        }
+      },
+      "relatedWords": [
+        "文化",
+        "信頼"
+      ],
+      "synonyms": [
+        "育成",
+        "形成"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "風土を醸成する",
+        "機運を醸成する"
+      ],
+      "usageNote": {
+        "en": "Literally brewing/fermenting; metaphor for slow cultural growth.",
+        "ar": "حرفياً التخمير، ومجازياً بناء المناخ الثقافي تدريجياً.",
+        "fr": "Image du brassage lent.",
+        "de": "Metapher des Reifens.",
+        "es": "Metáfora de fermentación.",
+        "zh": "本义酿造，引申为逐步培育氛围、意识。"
+      },
+      "mnemonic": "Brew (醸) + form (成) = letting culture slowly ferment into shape.",
+      "commonMistake": "Takes abstract objects like 気運, 信頼, 風土, 意識.",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "academic"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_025",
+      "word": "看過",
+      "kanjiSpelling": "看過",
+      "reading": "かんか",
+      "furigana": "看過[かんか]",
+      "romaji": "kanka",
+      "meanings": {
+        "en": "overlooking; letting pass unchallenged",
+        "ar": "التغاضي عن؛ غض الطرف",
+        "fr": "négliger; fermer les yeux",
+        "de": "übersehen; dulden",
+        "es": "pasar por alto",
+        "zh": "忽视；放任不管"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Politics & Government",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Judgment"
+      ],
+      "example": {
+        "japanese": "このような重大な違反を看過することはできない。",
+        "furigana": "このような重大[じゅうだい]な違反[いはん]を看過[かんか]することはできない。",
+        "romaji": "Kono yō na jūdai na ihan o kanka suru koto wa dekinai.",
+        "translations": {
+          "en": "We cannot overlook such a serious violation.",
+          "ar": "لا يمكننا التغاضي عن مخالفة خطيرة كهذه.",
+          "fr": "Nous ne pouvons pas fermer les yeux sur une infraction aussi grave.",
+          "de": "Einen so schweren Verstoß können wir nicht durchgehen lassen.",
+          "es": "No podemos pasar por alto una infracción tan grave.",
+          "zh": "我们不能对如此严重的违规行为视而不见。"
+        }
+      },
+      "relatedWords": [
+        "見過ごす",
+        "黙認"
+      ],
+      "synonyms": [
+        "黙認",
+        "見過ごす"
+      ],
+      "antonyms": [
+        "追及"
+      ],
+      "collocations": [
+        "看過できない",
+        "看過しがたい"
+      ],
+      "usageNote": {
+        "en": "Almost always used in negative form: 看過できない/看過し難い.",
+        "ar": "تُستخدم غالباً بصيغة النفي: 看過できない.",
+        "fr": "S'emploie presque toujours à la forme négative.",
+        "de": "Fast immer verneint: 看過できない.",
+        "es": "Casi siempre en negativa: 看過できない.",
+        "zh": "几乎总是用于否定语境：看過できない。"
+      },
+      "mnemonic": "Watch (看) + pass by (過) = see it and let it pass.",
+      "commonMistake": "Do not confuse with 看護 (nursing) — both start with 看.",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "criticism"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_026",
+      "word": "軋轢",
+      "kanjiSpelling": "軋轢",
+      "reading": "あつれき",
+      "furigana": "軋轢[あつれき]",
+      "romaji": "atsureki",
+      "meanings": {
+        "en": "friction; discord; strife",
+        "ar": "احتكاك؛ خلاف؛ تنافر",
+        "fr": "friction; discorde",
+        "de": "Reibung; Zwietracht",
+        "es": "fricción; discordia",
+        "zh": "摩擦；不和"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Politics & Government",
+        "Communication"
+      ],
+      "subcategories": [
+        "Conflict"
+      ],
+      "example": {
+        "japanese": "部門間の軋轢を解消するため、定期的な対話を始めた。",
+        "furigana": "部門間[ぶもんかん]の軋轢[あつれき]を解消[かいしょう]するため、定期的[ていきてき]な対話[たいわ]を始[はじ]めた。",
+        "romaji": "Bumonkan no atsureki o kaishō suru tame, teikiteki na taiwa o hajimeta.",
+        "translations": {
+          "en": "To resolve friction between departments, regular dialogues were started.",
+          "ar": "لإنهاء الاحتكاك بين الأقسام، بدأنا حوارات منتظمة.",
+          "fr": "Pour dissiper les frictions entre services, un dialogue régulier a été instauré.",
+          "de": "Um Reibungen zwischen Abteilungen abzubauen, begannen regelmäßige Gespräche.",
+          "es": "Para resolver la fricción entre departamentos, se iniciaron diálogos periódicos.",
+          "zh": "为消除部门间的摩擦，已开始定期对话。"
+        }
+      },
+      "relatedWords": [
+        "対立",
+        "摩擦"
+      ],
+      "synonyms": [
+        "摩擦",
+        "不和"
+      ],
+      "antonyms": [
+        "調和"
+      ],
+      "collocations": [
+        "軋轢を生む",
+        "軋轢が深まる"
+      ],
+      "usageNote": {
+        "en": "Describes lingering tension between people, groups, or nations.",
+        "ar": "يصف توتراً مستمراً بين الأشخاص أو الجهات.",
+        "fr": "Décrit une tension persistante entre groupes.",
+        "de": "Bezeichnet anhaltende Spannungen.",
+        "es": "Describe tensión persistente entre grupos.",
+        "zh": "形容人、组织或国家间的长期矛盾摩擦。"
+      },
+      "mnemonic": "Both kanji contain 車 (cart wheels grinding together!).",
+      "commonMistake": "Non-joyo kanji; often written in kana あつれき or with furigana.",
+      "kanjiIds": [],
+      "tags": [
+        "society",
+        "literary"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_027",
+      "word": "邁進",
+      "kanjiSpelling": "邁進",
+      "reading": "まいしん",
+      "furigana": "邁進[まいしん]",
+      "romaji": "maishin",
+      "meanings": {
+        "en": "pushing forward; striving vigorously",
+        "ar": "المضي قدماً بعزم",
+        "fr": "aller de l'avant avec ardeur",
+        "de": "tatkräftig voranschreiten",
+        "es": "avanzar con determinación",
+        "zh": "勇往直前；迈进"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Personality",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Ambition"
+      ],
+      "example": {
+        "japanese": "掲げた目標の達成に向けて、チーム一丸となって邁進する。",
+        "furigana": "掲[かか]げた目標[もくひょう]の達成[たっせい]に向[む]けて、チーム一丸[いちがん]となって邁進[まいしん]する。",
+        "romaji": "Kakageta mokuhyō no tassei ni mukete, chīmu ichigan to natte maishin suru.",
+        "translations": {
+          "en": "The team pushes forward as one toward achieving the stated goal.",
+          "ar": "يمضي الفريق قدماً صفاً واحداً نحو تحقيق الهدف المعلن.",
+          "fr": "L'équipe avance unie vers l'objectif fixé.",
+          "de": "Das Team strebt geschlossen dem gesetzten Ziel entgegen.",
+          "es": "El equipo avanza unido hacia la meta fijada.",
+          "zh": "团队团结一致，朝着既定目标迈进。"
+        }
+      },
+      "relatedWords": [
+        "前進",
+        "努力"
+      ],
+      "synonyms": [
+        "精進",
+        "驀進"
+      ],
+      "antonyms": [
+        "停滞"
+      ],
+      "collocations": [
+        "目標に向かって邁進する"
+      ],
+      "usageNote": {
+        "en": "Common in New Year speeches and corporate mission statements.",
+        "ar": "شائعة في خطابات الشركات ورأس السنة.",
+        "fr": "Fréquent dans les discours d'entreprise.",
+        "de": "Häufig in Reden und Leitbildern.",
+        "es": "Frecuente en discursos corporativos.",
+        "zh": "常用于致辞与企业愿景宣言。"
+      },
+      "mnemonic": "Stride boldly (邁) + advance (進).",
+      "commonMistake": "High-register; too dramatic for saying 'I'll walk to the store'.",
+      "kanjiIds": [],
+      "tags": [
+        "formal",
+        "motivation"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_028",
+      "word": "瓦解",
+      "kanjiSpelling": "瓦解",
+      "reading": "がかい",
+      "furigana": "瓦解[がかい]",
+      "romaji": "gakai",
+      "meanings": {
+        "en": "collapse; crumbling; disintegration",
+        "ar": "انهيار؛ تفكّك",
+        "fr": "effondrement; désagrégation",
+        "de": "Zusammenbruch; Zerfall",
+        "es": "colapso; desintegración",
+        "zh": "瓦解；崩溃"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Society & Culture",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Decline"
+      ],
+      "example": {
+        "japanese": "内部の対立が深刻化し、長年続いた組織が瓦解した。",
+        "furigana": "内部[ないぶ]の対立[たいりつ]が深刻化[しんこくか]し、長年[ながねん]続[つづ]いた組織[そしき]が瓦解[がかい]した。",
+        "romaji": "Naibu no tairitsu ga shinkokuka shi, naganen tsuzuita soshiki ga gakai shita.",
+        "translations": {
+          "en": "Internal conflicts deepened, and the long-standing organization collapsed.",
+          "ar": "تعمقت الخلافات الداخلية فانهارت المنظمة التي دامت طويلاً.",
+          "fr": "Les conflits internes se sont aggravés et l'organisation s'est effondrée.",
+          "de": "Interne Konflikte verschärften sich, und die Organisation zerfiel.",
+          "es": "Los conflictos internos se agravaron y la organización colapsó.",
+          "zh": "内部对立加剧，长期存续的组织随之瓦解。"
+        }
+      },
+      "relatedWords": [
+        "崩壊",
+        "分裂"
+      ],
+      "synonyms": [
+        "崩壊",
+        "破綻"
+      ],
+      "antonyms": [
+        "確立"
+      ],
+      "collocations": [
+        "組織が瓦解する",
+        "計画の瓦解"
+      ],
+      "usageNote": {
+        "en": "Evokes roof tiles shattering and sliding off all at once.",
+        "ar": "يوحي بتهشّم القرميد وتساقطه دفعة واحدة.",
+        "fr": "Évoque des tuiles qui se brisent et s'effondrent.",
+        "de": "Bildhaft: zerfallende Dachziegel.",
+        "es": "Evoca tejas cayendo y rompiéndose.",
+        "zh": "如屋瓦崩落般彻底土崩瓦解。"
+      },
+      "mnemonic": "Roof tile (瓦) + break apart (解) = total structural collapse.",
+      "commonMistake": "Reading is がかい (voiced が), not かかい.",
+      "kanjiIds": [],
+      "tags": [
+        "history",
+        "politics"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_029",
+      "word": "翻弄",
+      "kanjiSpelling": "翻弄",
+      "reading": "ほんろう",
+      "furigana": "翻弄[ほんろう]",
+      "romaji": "honrō",
+      "meanings": {
+        "en": "tossing about; being at the mercy of",
+        "ar": "التلاعب بـ؛ التقاذف",
+        "fr": "ballotter; malmener",
+        "de": "hin- und herwerfen",
+        "es": "zarandear; jugar con",
+        "zh": "摆布；玩弄"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Abstract Concepts",
+      "categories": [
+        "Abstract Concepts",
+        "Emotions & Feelings",
+        "Society & Culture"
+      ],
+      "subcategories": [
+        "Fate"
+      ],
+      "example": {
+        "japanese": "激しい時代の変化に翻弄されながらも、自分を見失わなかった。",
+        "furigana": "激[はげ]しい時代[じだい]の変化[へんか]に翻弄[ほんろう]されながらも、自分[じぶん]を見失[みうしな]わなかった。",
+        "romaji": "Hageshii jidai no henka ni honrō sarenagara mo, jibun o miushinawanakatta.",
+        "translations": {
+          "en": "Even while tossed about by turbulent times, they never lost themselves.",
+          "ar": "رغم تقاذفه في تقلبات الزمن العاصف، لم يفقد هويته.",
+          "fr": "Bien que ballotté par les bouleversements de l'époque, il est resté lui-même.",
+          "de": "Obwohl vom Wandel der Zeit hin- und hergeworfen, verlor er sich nicht.",
+          "es": "Aunque zarandeado por los cambios de la época, no perdió su esencia.",
+          "zh": "尽管被剧烈的时代变革所摆布，却未迷失自我。"
+        }
+      },
+      "relatedWords": [
+        "運命",
+        "支配"
+      ],
+      "synonyms": [
+        "振り回す",
+        "もてあそぶ"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "運命に翻弄される",
+        "相場に翻弄される"
+      ],
+      "usageNote": {
+        "en": "Very often passive: 運命に翻弄される (tossed by fate).",
+        "ar": "كثيراً ما تأتي مبنية للمجهول: 運命に翻弄される.",
+        "fr": "Très souvent au passif : 運命に翻弄される.",
+        "de": "Sehr oft im Passiv: 運命に翻弄される.",
+        "es": "Suele ir en pasiva: 運命に翻弄される.",
+        "zh": "多用于被动语态：運命に翻弄される。"
+      },
+      "mnemonic": "Flip/flutter (翻) + toy with (弄) = tossed like a feather.",
+      "commonMistake": "Don't confuse reading with ほんとう; it is ほんろう.",
+      "kanjiIds": [],
+      "tags": [
+        "literary",
+        "nuance"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_030",
+      "word": "趨勢",
+      "kanjiSpelling": "趨勢",
+      "reading": "すうせい",
+      "furigana": "趨勢[すうせい]",
+      "romaji": "sūsei",
+      "meanings": {
+        "en": "trend; tendency; tide of affairs",
+        "ar": "اتجاه عام؛ منحى",
+        "fr": "tendance; courant général",
+        "de": "Tendenz; Entwicklungstrend",
+        "es": "tendencia; curso",
+        "zh": "趋势；大势"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Business & Economics",
+        "Society & Culture"
+      ],
+      "subcategories": [
+        "Macro"
+      ],
+      "example": {
+        "japanese": "少子高齢化は、もはや避けられない社会の趨勢となっている。",
+        "furigana": "少子[しょうし]高齢化[こうれいか]は、もはや避[さ]けられない社会[しゃかい]の趨勢[すうせい]となっている。",
+        "romaji": "Shōshi kōreika wa, mohaya sakerarenai shakai no sūsei to natte iru.",
+        "translations": {
+          "en": "A declining birthrate and aging population has become an inescapable social trend.",
+          "ar": "أصبح تراجع المواليد وشيخوخة السكان اتجاهاً اجتماعياً لا مفر منه.",
+          "fr": "La dénatalité et le vieillissement sont devenus une tendance incontournable.",
+          "de": "Geburtenrückgang und Alterung sind ein unaufhaltsamer Trend.",
+          "es": "La baja natalidad y el envejecimiento son una tendencia inevitable.",
+          "zh": "少子老龄化已成为不可避免的社会趋势。"
+        }
+      },
+      "relatedWords": [
+        "傾向",
+        "動向"
+      ],
+      "synonyms": [
+        "潮流",
+        "動向",
+        "傾向"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "世界の趨勢",
+        "時代の趨勢"
+      ],
+      "usageNote": {
+        "en": "Elevated macro-level synonym of 傾向 or トレンド.",
+        "ar": "مرادف رفيع ومجرد لـ 傾向.",
+        "fr": "Synonyme soutenu et macro de 傾向.",
+        "de": "Gehobenes Synonym für 傾向.",
+        "es": "Sinónimo formal de 傾向.",
+        "zh": "比 傾向 更书面宏观的词汇。"
+      },
+      "mnemonic": "Head toward (趨) + momentum/force (勢) = grand tide.",
+      "commonMistake": "Reading is すうせい (long う).",
+      "kanjiIds": [],
+      "tags": [
+        "academic",
+        "macro"
+      ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    }
   ]
 }

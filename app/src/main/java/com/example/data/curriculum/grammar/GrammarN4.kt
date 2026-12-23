@@ -1118,6 +1118,222 @@ object GrammarN4 {
                 mt("Add し after 軽い to list stacked positive features alongside も.", "أضف し بعد 軽い لذكر عدة ميزات مع も.", "Ajouter し après 軽い.", "し nach 軽い.", "し tras 軽い.", "在軽い后加し，配合も列举多项优点。")),
             prerequisites = listOf("g_n5_026"),
             relatedIds = listOf("g_n5_026", "g_n2_017")
+        ),
+        lesson(
+            id = "g_n4_030",
+            orderIndex = 30,
+            level = JlptLevel.N4,
+            name = "〜てほしい (Want Someone To Do)",
+            structure = "Person に + V(て-form) + ほしい / V(ないで) + ほしい",
+            formation = "Attach ほしい to the て-form (positive request) or ないで-form (negative request)",
+            topic = "Desire",
+            meaning = mt(
+                "Want someone else to do (or not do) something.",
+                "الرغبة في أن يفعل شخص آخر شيئاً (أو لا يفعله).",
+                "Vouloir que quelqu'un fasse (ou ne fasse pas) quelque chose.",
+                "Wollen, dass jemand etwas tut (oder lässt).",
+                "Querer que alguien haga (o no haga) algo.",
+                "希望别人做（或不做）某事。"
+            ),
+            explanation = mt(
+                "While 〜たい expresses what you want to do yourself, 〜てほしい expresses what you want another person (marked with に) to do. It is casual/direct, so avoid using it directly to superiors.",
+                "بينما تعبّر 〜たい عن رغبتك الشخصية، تعبّر 〜てほしい عما تريد من شخص آخر (متبوع بـ に) أن يفعله.",
+                "Contrairement à 〜たい, 〜てほしい exprime ce que vous souhaitez qu'une autre personne fasse.",
+                "Während 〜たい eigene Wünsche ausdrückt, bezieht sich 〜てほしい auf Wünsche an andere.",
+                "Mientras 〜たい expresa deseos propios, 〜てほしい expresa deseos sobre otra persona.",
+                "〜たい表示自己想做，〜てほしい表示希望别人（用に标记）去做。"
+            ),
+            politeForm = "もう少し詳しく説明してほしいです。",
+            casualForm = "もっと早く教えてほしい。",
+            positiveForm = "みんなに手伝ってほしいです。",
+            negativeForm = "誰にも言わないでほしい。",
+            conjugations = listOf(
+                conj("Positive", "来てほしい", "来てほしい"),
+                conj("Negative", "怒らないでほしい", "怒らないでほしい"),
+                conj("Past", "見てほしかった", "見てほしかった"),
+                conj("Polite alt.", "〜てもらいたい", "〜てもらいたい")
+            ),
+            examples = listOf(
+                ex("友達に駅まで迎えに来てほしいです。", "友達[ともだち]に駅[えき]まで迎[むか]えに来[き]てほしいです。",
+                    mt("I want my friend to pick me up at the station.", "أريد من صديقي أن يستقبلني في المحطة.", "Je veux que mon ami vienne me chercher à la gare.", "Ich möchte, dass mein Freund mich am Bahnhof abholt.", "Quiero que mi amigo venga a recogerme a la estación.", "我希望朋友来车站接我。"),
+                    "Tomodachi ni eki made mukae ni kite hoshii desu."),
+                ex("このことはまだ他の人に言わないでほしい。", "このことはまだ他[ほか]の人[ひと]に言[い]わないでほしい。",
+                    mt("I don't want you to tell anyone else about this yet.", "أرجو ألا تخبر أحداً آخر بهذا بعد.", "Je préfère que tu n'en parles encore à personne.", "Ich möchte nicht, dass du das anderen erzählst.", "No quiero que le digas esto a nadie más todavía.", "这件事希望你先别告诉别人。"),
+                    "Kono koto wa mada hoka no hito ni iwanaide hoshii.")
+            ),
+            usageSituations = mt("Asking favors from close friends/family and stating wishes about a situation.", "طلب الأشياء من الأصدقاء والعائلة والتعبير عن الأمنيات.", "Souhaits envers des proches.", "Wünsche an Freunde/Familie.", "Deseos hacia personas cercanas.", "对亲友提出期望或表达愿望。"),
+            commonMistakes = "Don't say 〜てほしくないです to ask someone not to do it; say 〜ないでほしいです.",
+            exceptions = "For third-party subjects (he/she wants), use 〜てほしがっている.",
+            similarPatterns = listOf("〜てもらいたい", "〜ていただきたい"),
+            detailedComparison = "〜てほしい sounds personal and direct. 〜ていただきたい is far politer for bosses or customers.",
+            memoryTip = "Person に + favor (て-form) + ほしい (I want it!).",
+            exercise = exercise("「大切な話だから、最後まで（＿＿＿）ほしい。」",
+                listOf("聞いて", "聞く", "聞いた", "聞か"), 0,
+                mt("Use て-form + ほしい → 聞いてほしい.", "استخدم صيغة て + ほしい ← 聞いてほしい.", "Forme て + ほしい.", "て-Form + ほしい.", "Forma て + ほしい.", "接ほしい需用て形：聞いてほしい。")),
+            prerequisites = listOf("g_n5_015", "g_n5_023"),
+            relatedIds = listOf("g_n4_023")
+        ),
+        lesson(
+            id = "g_n4_031",
+            orderIndex = 31,
+            level = JlptLevel.N4,
+            name = "〜かもしれない (Might / Maybe)",
+            structure = "Plain form (Drop だ for Noun / な-adj) + かもしれない",
+            formation = "Attach かもしれない to plain verbs/い-adjectives, or directly to nouns/な-adjective stems",
+            topic = "Conjecture",
+            meaning = mt(
+                "Maybe; might; perhaps (moderate possibility, ~30–50%).",
+                "ربما؛ قد يحدث (احتمال متوسط نحو ٣٠–٥٠٪).",
+                "Peut-être ; il se pourrait que.",
+                "Vielleicht; möglicherweise.",
+                "Tal vez; puede que.",
+                "也许；可能（表示较低到中等的可能性）。"
+            ),
+            explanation = mt(
+                "Use 〜かもしれない when something is possible but you are far from certain. In casual speech it often shortens to 〜かも.",
+                "تُستخدم 〜かもしれない عند التعبير عن احتمال غير مؤكد، وتختصر في الحديث العادي إلى 〜かも.",
+                "Exprime une possibilité incertaine. Souvent abrégé en 〜かも à l'oral.",
+                "Drückt eine unsichere Möglichkeit aus. Umgangssprachlich oft 〜かも.",
+                "Expresa una posibilidad incierta. Coloquialmente suele acortarse a 〜かも.",
+                "表示不确定的可能性。口语中常简略为〜かも。"
+            ),
+            politeForm = "午後は雨が降るかもしれません。",
+            casualForm = "午後は雨が降るかも。",
+            positiveForm = "彼はもう帰ったかもしれません。",
+            negativeForm = "間に合わないかもしれない。",
+            conjugations = listOf(
+                conj("Verb", "遅れるかもしれません", "遅れるかもしれない"),
+                conj("い-Adj", "難しいかもしれません", "難しいかもしれない"),
+                conj("な-Adj", "便利かもしれません", "便利かもしれない"),
+                conj("Noun", "明日は休みかもしれません", "明日は休みかもしれない")
+            ),
+            examples = listOf(
+                ex("道が混んでいるので、少し遅れるかもしれません。", "道[みち]が混[こ]んでいるので、少[すこ]し遅[おく]れるかもしれません。",
+                    mt("Traffic is heavy, so I might be a little late.", "الطريق مزدحم، لذا قد أتأخر قليلاً.", "Il y a des bouchons, je risque d'avoir du retard.", "Der Verkehr ist dicht, ich komme vielleicht zu spät.", "Hay tráfico, tal vez llegue un poco tarde.", "路上很堵，我可能会晚一点到。"),
+                    "Michi ga konde iru node, sukoshi okureru kamoshiremasen."),
+                ex("この問題、ちょっと難しいかもしれないね。", "この問題[もんだい]、ちょっと難[むずか]しいかもしれないね。",
+                    mt("This problem might be a bit tough, huh.", "قد تكون هذه المسألة صعبة بعض الشيء.", "Ce problème est peut-être un peu difficile.", "Diese Aufgabe ist vielleicht etwas schwer.", "Este problema quizá sea un poco difícil.", "这道题可能有点难呢。"),
+                    "Kono mondai, chotto muzukashii kamoshirenai ne.")
+            ),
+            usageSituations = mt("Guessing weather, estimating arrival times, and softening opinions politely.", "توقع الطقس ووقت الوصول وتلطيف الآراء.", "Météo, retards, opinions nuancées.", "Wetter, Verspätung, vorsichtige Meinungen.", "Clima, retrasos, opiniones suaves.", "推测天气、时间以及委婉表达看法。"),
+            commonMistakes = "Drop だ after nouns and な-adjectives (say 休みかもしれない, NOT 休みだかもしれない).",
+            exceptions = "In past guesses, use the plain past form before かもしれない: 忘れたかもしれない.",
+            similarPatterns = listOf("〜でしょう", "〜おそれがある"),
+            detailedComparison = "〜かもしれない = neutral 'might' (<=50%). 〜はずだ = strong logical expectation. 〜に違いない = near certainty.",
+            memoryTip = "Literal idea: 'cannot be known whether...' → 'maybe!'.",
+            exercise = exercise("「彼は今日の会議に来ない（＿＿＿）。」",
+                listOf("かもしれない", "はずがない", "だかもしれない", "べきだ"), 0,
+                mt("Plain negative verb + かもしれない expresses 'might not come'.", "الفعل المنفي البسيط + かもしれない = قد لا يأتي.", "Forme négative + かもしれない.", "Verneinte Form + かもしれない.", "Forma negativa + かもしれない.", "普通形否定＋かもしれない表示“也许不来”。")),
+            prerequisites = listOf("g_n5_010"),
+            relatedIds = listOf("g_n3_003", "g_n3_026")
+        ),
+        lesson(
+            id = "g_n4_032",
+            orderIndex = 32,
+            level = JlptLevel.N4,
+            name = "〜でしょう / 〜だろう (Probably / Right?)",
+            structure = "Plain form (Drop だ for Noun / な-adj) + でしょう / だろう",
+            formation = "Attach でしょう (polite) or だろう (casual) to plain verbs, い-adjectives, な-adjective stems, or nouns",
+            topic = "Conjecture",
+            meaning = mt(
+                "Probably; I suppose; right? (with rising intonation).",
+                "على الأرجح؛ أظن ذلك؛ أليس كذلك؟ (مع نبرة استفهام).",
+                "Probablement ; n'est-ce pas ?",
+                "Wahrscheinlich; oder?",
+                "Probablemente; ¿verdad?",
+                "大概；应该（升调表示确认“……对吧？”）。"
+            ),
+            explanation = mt(
+                "Use 〜でしょう / 〜だろう for reasoned predictions (like weather forecasts) or, with rising intonation, to seek gentle agreement from the listener.",
+                "تُستخدم 〜でしょう / 〜だろう للتوقعات المرجّحة مثل نشرات الطقس، أو بطلب موافقة لطيفة من المستمع.",
+                "Sert à exprimer une prédiction raisonnable ou à demander confirmation.",
+                "Für begründete Vorhersagen oder zur höflichen Rückversicherung.",
+                "Sirve para predicciones razonables o pedir confirmación.",
+                "用于有依据的推测（如天气预报），句尾升调时用于征求对方认同。"
+            ),
+            politeForm = "明日は晴れるでしょう。",
+            casualForm = "明日は晴れるだろう。",
+            positiveForm = "きっとうまくいくでしょう。",
+            negativeForm = "今日はそんなに寒くないでしょう。",
+            conjugations = listOf(
+                conj("Verb", "降るでしょう", "降るだろう"),
+                conj("い-Adj", "美味しいでしょう", "美味しいだろう"),
+                conj("な-Adj", "静かでしょう", "静かだろう"),
+                conj("Noun", "日曜日でしょう", "日曜日だろう")
+            ),
+            examples = listOf(
+                ex("天気予報によると、明日は雪が降るでしょう。", "天気[てんき]予報[よほう]によると、明日[あした]は雪[ゆき]が降[ふ]るでしょう。",
+                    mt("According to the forecast, it will probably snow tomorrow.", "وفقاً لنشرة الطقس، من المحتمل أن تهطل الثلوج غداً.", "Selon la météo, il neigera probablement demain.", "Laut Wetterbericht wird es morgen wohl schneien.", "Según el pronóstico, mañana probablemente nevará.", "根据天气预报，明天大概会下雪。"),
+                    "Tenki yohō ni yoru to, ashita wa yuki ga furu deshō."),
+                ex("このケーキ、とても甘いでしょう？", "このケーキ、とても甘[あま]いでしょう？",
+                    mt("This cake is really sweet, right?", "هذه الكعكة حلوة جداً، أليس كذلك؟", "Ce gâteau est très sucré, n'est-ce pas ?", "Dieser Kuchen ist sehr süß, oder?", "Este pastel está muy dulce, ¿verdad?", "这个蛋糕很甜吧？"),
+                    "Kono kēki, totemo amai deshō?")
+            ),
+            usageSituations = mt("Weather forecasts, news commentary, and confirming shared facts.", "نشرات الطقس والتعليقات الإخبارية وتأكيد المعلومة مع المستمع.", "Météo, commentaires, confirmation.", "Wetterbericht, Kommentare, Rückfragen.", "Clima, comentarios, confirmación.", "天气预报、新闻预测以及确认共同认知。"),
+            commonMistakes = "Do not add だ before だろう/でしょう (say 学生だろう, NOT 学生だだろう).",
+            exceptions = "Can soften questions in polite Japanese: どちらへいらっしゃるのでしょうか。",
+            similarPatterns = listOf("〜かもしれない", "〜はずだ"),
+            detailedComparison = "〜でしょう is more confident (~70%) than 〜かもしれない (~40%). With rising tone it acts like English tag questions.",
+            memoryTip = "Rising でしょう？ = 'Right?' / Falling でしょう。 = 'Probably.'",
+            exercise = exercise("「今のうちに出れば、終電に間に合う（＿＿＿）。」",
+                listOf("でしょう", "だでしょう", "なでしょう", "ですでしょう"), 0,
+                mt("Attach でしょう directly after the plain verb 間に合う.", "أضف でしょう مباشرة بعد الفعل البسيط 間に合う.", "Ajouter でしょう après 間に合う.", "でしょう direkt nach 間に合う.", "Añadir でしょう tras 間に合う.", "普通形动词間に合う后直接接でしょう。")),
+            prerequisites = listOf("g_n5_003", "g_n5_010"),
+            relatedIds = listOf("g_n4_031", "g_n3_003")
+        ),
+        lesson(
+            id = "g_n4_033",
+            orderIndex = 33,
+            level = JlptLevel.N4,
+            name = "〜始める / 〜終わる (Start / Finish Doing)",
+            structure = "V(ます-stem) + 始める / 終わる / 続ける",
+            formation = "Attach 始める (start), 終わる (finish), or 続ける (continue) to the ます-stem of a verb",
+            topic = "Aspect",
+            meaning = mt(
+                "Begin doing / finish doing / keep doing an action.",
+                "بدء فعل شيء / الانتهاء منه / الاستمرار فيه.",
+                "Commencer à / finir de / continuer à faire.",
+                "Anfangen / aufhören / fortfahren zu tun.",
+                "Empezar a / terminar de / seguir haciendo.",
+                "开始做／做完／持续做某事。"
+            ),
+            explanation = mt(
+                "Compound aspect verbs attach neatly to a verb's ます-stem. Use 始める for starting, 終わる for completing, and 続ける for continuing an ongoing action.",
+                "تتصل أفعال المرحلة الزمنية مباشرة بجذع ます لتحديد بداية الفعل (始める) أو نهايته (終わる) أو استمراره (続ける).",
+                "Ces verbes composés se fixent à la base ます pour marquer le début, la fin ou la continuité.",
+                "Diese Verben hängen am ます-Stamm, um Beginn, Ende oder Fortdauer auszudrücken.",
+                "Estos verbos compuestos se unen a la raíz ます para indicar inicio, fin o continuidad.",
+                "接在ます形词干后，构成表示动作开始（始める）、结束（終わる）或持续（続ける）的复合动词。"
+            ),
+            politeForm = "雨が降り始めました。",
+            casualForm = "本を読み終わった。",
+            positiveForm = "毎日走り続けています。",
+            negativeForm = "まだ食べ終わっていません。",
+            conjugations = listOf(
+                conj("Start", "書き始める", "書き始めた"),
+                conj("Finish", "読み終わる", "読み終わった"),
+                conj("Continue", "学び続ける", "学び続けた"),
+                conj("Polite past", "使い始めました", "使い始めた")
+            ),
+            examples = listOf(
+                ex("急に強い雨が降り始めました。", "急[きゅう]に強[つよ]い雨[あめ]が降[ふ]り始[はじ]めました。",
+                    mt("Heavy rain suddenly started to fall.", "بدأ هطول مطر غزير فجأة.", "Une forte pluie s'est soudain mise à tomber.", "Plötzlich begann es stark zu regnen.", "De repente empezó a llover fuerte.", "突然下起了大雨。"),
+                    "Kyū ni tsuyoi ame ga furihajimemashita."),
+                ex("この小説を昨日の夜に読み終わりました。", "この小説[しょうせつ]を昨日[きのう]の夜[よる]に読[よ]み終[お]わりました。",
+                    mt("I finished reading this novel last night.", "انتهيت من قراءة هذه الرواية الليلة الماضية.", "J'ai fini de lire ce roman hier soir.", "Ich habe diesen Roman gestern Abend zu Ende gelesen.", "Terminé de leer esta novela anoche.", "我昨晚把这本小说看完了。"),
+                    "Kono shōsetsu o kinō no yoru ni yomiowarimashita.")
+            ),
+            usageSituations = mt("Tracking tasks, weather changes, reading books, and ongoing habits.", "تتبّع المهام وتغيّر الطقس وقراءة الكتب والعادات المستمرة.", "Tâches, météo, lecture, habitudes.", "Aufgaben, Wetter, Lesen, Gewohnheiten.", "Tareas, clima, lectura, hábitos.", "描述任务进度、天气变化、阅读及长期习惯。"),
+            commonMistakes = "Remember 始める (transitive-looking) pairs cleanly with を for reading/writing, and also works with 雨が降り始める (intransitive).",
+            exceptions = "〜出す also means 'suddenly start' (笑い出す, burst out laughing) with extra abruptness.",
+            similarPatterns = listOf("〜出す", "〜てしまう"),
+            detailedComparison = "〜始める = smooth/expected start. 〜出す = sudden, unexpected burst. 〜終わる = clean finish (vs. 〜てしまう regret).",
+            memoryTip = "ます-stem + 始める (start line) · 続ける (track) · 終わる (finish line)!",
+            exercise = exercise("「レポートを（＿＿＿）、先生に提出した。」",
+                listOf("書き終わって", "書く終わって", "書いて終わって", "書か終わって"), 0,
+                mt("Attach 終わる directly to the ます-stem 書き → 書き終わって.", "أضف 終わる مباشرة إلى جذع ます (書き).", "Base ます 書き + 終わって.", "ます-Stamm 書き + 終わって.", "Raíz ます 書き + 終わって.", "复合动词需接ます形词干：書き終わって。")),
+            prerequisites = listOf("g_n5_010", "g_n4_026"),
+            relatedIds = listOf("g_n4_003")
         )
     )
 }

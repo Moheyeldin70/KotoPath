@@ -960,6 +960,222 @@ object GrammarN3 {
                 mt("Spotlight Tokyo as the flagship example → をはじめ.", "إبراز طوكيو كأول وأبرز مثال ← をはじめ.", "Exemple phare → をはじめ.", "Hauptbeispiel → をはじめ.", "Ejemplo principal → をはじめ.", "突出东京为首例用をはじめ。")),
             prerequisites = listOf("g_n5_007", "g_n3_021"),
             relatedIds = listOf("g_n1_013")
+        ),
+        lesson(
+            id = "g_n3_026",
+            orderIndex = 26,
+            level = JlptLevel.N3,
+            name = "〜おそれがある (There Is a Risk Of)",
+            structure = "V(dict.) / Noun + の + おそれがある",
+            formation = "Attach おそれがある to dictionary-form verbs or Noun + の",
+            topic = "Conjecture",
+            meaning = mt(
+                "There is a fear / risk / danger that something bad will happen.",
+                "هناك خشية أو خطر من حدوث أمر سيء.",
+                "Il y a un risque / une crainte que.",
+                "Es besteht die Gefahr / Sorge, dass.",
+                "Existe el riesgo / temor de que.",
+                "恐怕会……；有……的危险（正式警示表达）。"
+            ),
+            explanation = mt(
+                "Used in news reports, weather warnings, and formal advisories to express objective concern about a negative outcome.",
+                "تُستخدم في الأخبار وتحذيرات الطقس والبيانات الرسمية للتعبير عن خطر محتمل لحدوث نتيجة سلبية.",
+                "Employé dans les médias et alertes officielles pour signaler un risque objectif.",
+                "In Nachrichten und Warnungen für objektive Risiken.",
+                "Usado en noticias y alertas para advertir de un riesgo objetivo.",
+                "多用于新闻报道、气象预警等正式场合，表示存在发生不良后果的风险。"
+            ),
+            politeForm = "台風が上陸するおそれがあります。",
+            casualForm = "台風が上陸するおそれがある。",
+            positiveForm = "停電のおそれがあります。",
+            negativeForm = "現時点で問題が発生するおそれはありません。",
+            conjugations = listOf(
+                conj("Verb", "崩れるおそれがある", "崩れるおそれがある"),
+                conj("Noun", "火災のおそれがある", "火災のおそれがある"),
+                conj("Negative", "遅れるおそれはない", "遅れるおそれはない"),
+                conj("Past", "漏れるおそれがあった", "漏れるおそれがあった")
+            ),
+            examples = listOf(
+                ex("大雨の影響で、電車が止まるおそれがあります。", "大雨[おおあめ]の影響[えいきょう]で、電車[でんしゃ]が止[と]まるおそれがあります。",
+                    mt("Due to heavy rain, trains may stop running.", "بسبب الأمطار الغزيرة هناك خطر من توقف القطارات.", "En raison des fortes pluies, les trains risquent de s'arrêter.", "Wegen Starkregens besteht die Gefahr von Zugausfällen.", "Debido a la lluvia intensa, existe riesgo de que se detengan los trenes.", "受大雨影响，电车有停运的风险。"),
+                    "Ōame no eikyō de, densha ga tomaru osore ga arimasu."),
+                ex("このままだと、情報が漏れるおそれがある。", "このままだと、情報[じょうほう]が漏[も]れるおそれがある。",
+                    mt("If things continue like this, information could leak.", "إذا استمر الوضع هكذا فقد تتسرب المعلومات.", "Si cela continue, des données risquent de fuir.", "So besteht die Gefahr, dass Daten durchsickern.", "De seguir así, existe el riesgo de que se filtre información.", "照这样下去，恐怕会有信息泄露的风险。"),
+                    "Kono mama da to, jōhō ga moreru osore ga aru.")
+            ),
+            usageSituations = mt("Weather alerts, safety notices, journalism, and risk reports.", "تحذيرات الطقس والسلامة والصحافة وتقارير المخاطر.", "Alertes météo, presse, sécurité.", "Wetterwarnungen, Nachrichten, Sicherheit.", "Alertas, prensa, seguridad.", "气象预警、安全提示、新闻及风险报告。"),
+            commonMistakes = "Only use for undesirable events (never say 合格するおそれがある).",
+            exceptions = "Also written in kanji as 恐れがある.",
+            similarPatterns = listOf("〜かねない", "〜かもしれない"),
+            detailedComparison = "〜おそれがある = formal objective warning (news). 〜かねない = highlights human carelessness leading to danger.",
+            memoryTip = "恐(fear) + れ + がある = 'there is fear/risk of…'.",
+            exercise = exercise("「今夜は河川が氾濫（＿＿＿）おそれがあります。」",
+                listOf("する", "して", "した", "し"), 0,
+                mt("Use dictionary form する before おそれがある.", "استخدم صيغة القاموس する قبل おそれがある.", "Forme dictionnaire する.", "Wörterbuchform する.", "Forma diccionario する.", "おそれがある前需接动词辞书形：する。")),
+            prerequisites = listOf("g_n4_031"),
+            relatedIds = listOf("g_n2_019")
+        ),
+        lesson(
+            id = "g_n3_027",
+            orderIndex = 27,
+            level = JlptLevel.N3,
+            name = "〜にとって (For / To Someone)",
+            structure = "Noun + にとって / にとっては / にとっての + Noun",
+            formation = "Attach にとって directly to a person, group, or organization noun",
+            topic = "Perspective",
+            meaning = mt(
+                "For; to; from the standpoint of (evaluating something relative to someone).",
+                "بالنسبة إلى؛ من وجهة نظر (تقييم أمر لشخص أو جهة).",
+                "Pour ; aux yeux de ; du point de vue de.",
+                "Für; aus Sicht von.",
+                "Para; desde el punto de vista de.",
+                "对……来说；从……的角度看。"
+            ),
+            explanation = mt(
+                "Marks the person or group whose perspective or values determine the following judgment (usually adjectives or evaluative nouns like 大切, 難しい, 良い経験).",
+                "يحدّد الشخص أو الجهة التي يُقاس بالنسبة لها التقييم أو الحكم اللاحق.",
+                "Indique la personne ou le groupe selon lequel le jugement s'applique.",
+                "Bezeichnet die Person/Gruppe, aus deren Sicht bewertet wird.",
+                "Marca la persona o grupo desde cuya perspectiva se evalúa algo.",
+                "提示评价或判断所立足的人物、群体或立场。"
+            ),
+            politeForm = "私にとって、家族が一番大切です。",
+            casualForm = "僕にとっていい経験だった。",
+            positiveForm = "外国人にとって分かりやすい地図です。",
+            negativeForm = "今の私にとっては、まだ早すぎる。",
+            conjugations = listOf(
+                conj("Basic", "学生にとって", "学生にとって"),
+                conj("Contrast", "私にとっては", "私にとっては"),
+                conj("Modifier", "彼にとっての夢", "彼にとっての夢"),
+                conj("Polite", "当社にとりまして", "当社にとりまして")
+            ),
+            examples = listOf(
+                ex("私にとって、この一年はとても貴重な経験でした。", "私[わたし]にとって、この一年[いちねん]はとても貴重[きちょう]な経験[けいけん]でした。",
+                    mt("For me, this past year was a very valuable experience.", "بالنسبة لي كانت هذه السنة تجربة قيّمة جداً.", "Pour moi, cette année a été une expérience précieuse.", "Für mich war dieses Jahr eine sehr wertvolle Erfahrung.", "Para mí, este año fue una experiencia muy valiosa.", "对我来说，这一年是非常宝贵的经历。"),
+                    "Watashi ni totte, kono ichinen wa totemo kichō na keiken deshita."),
+                ex("初心者にとって、漢字を覚えるのは大変です。", "初心者[しょしんしゃ]にとって、漢字[かんじ]を覚[おぼ]えるのは大変[たいへん]です。",
+                    mt("For beginners, memorizing kanji is challenging.", "بالنسبة للمبتدئين، حفظ الكانجي أمر شاق.", "Pour les débutants, retenir les kanji est difficile.", "Für Anfänger ist das Kanji-Lernen anstrengend.", "Para principiantes, memorizar kanji es difícil.", "对初学者来说，记汉字很不容易。"),
+                    "Shoshinsha ni totte, kanji o oboeru no wa taihen desu.")
+            ),
+            usageSituations = mt("Essays, self-introductions, opinions, and product usability reviews.", "المقالات والتعريف بالنفس والآراء وتقييم سهولة الاستخدام.", "Essais, présentations, avis.", "Aufsätze, Vorstellungen, Bewertungen.", "Ensayos, opiniones, reseñas.", "作文、自我介绍、表达观点及体验评价。"),
+            commonMistakes = "Use 〜にとっての (not 〜にとって) when modifying a following noun: みんなにとっての目標.",
+            exceptions = "Very formal business variant: 〜にとりまして.",
+            similarPatterns = listOf("〜に対して", "〜について"),
+            detailedComparison = "〜にとって = 'in someone's eyes / evaluation'. 〜に対して = action directed toward someone.",
+            memoryTip = "Stand in their shoes (にとって) and judge how it feels!",
+            exercise = exercise("「留学は、私（＿＿＿）人生を変える大きな出来事だった。」",
+                listOf("にとって", "について", "によって", "に対して"), 0,
+                mt("Express 'for me / from my standpoint' with 〜にとって.", "استخدم 〜にとって للتعبير عن (بالنسبة لي).", "Point de vue → にとって.", "Sichtweise → にとって.", "Perspectiva → にとって.", "表达“对我来说”用〜にとって。")),
+            prerequisites = listOf("g_n3_021"),
+            relatedIds = listOf("g_n3_028")
+        ),
+        lesson(
+            id = "g_n3_028",
+            orderIndex = 28,
+            level = JlptLevel.N3,
+            name = "〜として (As / In the Capacity Of)",
+            structure = "Noun + として / としての + Noun",
+            formation = "Attach として directly to a role, status, category, or identity noun",
+            topic = "Role & Identity",
+            meaning = mt(
+                "As; in the role/capacity of; regarded as.",
+                "بوصفه؛ بصفته؛ باعتباره.",
+                "En tant que ; au titre de.",
+                "Als; in der Funktion als.",
+                "Como; en calidad de.",
+                "作为……；以……的身份。"
+            ),
+            explanation = mt(
+                "Defines the role, status, or category under which someone or something acts or is recognized. Add の when modifying a noun (教師としての責任).",
+                "تحدّد الدور أو الصفة أو الفئة التي يتصرف بها الشخص أو يُعرف بها.",
+                "Définit le rôle, le statut ou la catégorie d'action.",
+                "Legt Rolle, Status oder Kategorie fest.",
+                "Define el rol, estatus o categoría.",
+                "用于标明某人或某物的身份、立场、资格或分类。"
+            ),
+            politeForm = "彼は通訳として会議に参加しました。",
+            casualForm = "お土産としてお茶を買った。",
+            positiveForm = "ここを集合場所として使いましょう。",
+            negativeForm = "学生としてふさわしくない態度だ。",
+            conjugations = listOf(
+                conj("Role", "医師として働く", "医師として働く"),
+                conj("Category", "観光地として有名", "観光地として有名"),
+                conj("Noun mod.", "親としての役割", "親としての役割"),
+                conj("Negative (zero)", "一人としていない", "一人としていない")
+            ),
+            examples = listOf(
+                ex("京都は歴史的な観光地として世界中で有名です。", "京都[きょうと]は歴史的[れきしてき]な観光地[かんこうち]として世界中[せかいじゅう]で有名[ゆうめい]です。",
+                    mt("Kyoto is famous worldwide as a historic tourist destination.", "كيوتو مشهورة عالمياً كوجهة سياحية تاريخية.", "Kyoto est célèbre dans le monde comme destination historique.", "Kyoto ist weltweit als historisches Reiseziel bekannt.", "Kioto es famoso mundialmente como destino turístico histórico.", "京都作为历史旅游胜地闻名世界。"),
+                    "Kyōto wa rekishiteki na kankōchi toshite sekaijū de yūmei desu."),
+                ex("大学を卒業して、エンジニアとして働いています。", "大学[だいがく]を卒業[そつぎょう]して、エンジニアとして働[はたら]いています。",
+                    mt("After graduating from university, I am working as an engineer.", "بعد تخرجي من الجامعة أعمل كمهندس.", "Après l'université, je travaille en tant qu'ingénieur.", "Nach dem Studium arbeite ich als Ingenieur.", "Tras graduarme trabajo como ingeniero.", "大学毕业后，我作为工程师工作。"),
+                    "Daigaku o sotsugyō shite, enjinia toshite hataraite imasu.")
+            ),
+            usageSituations = mt("Job titles, city descriptions, travel souvenirs, and defining criteria.", "المسميات الوظيفية ووصف المدن والهدايا وتحديد المعايير.", "Métiers, descriptions, critères.", "Berufe, Beschreibungen, Kriterien.", "Profesiones, descripciones, criterios.", "介绍职业身份、景点特色、用途定位。"),
+            commonMistakes = "Use 〜としての before a noun (リーダーとしての責任), not bare 〜として.",
+            exceptions = "Paired with 一…として + negative: 一日として忘れたことはない (not even a single day).",
+            similarPatterns = listOf("〜にとって", "〜において"),
+            detailedComparison = "〜として states objective role/status. 〜にとって states subjective standpoint/evaluation.",
+            memoryTip = "として = 'in the hat/role of'!",
+            exercise = exercise("「プロ（＿＿＿）、最後までベストを尽くします。」",
+                listOf("として", "にとって", "について", "によって"), 0,
+                mt("State your capacity/role as a professional → として.", "بيان الصفة والدور (بصفتي محترفاً) ← として.", "En tant que pro → として.", "In der Rolle als Profi → として.", "Como profesional → として.", "表示“作为职业选手”用として。")),
+            prerequisites = listOf("g_n3_020"),
+            relatedIds = listOf("g_n3_027")
+        ),
+        lesson(
+            id = "g_n3_029",
+            orderIndex = 29,
+            level = JlptLevel.N3,
+            name = "〜たびに (Whenever / Every Time)",
+            structure = "V(dict.) / Noun + の + たびに",
+            formation = "Attach たびに to dictionary-form verbs or Noun + の",
+            topic = "Time & Frequency",
+            meaning = mt(
+                "Whenever; every time A happens, B also happens.",
+                "كلما؛ في كل مرة يحدث فيها (أ) يحدث (ب).",
+                "Chaque fois que ; à chaque fois que.",
+                "Jedes Mal, wenn.",
+                "Cada vez que; siempre que.",
+                "每当……的时候；每次……都……。"
+            ),
+            explanation = mt(
+                "Emphasizes a repeatable pairing: every single time event A occurs, event B reliably follows or changes step by step.",
+                "تؤكد على تلازم حدثين: كلما وقع الحدث (أ) تلاه الحدث (ب) بانتظام.",
+                "Souligne la répétition systématique : à chaque A correspond B.",
+                "Betont die regelmäßige Wiederholung von A und B.",
+                "Destaca que siempre que ocurre A se repite B.",
+                "强调反复出现的联动关系：每当A发生，B也必定随之发生或变化。"
+            ),
+            politeForm = "この曲を聴くたびに、学生時代を思い出します。",
+            casualForm = "会うたびに成長しているね。",
+            positiveForm = "練習のたびに上手くなります。",
+            negativeForm = "失敗するたびに、諦める必要はない。",
+            conjugations = listOf(
+                conj("Verb", "行くたびに", "行くたびに"),
+                conj("Noun", "旅行のたびに", "旅行のたびに"),
+                conj("With change", "読むたびに発見がある", "読むたびに発見がある"),
+                conj("Kanji", "〜度に", "〜度に")
+            ),
+            examples = listOf(
+                ex("京都に行くたびに、新しいお店を見付けます。", "京都[きょうと]に行[い]くたびに、新[あたら]しいお店[みせ]を見付[みつ]けます。",
+                    mt("Every time I go to Kyoto, I discover a new shop.", "في كل مرة أذهب إلى كيوتو أكتشف متجراً جديداً.", "Chaque fois que je vais à Kyoto, je découvre une nouvelle boutique.", "Jedes Mal, wenn ich nach Kyoto gehe, entdecke ich ein neues Geschäft.", "Cada vez que voy a Kioto descubro una tienda nueva.", "每次去京都，我都会发现一家新店。"),
+                    "Kyōto ni iku tabi ni, atarashii omise o mitsukemasu."),
+                ex("試合のたびに、チームは強くなっている。", "試合[しあい]のたびに、チームは強[つよ]くなっている。",
+                    mt("With every match, the team is getting stronger.", "مع كل مباراة يزداد الفريق قوة.", "À chaque match, l'équipe devient plus forte.", "Mit jedem Spiel wird das Team stärker.", "Con cada partido el equipo se hace más fuerte.", "每打一场比赛，球队都在变强。"),
+                    "Shiai no tabi ni, chīmu wa tsuyoku natte iru.")
+            ),
+            usageSituations = mt("Nostalgia, skill progress, recurring habits, and travel reflections.", "الحنين للماضي وتطور المهارات والعادات المتكررة.", "Nostalgie, progrès, habitudes.", "Erinnerungen, Fortschritt, Gewohnheiten.", "Nostalgia, progreso, hábitos.", "怀旧、进步变化、反复习惯。"),
+            commonMistakes = "Use the dictionary form (NEVER past た-form) before たびに.",
+            exceptions = "Do not use for one-time or strictly inevitable natural laws (use 〜と instead for pressing a button).",
+            similarPatterns = listOf("〜時", "〜と"),
+            detailedComparison = "〜と handles instant mechanical triggers. 〜たびに focuses on repeated human experiences and gradual change.",
+            memoryTip = "度 (tabi = count/occasion) + に = 'on every single occasion!'.",
+            exercise = exercise("「この写真を（＿＿＿）、あの日の楽しさを思い出します。」",
+                listOf("見るたびに", "見たたびに", "見てたびに", "見ればたびに"), 0,
+                mt("Use dictionary form 見る + たびに.", "استخدم صيغة القاموس 見る + たびに.", "Forme dictionnaire 見る + たびに.", "Wörterbuchform 見る + たびに.", "Forma diccionario 見る + たびに.", "たびに前接动词辞书形：見るたびに。")),
+            prerequisites = listOf("g_n5_032", "g_n4_016"),
+            relatedIds = listOf("g_n3_022")
         )
     )
 }

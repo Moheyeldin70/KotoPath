@@ -160,6 +160,44 @@ fun PronunciationStudioScreen(
         vocabList.filter { levelFilter == null || it.jlptLevel == levelFilter }
             .ifEmpty { vocabList }
     }
+    val allContextSentences = remember(viewModel.readings, viewModel.grammar) {
+        buildList {
+            viewModel.readings.forEach { passage ->
+                passage.sentences.forEachIndexed { i, sent ->
+                    add(
+                        SpeakingSentenceItem(
+                            id = "${passage.id}_s$i",
+                            japanese = sent.japanese,
+                            furigana = sent.furigana,
+                            romaji = "",
+                            translation = sent.translation,
+                            jlptLevel = passage.jlptLevel,
+                            sourceLabel = passage.title
+                        )
+                    )
+                }
+            }
+            viewModel.grammar.forEach { lesson ->
+                lesson.examples.forEachIndexed { i, ex ->
+                    add(
+                        SpeakingSentenceItem(
+                            id = "${lesson.id}_e$i",
+                            japanese = ex.japanese,
+                            furigana = ex.furigana,
+                            romaji = ex.romaji,
+                            translation = ex.translations,
+                            jlptLevel = lesson.jlptLevel,
+                            sourceLabel = lesson.name.substringBefore(" (")
+                        )
+                    )
+                }
+            }
+        }
+    }
+    val contextSentencePool = remember(allContextSentences, levelFilter) {
+        allContextSentences.filter { levelFilter == null || it.jlptLevel == levelFilter }
+            .ifEmpty { allContextSentences }
+    }
 
     Column(
         modifier = Modifier
@@ -247,13 +285,30 @@ fun PronunciationStudioScreen(
         when (selectedTab) {
             // ==================== TAB 0: LISTEN, REPEAT & SPEECH RECOGNITION ====================
             0 -> {
-                var idx by remember(vocabPool) { mutableIntStateOf(0) }
-                var sentenceMode by remember { mutableStateOf(false) }
-                val entry = vocabPool[idx.coerceIn(0, vocabPool.lastIndex)]
-                val targetText = if (sentenceMode) entry.example.japanese else entry.word
-                val targetKana = if (sentenceMode) entry.example.japanese else entry.reading
+                var repeatMode by remember { mutableStateOf(RepeatMode.WORDS) }
+                var idx by remember(vocabPool, contextSentencePool, repeatMode) { mutableIntStateOf(0) }
+                val activeCount = if (repeatMode == RepeatMode.STORY_SENTENCES) contextSentencePool.size else vocabPool.size
+                val safeIdx = idx.coerceIn(0, (activeCount - 1).coerceAtLeast(0))
+                val entry = vocabPool[safeIdx.coerceIn(0, vocabPool.lastIndex)]
+                val storySent = contextSentencePool[safeIdx.coerceIn(0, contextSentencePool.lastIndex)]
+
+                val targetText = when (repeatMode) {
+                    RepeatMode.WORDS -> entry.word
+                    RepeatMode.VOCAB_SENTENCES -> entry.example.japanese
+                    RepeatMode.STORY_SENTENCES -> storySent.japanese
+                }
+                val targetKana = when (repeatMode) {
+                    RepeatMode.WORDS -> entry.reading
+                    RepeatMode.VOCAB_SENTENCES -> entry.example.japanese
+                    RepeatMode.STORY_SENTENCES -> storySent.japanese
+                }
+                val badgeLevel = if (repeatMode == RepeatMode.STORY_SENTENCES) storySent.jlptLevel else entry.jlptLevel
                 val pitchInfo = remember(entry.id) { PitchAccentData.forVocab(entry.id) }
-                val playKey = if (sentenceMode) "repeat_sent_${entry.id}" else "repeat_word_${entry.id}"
+                val playKey = when (repeatMode) {
+                    RepeatMode.WORDS -> "repeat_word_${entry.id}"
+                    RepeatMode.VOCAB_SENTENCES -> "repeat_sent_${entry.id}"
+                    RepeatMode.STORY_SENTENCES -> "repeat_ctx_${storySent.id}"
+                }
 
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
@@ -277,16 +332,27 @@ fun PronunciationStudioScreen(
                     }
 
                     item {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+                        ) {
                             FilterChip(
-                                selected = !sentenceMode,
-                                onClick = { sentenceMode = false; speechRecognizer.reset() },
-                                label = { Text("Word Practice") }
+                                selected = repeatMode == RepeatMode.WORDS,
+                                onClick = { repeatMode = RepeatMode.WORDS; speechRecognizer.reset() },
+                                label = { Text("Words (${vocabPool.size})") },
+                                modifier = Modifier.testTag("speak_mode_words")
                             )
                             FilterChip(
-                                selected = sentenceMode,
-                                onClick = { sentenceMode = true; speechRecognizer.reset() },
-                                label = { Text("Sentence Repetition") }
+                                selected = repeatMode == RepeatMode.VOCAB_SENTENCES,
+                                onClick = { repeatMode = RepeatMode.VOCAB_SENTENCES; speechRecognizer.reset() },
+                                label = { Text("Vocab Sentences") },
+                                modifier = Modifier.testTag("speak_mode_vocab_sentences")
+                            )
+                            FilterChip(
+                                selected = repeatMode == RepeatMode.STORY_SENTENCES,
+                                onClick = { repeatMode = RepeatMode.STORY_SENTENCES; speechRecognizer.reset() },
+                                label = { Text("Dialogue & Grammar (${contextSentencePool.size})") },
+                                modifier = Modifier.testTag("speak_mode_story_sentences")
                             )
                         }
                     }
@@ -303,28 +369,56 @@ fun PronunciationStudioScreen(
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    JlptBadge(entry.jlptLevel)
-                                    Text("${idx + 1} / ${vocabPool.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        JlptBadge(badgeLevel)
+                                        if (repeatMode == RepeatMode.STORY_SENTENCES) {
+                                            Surface(
+                                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                                shape = RoundedCornerShape(8.dp)
+                                            ) {
+                                                Text(
+                                                    storySent.sourceLabel,
+                                                    fontFamily = JapaneseFontFamily,
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                    Text("${safeIdx + 1} / $activeCount", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
 
-                                if (sentenceMode) {
-                                    JapaneseReadingText(
-                                        annotatedText = entry.example.furigana,
-                                        romaji = entry.example.romaji,
-                                        fontSize = 20.sp,
-                                        horizontalAlignment = Alignment.CenterHorizontally
-                                    )
-                                    Text(entry.example.translations.get(explLang), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                                } else {
-                                    JapaneseReadingText(
-                                        annotatedText = entry.furigana,
-                                        romaji = entry.romaji,
-                                        fontSize = 36.sp,
-                                        horizontalAlignment = Alignment.CenterHorizontally
-                                    )
-                                    Text(entry.meanings.get(explLang), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-                                    if (pitchInfo != null) {
-                                        PitchAccentChart(pitchInfo)
+                                when (repeatMode) {
+                                    RepeatMode.WORDS -> {
+                                        JapaneseReadingText(
+                                            annotatedText = entry.furigana,
+                                            romaji = entry.romaji,
+                                            fontSize = 36.sp,
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        )
+                                        Text(entry.meanings.get(explLang), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                                        if (pitchInfo != null) {
+                                            PitchAccentChart(pitchInfo)
+                                        }
+                                    }
+                                    RepeatMode.VOCAB_SENTENCES -> {
+                                        JapaneseReadingText(
+                                            annotatedText = entry.example.furigana,
+                                            romaji = entry.example.romaji,
+                                            fontSize = 20.sp,
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        )
+                                        Text(entry.example.translations.get(explLang), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                                    }
+                                    RepeatMode.STORY_SENTENCES -> {
+                                        JapaneseReadingText(
+                                            annotatedText = storySent.furigana,
+                                            romaji = storySent.romaji.ifBlank { null },
+                                            fontSize = 20.sp,
+                                            horizontalAlignment = Alignment.CenterHorizontally
+                                        )
+                                        Text(storySent.translation.get(explLang), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                                     }
                                 }
 
@@ -387,14 +481,14 @@ fun PronunciationStudioScreen(
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     OutlinedButton(
                                         onClick = {
-                                            idx = (idx - 1 + vocabPool.size) % vocabPool.size
+                                            idx = (safeIdx - 1 + activeCount) % activeCount
                                             speechRecognizer.reset()
                                         },
                                         modifier = Modifier.weight(1f)
                                     ) { Text("Previous") }
                                     Button(
                                         onClick = {
-                                            idx = (idx + 1) % vocabPool.size
+                                            idx = (safeIdx + 1) % activeCount
                                             speechRecognizer.reset()
                                         },
                                         modifier = Modifier.weight(1f)
@@ -427,10 +521,15 @@ fun PronunciationStudioScreen(
 
             // ==================== TAB 1: SHADOWING PRACTICE ====================
             1 -> {
-                var activeReadingIdx by remember { mutableIntStateOf(0) }
+                var shadowLevelFilter by remember { mutableStateOf<JlptLevel?>(null) }
+                val shadowPool = remember(viewModel.readings, shadowLevelFilter) {
+                    viewModel.readings.filter { shadowLevelFilter == null || it.jlptLevel == shadowLevelFilter }
+                        .ifEmpty { viewModel.readings }
+                }
+                var activeReadingIdx by remember(shadowPool) { mutableIntStateOf(0) }
                 var autoShadowing by remember { mutableStateOf(false) }
                 var shadowSentenceIdx by remember { mutableIntStateOf(0) }
-                val passage = viewModel.readings[activeReadingIdx.coerceIn(0, viewModel.readings.lastIndex)]
+                val passage = shadowPool[activeReadingIdx.coerceIn(0, shadowPool.lastIndex)]
 
                 LaunchedEffect(autoShadowing, shadowSentenceIdx, passage.id) {
                     if (autoShadowing) {
@@ -458,18 +557,47 @@ fun PronunciationStudioScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Text("Shadowing Mode", style = MaterialTheme.typography.titleMedium)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text("Shadowing Mode", style = MaterialTheme.typography.titleMedium)
+                                    Text(
+                                        "${shadowPool.size} passages",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
                                 Text(
                                     "Listen to each sentence and echo it immediately during the natural pause. The active sentence highlights automatically.",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    viewModel.readings.forEachIndexed { i, p ->
+                                    FilterChip(
+                                        selected = shadowLevelFilter == null,
+                                        onClick = { shadowLevelFilter = null; autoShadowing = false; audioPlayer.stop() },
+                                        label = { Text(s.allLevels) }
+                                    )
+                                    JlptLevel.entries.forEach { lvl ->
+                                        FilterChip(
+                                            selected = shadowLevelFilter == lvl,
+                                            onClick = {
+                                                shadowLevelFilter = if (shadowLevelFilter == lvl) null else lvl
+                                                autoShadowing = false
+                                                audioPlayer.stop()
+                                            },
+                                            label = { Text(lvl.label) }
+                                        )
+                                    }
+                                }
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    shadowPool.forEachIndexed { i, p ->
                                         FilterChip(
                                             selected = activeReadingIdx == i,
                                             onClick = { activeReadingIdx = i; shadowSentenceIdx = 0; autoShadowing = false; audioPlayer.stop() },
-                                            label = { Text("${p.jlptLevel.label}: ${p.title.take(10)}") }
+                                            label = { Text("${p.jlptLevel.label}: ${p.title.take(12)}") }
                                         )
                                     }
                                 }
@@ -600,22 +728,37 @@ fun PronunciationStudioScreen(
                 }
             }
 
-            // ==================== TAB 3: AUDIO-BASED VOCABULARY QUIZ ====================
+            // ==================== TAB 3: AUDIO-BASED WORD & SENTENCE QUIZ ====================
             3 -> {
-                var qIdx by remember(vocabPool) { mutableIntStateOf(0) }
-                var picked by remember(qIdx, vocabPool) { mutableStateOf<Int?>(null) }
+                var quizSentencesMode by remember { mutableStateOf(true) }
+                var qIdx by remember(vocabPool, contextSentencePool, quizSentencesMode) { mutableIntStateOf(0) }
+                var picked by remember(qIdx, vocabPool, contextSentencePool, quizSentencesMode) { mutableStateOf<Int?>(null) }
                 var correctCount by remember { mutableIntStateOf(0) }
                 var answeredCount by remember { mutableIntStateOf(0) }
 
-                val current = vocabPool[qIdx.coerceIn(0, vocabPool.lastIndex)]
-                val options = remember(current.id, explLang) {
-                    val distractors = vocabList.filter { it.id != current.id }.shuffled().take(3)
-                    (distractors + current).shuffled()
-                }
-                val pitchInfo = remember(current.id) { PitchAccentData.forVocab(current.id) }
+                val currentWord = vocabPool[qIdx.coerceIn(0, vocabPool.lastIndex)]
+                val currentSentence = contextSentencePool[qIdx.coerceIn(0, contextSentencePool.lastIndex)]
+                val playText = if (quizSentencesMode) currentSentence.japanese else currentWord.word
+                val playKey = if (quizSentencesMode) "aquiz_s_${currentSentence.id}" else "aquiz_${currentWord.id}"
+                val activeLevel = if (quizSentencesMode) currentSentence.jlptLevel else currentWord.jlptLevel
 
-                LaunchedEffect(current.id) {
-                    audioPlayer.play(current.word, slow = false, repeat = 1, activeKey = "aquiz_${current.id}")
+                val wordOptions = remember(currentWord.id, explLang) {
+                    val distractors = vocabList.filter { it.id != currentWord.id }.shuffled().take(3)
+                    (distractors + currentWord).shuffled()
+                }
+                val sentenceOptions = remember(currentSentence.id, explLang) {
+                    val correctText = currentSentence.translation.get(explLang)
+                    val distractors = allContextSentences
+                        .filter { it.id != currentSentence.id && it.translation.get(explLang) != correctText }
+                        .shuffled()
+                        .distinctBy { it.translation.get(explLang) }
+                        .take(3)
+                    (distractors + currentSentence).shuffled()
+                }
+                val pitchInfo = remember(currentWord.id) { PitchAccentData.forVocab(currentWord.id) }
+
+                LaunchedEffect(playKey) {
+                    audioPlayer.play(playText, slow = false, repeat = 1, activeKey = playKey)
                 }
 
                 LazyColumn(
@@ -623,6 +766,38 @@ fun PronunciationStudioScreen(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                FilterChip(selected = levelFilter == null, onClick = { levelFilter = null }, label = { Text(s.allLevels) })
+                                JlptLevel.entries.forEach { lvl ->
+                                    FilterChip(
+                                        selected = levelFilter == lvl,
+                                        onClick = { levelFilter = if (levelFilter == lvl) null else lvl },
+                                        label = { Text(lvl.label) }
+                                    )
+                                }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(
+                                    selected = quizSentencesMode,
+                                    onClick = { quizSentencesMode = true },
+                                    label = { Text("Sentences (${contextSentencePool.size})") },
+                                    modifier = Modifier.testTag("audio_quiz_sentences")
+                                )
+                                FilterChip(
+                                    selected = !quizSentencesMode,
+                                    onClick = { quizSentencesMode = false },
+                                    label = { Text("Words (${vocabPool.size})") },
+                                    modifier = Modifier.testTag("audio_quiz_words")
+                                )
+                            }
+                        }
+                    }
+
                     item {
                         Card(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -634,8 +809,11 @@ fun PronunciationStudioScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text("Listening Quiz", style = MaterialTheme.typography.titleMedium)
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Text(if (quizSentencesMode) "Sentence Listening" else "Word Listening", style = MaterialTheme.typography.titleMedium)
+                                        JlptBadge(activeLevel)
+                                    }
                                     Text("Score: $correctCount / $answeredCount", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                                 }
                                 LinearProgressIndicator(
@@ -648,75 +826,120 @@ fun PronunciationStudioScreen(
                                         .size(84.dp)
                                         .clip(CircleShape)
                                         .background(MaterialTheme.colorScheme.primaryContainer)
-                                        .clickable { audioPlayer.play(current.word, slow = false, repeat = 1, activeKey = "aquiz_${current.id}") },
+                                        .clickable { audioPlayer.play(playText, slow = false, repeat = 1, activeKey = playKey) },
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(Icons.Default.Hearing, contentDescription = "Replay Japanese audio", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(40.dp))
                                 }
                                 if (picked == null) {
                                     Text(
-                                        text = "Listen carefully and pick the matching meaning",
+                                        text = if (quizSentencesMode) "Listen to the Japanese sentence and pick its meaning" else "Listen carefully and pick the matching meaning",
                                         style = MaterialTheme.typography.titleMedium,
                                         textAlign = TextAlign.Center
                                     )
+                                } else if (quizSentencesMode) {
+                                    JapaneseReadingText(
+                                        annotatedText = currentSentence.furigana,
+                                        romaji = currentSentence.romaji.ifBlank { null },
+                                        fontSize = 19.sp,
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    )
+                                    Text(
+                                        currentSentence.sourceLabel,
+                                        fontFamily = JapaneseFontFamily,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
                                 } else {
                                     JapaneseWordText(
-                                        word = current.word,
-                                        reading = current.reading,
-                                        romaji = current.romaji,
-                                        annotated = current.furigana,
+                                        word = currentWord.word,
+                                        reading = currentWord.reading,
+                                        romaji = currentWord.romaji,
+                                        annotated = currentWord.furigana,
                                         fontSize = 20.sp
                                     )
                                 }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    OutlinedButton(onClick = { audioPlayer.play(current.word, slow = false, repeat = 1, activeKey = "aquiz_${current.id}") }) {
+                                    OutlinedButton(onClick = { audioPlayer.play(playText, slow = false, repeat = 1, activeKey = playKey) }) {
                                         Icon(Icons.Rounded.VolumeUp, null, Modifier.size(18.dp))
                                         Spacer(Modifier.width(4.dp))
                                         Text("Play")
                                     }
-                                    OutlinedButton(onClick = { audioPlayer.speakSlow(current.word, activeKey = "aquiz_${current.id}") }) {
+                                    OutlinedButton(onClick = { audioPlayer.speakSlow(playText, activeKey = playKey) }) {
                                         Icon(Icons.Rounded.SlowMotionVideo, null, Modifier.size(18.dp))
                                         Spacer(Modifier.width(4.dp))
                                         Text("Slow")
                                     }
-                                    OutlinedButton(onClick = { audioPlayer.play(current.word, slow = false, repeat = 2, activeKey = "aquiz_${current.id}") }) {
+                                    OutlinedButton(onClick = { audioPlayer.play(playText, slow = false, repeat = 2, activeKey = playKey) }) {
                                         Icon(Icons.Rounded.Repeat, null, Modifier.size(18.dp))
                                         Spacer(Modifier.width(4.dp))
                                         Text("2×")
                                     }
                                 }
-                                AnimatedVisibility(visible = picked != null && pitchInfo != null) {
+                                AnimatedVisibility(visible = !quizSentencesMode && picked != null && pitchInfo != null) {
                                     pitchInfo?.let { PitchAccentChart(it) }
                                 }
                             }
                         }
                     }
 
-                    items(options.size) { oIdx ->
-                        val opt = options[oIdx]
-                        val isCorrect = opt.id == current.id
-                        val isChosen = picked == oIdx
-                        val bg = when {
-                            picked == null -> MaterialTheme.colorScheme.surface
-                            isCorrect -> LocalSuccessColor.current.copy(alpha = 0.2f)
-                            isChosen -> MaterialTheme.colorScheme.errorContainer
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-                        Surface(
-                            color = bg,
-                            shape = RoundedCornerShape(16.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable(enabled = picked == null) {
-                                    picked = oIdx
-                                    answeredCount++
-                                    if (isCorrect) correctCount++
+                    if (quizSentencesMode) {
+                        items(sentenceOptions.size) { oIdx ->
+                            val opt = sentenceOptions[oIdx]
+                            val isCorrect = opt.id == currentSentence.id
+                            val isChosen = picked == oIdx
+                            val bg = when {
+                                picked == null -> MaterialTheme.colorScheme.surface
+                                isCorrect -> LocalSuccessColor.current.copy(alpha = 0.2f)
+                                isChosen -> MaterialTheme.colorScheme.errorContainer
+                                else -> MaterialTheme.colorScheme.surface
+                            }
+                            Surface(
+                                color = bg,
+                                shape = RoundedCornerShape(16.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable(enabled = picked == null) {
+                                        picked = oIdx
+                                        answeredCount++
+                                        if (isCorrect) correctCount++
+                                    }
+                            ) {
+                                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(opt.translation.get(explLang), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                    if (picked != null && isCorrect) {
+                                        Icon(Icons.Default.CheckCircle, contentDescription = "Correct", tint = LocalSuccessColor.current)
+                                    }
                                 }
-                        ) {
-                            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text(opt.meanings.get(explLang), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                                if (picked != null && isCorrect) {
-                                    Icon(Icons.Default.CheckCircle, contentDescription = "Correct", tint = LocalSuccessColor.current)
+                            }
+                        }
+                    } else {
+                        items(wordOptions.size) { oIdx ->
+                            val opt = wordOptions[oIdx]
+                            val isCorrect = opt.id == currentWord.id
+                            val isChosen = picked == oIdx
+                            val bg = when {
+                                picked == null -> MaterialTheme.colorScheme.surface
+                                isCorrect -> LocalSuccessColor.current.copy(alpha = 0.2f)
+                                isChosen -> MaterialTheme.colorScheme.errorContainer
+                                else -> MaterialTheme.colorScheme.surface
+                            }
+                            Surface(
+                                color = bg,
+                                shape = RoundedCornerShape(16.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable(enabled = picked == null) {
+                                        picked = oIdx
+                                        answeredCount++
+                                        if (isCorrect) correctCount++
+                                    }
+                            ) {
+                                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(opt.meanings.get(explLang), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                    if (picked != null && isCorrect) {
+                                        Icon(Icons.Default.CheckCircle, contentDescription = "Correct", tint = LocalSuccessColor.current)
+                                    }
                                 }
                             }
                         }
@@ -724,10 +947,11 @@ fun PronunciationStudioScreen(
 
                     if (picked != null) {
                         item {
+                            val totalPoolSize = if (quizSentencesMode) contextSentencePool.size else vocabPool.size
                             Button(
-                                onClick = { qIdx = (qIdx + 1) % vocabPool.size },
+                                onClick = { qIdx = (qIdx + 1) % totalPoolSize },
                                 modifier = Modifier.fillMaxWidth().height(50.dp)
-                            ) { Text("Next Audio Word") }
+                            ) { Text(if (quizSentencesMode) "Next Sentence" else "Next Audio Word") }
                         }
                     }
                     item { Spacer(Modifier.height(20.dp)) }
@@ -736,6 +960,18 @@ fun PronunciationStudioScreen(
         }
     }
 }
+
+private enum class RepeatMode { WORDS, VOCAB_SENTENCES, STORY_SENTENCES }
+
+private data class SpeakingSentenceItem(
+    val id: String,
+    val japanese: String,
+    val furigana: String,
+    val romaji: String,
+    val translation: com.example.domain.MultiText,
+    val jlptLevel: JlptLevel,
+    val sourceLabel: String
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
