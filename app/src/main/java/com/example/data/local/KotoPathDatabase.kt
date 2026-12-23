@@ -407,7 +407,10 @@ interface KotoPathDao {
     @Query("DELETE FROM study_logs")
     suspend fun clearStudyLogs()
 
-    @Query("SELECT * FROM vocab_catalog ORDER BY jlptLevel, id")
+    @Query(
+        "SELECT * FROM vocab_catalog ORDER BY " +
+            "CASE jlptLevel WHEN 'N5' THEN 0 WHEN 'N4' THEN 1 WHEN 'N3' THEN 2 WHEN 'N2' THEN 3 WHEN 'N1' THEN 4 WHEN 'BEYOND_N1' THEN 5 ELSE 6 END, id"
+    )
     suspend fun getAllCatalogEntries(): List<VocabCatalogEntity>
 
     @Query("SELECT COUNT(*) FROM vocab_catalog")
@@ -416,21 +419,27 @@ interface KotoPathDao {
     @Query("SELECT * FROM vocab_catalog_meta WHERE key = :key")
     suspend fun getCatalogMeta(key: String = "bundled"): VocabCatalogMetaEntity?
 
-    @Query("SELECT * FROM vocab_catalog WHERE (:level IS NULL OR jlptLevel = :level) ORDER BY id LIMIT :limit OFFSET :offset")
+    @Query(
+        "SELECT * FROM vocab_catalog WHERE (:level IS NULL OR jlptLevel = :level) ORDER BY " +
+            "CASE jlptLevel WHEN 'N5' THEN 0 WHEN 'N4' THEN 1 WHEN 'N3' THEN 2 WHEN 'N2' THEN 3 WHEN 'N1' THEN 4 WHEN 'BEYOND_N1' THEN 5 ELSE 6 END, id " +
+            "LIMIT :limit OFFSET :offset"
+    )
     suspend fun getVocabPage(level: String?, limit: Int, offset: Int): List<VocabCatalogEntity>
 
     @Query(
         "SELECT * FROM vocab_catalog WHERE (:level IS NULL OR jlptLevel = :level) " +
             "AND (word LIKE '%' || :query || '%' OR reading LIKE '%' || :query || '%' " +
             "OR romaji LIKE '%' || :query || '%' OR payloadJson LIKE '%' || :query || '%') " +
-            "ORDER BY id LIMIT :limit OFFSET :offset"
+            "ORDER BY CASE jlptLevel WHEN 'N5' THEN 0 WHEN 'N4' THEN 1 WHEN 'N3' THEN 2 WHEN 'N2' THEN 3 WHEN 'N1' THEN 4 WHEN 'BEYOND_N1' THEN 5 ELSE 6 END, id " +
+            "LIMIT :limit OFFSET :offset"
     )
     suspend fun searchVocabPage(level: String?, query: String, limit: Int, offset: Int): List<VocabCatalogEntity>
 
     @Query(
         "SELECT c.* FROM vocab_catalog c INNER JOIN vocab_categories cat ON c.id = cat.entryId " +
             "WHERE cat.category = :category AND (:level IS NULL OR c.jlptLevel = :level) " +
-            "ORDER BY c.id LIMIT :limit OFFSET :offset"
+            "ORDER BY CASE c.jlptLevel WHEN 'N5' THEN 0 WHEN 'N4' THEN 1 WHEN 'N3' THEN 2 WHEN 'N2' THEN 3 WHEN 'N1' THEN 4 WHEN 'BEYOND_N1' THEN 5 ELSE 6 END, c.id " +
+            "LIMIT :limit OFFSET :offset"
     )
     suspend fun getVocabByCategoryPage(category: String, level: String?, limit: Int, offset: Int): List<VocabCatalogEntity>
 

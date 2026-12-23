@@ -14,5 +14,6 @@ import com.example.domain.ReadingPassage
 object ReadingSeed {
 
     val passages: List<ReadingPassage> =
-        readingN5Passages + readingN4Passages + readingN3Passages + readingN2ToBeyondPassages
+        (readingN5Passages + readingN4Passages + readingN3Passages + readingN2ToBeyondPassages)
+            .sortedBy { it.jlptLevel.rank }
 }

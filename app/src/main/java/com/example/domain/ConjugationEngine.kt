@@ -152,7 +152,7 @@ object ConjugationEngine {
             mt("to close", "يغلق", "fermer", "schließen", "cerrar", "关闭")),
         ConjugationVerb("cv_48", "掃除する", "そうじする", "掃除[そうじ]する", VerbGroup.IRREGULAR, JlptLevel.N5,
             mt("to clean", "ينظّف", "nettoyer", "putzen", "limpiar", "打扫"))
-    )
+    ).sortedBy { it.jlptLevel.rank }
 
     val sentenceOrderItems: List<SentenceOrderItem> = listOf(
         SentenceOrderItem(
@@ -365,7 +365,7 @@ object ConjugationEngine {
             "Terebi wa amari mimasen.",
             mt("I don't watch TV very often.", "لا أشاهد التلفاز كثيراً.", "Je ne regarde guère la télé.", "Ich sehe kaum fern.", "No veo mucho la tele.", "我不太看电视。")
         )
-    )
+    ).sortedBy { it.jlptLevel.rank }
 
     private val aRow = mapOf(
         'う' to 'わ', 'く' to 'か', 'ぐ' to 'が', 'す' to 'さ',

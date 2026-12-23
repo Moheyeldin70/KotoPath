@@ -350,7 +350,7 @@ object ComparisonSeed {
             ),
             commonMistakes = "Using あげる when someone gives something to you."
         )
-    )
+    ).sortedBy { it.jlptLevel.rank }
 
     val wordComparisons: List<WordComparison> = listOf(
         WordComparison(
@@ -561,5 +561,5 @@ object ComparisonSeed {
             ),
             commonMistakes = "Using 造る for simple everyday cooking (*ご飯を造る×)."
         )
-    )
+    ).sortedBy { it.jlptLevel.rank }
 }

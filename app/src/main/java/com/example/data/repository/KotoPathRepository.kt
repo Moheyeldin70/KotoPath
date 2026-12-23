@@ -58,7 +58,10 @@ class KotoPathRepository(
     private val cloudEnabled: Boolean
         get() = !isGuest && userId.isNotBlank()
 
-    private val _vocabState = MutableStateFlow(VocabSeed.entries)
+    private fun List<VocabEntry>.sortedByLevel(): List<VocabEntry> =
+        sortedWith(compareBy({ it.jlptLevel.rank }, { it.id }))
+
+    private val _vocabState = MutableStateFlow(VocabSeed.entries.sortedByLevel())
     val vocabState: StateFlow<List<VocabEntry>> = _vocabState.asStateFlow()
 
     private val _vocabContentVersion = MutableStateFlow("1.0.0-seed")
@@ -86,7 +89,7 @@ class KotoPathRepository(
             if (existingCount > 0 && (assetVersion == null || existingMeta?.contentVersion == assetVersion)) {
                 val decoded = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
                 if (decoded.isNotEmpty()) {
-                    _vocabState.value = decoded
+                    _vocabState.value = decoded.sortedByLevel()
                     _vocabContentVersion.value = existingMeta?.contentVersion ?: VocabJsonImporter.DEFAULT_CONTENT_VERSION
                     _vocabImportStatus.value = "Loaded ${decoded.size} entries from local catalog"
                     return@withContext
@@ -111,7 +114,7 @@ class KotoPathRepository(
                         )
                     )
                     val merged = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
-                    _vocabState.value = if (merged.isNotEmpty()) merged else loaded.entries
+                    _vocabState.value = (if (merged.isNotEmpty()) merged else loaded.entries).sortedByLevel()
                     _vocabContentVersion.value = loaded.contentVersion
                     _vocabImportStatus.value = buildString {
                         append("Imported ${loaded.entries.size} entries (v${loaded.contentVersion})")
@@ -148,7 +151,7 @@ class KotoPathRepository(
                 )
             )
             val merged = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
-            if (merged.isNotEmpty()) _vocabState.value = merged
+            if (merged.isNotEmpty()) _vocabState.value = merged.sortedByLevel()
             _vocabImportStatus.value = "Imported ${parsed.entries.size} runtime entries" +
                 if (parsed.skippedCount > 0) " (${parsed.skippedCount} skipped)" else ""
             Result.success(parsed.entries.size)

@@ -56,6 +56,7 @@ import com.example.domain.CustomList
 import com.example.domain.GrammarLesson
 import com.example.domain.JlptLevel
 import com.example.domain.KanjiEntry
+import com.example.domain.PartOfSpeechClassifier
 import com.example.domain.VocabEntry
 import com.example.domain.WordComparison
 import com.example.ui.KotoPathViewModel
@@ -64,27 +65,33 @@ import com.example.ui.components.CompactAudioPair
 import com.example.ui.components.EmptyStateCard
 import com.example.ui.components.JapaneseWordText
 import com.example.ui.components.JlptBadge
+import com.example.ui.components.PosBadge
 import com.example.ui.theme.JapaneseFontFamily
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalExplanationLanguage
 
 private sealed interface DictResult {
     val rank: Int
+    val jlptLevel: JlptLevel
     val key: String
 
     data class Vocab(val entry: VocabEntry, override val rank: Int) : DictResult {
+        override val jlptLevel: JlptLevel get() = entry.jlptLevel
         override val key = "v_${entry.id}"
     }
 
     data class Kanji(val entry: KanjiEntry, override val rank: Int) : DictResult {
+        override val jlptLevel: JlptLevel get() = entry.jlptLevel
         override val key = "k_${entry.id}"
     }
 
     data class Grammar(val entry: GrammarLesson, override val rank: Int) : DictResult {
+        override val jlptLevel: JlptLevel get() = entry.jlptLevel
         override val key = "g_${entry.id}"
     }
 
     data class WordDiff(val entry: WordComparison, override val rank: Int) : DictResult {
+        override val jlptLevel: JlptLevel get() = entry.jlptLevel
         override val key = "w_${entry.id}"
     }
 }
@@ -121,6 +128,7 @@ fun DictionaryScreen(
                 v.word.lowercase().startsWith(q) || v.reading.lowercase().startsWith(q) || v.romaji.lowercase().startsWith(q) -> 1
                 v.word.lowercase().contains(q) || v.reading.lowercase().contains(q) || v.romaji.lowercase().contains(q) -> 2
                 matchesAnyLang(v.meanings) -> 3
+                PartOfSpeechClassifier.matchesSearch(v.partOfSpeech, q) -> 4
                 else -> 99
             }
             if (rank < 99) list.add(DictResult.Vocab(v, rank))
@@ -157,7 +165,7 @@ fun DictionaryScreen(
             if (rank < 99) list.add(DictResult.WordDiff(w, rank))
         }
 
-        list.sortedBy { it.rank }.take(60)
+        list.sortedWith(compareBy({ it.rank }, { it.jlptLevel.rank })).take(60)
     }
 
     Column(
@@ -231,7 +239,7 @@ fun DictionaryScreen(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                             JlptBadge(item.entry.jlptLevel)
-                                            Text("VOCAB", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                            PosBadge(item.entry.partOfSpeech)
                                         }
                                         JapaneseWordText(
                                             word = item.entry.word,

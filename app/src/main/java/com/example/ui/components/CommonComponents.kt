@@ -64,9 +64,12 @@ import com.example.domain.AppRoute
 import com.example.domain.HepburnRomanizer
 import com.example.domain.JlptLevel
 import com.example.domain.NavPosition
+import com.example.domain.PartOfSpeechCategory
+import com.example.domain.PartOfSpeechClassifier
 import com.example.domain.ReadingDisplayMode
 import com.example.domain.SrsStatus
 import com.example.ui.theme.JapaneseFontFamily
+import com.example.ui.theme.LocalAppLanguage
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalInfoColor
 import com.example.ui.theme.LocalReadingDisplayMode
@@ -245,6 +248,46 @@ fun StatusPill(status: SrsStatus, modifier: Modifier = Modifier) {
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
         Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = fg)
+    }
+}
+
+@Composable
+fun PosBadge(
+    rawPartOfSpeech: String,
+    modifier: Modifier = Modifier,
+    compact: Boolean = true
+) {
+    val lang = LocalAppLanguage.current
+    val category = PartOfSpeechClassifier.primaryCategory(rawPartOfSpeech)
+    val accent = when (category) {
+        PartOfSpeechCategory.NOUN -> Color(0xFF3949AB)
+        PartOfSpeechCategory.VERB -> Color(0xFFEF6C00)
+        PartOfSpeechCategory.SURU_VERB -> Color(0xFFD84315)
+        PartOfSpeechCategory.I_ADJ -> Color(0xFF00897B)
+        PartOfSpeechCategory.NA_ADJ -> Color(0xFF0288D1)
+        PartOfSpeechCategory.ADVERB -> Color(0xFF7B1FA2)
+        PartOfSpeechCategory.PRONOUN -> Color(0xFFC2185B)
+        PartOfSpeechCategory.COUNTER_NUMBER -> Color(0xFF546E7A)
+        PartOfSpeechCategory.CONJUNCTION -> Color(0xFF558B2F)
+        PartOfSpeechCategory.DETERMINER -> Color(0xFF6D4C41)
+        PartOfSpeechCategory.EXPRESSION -> Color(0xFF8E24AA)
+        PartOfSpeechCategory.IDIOM_PROVERB -> Color(0xFFAD1457)
+        PartOfSpeechCategory.SUFFIX -> Color(0xFF455A64)
+    }
+    val text = if (compact) category.label.get(lang) else PartOfSpeechClassifier.displayLabel(rawPartOfSpeech, lang)
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(accent.copy(alpha = 0.16f))
+            .padding(horizontal = 7.dp, vertical = 3.dp)
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = accent,
+            maxLines = 1
+        )
     }
 }
 

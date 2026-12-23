@@ -80,7 +80,7 @@ object VocabJsonImporter {
         return LoadResult(
             contentVersion = contentVersion,
             schemaVersion = schemaVersion,
-            entries = allEntries,
+            entries = allEntries.sortedWith(compareBy({ it.jlptLevel.rank }, { it.id })),
             skippedCount = skipped,
             warnings = warnings
         )
@@ -122,7 +122,7 @@ object VocabJsonImporter {
         return LoadResult(
             contentVersion = contentVersion,
             schemaVersion = schemaVersion,
-            entries = allEntries,
+            entries = allEntries.sortedWith(compareBy({ it.jlptLevel.rank }, { it.id })),
             skippedCount = skipped,
             warnings = warnings
         )

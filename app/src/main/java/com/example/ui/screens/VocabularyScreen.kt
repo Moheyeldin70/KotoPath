@@ -74,6 +74,8 @@ import com.example.audio.PitchAccentData
 import com.example.domain.AppLanguage
 import com.example.domain.ConjugationEngine
 import com.example.domain.JlptLevel
+import com.example.domain.PartOfSpeechCategory
+import com.example.domain.PartOfSpeechClassifier
 import com.example.domain.QuizMode
 import com.example.domain.ReviewRating
 import com.example.domain.SrsEngine
@@ -89,8 +91,10 @@ import com.example.ui.components.JapaneseReadingText
 import com.example.ui.components.JapaneseWordText
 import com.example.ui.components.JlptBadge
 import com.example.ui.components.PitchAccentChart
+import com.example.ui.components.PosBadge
 import com.example.ui.components.StatusPill
 import com.example.ui.theme.JapaneseFontFamily
+import com.example.ui.theme.LocalAppLanguage
 import com.example.ui.theme.LocalAppStrings
 import com.example.ui.theme.LocalExplanationLanguage
 import com.example.ui.theme.LocalInfoColor
@@ -111,8 +115,10 @@ fun VocabularyScreen(
     val customLists by viewModel.customLists.collectAsStateWithLifecycle()
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
 
+    val uiLang = LocalAppLanguage.current
     var modeTab by remember { mutableIntStateOf(0) } // 0 = SRS Study, 1 = Browser, 2 = Coverage Audit
     var selectedLevel by remember { mutableStateOf<JlptLevel?>(null) }
+    var selectedPos by remember { mutableStateOf<PartOfSpeechCategory?>(null) }
     var selectedCategory by remember { mutableStateOf<String?>(null) }
     var searchQuery by remember { mutableStateOf("") }
     var pageLimit by remember { mutableIntStateOf(40) }
@@ -133,7 +139,12 @@ fun VocabularyScreen(
             .map { it.key }
     }
 
-    val filteredList = remember(vocabList, selectedLevel, selectedCategory, searchQuery, onlyFavorites, statusFilter, progressMap) {
+    val posCounts = remember(vocabList, selectedLevel) {
+        val scoped = vocabList.filter { selectedLevel == null || it.jlptLevel == selectedLevel }
+        PartOfSpeechClassifier.countByMatchingCategory(scoped)
+    }
+
+    val filteredList = remember(vocabList, selectedLevel, selectedPos, selectedCategory, searchQuery, onlyFavorites, statusFilter, progressMap) {
         val q = searchQuery.trim().lowercase()
         vocabList.filter { entry ->
             val p = progressMap[entry.id]
@@ -141,10 +152,12 @@ fun VocabularyScreen(
                 entry.word.lowercase().contains(q) ||
                 entry.reading.lowercase().contains(q) ||
                 entry.romaji.lowercase().contains(q) ||
+                PartOfSpeechClassifier.matchesSearch(entry.partOfSpeech, q) ||
                 entry.allCategories.any { it.lowercase().contains(q) } ||
                 AppLanguage.entries.any { entry.meanings.get(it).lowercase().contains(q) }
             matchesSearch &&
                 (selectedLevel == null || entry.jlptLevel == selectedLevel) &&
+                PartOfSpeechClassifier.matchesFilter(entry.partOfSpeech, selectedPos) &&
                 (selectedCategory == null || selectedCategory in entry.allCategories) &&
                 (!onlyFavorites || p?.favorite == true) &&
                 (statusFilter == null || (p?.status ?: SrsStatus.NEW) == statusFilter)
@@ -218,6 +231,46 @@ fun VocabularyScreen(
                         label = { Text(s.favorites) }
                     )
                 }
+
+                // Part-of-Speech (نوع الكلمة) Filter Strip
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(bottom = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    FilterChip(
+                        selected = selectedPos == null,
+                        onClick = { selectedPos = null; pageLimit = 40 },
+                        label = {
+                            Text(
+                                if (uiLang == AppLanguage.AR) "كل الأنواع" else "All Types",
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        },
+                        modifier = Modifier.testTag("vocab_pos_all")
+                    )
+                    PartOfSpeechCategory.entries.forEach { posCat ->
+                        val cnt = posCounts[posCat] ?: 0
+                        if (cnt > 0) {
+                            FilterChip(
+                                selected = selectedPos == posCat,
+                                onClick = {
+                                    selectedPos = if (selectedPos == posCat) null else posCat
+                                    pageLimit = 40
+                                },
+                                label = {
+                                    Text(
+                                        "${posCat.label.get(uiLang)} ($cnt)",
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                },
+                                modifier = Modifier.testTag("vocab_pos_${posCat.name.lowercase()}")
+                            )
+                        }
+                    }
+                }
             } else {
                 Spacer(Modifier.height(10.dp))
             }
@@ -230,11 +283,20 @@ fun VocabularyScreen(
                     onSelectCategory = { cat ->
                         selectedCategory = cat
                         selectedLevel = null
+                        selectedPos = null
                         pageLimit = 40
                         modeTab = 1
                     },
                     onSelectLevel = { lvl ->
                         selectedLevel = lvl
+                        selectedCategory = null
+                        selectedPos = null
+                        pageLimit = 40
+                        modeTab = 1
+                    },
+                    onSelectPos = { posCat ->
+                        selectedPos = posCat
+                        selectedLevel = null
                         selectedCategory = null
                         pageLimit = 40
                         modeTab = 1
@@ -283,7 +345,12 @@ fun VocabularyScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    FlowRow(
+                                        modifier = Modifier.weight(1f),
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                                        itemVerticalAlignment = Alignment.CenterVertically
+                                    ) {
                                         JlptBadge(currentCard.jlptLevel)
                                         if (currentCard.jlptEstimated) {
                                             Surface(
@@ -300,6 +367,7 @@ fun VocabularyScreen(
                                             }
                                         }
                                         StatusPill(p.status)
+                                        PosBadge(currentCard.partOfSpeech)
                                     }
                                     Row {
                                         AudioPlayButton(onClick = { audioPlayer.speak(currentCard.word) })
@@ -375,7 +443,7 @@ fun VocabularyScreen(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     Text(
-                                        "${currentCard.partOfSpeech}  •  ${if (currentCard.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
+                                        "${PartOfSpeechClassifier.displayLabel(currentCard.partOfSpeech, uiLang)}  •  ${if (currentCard.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -653,6 +721,7 @@ fun VocabularyScreen(
                                             Text("Est.", style = MaterialTheme.typography.labelSmall, color = LocalInfoColor.current, fontWeight = FontWeight.Bold)
                                         }
                                         StatusPill(p.status)
+                                        PosBadge(entry.partOfSpeech)
                                         Text(
                                             entry.allCategories.firstOrNull() ?: entry.topic,
                                             style = MaterialTheme.typography.labelSmall,
@@ -776,8 +845,12 @@ fun VocabularyScreen(
                         isActive = activeAudioKey == "vdlg_${entry.id}"
                     )
                     Text(entry.meanings.get(explLang), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        JlptBadge(entry.jlptLevel)
+                        PosBadge(entry.partOfSpeech, compact = false)
+                    }
                     Text(
-                        "${entry.partOfSpeech}  •  Difficulty ${entry.difficulty}/5  •  ${if (entry.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
+                        "Difficulty ${entry.difficulty}/5  •  ${if (entry.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

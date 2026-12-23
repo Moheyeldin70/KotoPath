@@ -791,5 +791,5 @@ object KanjiSeed {
                 s(0.50f to 0.84f, 0.80f to 0.84f)
             )
         )
-    ) + KanjiN5Extra.entries
+    ).let { base -> (base + KanjiN5Extra.entries).sortedBy { it.jlptLevel.rank } }
 }

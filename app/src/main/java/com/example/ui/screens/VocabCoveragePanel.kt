@@ -44,6 +44,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.AppLanguage
 import com.example.domain.JlptLevel
+import com.example.domain.PartOfSpeechCategory
+import com.example.domain.PartOfSpeechClassifier
 import com.example.domain.VocabCurriculumAudit
 import com.example.domain.VocabEntry
 import com.example.ui.components.JlptBadge
@@ -60,6 +62,7 @@ fun VocabCoveragePanel(
     onSelectCategory: (String) -> Unit,
     onSelectLevel: (JlptLevel) -> Unit,
     onImportJsonPack: (String) -> Unit,
+    onSelectPos: (PartOfSpeechCategory) -> Unit = {},
     kanjiCount: Int = 0,
     grammarCount: Int = 0,
     grammarDiffCount: Int = 0,
@@ -272,6 +275,51 @@ fun VocabCoveragePanel(
                     AuditMetricRow("Duplicate word + reading", "${report.duplicateWordReadings.size}")
                     AuditMetricRow("Repeated example sentences", "${report.duplicateExamples.size}")
                     AuditMetricRow("Missing readings / meanings / examples", "${report.missingReadings.size} / ${report.missingMeanings.size} / ${report.missingExamples.size}")
+                }
+            }
+        }
+
+        // Part-of-Speech (أنواع الكلمات) Breakdown
+        item {
+            val posCounts = remember(entries) { PartOfSpeechClassifier.countByMatchingCategory(entries) }
+            val primaryCounts = remember(entries) { PartOfSpeechClassifier.countByPrimaryCategory(entries) }
+            Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                shape = RoundedCornerShape(22.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        if (uiLang == AppLanguage.AR) "أنواع الكلمات (اسم - فعل - صفة - إلخ)" else "Parts of Speech (Noun / Verb / Adjective)",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        if (uiLang == AppLanguage.AR) "اضغط على أي نوع لتصفية المفردات مباشرةً." else "Tap any word type to browse matching entries. Compound words (e.g. Noun / Suru verb) match all applicable filters.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        PartOfSpeechCategory.entries.forEach { cat ->
+                            val cnt = posCounts[cat] ?: 0
+                            if (cnt > 0) {
+                                FilterChip(
+                                    selected = true,
+                                    onClick = { onSelectPos(cat) },
+                                    label = { Text("${cat.label.get(uiLang)} ($cnt)", style = MaterialTheme.typography.labelSmall) }
+                                )
+                            }
+                        }
+                    }
+                    Text(
+                        if (uiLang == AppLanguage.AR) "التوزيع الأساسي: ${primaryCounts.entries.filter { it.value > 0 }.joinToString(" · ") { "${it.key.label.ar}: ${it.value}" }}"
+                        else "Primary breakdown: ${primaryCounts.entries.filter { it.value > 0 }.joinToString(" · ") { "${it.key.label.en}: ${it.value}" }}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }

@@ -1,12 +1,25 @@
 package com.example
 
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import com.example.data.curriculum.ComparisonSeed
+import com.example.data.curriculum.GrammarSeed
+import com.example.data.curriculum.KanjiSeed
+import com.example.data.curriculum.ReadingSeed
 import com.example.data.curriculum.VocabJsonImporter
 import com.example.data.curriculum.VocabSeed
+import com.example.data.local.KotoPathDatabase
+import com.example.data.local.VocabCatalogEntity
 import com.example.domain.AppLanguage
+import com.example.domain.ConjugationEngine
 import com.example.domain.JlptLevel
+import com.example.domain.PartOfSpeechCategory
+import com.example.domain.PartOfSpeechClassifier
 import com.example.domain.QuizEngine
 import com.example.domain.QuizMode
 import com.example.domain.QuizPool
+import kotlinx.coroutines.runBlocking
 import com.example.domain.VocabCurriculumAudit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -141,5 +154,93 @@ class VocabCatalogAndAuditTest {
         )
         assertEquals(10, questions.size)
         assertTrue(questions.all { it.options.size == 4 && it.correctIndex in 0..3 })
+    }
+
+    @Test
+    fun allModulesStartWithN5AndFollowLevelProgression() {
+        fun assertNonDecreasing(label: String, levels: List<JlptLevel>) {
+            assertTrue("$label should not be empty", levels.isNotEmpty())
+            assertEquals("$label should start with N5", JlptLevel.N5, levels.first())
+            val ranks = levels.map { it.rank }
+            assertEquals("$label should be ordered N5..N1+", ranks.sorted(), ranks)
+        }
+
+        val loaded = VocabJsonImporter.loadFromDirectory(resolveAssetsDir())
+        assertNonDecreasing("VocabJsonImporter", loaded.entries.map { it.jlptLevel })
+        assertNonDecreasing("VocabSeed", VocabSeed.entries.map { it.jlptLevel })
+        assertNonDecreasing("KanjiSeed", KanjiSeed.entries.map { it.jlptLevel })
+        assertNonDecreasing("GrammarSeed", GrammarSeed.lessons.map { it.jlptLevel })
+        assertNonDecreasing("ReadingSeed", ReadingSeed.passages.map { it.jlptLevel })
+        assertNonDecreasing("GrammarComparisons", ComparisonSeed.grammarComparisons.map { it.jlptLevel })
+        assertNonDecreasing("WordComparisons", ComparisonSeed.wordComparisons.map { it.jlptLevel })
+        assertNonDecreasing("ConjugationVerbs", ConjugationEngine.verbs.map { it.jlptLevel })
+        assertNonDecreasing("SentenceOrderItems", ConjugationEngine.sentenceOrderItems.map { it.jlptLevel })
+
+        // Verify Room SQLite ORDER BY places N5 first and BEYOND_N1 last (not alphabetical)
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val db = Room.inMemoryDatabaseBuilder(context, KotoPathDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
+        try {
+            val dao = db.dao()
+            runBlocking {
+                val entities = listOf(
+                    VocabCatalogEntity("v_n1p_001", "木漏れ日", "こもれび", "komorebi", "BEYOND_N1", "Aesthetics", "VERIFIED", "2.5.0", "{}"),
+                    VocabCatalogEntity("v_n1_001", "顕著", "けんちょ", "kencho", "N1", "Academic", "VERIFIED", "2.5.0", "{}"),
+                    VocabCatalogEntity("v_n4_001", "約束", "やくそく", "yakusoku", "N4", "Daily", "VERIFIED", "2.5.0", "{}"),
+                    VocabCatalogEntity("v_n5_001", "食べる", "たべる", "taberu", "N5", "Food", "VERIFIED", "2.5.0", "{}"),
+                    VocabCatalogEntity("v_n2_001", "維持", "いじ", "iji", "N2", "Society", "VERIFIED", "2.5.0", "{}"),
+                    VocabCatalogEntity("v_n3_001", "目的", "もくてき", "mokuteki", "N3", "General", "VERIFIED", "2.5.0", "{}")
+                )
+                dao.upsertCatalogItems(entities)
+                val allRows = dao.getAllCatalogEntries()
+                assertEquals(
+                    listOf("N5", "N4", "N3", "N2", "N1", "BEYOND_N1"),
+                    allRows.map { it.jlptLevel }
+                )
+                val pageRows = dao.getVocabPage(level = null, limit = 10, offset = 0)
+                assertEquals("N5", pageRows.first().jlptLevel)
+                assertEquals("BEYOND_N1", pageRows.last().jlptLevel)
+            }
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun partOfSpeechClassifierCoversCatalogAndMultilingualSearch() {
+        val loaded = VocabJsonImporter.loadFromDirectory(resolveAssetsDir())
+        val primaryCounts = PartOfSpeechClassifier.countByPrimaryCategory(loaded.entries)
+        assertEquals(
+            "Primary category counts must sum to total catalog size",
+            loaded.entries.size,
+            primaryCounts.values.sum()
+        )
+
+        val matchingCounts = PartOfSpeechClassifier.countByMatchingCategory(loaded.entries)
+        listOf(
+            PartOfSpeechCategory.NOUN,
+            PartOfSpeechCategory.VERB,
+            PartOfSpeechCategory.SURU_VERB,
+            PartOfSpeechCategory.I_ADJ,
+            PartOfSpeechCategory.NA_ADJ,
+            PartOfSpeechCategory.ADVERB,
+            PartOfSpeechCategory.COUNTER_NUMBER,
+            PartOfSpeechCategory.PRONOUN,
+            PartOfSpeechCategory.EXPRESSION
+        ).forEach { cat ->
+            assertTrue("Expected positive count for $cat", (matchingCounts[cat] ?: 0) > 0)
+        }
+
+        val compound = PartOfSpeechClassifier.matchingCategories("Noun / Suru verb")
+        assertTrue(PartOfSpeechCategory.NOUN in compound)
+        assertTrue(PartOfSpeechCategory.VERB in compound)
+        assertTrue(PartOfSpeechCategory.SURU_VERB in compound)
+
+        val godanArabic = PartOfSpeechClassifier.displayLabel("Godan verb", AppLanguage.AR)
+        assertTrue("Expected Arabic verb label, got: $godanArabic", godanArabic.contains("فعل"))
+        assertTrue(PartOfSpeechClassifier.matchesSearch("Godan verb", "فعل"))
+        assertTrue(PartOfSpeechClassifier.matchesSearch("i-adjective", "صفة"))
+        assertTrue(PartOfSpeechClassifier.matchesSearch("Noun", "اسم"))
     }
 }
