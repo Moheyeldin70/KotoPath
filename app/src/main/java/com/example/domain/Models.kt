@@ -139,7 +139,7 @@ enum class BookmarkKind {
 }
 
 enum class QuizMode {
-    VOCAB, KANJI, GRAMMAR, SENTENCES, SENTENCE_LISTENING, MIXED, READING, LISTENING, FILL_BLANK, MATCHING
+    VOCAB, KANJI, GRAMMAR, CONJUGATION, SENTENCES, SENTENCE_LISTENING, SENTENCE_ORDER, MIXED, READING, LISTENING, FILL_BLANK, MATCHING
 }
 
 enum class QuizPool {
@@ -483,7 +483,9 @@ data class QuizQuestion(
     val explanation: String,
     val isFillBlank: Boolean = false,
     val annotatedPrompt: String? = null,
-    val romajiPrompt: String? = null
+    val romajiPrompt: String? = null,
+    val sentenceFragments: List<String> = emptyList(),
+    val correctOrderSentence: String? = null
 )
 
 data class MatchingPair(

@@ -1334,6 +1334,106 @@ object GrammarN4 {
                 mt("Attach 終わる directly to the ます-stem 書き → 書き終わって.", "أضف 終わる مباشرة إلى جذع ます (書き).", "Base ます 書き + 終わって.", "ます-Stamm 書き + 終わって.", "Raíz ます 書き + 終わって.", "复合动词需接ます形词干：書き終わって。")),
             prerequisites = listOf("g_n5_010", "g_n4_026"),
             relatedIds = listOf("g_n4_003")
+        ),
+        lesson(
+            id = "g_n4_034", orderIndex = 34, level = JlptLevel.N4,
+            name = "〜までに (By a Deadline)",
+            structure = "Time / V(dict) + までに",
+            formation = "Attach までに after a noun of time (五時までに, 来週までに) or a dictionary-form verb.",
+            topic = "Time & Deadlines",
+            meaning = mt("by (no later than)", "بحلول / قبل الموعد", "d'ici / avant", "bis spätestens", "para antes de", "在……之前（截止期限）"),
+            explanation = mt("〜までに defines a strict deadline before which a single, punctual action must be completed (submitting, returning, replying).", "تحدد 〜までに موعداً نهائياً يجب إنجاز فعل محدد قبله.", "Fixe une échéance précise pour achever une action ponctuelle.", "Nennt eine Frist für eine einzelne Handlung.", "Marca la fecha límite para completar algo.", "用于表示一次性动作必须完成的最后期限。"),
+            politeForm = "五時までに帰ります", casualForm = "五時までに帰る",
+            positiveForm = "金曜日までに提出する", negativeForm = "N/A",
+            conjugations = listOf(conj("Noun", "明日までに", "三月までに"), conj("Verb", "帰るまでに", "始まるまでに")),
+            examples = listOf(
+                ex("金曜日までにレポートを出してください。", "金曜日[きんようび]までにレポートを出[だ]してください。", mt("Please submit the report by Friday.", "يرجى تسليم التقرير بحلول الجمعة.", "Rendez le rapport d'ici vendredi.", "Bitte geben Sie den Bericht bis Freitag ab.", "Entrega el informe para el viernes.", "请在周五前提交报告。")),
+                ex("暗くなるまでに家へ帰りましょう。", "暗[くら]くなるまでに家[いえ]へ帰[かえ]りましょう。", mt("Let's head home before it gets dark.", "لنعد إلى البيت قبل أن يحل الظلام.", "Rentrons avant la nuit.", "Gehen wir heim, bevor es dunkel wird.", "Volvamos antes de que oscurezca.", "趁天黑前回家吧。"))
+            ),
+            usageSituations = mt("Homework deadlines, work submissions, reservation cutoffs.", "مواعيد تسليم الواجبات والعمل والحجوزات.", "Délais et échéances.", "Fristen im Alltag.", "Plazos y entregas.", "作业、报告、预约等截止时间。"),
+            commonMistakes = "Using まで (continuous 'until') instead of までに for deadlines.",
+            exceptions = "Continuous actions like 'sleep until 8' take まで, never までに.",
+            similarPatterns = listOf("〜から〜まで", "〜前に"),
+            detailedComparison = "まで marks the endpoint of a continuous action; までに marks the deadline for a punctual action.",
+            memoryTip = "Add に to pin the deadline dot on the calendar!",
+            exercise = exercise("Please reply by tomorrow: 明日（　）返事をください。", listOf("までに", "まで", "から", "ごろ"), 0, mt("A single reply deadline requires までに.", "موعد التسليم الواحد يتطلب までに.", "Échéance ponctuelle = までに.", "Frist = までに.", "Fecha límite = までに.", "截止期限用までに。")),
+            prerequisites = listOf("g_n5_029", "g_n4_007"),
+            relatedIds = listOf("g_n5_029")
+        ),
+        lesson(
+            id = "g_n4_035", orderIndex = 35, level = JlptLevel.N4,
+            name = "〜くする / 〜にする (Make It ~)",
+            structure = "い-Adj(く)する / な-Adj・N + にする",
+            formation = "Replace い with く + する for い-adjectives; add に + する after な-adjectives or nouns.",
+            topic = "Change & Causation",
+            meaning = mt("to make something (adjective/noun)", "يجعل الشيء كذا", "rendre (quelque chose)", "etwas ... machen", "hacer que algo esté ...", "使……变得……"),
+            explanation = mt("While 〜くなる / 〜になる describes a natural change, 〜くする / 〜にする describes an intentional action where someone actively changes a state (turning the room quiet, lowering the TV volume).", "بينما تصف 〜なる التغير التلقائي، تصف 〜する فعلاً إرادياً يغيّر به الشخص الحالة.", "Alors que 〜なる décrit un changement spontané, 〜する exprime une action voulue.", "〜なる = spontan; 〜する = absichtliche Veränderung.", "〜なる = cambio natural; 〜する = cambio intencional.", "〜なる表示自然变化，而〜する表示人为刻意改变状态。"),
+            politeForm = "静かにします", casualForm = "静かにする",
+            positiveForm = "小さくする (make smaller)", negativeForm = "小さくしない",
+            conjugations = listOf(conj("い-Adj", "安くします", "安くする"), conj("な-Adj", "きれいにします", "きれいにする"), conj("Noun", "医者にします", "医者にする")),
+            examples = listOf(
+                ex("音をもう少し小さくしてください。", "音[おと]をもう少[すこ]し小[ちい]さくしてください。", mt("Please turn the volume down a little more.", "يرجى خفض الصوت قليلاً.", "Baissez un peu le volume.", "Bitte machen Sie es etwas leiser.", "Baja un poco el volumen.", "请把声音调小一点。")),
+                ex("部屋をきれいにしました。", "部屋[へや]をきれいにしました。", mt("I cleaned up the room (made it clean).", "نظّفتُ الغرفة وجعلتها مرتبة.", "J'ai rangé et nettoyé la pièce.", "Ich habe das Zimmer sauber gemacht.", "Limpié la habitación.", "我把房间打扫干净了。"))
+            ),
+            usageSituations = mt("Adjusting volume/temperature, tidying up, setting decisions.", "ضبط الصوت والحرارة والترتيب واتخاذ القرار.", "Régler, nettoyer, décider.", "Einstellen, aufräumen.", "Ajustar, limpiar.", "调音量温度、打扫卫生、改变外观。"),
+            commonMistakes = "Using が instead of を: say 部屋をきれいにする (transitive!), NOT *部屋がきれいにする.",
+            exceptions = "With いい → よくする (never *いくする).",
+            similarPatterns = listOf("〜ようになる", "〜ことにする"),
+            detailedComparison = "Use を + 〜く/にする for active changes you cause; が + 〜く/になる for changes happening on their own.",
+            memoryTip = "する = DO it yourself → intentional change!",
+            exercise = exercise("Please make the room warmer: 部屋を（　）してください。", listOf("暖かく", "暖かい", "暖かいに", "暖かった"), 0, mt("い-adjective 暖かい drops い → 暖かく + する.", "صفة い تُحوّل إلى く قبل する.", "Adjectif い → く + する.", "い-Adjektiv → く + する.", "Adjetivo い → く + する.", "い形容词去い加く接する。")),
+            prerequisites = listOf("g_n5_012", "g_n5_013"),
+            relatedIds = listOf("g_n4_018", "g_n4_020")
+        ),
+        lesson(
+            id = "g_n4_036", orderIndex = 36, level = JlptLevel.N4,
+            name = "〜てよかった (Glad That ~)",
+            structure = "V(て-form) + よかった",
+            formation = "Attach よかった (polite: よかったです) to the て-form (negative: 〜なくてよかった).",
+            topic = "Emotions & Evaluation",
+            meaning = mt("I'm glad that ~ / good thing ~", "الحمد لله أن / من الجيد أن", "je suis content que", "gut, dass ...", "qué bien que ...", "幸好……；太好了……"),
+            explanation = mt("Expresses warm relief or gratitude about an outcome that already happened, whether positive (〜てよかった) or avoided trouble (〜なくてよかった).", "يعبّر عن الارتياح والامتنان لنتيجة حدثت بالفعل أو مشكلة تم تجنبها.", "Exprime le soulagement face à un résultat passé.", "Drückt Erleichterung über ein Ergebnis aus.", "Expresa alivio por un resultado.", "表达对已发生结果或侥幸避开麻烦的庆幸。"),
+            politeForm = "来てよかったです", casualForm = "来てよかった",
+            positiveForm = "勉強してよかった", negativeForm = "遅れなくてよかった",
+            conjugations = listOf(conj("Positive", "買ってよかったです", "買ってよかった"), conj("Negative", "忘れなくてよかったです", "忘れなくてよかった")),
+            examples = listOf(
+                ex("傘を持ってきてよかったです。", "傘[かさ]を持[も]ってきてよかったです。", mt("I'm glad I brought an umbrella.", "من الجيد أنني أحضرت المظلة.", "Heureusement que j'ai pris mon parapluie.", "Gut, dass ich den Schirm mitnahm.", "Qué bien que traje paraguas.", "幸好带了伞。")),
+                ex("日本へ来て、本当に良かったと思います。", "日本[にほん]へ来[き]て、本当[ほんとう]に良[よ]かったと思[おも]います。", mt("I truly feel glad that I came to Japan.", "أشعر حقاً أن قدومي إلى اليابان كان قراراً رائعاً.", "Je suis ravi d'être venu au Japon.", "Ich bin froh, nach Japan gekommen zu sein.", "Me alegro de haber venido a Japón.", "我觉得来日本真是太好了。"))
+            ),
+            usageSituations = mt("Reflecting on good decisions, feeling relieved about weather or exams.", "التأمل في القرارات الصائبة والارتياح لسلامة الموقف.", "Soulagement et gratitude.", "Erleichterung ausdrücken.", "Alivio tras una decisión.", "庆幸自己做了某事或没发生坏事。"),
+            commonMistakes = "Don't confuse with 〜たほうがいい (advice for the future) or 〜ばよかった (regret).",
+            exceptions = "With adjectives: 安くてよかった / 難しくなくてよかった.",
+            similarPatterns = listOf("〜たほうがいい", "〜おかげで"),
+            detailedComparison = "〜てよかった celebrates what happened; 〜ばよかった regrets what didn't happen.",
+            memoryTip = "Did it (て) → turned out good (よかった)!",
+            exercise = exercise("I'm glad I didn't forget my ticket: 切符を（　）よかったです。", listOf("忘れなくて", "忘れないで", "忘れる", "忘れた"), 0, mt("Negative relief uses 〜なくてよかった.", "الارتياح السلبي يستخدم 〜なくてよかった.", "Négatif : 〜なくてよかった.", "Verneint: 〜なくてよかった.", "Negativo: 〜なくてよかった.", "庆幸“没……”用〜なくてよかった。")),
+            prerequisites = listOf("g_n5_015", "g_n4_005"),
+            relatedIds = listOf("g_n4_005", "g_n3_008")
+        ),
+        lesson(
+            id = "g_n4_037", orderIndex = 37, level = JlptLevel.N4,
+            name = "〜がする (Sensory Perception)",
+            structure = "N (smell/sound/taste/feeling) + がする",
+            formation = "Use がする (polite: がします) after sensory nouns like におい (smell), 音 (sound), 声 (voice), 味 (taste), 気 (feeling).",
+            topic = "Senses & Perception",
+            meaning = mt("there is a (smell/sound/taste/feeling)", "يوجد (رائحة/صوت/طعم/إحساس)", "il y a une (odeur/voix/saveur)", "etwas riecht/klingt/schmeckt nach", "hay un (olor/sonido/sabor)", "闻到 / 听到 / 尝出 / 感觉有"),
+            explanation = mt("This natural expression captures involuntary sensory impressions reaching you — without needing to name who caused them.", "تعبير طبيعي يلتقط الانطباعات الحسية اللاإرادية كالرائحة والصوت والطعم والشعور.", "Exprime une perception sensorielle involontaire.", "Beschreibt unwillkürliche Sinneseindrücke.", "Expresa una sensación involuntaria.", "描述不由自主感知到的气味、声音、味道或预感。"),
+            politeForm = "いいにおいがします", casualForm = "いいにおいがする",
+            positiveForm = "変な音がします", negativeForm = "何のにおいもしません",
+            conjugations = listOf(conj("Smell", "いいにおいがします", "いいにおいがする"), conj("Sound", "変な音がします", "変な音がする"), conj("Feeling", "そんな気がします", "そんな気がする")),
+            examples = listOf(
+                ex("台所からいいにおいがしますね。", "台所[だいどころ]からいいにおいがしますね。", mt("Something smells wonderful from the kitchen!", "تفوح رائحة شهية من المطبخ!", "Ça sent bon depuis la cuisine !", "Es riecht gut aus der Küche!", "¡Huele bien desde la cocina!", "厨房飘来好香的味道啊！")),
+                ex("外で誰かの声がしました。", "外[そと]で誰[だれ]かの声[こえ]がしました。", mt("I heard someone's voice outside.", "سمعت صوت أحدهم في الخارج.", "J'ai entendu une voix dehors.", "Draußen war eine Stimme zu hören.", "Oí la voz de alguien afuera.", "我听到外面有人的声音。"))
+            ),
+            usageSituations = mt("Cooking, noticing noises, expressing intuition (気がする).", "الطهي وملاحظة الأصوات والتعبير عن الحدس.", "Odeurs, bruits, pressentiments.", "Gerüche, Geräusche, Gefühl.", "Olores, sonidos, intuición.", "嗅觉、听觉、味觉与直觉表达。"),
+            commonMistakes = "Always use が (NOT を!) because the sensation comes to you.",
+            exceptions = "For tasting/listening intentionally, use を味わう or を聞く instead.",
+            similarPatterns = listOf("〜ようだ", "〜気がする"),
+            detailedComparison = "〜がする highlights the raw sensation entering your senses, whereas 〜と聞く/見る highlights active perception.",
+            memoryTip = "Keep が fixed: におい・音・声・味・気 + がする!",
+            exercise = exercise("There is a sweet smell from the bakery: パン屋から甘いにおい（　）します。", listOf("が", "を", "に", "で"), 0, mt("Sensory impressions with する always take が.", "تأخذ الانطباعات الحسية مع する الأداة が دائماً.", "Toujours が avec 〜する sensoriel.", "Immer が bei Sinneseindrücken.", "Siempre が con 〜する sensorial.", "感官表达固定搭配がする。")),
+            prerequisites = listOf("g_n5_002", "g_n5_009"),
+            relatedIds = listOf("g_n3_006")
         )
     )
 }

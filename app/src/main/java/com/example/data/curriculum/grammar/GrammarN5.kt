@@ -1543,6 +1543,106 @@ object GrammarN5 {
                 mt("Use the ます-stem 見 + に before 行きました.", "استخدم جذع ます (見) + に قبل 行きました.", "Base ます (見) + に.", "ます-Stamm 見 + に.", "Raíz ます (見) + に.", "目的表达用ます形词干見＋に。")),
             prerequisites = listOf("g_n5_006", "g_n5_010"),
             relatedIds = listOf("g_n3_012")
+        ),
+        lesson(
+            id = "g_n5_038", orderIndex = 38, level = JlptLevel.N5,
+            name = "〜なくてもいい (Don't Have To)",
+            structure = "V(ない-stem) + くてもいいです",
+            formation = "Take the ない-form, drop い, and add くてもいい (polite: くてもいいです). For い-adj: くなくてもいい; な-adj/N: じゃなくてもいい.",
+            topic = "Permission & Obligation",
+            meaning = mt("don't have to / need not", "لا داعي لأن / لست مضطراً", "ne pas avoir à", "nicht müssen", "no tener que", "不必……；不需要……"),
+            explanation = mt("This is the exact soft opposite of 〜なければならない (must). It reassures the listener that an action is optional.", "عكس قاعدة الوجوب 〜なければならない؛ تفيد عدم الإلزام أو أن الفعل اختياري.", "Contraire de 〜なければならない : indique qu'une action est facultative.", "Gegenteil von 〜なければならない: etwas ist nicht nötig.", "Opuesto de 〜なければならない: indica que no es obligatorio.", "与〜なければならない（必须）相对，表示“不必做某事”。"),
+            politeForm = "行かなくてもいいです", casualForm = "行かなくてもいい",
+            positiveForm = "行かなければならない (must)", negativeForm = "行かなくてもいい (need not)",
+            conjugations = listOf(conj("Verb", "書かなくてもいいです", "書かなくてもいい"), conj("い-Adj", "高くなくてもいいです", "高くなくてもいい"), conj("Noun/な-Adj", "静かじゃなくてもいい", "静かじゃなくてもいい")),
+            examples = listOf(
+                ex("明日は休みなので、早く起きなくてもいいです。", "明日[あした]は休[やす]みなので、早[はや]く起[お]きなくてもいいです。", mt("Tomorrow is a day off, so I don't have to wake up early.", "غداً إجازة، لذا لا داعي للاستيقاظ مبكراً.", "Demain est férié, inutile de se lever tôt.", "Morgen ist frei, ich muss nicht früh aufstehen.", "Mañana es libre, no tengo que madrugar.", "明天休息，所以不必早起。")),
+                ex("名前は漢字で書かなくてもいいですよ。", "名前[なまえ]は漢字[かんじ]で書[か]かなくてもいいですよ。", mt("You don't have to write your name in kanji.", "لا يشترط كتابة اسمك بالكانجي.", "Pas besoin d'écrire votre nom en kanji.", "Sie müssen den Namen nicht in Kanji schreiben.", "No hace falta escribir tu nombre en kanji.", "名字不必用汉字写哦。"))
+            ),
+            usageSituations = mt("Removing pressure, explaining flexible rules, polite reassurance.", "رفع الحرج وتوضيح القواعد المرنة.", "Rassurer et assouplir une règle.", "Regeln lockern.", "Quitar obligación.", "缓解压力、说明非强制要求。"),
+            commonMistakes = "Saying *行かないでもいい (colloquially heard, but くてもいい is the standard textbook form).",
+            exceptions = "Irregular: する → しなくてもいい, 来る → 来なくてもいい.",
+            similarPatterns = listOf("〜なければならない", "〜てもいい"),
+            detailedComparison = "〜てはいけない forbids an action ('must not'); 〜なくてもいい merely says it isn't required ('don't have to').",
+            memoryTip = "Drop い from ない → くてもいい ('even if not, it's good').",
+            exercise = exercise("Tomorrow is Sunday, so I don't have to go to work: 明日仕事に（　）。", listOf("行かなくてもいいです", "行ってはいけません", "行かなければなりません", "行ってもいいです"), 0, mt("Use 〜なくてもいい to express 'don't have to'.", "استخدم 〜なくてもいい للتعبير عن عدم الوجوب.", "〜なくてもいい = ne pas avoir à.", "〜なくてもいい = nicht müssen.", "〜なくてもいい = no tener que.", "表示“不必”用〜なくてもいい。")),
+            prerequisites = listOf("g_n5_014", "g_n5_019", "g_n5_021"),
+            relatedIds = listOf("g_n5_021", "g_n3_019")
+        ),
+        lesson(
+            id = "g_n5_039", orderIndex = 39, level = JlptLevel.N5,
+            name = "〜ましょうか (Shall I Offer?)",
+            structure = "V(ます-stem) + ましょうか",
+            formation = "Replace ます with ましょうか.",
+            topic = "Offers & Suggestions",
+            meaning = mt("shall I ...? / let's ... shall we?", "هل أساعدك بـ ...؟ / ما رأيك أن ...؟", "voulez-vous que je ... ?", "soll ich ...?", "¿te ayudo a ...?", "我来……吧？ / 我们……好吗？"),
+            explanation = mt("〜ましょうか serves two warm roles: offering your own help ('Shall I carry that?') or softly proposing a shared activity ('Shall we meet at 3?').", "تؤدي صيغة 〜ましょうか دورين لطيفين: عرض المساعدة الشخصية أو اقتراح نشاط مشترك بلطف.", "Sert à proposer son aide ou une activité commune.", "Bietet Hilfe an oder schlägt Gemeinsames vor.", "Ofrece ayuda o propone algo juntos.", "用于主动提供帮助（我来……吧？）或委婉提议（我们……吧？）。"),
+            politeForm = "手伝いましょうか", casualForm = "手伝おうか",
+            positiveForm = "持ちましょうか (shall I carry)", negativeForm = "N/A (offer)",
+            conjugations = listOf(conj("Offer", "窓を閉めましょうか", "窓閉めようか"), conj("Proposal", "少し休みましょうか", "少し休もうか")),
+            examples = listOf(
+                ex("重そうですね。荷物をお持ちしましょうか。", "重[おも]そうですね。荷物[にもつ]をお持[も]ちしましょうか。", mt("That looks heavy. Shall I carry your bag?", "تبدو ثقيلة، هل أحمل الحقيبة عنك؟", "C'est lourd. Je porte votre sac ?", "Das sieht schwer aus. Soll ich tragen?", "Parece pesado. ¿Te llevo la bolsa?", "看起来很重，我帮你拎吧？")),
+                ex("そろそろ休憩しましょうか。", "そろそろ休憩[きゅうけい]しましょうか。", mt("Shall we take a break soon?", "ما رأيك أن نستريح قليلاً؟", "On fait une pause ?", "Sollen wir kurz pausieren?", "¿Descansamos un poco?", "差不多休息一下吧？"))
+            ),
+            usageSituations = mt("Customer service, helping friends, gentle group suggestions.", "خدمة العملاء ومساعدة الأصدقاء والاقتراح اللطيف.", "Aide et suggestions douces.", "Hilfsangebote.", "Ofrecer ayuda.", "日常帮别人或商量一起做事。"),
+            commonMistakes = "Don't confuse with 〜ませんか (which invites the listener more politely without assuming they agree).",
+            exceptions = "When answering an offer politely: はい、お願いします / いいえ、大丈夫です.",
+            similarPatterns = listOf("〜ましょう", "〜ませんか"),
+            detailedComparison = "〜ましょう declares a plan; 〜ましょうか asks for confirmation or offers help.",
+            memoryTip = "Add か to 〜ましょう to turn 'Let's!' into 'Shall I / Shall we?'",
+            exercise = exercise("You see a friend struggling with bags: 手伝い（　）か。", listOf("ましょう", "ません", "ました", "たい"), 0, mt("Use 〜ましょうか to offer help.", "استخدم 〜ましょうか لعرض المساعدة.", "〜ましょうか propose de l'aide.", "〜ましょうか bietet Hilfe an.", "〜ましょうか ofrece ayuda.", "主动提供帮助用〜ましょうか。")),
+            prerequisites = listOf("g_n5_010", "g_n5_025"),
+            relatedIds = listOf("g_n5_025")
+        ),
+        lesson(
+            id = "g_n5_040", orderIndex = 40, level = JlptLevel.N5,
+            name = "〜方（かた） (How To Do)",
+            structure = "V(ます-stem) + 方（かた）",
+            formation = "Attach 方 directly to the ます-stem (e.g., 読み → 読み方, 使い → 使い方). It behaves like a noun.",
+            topic = "Nouns & Nominalization",
+            meaning = mt("how to ~ / way of ~", "طريقة الـ ... / كيفية", "comment faire / façon de", "Art und Weise / wie man ...", "cómo hacer / manera de", "……的方法 / 怎么……"),
+            explanation = mt("〜方 turns any verb into a clear noun meaning 'the method/manner of doing it'. It is essential for asking how to read kanji, cook a dish, or use an app.", "يحوّل الفعل إلى اسم يدل على طريقة القيام به، مثل 読み方 (طريقة القراءة) و使い方 (طريقة الاستخدام).", "Transforme un verbe en nom indiquant la manière de faire.", "Bildet aus einem Verb ein Nomen für die Methode.", "Convierte un verbo en modo de hacerlo.", "接在动词ます形词干后，构成表示“方法/做法”的名词。"),
+            politeForm = "読み方です", casualForm = "読み方だ",
+            positiveForm = "作り方 (how to make)", negativeForm = "作り方が分かりません",
+            conjugations = listOf(conj("Verb", "書く → 書き方", "食べ → 食べ方"), conj("Suru-verb", "勉強する → 勉強の仕方", "運転する → 運転の仕方")),
+            examples = listOf(
+                ex("この漢字の読み方を教えてください。", "この漢字[かんじ]の読[よ]み方[かた]を教[おし]えてください。", mt("Please tell me how to read this kanji.", "من فضلك علمني طريقة قراءة هذا الكانجي.", "Comment lit-on ce kanji ?", "Wie liest man dieses Kanji?", "¿Cómo se lee este kanji?", "请告诉我这个汉字的读法。")),
+                ex("アプリの使い方がとても簡単です。", "アプリの使[つか]い方[かた]がとても簡単[かんたん]です。", mt("How to use the app is very simple.", "طريقة استخدام التطبيق سهلة جداً.", "L'utilisation de l'appli est simple.", "Die Bedienung der App ist sehr einfach.", "Usar la app es muy fácil.", "这个应用的用法非常简单。"))
+            ),
+            usageSituations = mt("Asking directions, reading instructions, describing cooking/study methods.", "السؤال عن القراءة أو التعليمات أو أساليب الطهي.", "Demander comment faire.", "Erklärungen und Fragen.", "Pedir instrucciones.", "询问读法、用法、做法。"),
+            commonMistakes = "With suru-verbs like 勉強する, say 勉強の仕方 (NOT *勉強し方!).",
+            exceptions = "Compound verb stem takes の: N の 仕方.",
+            similarPatterns = listOf("〜方法", "〜ように"),
+            detailedComparison = "〜方 is the natural everyday form attached directly to verbs; 方法 is a standalone formal noun.",
+            memoryTip = "方 (person/direction/way) shows the 'way' a verb moves!",
+            exercise = exercise("Please teach me how to write this word: この言葉の（　）を教えてください。", listOf("書き方", "書く方", "書いた方", "書いて方"), 0, mt("Attach 方 to the ます-stem 書き → 書き方.", "أضف 方 إلى جذع ます (書き) ← 書き方.", "Base ます 書き + 方.", "ます-Stamm 書き + 方.", "Raíz ます 書き + 方.", "接ます形词干書き＋方。")),
+            prerequisites = listOf("g_n5_010"),
+            relatedIds = listOf("g_n5_033")
+        ),
+        lesson(
+            id = "g_n5_041", orderIndex = 41, level = JlptLevel.N5,
+            name = "まだ〜ていません (Not Yet)",
+            structure = "まだ + V(て-form) + いません",
+            formation = "Place まだ before the negative continuous form 〜ていません (casual: まだ〜てない).",
+            topic = "Tense & Aspect",
+            meaning = mt("have not done yet", "لم أفعل بعد", "ne pas encore avoir fait", "noch nicht gemacht haben", "todavía no haber hecho", "还没有……"),
+            explanation = mt("Japanese uses 〜ていません (NOT the simple past negative 〜ませんでした) to say something expected hasn't happened yet up to now.", "تستخدم اليابانية まだ〜ていません بدلاً من الماضي المنفي للإشارة إلى أن حدثاً متوقعاً لم يتم بعد حتى هذه اللحظة.", "En japonais, « pas encore » utilise ていません et non le passé négatif.", "Im Japanischen nutzt „noch nicht“ ていません statt Vergangenheit.", "En japonés «aún no» usa ていません.", "日语表示“还没做某事”必须用まだ〜ていません，而非过去否定。"),
+            politeForm = "まだ食べていません", casualForm = "まだ食べてない",
+            positiveForm = "もう食べました (already ate)", negativeForm = "まだ食べていません (haven't yet)",
+            conjugations = listOf(conj("Polite", "まだ来ていません", "まだ読んでいません"), conj("Casual", "まだ来てない", "まだ読んでない")),
+            examples = listOf(
+                ex("もう宿題をしましたか。 — いいえ、まだしていません。", "もう宿題[しゅくだい]をしましたか。 — いいえ、まだしていません。", mt("Have you already done your homework? — No, I haven't yet.", "هل أنهيت واجبك بالفعل؟ — لا، ليس بعد.", "As-tu fait tes devoirs ? — Pas encore.", "Hast du schon Hausaufgaben gemacht? — Noch nicht.", "¿Ya hiciste la tarea? — Aún no.", "你已经做完作业了吗？——还没有。")),
+                ex("電車はまだ着いていません。", "電車[でんしゃ]はまだ着[つ]いていません。", mt("The train hasn't arrived yet.", "لم يصل القطار بعد.", "Le train n'est pas encore arrivé.", "Der Zug ist noch nicht angekommen.", "El tren aún no llega.", "电车还没有到。"))
+            ),
+            usageSituations = mt("Answering もう〜ましたか, tracking tasks, waiting for arrivals.", "الإجابة على أسئلة もう ومتابعة المهام.", "Répondre à もう.", "Auf もう antworten.", "Responder a もう.", "回答もう〜ましたか及描述未完成的进度。"),
+            commonMistakes = "Answering もう食べましたか？ with *いいえ、食べませんでした (means you chose not to eat at all!).",
+            exceptions = "Short polite answer: いいえ、まだです.",
+            similarPatterns = listOf("〜ている", "もう〜ました"),
+            detailedComparison = "〜ませんでした closes the past event; 〜ていません keeps the door open for doing it soon.",
+            memoryTip = "まだ keeps the て-form waiting open until it finally completes.",
+            exercise = exercise("I haven't read that book yet: その本はまだ（　）。", listOf("読んでいません", "読みませんでした", "読みません", "読んでいます"), 0, mt("Use まだ + 〜ていません for 'haven't yet'.", "استخدم まだ + 〜ていません بمعنى «لم أفعل بعد».", "まだ + 〜ていません.", "まだ + 〜ていません.", "まだ + 〜ていません.", "“尚未”用まだ〜ていません。")),
+            prerequisites = listOf("g_n5_015", "g_n5_017"),
+            relatedIds = listOf("g_n5_017")
         )
     )
 }

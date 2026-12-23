@@ -45,6 +45,12 @@ object QuizEngine {
             QuizMode.GRAMMAR -> {
                 questions += buildGrammarQuestions(filteredGrammar, lang, count, rng)
             }
+            QuizMode.CONJUGATION -> {
+                questions += buildConjugationQuestions(level, count, lang, rng)
+            }
+            QuizMode.SENTENCE_ORDER -> {
+                questions += buildSentenceOrderQuestions(level, count, lang, rng)
+            }
             QuizMode.SENTENCES -> {
                 questions += buildSentenceQuestions(
                     vocab = filteredVocab,
@@ -465,6 +471,71 @@ object QuizEngine {
                 },
                 annotatedPrompt = if (listening) null else cand.furigana,
                 romajiPrompt = if (listening || cand.romaji.isBlank()) null else cand.romaji
+            )
+        }
+    }
+
+    private fun buildConjugationQuestions(
+        level: JlptLevel?,
+        count: Int,
+        lang: AppLanguage,
+        rng: Random
+    ): List<QuizQuestion> {
+        val pool = ConjugationEngine.verbs.filter { level == null || it.jlptLevel == level }
+            .ifEmpty { ConjugationEngine.verbs }
+        val forms = ConjugationForm.entries.filter { it != ConjugationForm.DICTIONARY }
+        val pairs = buildList {
+            pool.forEach { verb ->
+                forms.forEach { form -> add(verb to form) }
+            }
+        }
+        return pairs.shuffled(rng).take(count).mapIndexed { idx, (verb, form) ->
+            val correct = ConjugationEngine.conjugate(verb, form)
+            val distractors = ConjugationEngine.generateDistractors(verb, form, rng)
+            val options = (distractors + correct.value).shuffled(rng)
+            val formLabel = if (lang == AppLanguage.AR) form.labelAr else form.labelEn
+            QuizQuestion(
+                id = "cjq_${verb.id}_${form.name}_$idx",
+                entryId = verb.id,
+                promptTitle = verb.dictionary,
+                promptSubtitle = "${verb.jlptLevel.label} · ${verb.meaning.get(lang)} → $formLabel",
+                audioText = correct.value,
+                options = options,
+                correctIndex = options.indexOf(correct.value),
+                explanation = "${verb.dictionary} (${verb.reading}) → ${correct.value} (${correct.reading} / ${correct.romaji})\n${form.hint}",
+                annotatedPrompt = verb.furigana,
+                romajiPrompt = verb.meaning.get(lang)
+            )
+        }
+    }
+
+    private fun buildSentenceOrderQuestions(
+        level: JlptLevel?,
+        count: Int,
+        lang: AppLanguage,
+        rng: Random
+    ): List<QuizQuestion> {
+        val pool = ConjugationEngine.sentenceOrderItems.filter { level == null || it.jlptLevel == level }
+            .ifEmpty { ConjugationEngine.sentenceOrderItems }
+        val promptHint = if (lang == AppLanguage.AR) "رتّب المقاطع لتكوين الجملة" else "Arrange the phrases"
+        return pool.shuffled(rng).take(count).map { item ->
+            var shuffled = item.fragments.shuffled(rng)
+            if (item.fragments.size > 1 && shuffled == item.fragments) {
+                shuffled = item.fragments.drop(1) + item.fragments.first()
+            }
+            QuizQuestion(
+                id = "soq_${item.id}",
+                entryId = item.id,
+                promptTitle = item.translation.get(lang),
+                promptSubtitle = "${item.jlptLevel.label} · $promptHint",
+                audioText = item.fullSentence,
+                options = listOf(item.fullSentence),
+                correctIndex = 0,
+                explanation = "${item.fullSentence}\n${item.romaji}\n${item.translation.get(lang)}",
+                annotatedPrompt = item.furigana,
+                romajiPrompt = item.romaji,
+                sentenceFragments = shuffled,
+                correctOrderSentence = item.fullSentence
             )
         }
     }

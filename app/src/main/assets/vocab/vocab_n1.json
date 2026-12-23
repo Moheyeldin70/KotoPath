@@ -2,7 +2,7 @@
   "packId": "n1_core",
   "jlptLevel": "N1",
   "schemaVersion": 1,
-  "contentVersion": "2.3.0",
+  "contentVersion": "2.4.0",
   "entries": [
     {
       "id": "v_n1_001",
@@ -2090,6 +2090,471 @@
         "academic",
         "macro"
       ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_031",
+      "word": "看破",
+      "kanjiSpelling": "看破",
+      "reading": "かんぱ",
+      "furigana": "看破[かんぱ]する",
+      "romaji": "kanpa suru",
+      "meanings": {
+        "en": "to see through (deception)",
+        "ar": "يكشف الخداع أو الحقيقة",
+        "fr": "percer à jour",
+        "de": "durchschauen",
+        "es": "descubrir el engaño",
+        "zh": "看穿；识破"
+      },
+      "partOfSpeech": "noun / suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Abstract Concepts",
+      "categories": [
+        "Abstract Concepts",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Insight"
+      ],
+      "example": {
+        "japanese": "彼の巧みな言い訳の矛盾を瞬時に看破した。",
+        "furigana": "彼[かれ]の巧[たく]みな言[い]い訳[わけ]の矛盾[むじゅん]を瞬時[しゅんじ]に看破[かんぱ]した。",
+        "romaji": "Kare no takumi na iiwake no mujun o shunji ni kanpa shita.",
+        "translations": {
+          "en": "She instantly saw through the contradiction in his clever excuse.",
+          "ar": "كشفت فوراً التناقض في عذره البارع.",
+          "fr": "Elle a aussitôt percé son excuse.",
+          "de": "Sie durchschaute sofort den Widerspruch.",
+          "es": "Desenmascaró la contradicción al instante.",
+          "zh": "她瞬间识破了他巧妙借口中的矛盾。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Literary equivalent of 見破る.",
+        "ar": "مرادف أدبي لـ 見破る.",
+        "fr": "Équivalent littéraire de 見破る.",
+        "de": "Gehoben für 見破る.",
+        "es": "Equivalente culto de 見破る.",
+        "zh": "比見破る更书面文学。"
+      },
+      "mnemonic": "Watch (看) and shatter (破) a disguise!",
+      "commonMistake": "Do not confuse with 看過 (overlook/ignore).",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_032",
+      "word": "敷衍",
+      "kanjiSpelling": "敷衍",
+      "reading": "ふえん",
+      "furigana": "敷衍[ふえん]",
+      "romaji": "fuen",
+      "meanings": {
+        "en": "elaboration; amplification",
+        "ar": "بسط وتوسيع المعنى",
+        "fr": "développement",
+        "de": "Ausführung",
+        "es": "desarrollo; ampliación",
+        "zh": "敷衍；详述（书面）"
+      },
+      "partOfSpeech": "noun / suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Communication"
+      ],
+      "subcategories": [
+        "Rhetoric"
+      ],
+      "example": {
+        "japanese": "前章の仮説をさらに敷衍して論じる。",
+        "furigana": "前章[ぜんしょう]の仮説[かせつ]をさらに敷衍[ふえん]して論[ろん]じる。",
+        "romaji": "Zenshō no kasetsu o sarani fuen shite ronjiru.",
+        "translations": {
+          "en": "We further elaborate on the hypothesis from the prior chapter.",
+          "ar": "نوسّع فرضية الفصل السابق ونناقشها.",
+          "fr": "Nous développons l'hypothèse précédente.",
+          "de": "Wir führen die Hypothese weiter aus.",
+          "es": "Desarrollamos la hipótesis previa.",
+          "zh": "进一步阐述上一章的假说。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Watch out! Chinese meaning differs from Japanese!",
+        "ar": "انتبه: المعنى الياباني إيجابي أكاديمياً (التوسع في الشرح).",
+        "fr": "Attention au faux ami sino-japonais.",
+        "de": "Achtung: japanische Bedeutung ist positiv.",
+        "es": "Falso amigo con chino.",
+        "zh": "注意中日异义：日语中指“展开详述”，并非“敷衍塞责”！"
+      },
+      "mnemonic": "Spread (敷) and flow outward (衍) an argument.",
+      "commonMistake": "Classic false friend for Chinese learners!",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_033",
+      "word": "躊躇",
+      "kanjiSpelling": "躊躇",
+      "reading": "ちゅうちょ",
+      "furigana": "躊躇[ちゅうちょ]",
+      "romaji": "chūcho",
+      "meanings": {
+        "en": "hesitation; vacillation",
+        "ar": "تردد؛ إحجام",
+        "fr": "hésitation",
+        "de": "Zögern",
+        "es": "vacilación",
+        "zh": "犹豫；踌躇"
+      },
+      "partOfSpeech": "noun / suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Emotions & Feelings",
+      "categories": [
+        "Emotions & Feelings",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Psychology"
+      ],
+      "example": {
+        "japanese": "重大な決断を前に一瞬躊躇した。",
+        "furigana": "重大[じゅうだい]な決断[けつだん]を前[まえ]に一瞬[いっしゅん]躊躇[ちゅうちょ]した。",
+        "romaji": "Jūdai na ketsudan o mae ni isshun chūcho shita.",
+        "translations": {
+          "en": "Before the crucial decision, he hesitated for a moment.",
+          "ar": "تردد لحظةً أمام القرار المصيري.",
+          "fr": "Il hésita un instant devant le choix décisif.",
+          "de": "Vor der Entscheidung zögerte er kurz.",
+          "es": "Dudó un instante ante la decisión.",
+          "zh": "在重大决定面前他犹豫了一瞬。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Elevated synonym of ためらう.",
+        "ar": "مرادف رفيع لـ ためらう.",
+        "fr": "Synonyme soutenu de ためらう.",
+        "de": "Gehoben für ためらう.",
+        "es": "Sinónimo culto de ためらう.",
+        "zh": "书面语中的ためらう。"
+      },
+      "mnemonic": "Feet faltering before stepping forward.",
+      "commonMistake": "Both characters share the foot radical ⾜.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_034",
+      "word": "排他的",
+      "kanjiSpelling": "排他的",
+      "reading": "はいたてき",
+      "furigana": "排他的[はいたてき]",
+      "romaji": "haitateki",
+      "meanings": {
+        "en": "exclusive; exclusionary",
+        "ar": "حصري؛ إقصائي",
+        "fr": "exclusif",
+        "de": "ausschließend",
+        "es": "excluyente",
+        "zh": "排他的；独占的"
+      },
+      "partOfSpeech": "na-adjective",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Politics & Government",
+        "Programming & Software"
+      ],
+      "subcategories": [
+        "Logic"
+      ],
+      "example": {
+        "japanese": "排他的な態度では合意形成が難しい。",
+        "furigana": "排他的[はいたてき]な態度[たいど]では合意形成[ごういけいせい]が難[むずか]しい。",
+        "romaji": "Haitateki na taido dewa gōi keisei ga muzukashii.",
+        "translations": {
+          "en": "Building consensus is difficult with an exclusionary attitude.",
+          "ar": "يصعب بناء توافق بموقف إقصائي.",
+          "fr": "Le consensus est dur avec une attitude exclusive.",
+          "de": "Mit ausschließender Haltung fehlt der Konsens.",
+          "es": "Es difícil consensuar con actitud excluyente.",
+          "zh": "持排他性态度很难达成共识。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Also used in CS: 排他制御 (mutual exclusion/locking).",
+        "ar": "تُستخدم أيضاً في البرمجة (mutual exclusion).",
+        "fr": "Aussi en informatique (mutex).",
+        "de": "Auch in Informatik (Mutex).",
+        "es": "También en informática.",
+        "zh": "编程中也指互斥（排他制御）。"
+      },
+      "mnemonic": "Push out (排) others (他) + -ive (的).",
+      "commonMistake": "Use な before nouns (排他的な態度). In IT, 排他制御 means mutual exclusion.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_035",
+      "word": "涵養",
+      "kanjiSpelling": "涵養",
+      "reading": "かんよう",
+      "furigana": "涵養[かんよう]",
+      "romaji": "kan'yō",
+      "meanings": {
+        "en": "cultivation; fostering (virtue/mind)",
+        "ar": "تنمية وتهذيب",
+        "fr": "culture; épanouissement",
+        "de": "Pflege; Förderung",
+        "es": "cultivo; fomento",
+        "zh": "涵养；培养"
+      },
+      "partOfSpeech": "noun / suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Education & School"
+      ],
+      "subcategories": [
+        "Education"
+      ],
+      "example": {
+        "japanese": "読書は豊かな想像力を涵養する。",
+        "furigana": "読書[どくしょ]は豊[ゆた]かな想像力[そうぞうりょく]を涵養[かんよう]する。",
+        "romaji": "Dokusho wa yutaka na sōzōryoku o kan'yō suru.",
+        "translations": {
+          "en": "Reading cultivates a rich imagination.",
+          "ar": "القراءة تنمي خيالاً خصباً.",
+          "fr": "La lecture cultive l'imagination.",
+          "de": "Lesen fördert die Vorstellungskraft.",
+          "es": "La lectura cultiva la imaginación.",
+          "zh": "阅读能涵养丰富的想象力。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Formal educational/policy term (道徳心の涵養).",
+        "ar": "مصطلح تربوي وأكاديمي رفيع.",
+        "fr": "Terme éducatif soutenu.",
+        "de": "Gehobener Bildungsbegriff.",
+        "es": "Término educativo culto.",
+        "zh": "教育公文常用高频书面词。"
+      },
+      "mnemonic": "Soak with water (氵) and nourish (養) slowly.",
+      "commonMistake": "Often used with 品性, 想像力, 資質.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_036",
+      "word": "陳情",
+      "kanjiSpelling": "陳情",
+      "reading": "ちんじょう",
+      "furigana": "陳情[ちんじょう]",
+      "romaji": "chinjō",
+      "meanings": {
+        "en": "petition; formal appeal",
+        "ar": "التماس رسمي؛ عريضة",
+        "fr": "pétition",
+        "de": "Eingabe; Petition",
+        "es": "petición formal",
+        "zh": "陈情；请愿"
+      },
+      "partOfSpeech": "noun / suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Law"
+      ],
+      "example": {
+        "japanese": "住民代表が市役所に陳情に訪れた。",
+        "furigana": "住民代表[じゅうみんだいひょう]が市役所[しやくしょ]に陳情[ちんじょう]に訪[おとず]れた。",
+        "romaji": "Jūmin daihyō ga shiyakusho ni chinjō ni otozureta.",
+        "translations": {
+          "en": "Resident representatives visited city hall to submit a petition.",
+          "ar": "زار ممثلو السكان البلدية لتقديم التماس رسمي.",
+          "fr": "Des habitants ont déposé une pétition en mairie.",
+          "de": "Anwohner reichten im Rathaus eine Petition ein.",
+          "es": "Vecinos acudieron al ayuntamiento a presentar una petición.",
+          "zh": "居民代表前往市政府进行陈情。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Used in politics, civic news, and public law.",
+        "ar": "تُستخدم في السياسة والأخبار العامة.",
+        "fr": "En politique et droit.",
+        "de": "In Politik und Recht.",
+        "es": "En política y derecho.",
+        "zh": "新闻与政务报道常用。"
+      },
+      "mnemonic": "Lay out clearly (陳) one's feelings/circumstances (情).",
+      "commonMistake": "Use に訪れる / を提出する; don't confuse with 心情 (inner feelings).",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_037",
+      "word": "恣意的",
+      "kanjiSpelling": "恣意的",
+      "reading": "しいてき",
+      "furigana": "恣意的[しいてき]",
+      "romaji": "shiiteki",
+      "meanings": {
+        "en": "arbitrary; self-willed",
+        "ar": "تعسفي؛ اعتباطي",
+        "fr": "arbitraire",
+        "de": "willkürlich",
+        "es": "arbitrario",
+        "zh": "恣意的；武断的"
+      },
+      "partOfSpeech": "na-adjective",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Logic"
+      ],
+      "example": {
+        "japanese": "恣意的な基準による評価は信頼を損なう。",
+        "furigana": "恣意的[しいてき]な基準[きじゅん]による評価[ひょうか]は信頼[しんらい]を損[そこ]なう。",
+        "romaji": "Shiiteki na kijun ni yoru hyōka wa shinrai o sokonau.",
+        "translations": {
+          "en": "Evaluation based on arbitrary criteria undermines trust.",
+          "ar": "التقييم بمعايير تعسفية يضر بالثقة.",
+          "fr": "Une évaluation arbitraire nuit à la confiance.",
+          "de": "Willkürliche Kriterien schaden dem Vertrauen.",
+          "es": "Evaluar con criterios arbitrarios daña la confianza.",
+          "zh": "基于武断标准的评价会损害信任。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Academic/legal staple contrasting with 客観的.",
+        "ar": "مصطلح قانوني وأكاديمي مهم.",
+        "fr": "Terme académique/juridique.",
+        "de": "Akademisch/juristisch.",
+        "es": "Académico y legal.",
+        "zh": "与客観的（客观）相对。"
+      },
+      "mnemonic": "Doing whatever one's selfish heart (心) pleases (次).",
+      "commonMistake": "Remember reading: しいてき.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1_038",
+      "word": "牽引",
+      "kanjiSpelling": "牽引",
+      "reading": "けんいん",
+      "furigana": "牽引[けんいん]",
+      "romaji": "ken'in",
+      "meanings": {
+        "en": "leading; pulling forward; driving",
+        "ar": "قيادة؛ دفع عجلة",
+        "fr": "moteur; traction",
+        "de": "Zugkraft; Antreiben",
+        "es": "impulso; tracción",
+        "zh": "牵引；带动"
+      },
+      "partOfSpeech": "noun / suru-verb",
+      "jlptLevel": "N1",
+      "difficulty": 5,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Academic Vocabulary"
+      ],
+      "subcategories": [
+        "Leadership"
+      ],
+      "example": {
+        "japanese": "新製品が同社の成長を牽引している。",
+        "furigana": "新製品[しんせいひん]が同社[どうしゃ]の成長[せいちょう]を牽引[けんいん]している。",
+        "romaji": "Shinseihin ga dōsha no seichō o ken'in shite iru.",
+        "translations": {
+          "en": "The new product is driving the company's growth.",
+          "ar": "يقود المنتج الجديد نمو الشركة.",
+          "fr": "Le nouveau produit tire la croissance.",
+          "de": "Das neue Produkt treibt das Wachstum an.",
+          "es": "El nuevo producto impulsa el crecimiento.",
+          "zh": "新产品正带动该公司的增长。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Metaphorical use is common in economics & tech.",
+        "ar": "تُستخدم مجازياً كثيراً في الاقتصاد.",
+        "fr": "Souvent figuré en économie.",
+        "de": "Oft bildlich in Wirtschaft.",
+        "es": "Figurado en economía.",
+        "zh": "财经新闻高频词（牽引役）。"
+      },
+      "mnemonic": "Towing (牽) and pulling (引) forward like a locomotive.",
+      "commonMistake": "Notice syllabic pause: ken'in.",
+      "kanjiIds": [],
+      "tags": [],
       "jlptEstimated": false,
       "verificationStatus": "VERIFIED"
     }

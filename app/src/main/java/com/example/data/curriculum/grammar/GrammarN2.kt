@@ -885,6 +885,81 @@ object GrammarN2 {
                 mt("Attach つつある to the ます-stem 近づき.", "أضف つつある إلى جذع ます (近づき).", "Base ます 近づき + つつある.", "ます-Stamm 近づき + つつある.", "Raíz ます 近づき + つつある.", "接つつある需用ます形词干：近づきつつある。")),
             prerequisites = listOf("g_n2_003"),
             relatedIds = listOf("g_n3_015", "g_n2_003")
+        ),
+        lesson(
+            id = "g_n2_023", orderIndex = 23, level = JlptLevel.N2,
+            name = "〜に反して (Contrary To)",
+            structure = "N + に反して / に反する N",
+            formation = "Attach に反して before a clause (or に反する before a noun). Common nouns: 予想, 期待, 意志, ルール.",
+            topic = "Contrast & Opposition",
+            meaning = mt("contrary to / against", "على عكس / خلافاً لـ", "contrairement à", "entgegen / wider", "contrario a", "与……相反；违背……"),
+            explanation = mt("Signals that reality turned out sharply opposite to expectations, forecasts, wishes, or regulations.", "تشير إلى أن الواقع جاء معاكساً تماماً للتوقعات أو الرغبات أو القواعد.", "Indique un résultat opposé aux attentes ou aux règles.", "Zeigt das Gegenteil von Erwartungen oder Regeln.", "Indica lo opuesto a expectativas o reglas.", "表示结果与预期、期待、意愿或规定截然相反。"),
+            politeForm = "予想に反して晴れでした", casualForm = "予想に反して晴れた",
+            positiveForm = "期待に反して失敗した", negativeForm = "N/A",
+            conjugations = listOf(conj("Clause", "予想に反して成功した", "意志に反して従った"), conj("Modifier", "事実に反する記事", "法律に反する行為")),
+            examples = listOf(
+                ex("天気予報に反して、今日は朝から快晴だ。", "天気予報[てんきよほう]に反[はん]して、今日[きょう]は朝[あさ]から快晴[かいせい]だ。", mt("Contrary to the weather forecast, today has been clear since morning.", "على عكس النشرة الجوية، السماء صافية منذ الصباح.", "Contrairement à la météo, il fait beau.", "Entgegen der Vorhersage ist es klar.", "Al contrario del pronóstico, está despejado.", "与天气预报相反，今天从早上起一直晴朗。")),
+                ex("事実に反する報道は訂正されるべきだ。", "事実[じじつ]に反[はん]する報道[ほうどう]は訂正[ていせい]されるべきだ。", mt("Reports contrary to fact should be corrected.", "يجب تصحيح التقارير المخالفة للحقيقة.", "Les informations fausses doivent être corrigées.", "Falsche Berichte müssen korrigiert werden.", "Las noticias falsas deben corregirse.", "违背事实的报道应当予以更正。"))
+            ),
+            usageSituations = mt("News writing, academic analysis, formal disagreement.", "الأخبار والتحليل الأكاديمي والاعتراض الرسمي.", "Presse, analyse.", "Nachrichten, Analyse.", "Prensa, análisis.", "新闻、评论及正式表述。"),
+            commonMistakes = "Use に反する (not に反して) directly before a noun.",
+            exceptions = "Can also express violating rules/ethics (規定に反する).",
+            similarPatterns = listOf("〜にもかかわらず", "〜とは逆に"),
+            detailedComparison = "〜にもかかわらず means 'despite A'; 〜に反して means 'directly opposing expectation/standard A'.",
+            memoryTip = "反 (reverse/oppose) flips the expectation upside down!",
+            exercise = exercise("Contrary to everyone's expectations, the rookie won: みんなの予想（　）、新人が勝った。", listOf("に反して", "に応じて", "に沿って", "に基づいて"), 0, mt("Use 〜に反して for 'contrary to'.", "استخدم 〜に反して بمعنى «على عكس».", "〜に反して = contrairement à.", "〜に反して = entgegen.", "〜に反して = contrario a.", "“与……相反”用〜に反して。")),
+            prerequisites = listOf("g_n2_001"),
+            relatedIds = listOf("g_n2_001", "g_n2_007")
+        ),
+        lesson(
+            id = "g_n2_024", orderIndex = 24, level = JlptLevel.N2,
+            name = "〜ぬく (See Through To The End)",
+            structure = "V(ます-stem) + ぬく",
+            formation = "Attach ぬく (貫く) directly to a verb's ます-stem (e.g., やりぬく, 考えぬく, 走りぬく).",
+            topic = "Effort & Completion",
+            meaning = mt("to carry through to the very end", "يُتمّ حتى النهاية رغم الصعاب", "mener jusqu'au bout", "bis zum Ende durchhalten", "llevar hasta el final", "坚持到底；做透"),
+            explanation = mt("Highlights stubborn perseverance or thoroughness — finishing a difficult action completely despite fatigue or obstacles.", "يبرز المثابرة القوية وإتمام عمل شاق حتى نهايته رغم العقبات.", "Insiste sur la persévérance jusqu'au bout.", "Betont Durchhaltevermögen bis zum Schluss.", "Enfatiza constancia hasta el final.", "强调克服困难、彻底将某事坚持到底。"),
+            politeForm = "最後まで走りぬきました", casualForm = "最後まで走りぬいた",
+            positiveForm = "考えぬいた結論", negativeForm = "N/A",
+            conjugations = listOf(conj("Past", "やりぬきました", "やりぬいた"), conj("Passive", "鍛えぬかれた", "選びぬかれた")),
+            examples = listOf(
+                ex("苦しくても最後までマラソンを走りぬいた。", "苦[くる]しくても最後[さいご]までマラソンを走[はし]りぬいた。", mt("Even though it was painful, I ran the marathon all the way to the finish.", "رغم التعب، أكملت الماراثون حتى خط النهاية.", "Malgré la douleur, j'ai fini le marathon.", "Trotz Schmerzen lief ich den Marathon zu Ende.", "Aunque dolía, terminé la maratón.", "即使很痛苦，我也坚持跑完了马拉松。")),
+                ex("専門家が選びぬいた高品質な素材です。", "専門家[せんもんか]が選[えら]びぬいた高品質[こうひんしつ]な素材[そざい]です。", mt("These are high-quality materials meticulously handpicked by experts.", "إنها مواد عالية الجودة منتقاة بعناية الخبراء.", "Des matériaux sélectionnés avec soin.", "Von Experten sorgfältig ausgewählte Stoffe.", "Materiales elegidos cuidadosamente.", "这是专家们精挑细选出的高品质材料。"))
+            ),
+            usageSituations = mt("Sports, long projects, careful deliberation, craftsmanship.", "الرياضة والمشاريع الطويلة والإتقان.", "Sport, persévérance.", "Sport, Ausdauer.", "Deporte, esfuerzo.", "运动、攻坚、深思熟虑、精选。"),
+            commonMistakes = "Don't attach to dictionary form (*走るぬく× → 走りぬく○).",
+            exceptions = "Also written in kanji as 〜抜く.",
+            similarPatterns = listOf("〜きる", "〜終わる"),
+            detailedComparison = "〜終わる simply finishes; 〜きる emphasizes 100% completion; 〜ぬく emphasizes overcoming struggle to finish.",
+            memoryTip = "抜く (pierce through) pushes right out the far side!",
+            exercise = exercise("After thinking it through thoroughly, I decided: しっかり（　）決めた。", listOf("考えぬいて", "考えるぬいて", "考えたぬいて", "考えずに"), 0, mt("Attach ぬく to the ます-stem 考え → 考えぬいて.", "أضف ぬく إلى جذع ます (考え).", "Base ます 考え + ぬいて.", "ます-Stamm 考え + ぬいて.", "Raíz ます 考え + ぬいて.", "接ます形词干考え＋ぬいて。")),
+            prerequisites = listOf("g_n4_033"),
+            relatedIds = listOf("g_n4_033")
+        ),
+        lesson(
+            id = "g_n2_025", orderIndex = 25, level = JlptLevel.N2,
+            name = "〜を込めて (Filled With Emotion)",
+            structure = "N (emotion/feeling) + を込めて / を込めた N",
+            formation = "Attach を込めて (or を込めた before a noun) to nouns like 感謝, 愛, 願い, 心, 祈り.",
+            topic = "Emotion & Formal Expression",
+            meaning = mt("filled with / putting all one's (feeling) into", "مليء بـ / بكل (شعور)", "rempli de / avec tout son", "voller / mit viel", "lleno de / con todo", "饱含着；倾注着"),
+            explanation = mt("A refined, heartfelt expression showing that an action, gift, message, or performance carries deep sincerity or emotion inside it.", "تعبير أنيق يدل على أن الهدية أو الرسالة أو العمل يحمل مشاعر صادقة في طياته.", "Expression élégante marquant la sincérité.", "Ausdruck tiefer Aufrichtigkeit.", "Expresa sinceridad profunda.", "书面及正式致意常用，表达在行动/礼物/话语中倾注真情。"),
+            politeForm = "感謝を込めて贈ります", casualForm = "感謝を込めて贈る",
+            positiveForm = "心を込めた料理", negativeForm = "N/A",
+            conjugations = listOf(conj("Clause", "祈りを込めて歌った", "愛を込めて作った"), conj("Modifier", "感謝を込めた手紙", "願いを込めた飾り")),
+            examples = listOf(
+                ex("感謝の気持ちを込めて、花束を贈りました。", "感謝[かんしゃ]の気持[きも]ちを込[こ]めて、花束[はなたば]を贈[おく]りました。", mt("I presented a bouquet filled with gratitude.", "أهديت باقة زهور مليئة بالامتنان.", "J'ai offert un bouquet plein de gratitude.", "Ich überreichte einen Strauß voller Dank.", "Regalé un ramo lleno de gratitud.", "我怀着感激之情送出了一束花。")),
+                ex("母が心を込めて作った料理が一番美味しい。", "母[はは]が心[こころ]を込[こ]めて作[つく]った料理[りょうり]が一番[いちばん]美味[おい]しい。", mt("Food my mother cooks with all her heart tastes the best.", "الطعام الذي تعدّه أمي من قلبها هو الألذ.", "Les plats préparés avec cœur sont les meilleurs.", "Mit Liebe gekochtes Essen schmeckt am besten.", "La comida hecha con cariño es la mejor.", "妈妈用心做的饭菜最好吃。"))
+            ),
+            usageSituations = mt("Speeches, gift cards, letters, culinary/artistic praise.", "الخطب والهدايا والرسائل والثناء.", "Discours, cartes, remerciements.", "Reden, Karten, Dank.", "Discursos, regalos.", "致辞、贺卡、感谢信及称赞匠心。"),
+            commonMistakes = "Don't confuse with intansitive がこもる (心がこもった手紙○ vs 心を込めた手紙○).",
+            exceptions = "Pair with positive, sincere nouns (感謝, 祈り, 愛情, 願い).",
+            similarPatterns = listOf("〜を中心に", "〜をもって"),
+            detailedComparison = "心を込めて focuses on the giver's active effort; 心がこもった focuses on the warmth felt in the finished object.",
+            memoryTip = "込める = pack emotion neatly inside a gift!",
+            exercise = exercise("She wrote the letter with all her heart: 心を（　）手紙を書いた。", listOf("込めて", "こもって", "反して", "抜いて"), 0, mt("With particle を, use transitive 込めて.", "مع الأداة を نستخدم الفعل المتعدي 込めて.", "Avec を : transitif 込めて.", "Mit を: transitives 込めて.", "Con を: transitivo 込めて.", "宾语心后接を，须用他动词込めて。")),
+            prerequisites = listOf("g_n2_017"),
+            relatedIds = listOf("g_n1p_005")
         )
     )
 }

@@ -809,6 +809,81 @@ object GrammarN1 {
                 mt("Wistful wish 'isn't there a way to keep costs down?' → られないものか.", "تمنّي إيجاد طريقة لخفض التكاليف ← られないものか.", "Souhait → られないものか.", "Wunsch → られないものか.", "Deseo → られないものか.", "期盼“能否控制成本”用否定＋ものか：られないものか。")),
             prerequisites = listOf("g_n1_016"),
             relatedIds = listOf("g_n1_005")
+        ),
+        lesson(
+            id = "g_n1_021", orderIndex = 21, level = JlptLevel.N1,
+            name = "〜ならいざ知らず (Maybe If X, But...)",
+            structure = "N / V(plain) + ならいざ知らず",
+            formation = "Attach ならいざ知らず (or はいざ知らず) after a noun or plain verb/clause.",
+            topic = "Concession & Contrast",
+            meaning = mt("maybe if it were X, but (for Y it's unacceptable/different)", "ربما لو كان كذا، لكن هنا الأمر مختلف", "passe encore pour X, mais", "bei X vielleicht, aber...", "quizá si fuera X, pero...", "如果是……倒还罢了，可是……"),
+            explanation = mt("Concedes that something might be understandable in an extreme or past case (X), then sharply contrasts why the actual case (Y) is unreasonable or different.", "تُسلّم بأن الأمر قد يُتفهم في حالة أخرى لكنه غير مقبول في الحالة الحالية.", "Conception rhétorique soulignant le caractère déraisonnable du cas actuel.", "Hebt den Kontrast zwischen verständlichem X und unangebrachtem Y hervor.", "Contrasta un caso aceptable con el actual.", "让步对比：前项X姑且不论，后项Y则完全说不过去或截然不同。"),
+            politeForm = "昔ならいざ知らず、今は違います", casualForm = "昔ならいざ知らず、今は違う",
+            positiveForm = "子どもならいざ知らず", negativeForm = "N/A",
+            conjugations = listOf(conj("Noun", "初心者ならいざ知らず", "昔ならいざ知らず"), conj("Particle", "都会はいざ知らず", "東京ならいざ知らず")),
+            examples = listOf(
+                ex("初心者ならいざ知らず、プロがそんなミスをするとは驚いた。", "初心者[しょしんしゃ]ならいざ知[し]らず、プロがそんなミスをするとは驚[おどろ]いた。", mt("I could understand if it were a beginner, but I'm stunned a pro made that mistake.", "ربما يُعذر المبتدئ، لكن خطأ المحترف صادم.", "Un débutant passe encore, mais un pro !", "Bei Anfängern okay, aber nicht bei Profis.", "Un novato pase, pero un profesional no.", "如果是新手倒也罢了，专业人士竟犯这种错令人惊讶。")),
+                ex("昔ならいざ知らず、現代ではオンライン会議が当たり前だ。", "昔[むかし]ならいざ知[し]らず、現代[げんだい]ではオンライン会議[かいぎ]が当[あ]たり前[まえ]だ。", mt("Perhaps in the past, but nowadays online meetings are completely normal.", "ربما قديماً، لكن الاجتماعات عبر الإنترنت طبيعية الآن.", "Jadis peut-être, mais aujourd'hui c'est courant.", "Früher vielleicht, heute sind Online-Meetings normal.", "Antes quizá, pero hoy es normal.", "过去或许如此，但在现代线上会议已成常态。"))
+            ),
+            usageSituations = mt("Editorials, formal criticism, contrasting eras or skill levels.", "المقالات والنقد الرسمي والمقارنة بين الأزمنة.", "Éditoriaux, critique.", "Kommentare, Kritik.", "Editoriales, crítica.", "评论文章、指出时代变化或严厉评述。"),
+            commonMistakes = "Don't omit the contrasting clause that follows — it always builds a two-part contrast.",
+            exceptions = "Also seen with は: 昔はいざ知らず.",
+            similarPatterns = listOf("〜とはいえ", "〜ならともかく"),
+            detailedComparison = "〜ならともかく is everyday and neutral; 〜ならいざ知らず is formal, sharper, and literary.",
+            memoryTip = "いざ知らず = 'I wouldn't know about that other case, BUT here...'",
+            exercise = exercise("Maybe if you were a child, but as an adult: 子ども（　）、大人なら責任を持つべきだ。", listOf("ならいざ知らず", "を皮切りに", "にかかわらず", "に応じて"), 0, mt("Use 〜ならいざ知らず to contrast X with Y.", "استخدم 〜ならいざ知らず للمقابلة الحادة.", "〜ならいざ知らず marque ce contraste.", "〜ならいざ知らず kontrastiert X und Y.", "〜ならいざ知らず contrasta X e Y.", "让步对比用〜ならいざ知らず。")),
+            prerequisites = listOf("g_n2_002", "g_n1_019"),
+            relatedIds = listOf("g_n1_019")
+        ),
+        lesson(
+            id = "g_n1_022", orderIndex = 22, level = JlptLevel.N1,
+            name = "〜かたがた (Taking the Opportunity To)",
+            structure = "N (formal action) + かたがた",
+            formation = "Attach かたがた after formal verbal nouns like ご挨拶, お礼, ご報告, 散歩, お詫び.",
+            topic = "Formal & Business",
+            meaning = mt("while also / taking the opportunity to", "وبهذه المناسبة / وأيضاً لغرض", "tout en profitant pour", "zugleich / bei dieser Gelegenheit", "aprovechando para", "顺便；藉此机会一并"),
+            explanation = mt("An elegant formal pattern (common in business emails and greetings) expressing two respectful purposes combined in a single visit or letter.", "أسلوب رسمي أنيق يجمع غرضين محترمين في زيارة أو رسالة واحدة.", "Formule soignée combinant deux objectifs.", "Formelle Wendung für zwei Zwecke.", "Expresión formal para dos propósitos.", "高雅书面语，表示一次拜访或致信兼顾两项礼节性目的。"),
+            politeForm = "お礼かたがた伺います", casualForm = "お礼かたがた伺う",
+            positiveForm = "ご挨拶かたがた", negativeForm = "N/A",
+            conjugations = listOf(conj("Business", "お礼かたがたご連絡いたしました", "ご報告かたがたお伺いします"), conj("Everyday Formal", "散歩かたがた買い物に行く", "見物かたがた訪れる")),
+            examples = listOf(
+                ex("お礼かたがた、ご挨拶に伺いたいと存じます。", "お礼[れい]かたがた、ご挨拶[あいさつ]に伺[うかが]いたいと存[ぞん]じます。", mt("I would like to visit to pay my respects while also expressing my thanks.", "أود الزيارة لإلقاء التحية وتقديم الشكر معاً.", "Je souhaite vous rendre visite pour vous remercier.", "Ich möchte mich bei dieser Gelegenheit bedanken.", "Quisiera visitarle para agradecerle.", "我想借致谢之机一并登门问候。")),
+                ex("散歩かたがた、近所の本屋まで歩いてみた。", "散歩[さんぽ]かたがた、近所[きんじょ]の本屋[ほんや]まで歩[ある]いてみた。", mt("Taking the chance for a walk, I strolled over to the neighborhood bookstore.", "مشيتُ إلى مكتبة الحي بغرض التنزه أيضاً.", "En profitant d'une balade, je suis allé à la librairie.", "Auf einem Spaziergang ging ich zur Buchhandlung.", "Aprovechando el paseo, fui a la librería.", "顺便散散步，走到附近的书店去了。"))
+            ),
+            usageSituations = mt("Business letters, New Year greetings, courteous visits.", "رسائل العمل والتحيات الرسمية.", "Lettres d'affaires, visites.", "Geschäftsbriefe.", "Cartas formales.", "商务邮件、拜访致谢、正式书信。"),
+            commonMistakes = "Never attach directly to a verb (*食べるかたがた×) — always a noun!",
+            exceptions = "Closely related to 〜がてら (slightly lighter/more everyday).",
+            similarPatterns = listOf("〜がてら", "〜つつ"),
+            detailedComparison = "〜がてら is friendly and everyday; 〜かたがた is distinctly formal and respectful.",
+            memoryTip = "かたがた carries two polite errands on one shoulder.",
+            exercise = exercise("I visited while taking the opportunity to apologize: お詫び（　）お伺いしました。", listOf("かたがた", "ながら", "ばかりに", "に至るまで"), 0, mt("Attach かたがた to formal noun お詫び.", "أضف かたがた بعد الاسم الرسمي お詫び.", "Nom formel + かたがた.", "Formelles Nomen + かたがた.", "Sustantivo formal + かたがた.", "正式名词お詫び后接かたがた。")),
+            prerequisites = listOf("g_n2_004"),
+            relatedIds = listOf("g_n2_003", "g_n2_004")
+        ),
+        lesson(
+            id = "g_n1_023", orderIndex = 23, level = JlptLevel.N1,
+            name = "〜ずじまい (Ended Up Not Doing)",
+            structure = "V(ない-stem) + ずじまい",
+            formation = "Attach ずじまい (〜ずじまいだった / 〜ずじまいに終わった) to the ない-stem (する → せずじまい).",
+            topic = "Regret & Outcome",
+            meaning = mt("ended up never doing / finished without", "انتهى الأمر دون أن أفعل", "finir par ne jamais faire", "am Ende doch nicht getan", "acabar sin hacer", "最终没能……；结果一直没……"),
+            explanation = mt("Carries quiet regret that something you intended or hoped to do kept getting delayed until the chance disappeared.", "تحمل ندمًا هادئًا على تأجيل أمر كنت تنويه حتى فاتت فرصته.", "Regret discret d'une occasion manquée.", "Bedauern über etwas Nie-Erledigtes.", "Pena por algo que quedó sin hacer.", "略带遗憾地表示原本打算做却一直拖到结束都没做成。"),
+            politeForm = "行かずじまいでした", casualForm = "行かずじまいだった",
+            positiveForm = "会えずじまいに終わった", negativeForm = "N/A",
+            conjugations = listOf(conj("Godan", "読まずじまい", "言わずじまい"), conj("Irregular", "せずじまい", "来ずじまい")),
+            examples = listOf(
+                ex("忙しくて、結局その映画は見ずじまいだった。", "忙[いそが]しくて、結局[けっきょく]その映画[えいが]は見[み]ずじまいだった。", mt("I was so busy that I ended up never seeing that movie.", "كنت مشغولاً فانتهى بي الأمر دون مشاهدة الفيلم.", "Trop occupé, j'ai fini par ne jamais voir ce film.", "Vor lauter Stress sah ich den Film doch nicht.", "Tan ocupado que acabé sin ver la película.", "因为太忙，结果那部电影终究还是没看成。")),
+                ex("お礼を言えずじまいに別れてしまい、後悔している。", "お礼[れい]を言[い]えずじまいに別[わか]れてしまい、後悔[こうかい]している。", mt("I regret parting ways without ever getting to say thank you.", "أندم على الفراق دون أن أتمكن من قول شكراً.", "Je regrette d'être parti sans dire merci.", "Ich bedauere, ohne Dank gegangen zu sein.", "Lamento despedirme sin dar las gracias.", "一直没能说声谢谢就分别了，真遗憾。"))
+            ),
+            usageSituations = mt("Reflecting on missed chances, unfinished books, unspoken thanks.", "الندم على الفرص الفائتة أو الكتب غير المقروءة.", "Occasions manquées.", "Verpasste Chancen.", "Ocasiones perdidas.", "回顾遗憾、错过的机会或未完成的事。"),
+            commonMistakes = "Remember irregular する → せずじまい (NOT *しずじまい).",
+            exceptions = "Also written 〜ず仕舞い.",
+            similarPatterns = listOf("〜ないまま", "〜ずに終わる"),
+            detailedComparison = "〜ないまま notes a continuing state; 〜ずじまい closes the chapter with finality and regret.",
+            memoryTip = "ず (without) + じまい (closing up shop) = closed the door without doing it!",
+            exercise = exercise("In the end I never did contact him: 結局連絡（　）だった。", listOf("せずじまい", "しずじまい", "しないじまい", "せぬまじき"), 0, mt("Irregular verb する takes classical negative せず + じまい.", "الفعل الشاذ する يأخذ せず + じまい.", "する → せずじまい.", "する → せずじまい.", "する → せずじまい.", "する的文语否定为せず＋じまい。")),
+            prerequisites = listOf("g_n3_016", "g_n1_016"),
+            relatedIds = listOf("g_n1_016")
         )
     )
 }

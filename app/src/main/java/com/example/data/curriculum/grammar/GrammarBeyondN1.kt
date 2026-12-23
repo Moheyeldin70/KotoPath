@@ -643,6 +643,58 @@ object GrammarBeyondN1 {
             prerequisites = listOf("g_n1p_008"),
             relatedIds = listOf("g_n1p_008", "g_n1_009"),
             classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_016", orderIndex = 16, level = JlptLevel.BEYOND_N1,
+            name = "〜にしかず (Nothing Is Better Than)",
+            structure = "V(dict) / N + にしかず",
+            formation = "Attach にしかず (若かず / 如かず) directly to a noun or dictionary-form verb.",
+            topic = "Classical & Literary",
+            meaning = mt("nothing surpasses / better to ~ than anything else", "لا شيء يضاهي / الأفضل هو", "rien ne vaut", "nichts geht über", "nada supera a", "莫如……；不如……"),
+            explanation = mt("A classical literary idiom preserved in proverbs (e.g., 百聞は一見に如かず) and dignified commentary, declaring that one approach clearly beats every alternative.", "تركيب كلاسيكي راقٍ محفوظ في الأمثال والمقالات الأدبية يقرّر أن شيئاً ما لا يضاهيه غيره.", "Tournure classique indiquant la supériorité absolue.", "Klassische Wendung: nichts kommt dem gleich.", "Giro clásico: nada iguala a esto.", "源于文语的典雅表达，常见于谚语与政论，表示“莫过于/再没有比……更好的了”。"),
+            politeForm = "急がないにしかずです (rarely spoken)", casualForm = "急がないにしかず",
+            positiveForm = "備えるにしかず", negativeForm = "N/A",
+            conjugations = listOf(conj("Noun", "健康にしかず", "一見に如かず"), conj("Verb", "自分で確かめるにしかず", "休むにしかず")),
+            examples = listOf(
+                ex("迷ったときは、まず基本に立ち返るにしかず。", "迷[まよ]ったときは、まず基本[きほん]に立[た]ち返[かえ]るにしかず。", mt("When lost, nothing beats returning to the fundamentals first.", "عند الحيرة لا شيء أفضل من العودة للأساسيات.", "Dans le doute, rien ne vaut le retour aux bases.", "Im Zweifel geht nichts über die Grundlagen.", "Ante la duda, nada supera volver a lo básico.", "迷茫时，莫过于先回归基础。")),
+                ex("論より証拠、百聞は一見に如かずである。", "論[ろん]より証拠[しょうこ]、百聞[ひゃくぶん]は一見[いっけん]に如[し]かずである。", mt("Proof beats argument; seeing once is worth a hundred hearings.", "الدليل خير من الجدل، والمشاهدة خير من السماع.", "Voir une fois vaut cent récits.", "Einmal sehen ist besser als hundertmal hören.", "Ver una vez vale más que cien oídas.", "事实胜于雄辩，百闻不如一见。"))
+            ),
+            usageSituations = mt("Proverbs, essays, speeches, philosophical maxims.", "الأمثال والمقالات والحكم والخطب.", "Proverbes, essais.", "Sprichwörter, Essays.", "Proverbios, ensayos.", "谚语、随笔、演讲与经典评述。"),
+            commonMistakes = "Do not use in casual conversation — reserve for formal prose or proverbs.",
+            exceptions = "Also written 〜に若かず or 〜に如かず.",
+            similarPatterns = listOf("〜に越したことはない", "〜に足る"),
+            detailedComparison = "〜に越したことはない is modern formal speech; 〜にしかず is classical literary maxim style.",
+            memoryTip = "如く (equal) + ず (not) → nothing equals it!",
+            exercise = exercise("When tired, nothing beats resting early: 疲れた時は早く休む（　）。", listOf("にしかず", "まじき", "ごとき", "や否や"), 0, mt("Use classical 〜にしかず for 'nothing beats'.", "استخدم الصيغة الكلاسيكية 〜にしかず.", "〜にしかず = rien ne vaut.", "〜にしかず = nichts geht über.", "〜にしかず = nada supera.", "“莫如”用文语〜にしかず。")),
+            prerequisites = listOf("g_n1p_012"),
+            relatedIds = listOf("g_n1p_012"),
+            classification = GrammarClassification.PEDAGOGICAL
+        ),
+        lesson(
+            id = "g_n1p_017", orderIndex = 17, level = JlptLevel.BEYOND_N1,
+            name = "〜ともあろうものが (Of All People / Status)",
+            structure = "N (respected role/title) + ともあろうものが",
+            formation = "Attach ともあろうものが (or ともあろう者が / 人が) to a noun denoting a lofty position or respected role.",
+            topic = "Literary & Rhetorical",
+            meaning = mt("for someone of such high standing to...!", "كيف لشخص بمكانته أن...!", "venant d'une personne de ce rang !", "dass jemand in solcher Position ...!", "¡que alguien de tal rango haga eso!", "堂堂……竟然……！"),
+            explanation = mt("Expresses intense shock, disappointment, or reproach when someone in a respected role acts far beneath their dignity.", "يعبّر عن صدمة واستنكار شديدين حين يصدر تصرف غير لائق ممن يشغل مكانة رفيعة.", "Indignation face au manquement d'une personne respectée.", "Empörung über unwürdiges Verhalten einer Respektsperson.", "Reproche ante alguien de alto rango.", "表达对身居高位或受尊敬之人却做出有失身份之事的强烈失望与谴责。"),
+            politeForm = "指導者ともあろう方が…", casualForm = "部長ともあろうものが…",
+            positiveForm = "N/A", negativeForm = "N/A (rhetorical reproach)",
+            conjugations = listOf(conj("Formal", "社長ともあろう者が", "専門家ともあろうものが"), conj("Respectful", "教師ともあろう方が", "大臣ともあろう方が")),
+            examples = listOf(
+                ex("専門家ともあろうものが、基礎的な誤りを見落とすとは情けない。", "専門家[せんもんか]ともあろうものが、基礎的[きそてき]な誤[あやま]りを見落[みお]とすとは情[なさ]けない。", mt("It's pathetic for someone who's supposed to be an expert to overlook a basic error.", "من المؤسف أن يغفل خبير بمكانته عن خطأ أساسي.", "Qu'un expert rate une erreur basique est navrant.", "Dass ein Experte einen Grundfehler übersieht, ist peinlich.", "Es triste que un experto pase por alto algo básico.", "堂堂专家竟然漏看如此基础的错误，真是令人失望。")),
+                ex("指導者ともあろう人が、部下のせいにするべきではない。", "指導者[しどうしゃ]ともあろう人[ひと]が、部下[ぶか]のせいにするべきではない。", mt("A leader of all people should never blame subordinates.", "لا يليق بقائد أن يلوم مرؤوسيه.", "Un chef ne doit jamais blâmer ses subordonnés.", "Eine Führungskraft sollte nicht anderen die Schuld geben.", "Un líder no debe culpar a su equipo.", "身为领导者，绝不应把责任推给下属。"))
+            ),
+            usageSituations = mt("Editorial critique, drama, historical prose, stern commentary.", "النقد الصحفي والدراما والخطاب الصارم.", "Critique, fiction, éditoriaux.", "Kommentare, Literatur.", "Crítica y literatura.", "社论批评、戏剧台词、严正指责。"),
+            commonMistakes = "Never use it for praise — it always introduces disapproval or astonishment.",
+            exceptions = "Softened noun variant: ともあろう人が / ともあろう方が.",
+            similarPatterns = listOf("〜まじき", "〜といえども"),
+            detailedComparison = "〜まじき modifies the forbidden ACT; 〜ともあろうものが spotlights the high-status ACTOR.",
+            memoryTip = "Person of high status (ともあろう) acting shamefully (ものが)!",
+            exercise = exercise("For someone who is a physician to say that is unthinkable: 医師（　）、そんな発言をするとは信じられない。", listOf("ともあろうものが", "なきにしもあらず", "をもって", "ならではの"), 0, mt("Use 〜ともあろうものが to reproach a respected role.", "استخدم 〜ともあろうものが لاستنكار تصرف ذي مكانة.", "〜ともあろうものが = de la part d'un...", "〜ともあろうものが für Statuskritik.", "〜ともあろうものが reprocha a alguien ilustre.", "责备身居高位者用〜ともあろうものが。")),
+            prerequisites = listOf("g_n1p_013"),
+            relatedIds = listOf("g_n1p_013", "g_n1p_008"),
+            classification = GrammarClassification.PEDAGOGICAL
         )
     )
 }

@@ -60,6 +60,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audio.JapaneseAudioPlayer
 import com.example.domain.AppLanguage
 import com.example.domain.BookmarkKind
+import com.example.domain.ConjugationEngine
 import com.example.domain.GrammarComparison
 import com.example.domain.GrammarCurriculumAudit
 import com.example.domain.GrammarStatus
@@ -88,7 +89,7 @@ fun GrammarScreen(
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
 
-    var selectedTab by remember { mutableIntStateOf(initialTab.coerceIn(0, 3)) }
+    var selectedTab by remember { mutableIntStateOf(initialTab.coerceIn(0, 4)) }
     var levelFilter by remember { mutableStateOf<JlptLevel?>(null) }
     var statusFilter by remember { mutableStateOf<GrammarStatus?>(null) }
     var searchQuery by remember { mutableStateOf("") }
@@ -163,7 +164,7 @@ fun GrammarScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "${viewModel.grammar.size} ${s.grammarLessons} (N5–N1+) · ${viewModel.grammarComparisons.size} ${s.grammarDiffs} · ${viewModel.wordComparisons.size} ${s.similarWords}",
+                text = "${viewModel.grammar.size} ${s.grammarLessons} (N5–N1+) · ${viewModel.grammarComparisons.size} ${s.grammarDiffs} · ${viewModel.wordComparisons.size} ${s.similarWords} · ${ConjugationEngine.verbs.size} verbs",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -197,6 +198,12 @@ fun GrammarScreen(
                 onClick = { selectedTab = 3 },
                 text = { Text(s.similarWords, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag("grammar_tab_similar")
+            )
+            Tab(
+                selected = selectedTab == 4,
+                onClick = { selectedTab = 4 },
+                text = { Text(if (isArabic) "التصريف" else "Conj. Lab", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("grammar_tab_conjugation")
             )
         }
 
@@ -345,6 +352,14 @@ fun GrammarScreen(
                         audioPlayer = audioPlayer,
                         activeAudioKey = activeAudioKey,
                         onToggleBookmark = { viewModel.toggleBookmark(diff.id, BookmarkKind.WORD_DIFF) }
+                    )
+                }
+
+                4 -> item(key = "conjugation_lab") {
+                    ConjugationLabContent(
+                        audioPlayer = audioPlayer,
+                        activeAudioKey = activeAudioKey,
+                        levelFilter = levelFilter
                     )
                 }
             }

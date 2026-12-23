@@ -72,7 +72,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audio.JapaneseAudioPlayer
 import com.example.audio.PitchAccentData
 import com.example.domain.AppLanguage
+import com.example.domain.ConjugationEngine
 import com.example.domain.JlptLevel
+import com.example.domain.QuizMode
 import com.example.domain.ReviewRating
 import com.example.domain.SrsEngine
 import com.example.domain.SrsStatus
@@ -238,6 +240,16 @@ fun VocabularyScreen(
                         modeTab = 1
                     },
                     onImportJsonPack = { raw -> viewModel.importVocabPackJson(raw) },
+                    kanjiCount = viewModel.kanji.size,
+                    grammarCount = viewModel.grammar.size,
+                    grammarDiffCount = viewModel.grammarComparisons.size,
+                    wordDiffCount = viewModel.wordComparisons.size,
+                    readingPassageCount = viewModel.readings.size,
+                    readingQuestionCount = viewModel.readings.sumOf { it.questions.size },
+                    quizModeCount = QuizMode.entries.size,
+                    conjugationVerbCount = ConjugationEngine.verbs.size,
+                    sentenceOrderCount = ConjugationEngine.sentenceOrderItems.size,
+                    pitchAccentCount = PitchAccentData.curatedEntryCount,
                     modifier = Modifier.weight(1f)
                 )
             } else if (modeTab == 0) {

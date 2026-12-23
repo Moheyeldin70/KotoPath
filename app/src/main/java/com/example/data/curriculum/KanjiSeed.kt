@@ -5,6 +5,7 @@ import com.example.domain.JlptLevel
 import com.example.domain.KanjiEntry
 import com.example.domain.KanjiStroke
 import com.example.domain.MultiText
+import com.example.data.curriculum.kanji.KanjiN5Extra
 import com.example.domain.StrokePoint
 
 /**
@@ -543,6 +544,252 @@ object KanjiSeed {
                 s(0.28f to 0.44f, 0.28f to 0.82f),
                 s(0.14f to 0.82f, 0.86f to 0.82f)
             )
+        ),
+        KanjiEntry(
+            id = "k_n5_021", character = "上",
+            meanings = mt("up; above; top; ascend", "فوق؛ أعلى؛ يصعد", "haut; dessus; monter", "oben; hinauf", "arriba; subir", "上；上面；上升"),
+            onyomi = listOf("ジョウ", "ショウ"), kunyomi = listOf("うえ", "あ.がる", "のぼ.る"),
+            strokeCount = 3, radical = "一", components = listOf("一", "丨"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A short branch pointing upward from the ground line.", "خط قصير يشير إلى أعلى فوق خط الأرض.", "Un repère pointant vers le haut.", "Ein Pfeil nach oben über der Linie.", "Una marca apuntando hacia arriba.", "横线之上竖起一根指针，表示“上”。"),
+            commonConfusions = listOf("下 (down points below the top bar)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("机の上に本があります。", "机[つくえ]の上[うえ]に本[ほん]があります。", "Tsukue no ue ni hon ga arimasu.",
+                mt("There is a book on top of the desk.", "يوجد كتاب فوق المكتب.", "Il y a un livre sur le bureau.", "Auf dem Schreibtisch liegt ein Buch.", "Hay un libro sobre el escritorio.", "桌子上面有一本书。")),
+            strokes = listOf(
+                s(0.50f to 0.16f, 0.50f to 0.82f),
+                s(0.50f to 0.48f, 0.80f to 0.48f),
+                s(0.14f to 0.82f, 0.86f to 0.82f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_022", character = "下",
+            meanings = mt("down; below; under; descend", "تحت؛ أسفل؛ ينزل", "bas; dessous; descendre", "unten; hinunter", "abajo; bajar", "下；下面；下降"),
+            onyomi = listOf("カ", "ゲ"), kunyomi = listOf("した", "さ.がる", "くだ.る"),
+            strokeCount = 3, radical = "一", components = listOf("一", "丨"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A marker hanging downward underneath the ceiling bar.", "خط قصير يتدلى أسفل الخط العلوي.", "Un repère pointant vers le bas.", "Ein Marker unter der Deckenlinie.", "Una marca colgando hacia abajo.", "横线之下挂着一根指针，表示“下”。"),
+            commonConfusions = listOf("上 (up stands above the bottom bar)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("椅子の下に猫がいます。", "椅子[いす]の下[した]に猫[ねこ]がいます。", "Isu no shita ni neko ga imasu.",
+                mt("There is a cat under the chair.", "توجد قطة تحت الكرسي.", "Il y a un chat sous la chaise.", "Unter dem Stuhl sitzt eine Katze.", "Hay un gato debajo de la silla.", "椅子下面有一只猫。")),
+            strokes = listOf(
+                s(0.14f to 0.18f, 0.86f to 0.18f),
+                s(0.50f to 0.18f, 0.50f to 0.86f),
+                s(0.50f to 0.42f, 0.78f to 0.56f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_023", character = "左",
+            meanings = mt("left", "يسار", "gauche", "links", "izquierda", "左；左边"),
+            onyomi = listOf("サ"), kunyomi = listOf("ひだり"),
+            strokeCount = 5, radical = "工", components = listOf("𠂇", "工"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("Left hand holding a carpenter's square (工) for craftwork!", "اليد اليسرى تمسك أداة النجار (工).", "La main gauche tient l'équerre 工.", "Die linke Hand hält das Werkzeug 工.", "La mano izquierda sostiene 工.", "左手拿着尺具“工”，即为“左”。"),
+            commonConfusions = listOf("右 (right puts mouth 口 inside, like eating with the right hand)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("次の角を左に曲がってください。", "次[つぎ]の角[かど]を左[ひだり]に曲[ま]がってください。", "Tsugi no kado o hidari ni magatte kudasai.",
+                mt("Please turn left at the next corner.", "انعطف يساراً عند الزاوية التالية.", "Tournez à gauche au prochain coin.", "An der nächsten Ecke links abbiegen.", "Gira a la izquierda en la esquina.", "请在下一个拐角向左转。")),
+            strokes = listOf(
+                s(0.16f to 0.30f, 0.84f to 0.30f),
+                s(0.46f to 0.14f, 0.16f to 0.80f),
+                s(0.40f to 0.52f, 0.78f to 0.52f),
+                s(0.58f to 0.52f, 0.58f to 0.82f),
+                s(0.32f to 0.82f, 0.86f to 0.82f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_024", character = "右",
+            meanings = mt("right", "يمين", "droite", "rechts", "derecha", "右；右边"),
+            onyomi = listOf("ウ", "ユウ"), kunyomi = listOf("みぎ"),
+            strokeCount = 5, radical = "口", components = listOf("𠂇", "口"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("Right hand bringing food to the mouth (口).", "اليد اليمنى تقرّب الطعام من الفم (口).", "La main droite porte la nourriture à la bouche 口.", "Die rechte Hand führt zum Mund 口.", "La mano derecha lleva comida a 口.", "右手把食物送到口（口）边，即为“右”。"),
+            commonConfusions = listOf("左 (left holds 工; stroke 1 & 2 order is swapped!)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("右の手で鉛筆を持ちます。", "右[みぎ]の手[て]で鉛筆[えんぴつ]を持[も]ちます。", "Migi no te de enpitsu o mochimasu.",
+                mt("I hold a pencil with my right hand.", "أمسك القلم بيدي اليمنى.", "Je tiens le crayon de la main droite.", "Ich halte den Stift rechts.", "Sostengo el lápiz con la derecha.", "我用右手拿铅笔。")),
+            strokes = listOf(
+                s(0.48f to 0.14f, 0.16f to 0.72f),
+                s(0.16f to 0.34f, 0.86f to 0.34f),
+                s(0.42f to 0.54f, 0.42f to 0.84f),
+                s(0.42f to 0.54f, 0.78f to 0.54f, 0.78f to 0.84f),
+                s(0.42f to 0.84f, 0.78f to 0.84f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_025", character = "出",
+            meanings = mt("exit; go out; leave; emit", "يخرج؛ يغادر؛ يُظهر", "sortir; quitter", "hinausgehen; ausfahren", "salir; sacar", "出；出去；离开"),
+            onyomi = listOf("シュツ", "スイ"), kunyomi = listOf("で.る", "だ.す"),
+            strokeCount = 5, radical = "凵", components = listOf("山", "凵"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("One mountain peak stepping right out of another — going out!", "قمة تخرج فوق قمة أخرى كمن يغادر للخارج.", "Un sommet qui sort d'un autre.", "Zwei Gipfel, einer tritt hinaus.", "Dos picos saliendo hacia afuera.", "一座山从另一座山中冒出来，表示“出”。"),
+            commonConfusions = listOf("山 (mountain has just one row)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("毎朝八時に家を出ます。", "毎朝[まいあさ]八時[はちじ]に家[いえ]を出[で]ます。", "Maiasa hachiji ni ie o demasu.",
+                mt("I leave home at eight every morning.", "أغادر المنزل في الثامنة كل صباح.", "Je sors de chez moi à 8h chaque matin.", "Ich verlasse morgens um acht das Haus.", "Salgo de casa a las ocho.", "我每天早上八点出门。")),
+            strokes = listOf(
+                s(0.50f to 0.14f, 0.50f to 0.84f),
+                s(0.24f to 0.28f, 0.24f to 0.50f, 0.76f to 0.50f),
+                s(0.76f to 0.28f, 0.76f to 0.50f),
+                s(0.18f to 0.62f, 0.18f to 0.84f, 0.82f to 0.84f),
+                s(0.82f to 0.62f, 0.82f to 0.86f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_026", character = "入",
+            meanings = mt("enter; insert; put in", "يدخل؛ يُدرج", "entrer; insérer", "eintreten; hineinlegen", "entrar; meter", "入；进入"),
+            onyomi = listOf("ニュウ"), kunyomi = listOf("はい.る", "い.れる"),
+            strokeCount = 2, radical = "入", components = listOf("入"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A tent flap inviting you to step inside.", "مدخل خيمة يدعوك للدخول.", "Une entrée de tente qui s'ouvre.", "Ein Zelteingang zum Eintreten.", "Una entrada que invita a pasar.", "像张开的帐篷入口，表示“入”。"),
+            commonConfusions = listOf("人 (person leans from left under right; 入 leans from right over left!)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("どうぞ部屋に入ってください。", "どうぞ部屋[へや]に入[はい]ってください。", "Dōzo heya ni haitte kudasai.",
+                mt("Please come into the room.", "تفضل بالدخول إلى الغرفة.", "Entrez dans la pièce, je vous prie.", "Bitte treten Sie ins Zimmer ein.", "Por favor entra en la habitación.", "请进房间吧。")),
+            strokes = listOf(
+                s(0.46f to 0.36f, 0.16f to 0.84f),
+                s(0.36f to 0.18f, 0.84f to 0.84f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_027", character = "見",
+            meanings = mt("see; look; watch", "يرى؛ ينظر؛ يشاهد", "voir; regarder", "sehen; schauen", "ver; mirar", "见；看"),
+            onyomi = listOf("ケン"), kunyomi = listOf("み.る", "み.える", "み.せる"),
+            strokeCount = 7, radical = "見", components = listOf("目", "儿"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("An eye (目) walking around on two legs (儿) looking at everything!", "عين (目) تمشي على ساقين (儿) تشاهد العالم.", "Un œil (目) monté sur des jambes (儿).", "Ein Auge (目) auf Beinen (儿).", "Un ojo (目) con piernas (儿).", "眼睛（目）长出双腿（儿）到处“看”。"),
+            commonConfusions = listOf("貝 (shellfish has tiny dots instead of curving legs)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("週末に家族と映画を見ました。", "週末[しゅうまつ]に家族[かぞく]と映画[えいが]を見[み]ました。", "Shūmatsu ni kazoku to eiga o mimashita.",
+                mt("I watched a movie with my family on the weekend.", "شاهدت فيلماً مع عائلتي في عطلة نهاية الأسبوع.", "J'ai vu un film en famille le week-end.", "Am Wochenende sah ich einen Film mit meiner Familie.", "Vi una película con mi familia.", "周末和家人一起看了电影。")),
+            strokes = listOf(
+                s(0.30f to 0.14f, 0.30f to 0.56f),
+                s(0.30f to 0.14f, 0.70f to 0.14f, 0.70f to 0.56f),
+                s(0.30f to 0.28f, 0.70f to 0.28f),
+                s(0.30f to 0.42f, 0.70f to 0.42f),
+                s(0.30f to 0.56f, 0.70f to 0.56f),
+                s(0.42f to 0.56f, 0.16f to 0.88f),
+                s(0.58f to 0.56f, 0.58f to 0.82f, 0.84f to 0.84f, 0.84f to 0.72f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_028", character = "年",
+            meanings = mt("year", "سنة؛ عام", "année; an", "Jahr", "año", "年"),
+            onyomi = listOf("ネン"), kunyomi = listOf("とし"),
+            strokeCount = 6, radical = "干", components = listOf("𠂉", "干"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A rice sheaf drying upright marking one harvest cycle — a year.", "حزمة أرز تمثل دورة حصاد واحدة أي سنة.", "Une gerbe de riz marquant une récolte annuelle.", "Eine Erntegarbe als Symbol für ein Jahr.", "Una gavilla que marca un año.", "象征一次收成周期，即一“年”。"),
+            commonConfusions = listOf("午 (noon lacks the top slanted stroke and lower horizontal bar)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("今年は日本へ旅行したいです。", "今年[ことし]は日本[にほん]へ旅行[りょこう]したいです。", "Kotoshi wa Nihon e ryokō shitai desu.",
+                mt("I want to travel to Japan this year.", "أريد السفر إلى اليابان هذا العام.", "Je veux voyager au Japon cette année.", "Dieses Jahr möchte ich nach Japan reisen.", "Quiero viajar a Japón este año.", "今年我想去日本旅行。")),
+            strokes = listOf(
+                s(0.36f to 0.12f, 0.18f to 0.40f),
+                s(0.30f to 0.26f, 0.80f to 0.26f),
+                s(0.28f to 0.46f, 0.76f to 0.46f),
+                s(0.28f to 0.46f, 0.28f to 0.66f),
+                s(0.14f to 0.66f, 0.86f to 0.66f),
+                s(0.54f to 0.26f, 0.54f to 0.88f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_029", character = "時",
+            meanings = mt("time; hour; o'clock", "وقت؛ ساعة", "temps; heure", "Zeit; Uhr", "tiempo; hora", "时；时间"),
+            onyomi = listOf("ジ"), kunyomi = listOf("とき"),
+            strokeCount = 10, radical = "日", components = listOf("日", "寺"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("The sun (日) moving steadily past the temple (寺) marks every hour.", "الشمس (日) تتحرك فوق المعبد (寺) معلنة مرور الوقت.", "Le soleil (日) au-dessus du temple (寺) marque l'heure.", "Die Sonne (日) über dem Tempel (寺) misst die Zeit.", "El sol (日) sobre el templo (寺) marca la hora.", "太阳（日）照过寺庙（寺），标记“时”间。"),
+            commonConfusions = listOf("持 (hold replaces sun 日 with hand 扌)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("今は何時ですか。", "今[いま]は何時[なんじ]ですか。", "Ima wa nanji desu ka.",
+                mt("What time is it now?", "كم الساعة الآن؟", "Quelle heure est-il ?", "Wie spät ist es?", "¿Qué hora es?", "现在几点了？")),
+            strokes = listOf(
+                s(0.16f to 0.22f, 0.16f to 0.76f),
+                s(0.16f to 0.22f, 0.36f to 0.22f, 0.36f to 0.76f),
+                s(0.16f to 0.48f, 0.36f to 0.48f),
+                s(0.16f to 0.76f, 0.36f to 0.76f),
+                s(0.46f to 0.26f, 0.80f to 0.26f),
+                s(0.62f to 0.12f, 0.62f to 0.44f),
+                s(0.42f to 0.44f, 0.86f to 0.44f),
+                s(0.44f to 0.62f, 0.84f to 0.62f),
+                s(0.72f to 0.46f, 0.72f to 0.88f, 0.58f to 0.80f),
+                s(0.48f to 0.70f, 0.58f to 0.78f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n5_030", character = "分",
+            meanings = mt("minute; divide; understand", "دقيقة؛ يقسم؛ يفهم", "minute; diviser; comprendre", "Minute; teilen; verstehen", "minuto; dividir; entender", "分；分钟；明白"),
+            onyomi = listOf("ブン", "フン", "プン"), kunyomi = listOf("わ.かる", "わ.ける"),
+            strokeCount = 4, radical = "刀", components = listOf("八", "刀"),
+            jlptLevel = JlptLevel.N5,
+            mnemonic = mt("A blade (刀) splitting things cleanly into two (八) makes you understand!", "سيف (刀) يقسم الشيء إلى نصفين (八) ليتضح المعنى.", "Un couteau (刀) sépare en deux (八).", "Ein Messer (刀) teilt sauber in zwei (八).", "Una hoja (刀) divide en dos (八).", "用刀（刀）把东西分成两份（八）。"),
+            commonConfusions = listOf("公 (public has ム on bottom instead of 刀)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("駅まで十分くらいかかります。", "駅[えき]まで十分[じゅっぷん]くらいかかります。", "Eki made juppun kurai kakarimasu.",
+                mt("It takes about ten minutes to reach the station.", "يستغرق الوصول للمحطة حوالي عشر دقائق.", "Il faut dix minutes jusqu'à la gare.", "Bis zum Bahnhof sind es zehn Minuten.", "Tarda diez minutos hasta la estación.", "到车站大约需要十分钟。")),
+            strokes = listOf(
+                s(0.40f to 0.16f, 0.16f to 0.48f),
+                s(0.56f to 0.14f, 0.84f to 0.48f),
+                s(0.28f to 0.48f, 0.72f to 0.48f, 0.66f to 0.86f, 0.54f to 0.78f),
+                s(0.46f to 0.50f, 0.22f to 0.84f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n4_004", character = "聞",
+            meanings = mt("hear; listen; ask", "يسمع؛ يصغي؛ يسأل", "entendre; écouter; demander", "hören; fragen", "oír; escuchar; preguntar", "闻；听；问"),
+            onyomi = listOf("ブン", "モン"), kunyomi = listOf("き.く", "き.こえる"),
+            strokeCount = 14, radical = "耳", components = listOf("門", "耳"),
+            jlptLevel = JlptLevel.N4,
+            mnemonic = mt("Pressing an ear (耳) right against the gate (門) to hear what's inside!", "وضع الأذن (耳) عند البوابة (門) لسماع ما بالداخل.", "Coller l'oreille (耳) à la porte (門) pour écouter.", "Das Ohr (耳) ans Tor (門) halten.", "Poner la oreja (耳) en la puerta (門).", "把耳朵（耳）贴在门（門）上细“听”。"),
+            commonConfusions = listOf("間 (sun 日 in the gate = interval, not ear 耳)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("毎朝ニュースを聞きます。", "毎朝[まいあさ]ニュースを聞[き]きます。", "Maiasa nyūsu o kikimasu.",
+                mt("I listen to the news every morning.", "أستمع إلى الأخبار كل صباح.", "J'écoute les nouvelles chaque matin.", "Ich höre jeden Morgen Nachrichten.", "Escucho las noticias cada mañana.", "我每天早上听新闻。")),
+            strokes = listOf(
+                s(0.18f to 0.14f, 0.18f to 0.88f),
+                s(0.18f to 0.14f, 0.42f to 0.14f, 0.42f to 0.42f),
+                s(0.18f to 0.28f, 0.42f to 0.28f),
+                s(0.18f to 0.42f, 0.42f to 0.42f),
+                s(0.58f to 0.14f, 0.58f to 0.42f),
+                s(0.58f to 0.14f, 0.82f to 0.14f, 0.82f to 0.88f),
+                s(0.58f to 0.28f, 0.82f to 0.28f),
+                s(0.58f to 0.42f, 0.82f to 0.42f),
+                s(0.32f to 0.52f, 0.68f to 0.52f),
+                s(0.38f to 0.52f, 0.38f to 0.78f),
+                s(0.38f to 0.62f, 0.62f to 0.62f),
+                s(0.38f to 0.70f, 0.62f to 0.70f),
+                s(0.30f to 0.80f, 0.66f to 0.74f),
+                s(0.62f to 0.52f, 0.62f to 0.88f)
+            )
+        ),
+        KanjiEntry(
+            id = "k_n4_005", character = "語",
+            meanings = mt("language; word; tell", "لغة؛ كلمة؛ يروي", "langue; mot; raconter", "Sprache; Wort", "idioma; palabra", "语；语言"),
+            onyomi = listOf("ゴ"), kunyomi = listOf("かた.る"),
+            strokeCount = 14, radical = "言", components = listOf("言", "吾"),
+            jlptLevel = JlptLevel.N4,
+            mnemonic = mt("Words (言) spoken by five (五) mouths (口) around the table = language!", "كلمات (言) تتناقلها خمسة (五) أفواه (口) تكوّن لغة.", "Des paroles (言) pour cinq (五) bouches (口).", "Worte (言) von fünf (五) Mündern (口).", "Palabras (言) de cinco (五) bocas (口).", "言（言语）加吾（五口相传），构成“语”言。"),
+            commonConfusions = listOf("話 (talk puts tongue 舌 on the right instead of 吾)"),
+            exampleVocabIds = emptyList(),
+            exampleSentence = ExampleSentence("日本語の勉強はとても楽しいです。", "日本語[にほんご]の勉強[べんきょう]はとても楽[たの]しいです。", "Nihongo no benkyō wa totemo tanoshii desu.",
+                mt("Studying Japanese is very enjoyable.", "دراسة اليابانية ممتعة جداً.", "Étudier le japonais est très agréable.", "Japanisch lernen macht großen Spaß.", "Estudiar japonés es muy divertido.", "学习日语非常有趣。")),
+            strokes = listOf(
+                s(0.24f to 0.14f, 0.30f to 0.22f),
+                s(0.14f to 0.28f, 0.40f to 0.28f),
+                s(0.18f to 0.40f, 0.36f to 0.40f),
+                s(0.18f to 0.52f, 0.36f to 0.52f),
+                s(0.18f to 0.64f, 0.18f to 0.84f),
+                s(0.18f to 0.64f, 0.36f to 0.64f, 0.36f to 0.84f),
+                s(0.18f to 0.84f, 0.36f to 0.84f),
+                s(0.48f to 0.20f, 0.82f to 0.20f),
+                s(0.64f to 0.20f, 0.56f to 0.50f),
+                s(0.50f to 0.34f, 0.78f to 0.34f, 0.74f to 0.50f),
+                s(0.44f to 0.50f, 0.86f to 0.50f),
+                s(0.50f to 0.62f, 0.50f to 0.84f),
+                s(0.50f to 0.62f, 0.80f to 0.62f, 0.80f to 0.84f),
+                s(0.50f to 0.84f, 0.80f to 0.84f)
+            )
         )
-    )
+    ) + KanjiN5Extra.entries
 }

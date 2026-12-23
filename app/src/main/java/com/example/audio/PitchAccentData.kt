@@ -194,6 +194,8 @@ object PitchAccentData {
         "v_n1p_010" to info("ほんね", 0)       // ほンネ [0] Heiban
     )
 
+    val curatedEntryCount: Int get() = byVocabId.size
+
     fun forVocab(id: String): PitchAccentInfo? = byVocabId[id]
 
     /**

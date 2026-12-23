@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2.5.0",
+  "disclaimer": "JLPT does not publish an official exhaustive vocabulary, Kanji, or grammar list. All counts below reflect verified, deduplicated entries bundled in this build of KotoPath. Estimated level classifications for upper and Beyond-N1 items are flagged with jlptEstimated.",
+  "modules": {
+    "vocabulary": {
+      "total": 1245,
+      "byLevel": {
+        "N5": 806,
+        "N4": 188,
+        "N3": 127,
+        "N2": 56,
+        "N1": 38,
+        "BEYOND_N1": 30
+      },
+      "n5ToN3SharePercent": 90.04,
+      "categoriesCovered": 36,
+      "totalStandardCategories": 36,
+      "languages": ["en", "ar", "fr", "de", "es", "zh"],
+      "duplicateEntries": 0,
+      "legacyIdsPreserved": 40
+    },
+    "kanji": {
+      "total": 115,
+      "byLevel": {
+        "N5": 105,
+        "N4": 5,
+        "N3": 3,
+        "N2": 1,
+        "N1": 1,
+        "BEYOND_N1": 0
+      },
+      "includesStrokeOrderPolylines": true,
+      "note": "Core N5 Kanji include schematic stroke-count-matched guides where full calligraphic polylines are still being refined."
+    },
+    "grammar": {
+      "total": 200,
+      "byLevel": {
+        "N5": 65,
+        "N4": 37,
+        "N3": 33,
+        "N2": 25,
+        "N1": 23,
+        "BEYOND_N1": 17
+      },
+      "prerequisiteGraphVerified": true
+    },
+    "comparisons": {
+      "grammarComparisons": 24,
+      "wordComparisons": 16
+    },
+    "readingAndListening": {
+      "passages": 45,
+      "comprehensionQuestions": 90,
+      "byLevel": {
+        "N5": 16,
+        "N4": 8,
+        "N3": 8,
+        "N2": 6,
+        "N1": 4,
+        "BEYOND_N1": 3
+      }
+    },
+    "conjugationLab": {
+      "verbs": 48,
+      "formsPerVerb": 12,
+      "sentenceOrderItems": 30
+    },
+    "quizModes": {
+      "total": 12,
+      "modes": [
+        "VOCAB",
+        "KANJI",
+        "GRAMMAR",
+        "CONJUGATION",
+        "SENTENCES",
+        "SENTENCE_LISTENING",
+        "SENTENCE_ORDER",
+        "MIXED",
+        "READING",
+        "LISTENING",
+        "FILL_BLANK",
+        "MATCHING"
+      ]
+    },
+    "pitchAccent": {
+      "verifiedVocabEntries": 72
+    }
+  },
+  "remainingGaps": [
+    "N5 internal milestones are complete (806 vocab, 105 kanji, 65 grammar, 16 reading passages / 32 questions, 48 verbs in Conjugation Lab, 30 sentence-order items). N4 (188/1200) and N3 (127/1500) vocabulary expansion remain next.",
+    "Some newly added N5 Kanji use schematic stroke-count-matched guides rather than hand-traced calligraphic polylines.",
+    "Audio playback uses Japanese TTS rather than studio-recorded native speaker clips.",
+    "Reading passages and listening dialogues focus primarily on N5–N3; additional N2, N1, and Beyond-N1 long-form passages remain planned.",
+    "Pitch-accent contour data covers 72 curated entries rather than the full 1,245-word catalog."
+  ]
+}

@@ -2,7 +2,7 @@
   "packId": "beyond_n1_core",
   "jlptLevel": "BEYOND_N1",
   "schemaVersion": 1,
-  "contentVersion": "2.3.0",
+  "contentVersion": "2.4.0",
   "entries": [
     {
       "id": "v_n1p_001",
@@ -1582,6 +1582,413 @@
         "proverb",
         "idiom"
       ],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1p_024",
+      "word": "木を見て森を見ず",
+      "kanjiSpelling": "木を見て森を見ず",
+      "reading": "きをみてもりをみず",
+      "furigana": "木[き]を見[み]て森[もり]を見[み]ず",
+      "romaji": "ki o mite mori o mizu",
+      "meanings": {
+        "en": "can't see the forest for the trees",
+        "ar": "يرى الشجرة ويغفل الغابة",
+        "fr": "l'arbre qui cache la forêt",
+        "de": "vor lauter Bäumen den Wald nicht sehen",
+        "es": "los árboles no dejan ver el bosque",
+        "zh": "只见树木，不见森林"
+      },
+      "partOfSpeech": "proverb",
+      "jlptLevel": "BEYOND_N1",
+      "difficulty": 6,
+      "topic": "Idioms & Expressions",
+      "categories": [
+        "Idioms & Expressions",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Proverbs"
+      ],
+      "example": {
+        "japanese": "細部にこだわりすぎて、木を見て森を見ずになっていた。",
+        "furigana": "細部[さいぶ]にこだわりすぎて、木[き]を見[み]て森[もり]を見[み]ずになっていた。",
+        "romaji": "Saibu ni kodawarisugite, ki o mite mori o mizu ni natte ita.",
+        "translations": {
+          "en": "Obsessing over details, I couldn't see the forest for the trees.",
+          "ar": "بالغتُ في التفاصيل فلم أعد أرى الصورة الكبرى.",
+          "fr": "Obsédé par les détails, je perdais la vue d'ensemble.",
+          "de": "Vor lauter Details verlor ich den Überblick.",
+          "es": "Obsesionado con detalles, perdí la visión global.",
+          "zh": "过于执着细节，陷入了只见树木不见森林的困境。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Literary negative suffix 〜ず.",
+        "ar": "اللاحقة الأدبية 〜ず للنفي.",
+        "fr": "Négation littéraire 〜ず.",
+        "de": "Literarische Verneinung 〜ず.",
+        "es": "Negación culta 〜ず.",
+        "zh": "文语否定表达。"
+      },
+      "mnemonic": "Exact parallel of the famous English forest-and-trees proverb!",
+      "commonMistake": "Keep word and reading synchronized (木を見て森を見ず).",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1p_025",
+      "word": "能ある鷹は爪を隠す",
+      "kanjiSpelling": "能ある鷹は爪を隠す",
+      "reading": "のうあるたかはつめをかくす",
+      "furigana": "能[のう]ある鷹[たか]は爪[つめ]を隠[かく]す",
+      "romaji": "nō aru taka wa tsume o kakusu",
+      "meanings": {
+        "en": "still waters run deep / the capable hide their strength",
+        "ar": "الماهر يخفي قوته حتى يحين وقتها",
+        "fr": "les vrais talents sont discrets",
+        "de": "stille Wasser sind tief",
+        "es": "el capaz oculta sus garras",
+        "zh": "能鹰藏爪（深藏不露）"
+      },
+      "partOfSpeech": "proverb",
+      "jlptLevel": "BEYOND_N1",
+      "difficulty": 6,
+      "topic": "Idioms & Expressions",
+      "categories": [
+        "Idioms & Expressions",
+        "Personality"
+      ],
+      "subcategories": [
+        "Proverbs"
+      ],
+      "example": {
+        "japanese": "普段は静かな彼だが、能ある鷹は爪を隠すという通り優秀だ。",
+        "furigana": "普段[ふだん]は静[しず]かな彼[かれ]だが、能[のう]ある鷹[たか]は爪[つめ]を隠[かく]すという通[とお]り優秀[ゆうしゅう]だ。",
+        "romaji": "Fudan wa shizuka na kare da ga, nō aru taka wa tsume o kakusu to iu tōri yūshū da.",
+        "translations": {
+          "en": "He's usually quiet, but true to the saying, a skilled hawk hides its talons.",
+          "ar": "هو هادئ عادةً لكنه بارع جداً كما يقول المثل.",
+          "fr": "Discret, mais brillant tel le faucon.",
+          "de": "Er ist still, doch ein fähiger Falke verbirgt seine Krallen.",
+          "es": "Es callado pero muy capaz.",
+          "zh": "他平时话不多，但正如俗话所说深藏不露。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Used positively for modest, talented people.",
+        "ar": "تُستخدم لمدح المتواضع ذي الكفاءة.",
+        "fr": "Éloge de la modestie.",
+        "de": "Lob für Bescheidenheit.",
+        "es": "Elogio a la modestia.",
+        "zh": "赞美谦虚低调的实力派。"
+      },
+      "mnemonic": "A hawk (鷹) with true skill (能) keeps its talons (爪) tucked away.",
+      "commonMistake": "Avoid mistaking 爪 for 'fingernail' in translation here.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1p_026",
+      "word": "塞翁が馬",
+      "kanjiSpelling": "塞翁が馬",
+      "reading": "さいおうがうま",
+      "furigana": "塞翁[さいおう]が馬[うま]",
+      "romaji": "saiō ga uma",
+      "meanings": {
+        "en": "a blessing in disguise / fortune twists",
+        "ar": "رب ضارة نافعة",
+        "fr": "à quelque chose malheur est bon",
+        "de": "wer weiß, wozu es gut ist",
+        "es": "no hay mal que por bien no venga",
+        "zh": "塞翁失马，焉知非福"
+      },
+      "partOfSpeech": "idiom",
+      "jlptLevel": "BEYOND_N1",
+      "difficulty": 6,
+      "topic": "Idioms & Expressions",
+      "categories": [
+        "Idioms & Expressions",
+        "Society & Culture"
+      ],
+      "subcategories": [
+        "Classical"
+      ],
+      "example": {
+        "japanese": "人生はまさに塞翁が馬で、失敗が好機を生むこともある。",
+        "furigana": "人生[じんせい]はまさに塞翁[さいおう]が馬[うま]で、失敗[しっぱい]が好機[こうき]を生[う]むこともある。",
+        "romaji": "Jinsei wa masa ni saiō ga uma de, shippai ga kōki o umu koto mo aru.",
+        "translations": {
+          "en": "Life is truly unpredictable; setbacks can spark new opportunities.",
+          "ar": "الحياة متقلبة فقد يولد الفشل فرصة جديدة.",
+          "fr": "La vie est imprévisible, un échec peut ouvrir une porte.",
+          "de": "Das Leben ist unberechenbar.",
+          "es": "La vida da muchas vueltas.",
+          "zh": "人生正如塞翁失马，失败也可能带来转机。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "From classical Chinese Huainanzi; が = の here.",
+        "ar": "مقتبسة من قصة كلاسيكية صينية.",
+        "fr": "Issu d'un classique chinois.",
+        "de": "Aus einem chinesischen Klassiker.",
+        "es": "De un clásico chino.",
+        "zh": "源自《淮南子》典故，が表所有。"
+      },
+      "mnemonic": "An old man at the frontier (塞翁) whose horse runs off and brings blessings back.",
+      "commonMistake": "Uses archaic possessive が.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1p_027",
+      "word": "以ての外",
+      "kanjiSpelling": "以ての外",
+      "reading": "もってのほか",
+      "furigana": "以[も]っての外[ほか]",
+      "romaji": "motte no hoka",
+      "meanings": {
+        "en": "outrageous; utterly unacceptable",
+        "ar": "أمر غير مقبول إطلاقاً",
+        "fr": "scandaleux; impensable",
+        "de": "unerhört; unmöglich",
+        "es": "indignante; inaceptable",
+        "zh": "岂有此理；不像话"
+      },
+      "partOfSpeech": "expression",
+      "jlptLevel": "BEYOND_N1",
+      "difficulty": 6,
+      "topic": "Idioms & Expressions",
+      "categories": [
+        "Idioms & Expressions",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Emphasis"
+      ],
+      "example": {
+        "japanese": "顧客の秘密を漏らすなどもっての外だ。",
+        "furigana": "顧客[こきゃく]の秘密[ひみつ]を漏[も]らすなどもっての外[ほか]だ。",
+        "romaji": "Kokyaku no himitsu o morasu nado motte no hoka da.",
+        "translations": {
+          "en": "Leaking client secrets is utterly unacceptable.",
+          "ar": "تسريب أسرار العملاء أمر مرفوض تماماً.",
+          "fr": "Divulguer des secrets clients est impensable.",
+          "de": "Kundengeheimnisse preiszugeben ist unerhört.",
+          "es": "Filtrar datos de clientes es inaceptable.",
+          "zh": "泄露客户机密简直岂有此理。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Strong emphatic condemnation; often kana もってのほか.",
+        "ar": "تعبير استنكار شديد اللهجة.",
+        "fr": "Condamnation ferme.",
+        "de": "Starke Ablehnung.",
+        "es": "Rechazo rotundo.",
+        "zh": "强烈的否定与斥责。"
+      },
+      "mnemonic": "Literally 'beyond (外) all bounds/reason (以て)'.",
+      "commonMistake": "Keep standard kana orthography もってのほか in prose.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1p_028",
+      "word": "琴線に触れる",
+      "kanjiSpelling": "琴線に触れる",
+      "reading": "きんせんにふれる",
+      "furigana": "琴線[きんせん]に触[ふ]れる",
+      "romaji": "kinsen ni fureru",
+      "meanings": {
+        "en": "to strike a deep emotional chord",
+        "ar": "يمس شغاف القلب",
+        "fr": "toucher une corde sensible",
+        "de": "eine Saite zum Klingen bringen",
+        "es": "tocar la fibra sensible",
+        "zh": "触动心弦"
+      },
+      "partOfSpeech": "expression",
+      "jlptLevel": "BEYOND_N1",
+      "difficulty": 6,
+      "topic": "Idioms & Expressions",
+      "categories": [
+        "Idioms & Expressions",
+        "Emotions & Feelings"
+      ],
+      "subcategories": [
+        "Literary"
+      ],
+      "example": {
+        "japanese": "その演奏は聴衆の琴線に深く触れた。",
+        "furigana": "その演奏[えんそう]は聴衆[ちょうしゅう]の琴線[きんせん]に深[ふか]く触[ふ]れた。",
+        "romaji": "Sono ensō wa chōshū no kinsen ni fukaku fureta.",
+        "translations": {
+          "en": "The performance deeply moved the audience.",
+          "ar": "لمس ذلك العزف شغاف قلوب الجمهور.",
+          "fr": "Ce concert a profondément ému le public.",
+          "de": "Das Konzert berührte das Publikum zutiefst.",
+          "es": "La actuación conmovió al público.",
+          "zh": "那场演奏深深触动了听众的心弦。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Always positive (moved/resonated), NOT anger!",
+        "ar": "إيجابية دائماً بمعنى التأثر العميق.",
+        "fr": "Toujours positif (émotion).",
+        "de": "Immer positiv (Rührung).",
+        "es": "Siempre positivo.",
+        "zh": "注意英语类似表达可能含激怒，日语多指美好感动！"
+      },
+      "mnemonic": "Plucking the strings (線) of a Japanese koto (琴) inside the heart.",
+      "commonMistake": "Don't misuse it to mean 'annoy someone'.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1p_029",
+      "word": "一石二鳥",
+      "kanjiSpelling": "一石二鳥",
+      "reading": "いっせきにちょう",
+      "furigana": "一石二鳥[いっせきにちょう]",
+      "romaji": "isseki nichō",
+      "meanings": {
+        "en": "kill two birds with one stone",
+        "ar": "عصفورين بحجر واحد",
+        "fr": "faire d'une pierre deux coups",
+        "de": "zwei Fliegen mit einer Klappe",
+        "es": "matar dos pájaros de un tiro",
+        "zh": "一石二鸟"
+      },
+      "partOfSpeech": "yojijukugo",
+      "jlptLevel": "BEYOND_N1",
+      "difficulty": 6,
+      "topic": "Idioms & Expressions",
+      "categories": [
+        "Idioms & Expressions",
+        "Daily Activities"
+      ],
+      "subcategories": [
+        "Yojijukugo"
+      ],
+      "example": {
+        "japanese": "通勤で歩けば運動と節約になり一石二鳥だ。",
+        "furigana": "通勤[つうきん]で歩[ある]けば運動[うんどう]と節約[せつやく]になり一石二鳥[いっせきにちょう]だ。",
+        "romaji": "Tsūkin de arukeba undō to setsuyaku ni nari isseki nichō da.",
+        "translations": {
+          "en": "Walking to work gives exercise and saves money—two birds with one stone.",
+          "ar": "المشي للعمل يجمع الرياضة والتوفير كعصفورين بحجر.",
+          "fr": "Marcher au travail allie sport et économie.",
+          "de": "Zu Fuß zur Arbeit spart Geld und trainiert.",
+          "es": "Ir a pie ahorra y ejercita.",
+          "zh": "步行上班既锻炼又省钱，一石二鸟。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Literally one (一) stone (石), two (二) birds (鳥).",
+        "ar": "ترجمة حرفية دقيقة للمثل.",
+        "fr": "Traduction littérale exacte.",
+        "de": "Wörtliche Entsprechung.",
+        "es": "Equivalencia literal.",
+        "zh": "直译为“一石二鸟”。"
+      },
+      "mnemonic": "One stone (一石) hits two birds (二鳥).",
+      "commonMistake": "Watch sound assimilation: isseki (not ichiseki).",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": true,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n1p_030",
+      "word": "晴耕雨読",
+      "kanjiSpelling": "晴耕雨読",
+      "reading": "せいこううどく",
+      "furigana": "晴耕雨読[せいこううどく]",
+      "romaji": "seikō udoku",
+      "meanings": {
+        "en": "work the fields in sun, read in rain",
+        "ar": "العمل في الصحو والقراءة في المطر",
+        "fr": "vivre paisiblement au rythme du temps",
+        "de": "ruhiges Leben im Einklang mit der Natur",
+        "es": "vida sencilla entre campo y lectura",
+        "zh": "晴耕雨读"
+      },
+      "partOfSpeech": "yojijukugo",
+      "jlptLevel": "BEYOND_N1",
+      "difficulty": 6,
+      "topic": "Idioms & Expressions",
+      "categories": [
+        "Idioms & Expressions",
+        "Weather & Seasons",
+        "Society & Culture"
+      ],
+      "subcategories": [
+        "Yojijukugo"
+      ],
+      "example": {
+        "japanese": "定年後は田舎で晴耕雨読の暮らしを送りたい。",
+        "furigana": "定年後[ていねんご]は田舎[いなか]で晴耕雨読[せいこううどく]の暮[く]らしを送[おく]りたい。",
+        "romaji": "Teinengo wa inaka de seikō udoku no kurashi o okuritai.",
+        "translations": {
+          "en": "After retirement, I want to live a quiet life of farming on sunny days and reading on rainy ones.",
+          "ar": "بعد التقاعد أرغب في حياة هادئة بين الطبيعة والقراءة في الريف.",
+          "fr": "À la retraite, je rêve d'une vie paisible entre jardin et livres.",
+          "de": "Im Ruhestand möchte ich naturnah und ruhig leben.",
+          "es": "Al jubilarme quiero vivir tranquilo leyendo y cultivando.",
+          "zh": "退休后我想在乡下过晴耕雨读的悠闲生活。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Poetic four-character idiom evoking serene retirement.",
+        "ar": "تعبير شاعري عن الحياة الهادئة.",
+        "fr": "Expression poétique de sérénité.",
+        "de": "Poetisches Ideal ruhigen Lebens.",
+        "es": "Expresión poética serena.",
+        "zh": "富有诗意的四字熟语，形容恬淡自适。"
+      },
+      "mnemonic": "Clear (晴) plow (耕), rain (雨) read (読).",
+      "commonMistake": "Always takes の暮らし / の生活.",
+      "kanjiIds": [],
+      "tags": [],
       "jlptEstimated": true,
       "verificationStatus": "VERIFIED"
     }

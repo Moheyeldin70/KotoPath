@@ -265,6 +265,90 @@ object ComparisonSeed {
                     mt("You may take photos here, but you must not use flash.", "يمكنك التصوير هنا لكن يُمنع استخدام الفلاش.", "Vous pouvez photographier sans flash.", "Fotos sind erlaubt, aber ohne Blitz.", "Se permiten fotos, pero sin flash.", "这里可以拍照，但不能开闪光灯。"))
             ),
             commonMistakes = "Answering 撮ってもいいですか？ with いいえ、撮りません instead of いいえ、いけません / ちょっと…."
+        ),
+        GrammarComparison(
+            id = "gd_019", left = "に", right = "で", jlptLevel = JlptLevel.N5,
+            sharedMeaning = mt("location markers ('in / at')", "أداتا المكان (في / عند)", "marqueurs de lieu", "Ortspartikeln", "marcadores de lugar", "地点助词（在）"),
+            mainDifference = mt("に marks static existence, destinations, and specific points in time. で marks the stage where an ACTION takes place or the tool/means.", "に للوجود الثابت والوجهة والوقت المحدد، أما で فمكان وقوع الفعل أو الأداة.", "に = existence/destination ; で = lieu d'action/moyen.", "に = Dasein/Ziel; で = Handlungsort/Mittel.", "に = existencia/destino; で = lugar de acción.", "に表存在、目的地、具体时间点；で表动作发生场所或手段。"),
+            whenLeft = mt("いる / ある / 住む / 行く / 七時に.", "أفعال الوجود والسكن والاتجاه والوقت.", "Existence, destination, heure.", "Sein, Ziel, Uhrzeit.", "Existencia y destino.", "存在、居住、到达、时间点。"),
+            whenRight = mt("食べる / 勉強する / 電車で行く / 日本語で.", "الأفعال الحركية ووسيلة النقل واللغة.", "Actions, transports, langue.", "Handlungen, Verkehrsmittel.", "Acciones, medio.", "动作发生地、交通工具、语言。"),
+            interchangeable = "Almost never interchangeable without changing grammar or nuance (except minor shifts with 住む/置く).",
+            notInterchangeable = "*駅であります× (for a building) → 駅にあります○; *図書館に勉強します× → 図書館で勉強します○.",
+            examples = listOf(
+                ExampleSentence("図書館に本がたくさんあります。図書館で本を読みます。", "図書館[としょかん]に本[ほん]がたくさんあります。図書館[としょかん]で本[ほん]を読[よ]みます。", "Toshokan ni hon ga takusan arimasu. Toshokan de hon o yomimasu.",
+                    mt("There are many books in the library. I read books at the library.", "توجد كتب كثيرة في المكتبة. أقرأ الكتب في المكتبة.", "Il y a des livres à la bibliothèque. J'y lis.", "In der Bibliothek gibt es Bücher. Ich lese dort.", "Hay libros en la biblioteca. Leo allí.", "图书馆里有很多书。我在图书馆看书。"))
+            ),
+            commonMistakes = "Using に with active verbs like 食べる or 働く."
+        ),
+        GrammarComparison(
+            id = "gd_020", left = "たら", right = "ば", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("if / when (conditional)", "إذا / لو (الشرط)", "si (conditionnel)", "wenn / falls", "si (condicional)", "如果 / ……的话"),
+            mainDifference = mt("たら works broadly for concrete, one-off events and temporal sequence. ば emphasizes the general hypothetical condition ('if A holds, then B').", "たら أوسع استخداماً للمواقف الواقعية والتتابع، وば للشرط الافتراضي العام.", "たら = concret/séquentiel ; ば = hypothèse générale.", "たら = konkret/zeitlich; ば = allgemeine Bedingung.", "たら = concreto; ば = hipótesis general.", "たら适用最广，兼顾先后与具体条件；ば偏重一般性假定条件。"),
+            whenLeft = mt("Past discovery, one-off future sequence, everyday spoken 'if'.", "الاستخدام اليومي والتتابع الزمني.", "Usage quotidien, séquence.", "Alltag, Abfolge.", "Uso diario.", "日常口语、先后顺序、意外发现。"),
+            whenRight = mt("General truths, proverbs, regrets (〜ばよかった), 〜ば〜ほど.", "القواعد العامة والندم والتناسب.", "Vérités générales, regrets.", "Regeln, Bedauern.", "Verdades generales.", "普遍规律、后悔（ばよかった）、越……越……。"),
+            interchangeable = "Many neutral future conditions (安かったら / 安ければ買います).",
+            notInterchangeable = "After a verb of action, ば cannot precede commands/requests (*東京へ行けば電話してください× → 行ったら○).",
+            examples = listOf(
+                ExampleSentence("もっと早く出発すればよかった。", "もっと早[はや]く出発[しゅっぱつ]すればよかった。", "Motto hayaku shuppatsu sureba yokatta.",
+                    mt("I wish I had departed earlier.", "ليتني غادرتُ أبكر.", "J'aurais dû partir plus tôt.", "Ich hätte früher losfahren sollen.", "Ojalá hubiera salido antes.", "要是早点出发就好了。"))
+            ),
+            commonMistakes = "Putting commands after action-verb ば clauses."
+        ),
+        GrammarComparison(
+            id = "gd_021", left = "たあとで", right = "てから", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("after doing A, do B", "بعد فعل أ افعل ب", "après avoir fait A", "nachdem A", "después de A", "……之后"),
+            mainDifference = mt("たあとで allows a gap in time between A and B. てから implies B follows directly or requires A as a prerequisite ('only after A').", "たあとで تسمح بفاصل زمني، وてから توحي بالتتابع المباشر أو اشتراط إتمام أ.", "たあとで = délai possible ; てから = aussitôt / condition.", "たあとで = Zeitlücke; てから = direkt danach.", "たあとで = lapso; てから = requisito inmediato.", "たあとで允许间隔；てから强调紧接着或以此为前提。"),
+            whenLeft = mt("Planning ordered steps separated in time (卒業したあとで留学する).", "ترتيب خطوات متباعدة زمنياً.", "Étapes espacées.", "Getrennte Schritte.", "Pasos separados.", "时间间隔较明显的先后步骤。"),
+            whenRight = mt("Immediate sequence, prerequisites, or 'since doing A' (日本に来てから三年).", "التتابع الفوري أو المدة منذ حدث.", "Suite immédiate ou « depuis que ».", "Sofort danach oder „seitdem“.", "Desde que / enseguida.", "紧接动作、必要前提、“自从……以来”。"),
+            interchangeable = "Daily routines (手を洗ってから / 洗ったあとで食べます).",
+            notInterchangeable = "For elapsed time 'since' (日本に来てから二年○, *来たあとで二年×).",
+            examples = listOf(
+                ExampleSentence("日本に来てから、もう一年が経ちました。", "日本[にほん]に来[き]てから、もう一年[いちねん]が経[た]ちました。", "Nihon ni kite kara, mō ichinen ga tachimashita.",
+                    mt("One year has already passed since I came to Japan.", "مر عام كامل بالفعل منذ قدومي إلى اليابان.", "Un an déjà depuis mon arrivée au Japon.", "Seit meiner Ankunft ist schon ein Jahr vergangen.", "Ya pasó un año desde que llegué.", "来日本已经过去一年了。"))
+            ),
+            commonMistakes = "Using たあとで to mean 'since (duration elapsed)'."
+        ),
+        GrammarComparison(
+            id = "gd_022", left = "だけ", right = "しか〜ない", jlptLevel = JlptLevel.N5,
+            sharedMeaning = mt("only", "فقط / لا سوى", "seulement / ne...que", "nur / bloß", "solo / no más que", "只；仅"),
+            mainDifference = mt("だけ is neutral and factual (works with positive OR negative). しか MUST pair with a negative verb and feels emphatic ('nothing BUT / not even more than').", "だけ محايدة وتقبل الإثبات والنفي، وしか تتطلب نفياً وتفيد الحصر القوي.", "だけ = neutre ; しか〜ない = restrictif/émotif.", "だけ = neutral; しか〜ない = betont „nur“.", "だけ = neutro; しか〜ない = enfático.", "だけ客观中性；しか必须接否定，带“只有区区……”强调语气。"),
+            whenLeft = mt("Simple factual statements (五分だけ待ってください).", "التصريح المحايد بالكمية.", "Fait neutre.", "Neutrale Angabe.", "Dato neutro.", "客观陈述数量或请求。"),
+            whenRight = mt("Lamenting scarcity or stressing exclusivity (百円しかない).", "إبراز القلة أو الاستثناء الحصري.", "Insister sur le manque.", "Mangel betonen.", "Enfatizar escasez.", "强调数量太少或别无选择。"),
+            interchangeable = "Only when restating quantity with shifted tone (一つだけある ≈ 一つしかない).",
+            notInterchangeable = "*百円しかあります× (grammatically wrong — always negative!).",
+            examples = listOf(
+                ExampleSentence("財布に五百円しか残っていません。", "財布[さいふ]に五百円[ごひゃくえん]しか残[のこ]っていません。", "Saifu ni gohyaku-en shika nokotte imasen.",
+                    mt("I only have 500 yen left in my wallet.", "لم يتبق في محفظتي سوى 500 ين.", "Il ne me reste que 500 yens.", "Ich habe nur noch 500 Yen übrig.", "Solo me quedan 500 yenes.", "钱包里只剩下500日元了。"))
+            ),
+            commonMistakes = "Using しか with an affirmative verb, or dropping を wrongly before だけ."
+        ),
+        GrammarComparison(
+            id = "gd_023", left = "まで", right = "までに", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("until vs. by (deadline)", "حتى (استمرار) مقابل قبل/بحلول (موعد)", "jusqu'à vs d'ici", "bis (Dauer) vs bis spätestens (Frist)", "hasta vs para antes de", "直到…… vs 在……之前"),
+            mainDifference = mt("まで marks the END of a continuous state/action ('until 5 PM'). までに marks a DEADLINE by which a single action must finish ('by 5 PM').", "まで تحدد نهاية فعل مستمر، أما までに فتحدد موعداً نهائياً لإنجاز فعل.", "まで = durée continue ; までに = échéance.", "まで = Zeitraum; までに = Frist.", "まで = continuidad; までに = fecha límite.", "まで表示动作持续到某时；までに表示必须在某时之前完成。"),
+            whenLeft = mt("Continuous verbs: 働く, 待つ, 開いている, 寝る.", "الأفعال المستمرة كالعمل والانتظار.", "Actions continues.", "Dauerhafte Handlungen.", "Acciones continuas.", "持续性动作或状态。"),
+            whenRight = mt("Punctual deadlines: 提出する, 帰る, 連絡する, 予約する.", "المواعيد النهائية للتسليم أو العودة.", "Échéances précises.", "Punktuelle Fristen.", "Plazos fijos.", "一次性动作的截止期限。"),
+            interchangeable = "Rarely interchangeable — choosing the wrong one alters whether the action repeats or happens once!",
+            notInterchangeable = "*五時までレポートを出してください× (sounds like submitting repeatedly!) → 五時までに○.",
+            examples = listOf(
+                ExampleSentence("五時まで働いて、金曜日までに報告書を出します。", "五時[ごじ]まで働[はたら]いて、金曜日[きんようび]までに報告書[ほうこくしょ]を出[だ]します。", "Goji made hataraite, kinyōbi made ni hōkokusho o dashimasu.",
+                    mt("I work until 5 o'clock, and I'll submit the report by Friday.", "أعمل حتى الخامسة، وسأسلّم التقرير بحلول الجمعة.", "Je travaille jusqu'à 17h et rends le rapport d'ici vendredi.", "Ich arbeite bis 17 Uhr und gebe den Bericht bis Freitag ab.", "Trabajo hasta las 5 y entrego el informe para el viernes.", "我工作到五点，并在周五前提交报告。"))
+            ),
+            commonMistakes = "Using まで instead of までに for assignment deadlines."
+        ),
+        GrammarComparison(
+            id = "gd_024", left = "あげる", right = "くれる", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("to give (direction of favor)", "يعطي (اتجاه العطاء)", "donner (perspective)", "geben (Richtung)", "dar (perspectiva)", "给（视角方向）"),
+            mainDifference = mt("あげる = I/someone gives OUTWARD to someone else. くれる = someone gives INWARD to ME or my in-group (family/friends). Contrast with もらう = receiving from someone's viewpoint.", "あげる للإعطاء منك أو لغيرك، وくれる للإعطاء إليك أو لمقربيك، وもらう للتلقي.", "あげる = vers l'extérieur ; くれる = vers moi/nous.", "あげる = weg von mir; くれる = zu mir/uns.", "あげる = hacia fuera; くれる = hacia mí.", "あげる向外给他人；くれる向“我/己方”给；もらう从接受者视角说得到。"),
+            whenLeft = mt("I give to you/him, or A gives to B (outside your circle).", "الإعطاء من المتكلم للآخرين.", "Je donne à quelqu'un.", "Ich gebe jemandem.", "Yo doy a otro.", "我→他人，或第三人→第三人。"),
+            whenRight = mt("Someone gives to ME or my family (友達が本をくれた).", "إعطاء الآخرين للمتكلم أو عائلته.", "On me donne.", "Jemand gibt mir.", "Alguien me da.", "他人→我/我的家人朋友。"),
+            interchangeable = "Never interchangeable on the same giver/receiver direction!",
+            notInterchangeable = "*友達は私に本をあげました× → 友達は私に本をくれました○.",
+            examples = listOf(
+                ExampleSentence("私は弟に時計をあげて、母は私にマフラーをくれました。", "私[わたし]は弟[おとうと]に時計[とけい]をあげて、母[はは]は私[わたし]にマフラーをくれました。", "Watashi wa otōto ni tokei o agete, haha wa watashi ni mafurā o kuremashita.",
+                    mt("I gave my brother a watch, and my mother gave me a scarf.", "أعطيتُ أخي ساعة، وأعطتني أمي وشاحاً.", "J'ai offert une montre à mon frère ; ma mère m'a offert une écharpe.", "Ich gab meinem Bruder eine Uhr, meine Mutter mir einen Schal.", "Di un reloj a mi hermano y mi madre me dio una bufanda.", "我给了弟弟一块表，妈妈给了我一条围巾。"))
+            ),
+            commonMistakes = "Using あげる when someone gives something to you."
         )
     )
 
@@ -424,6 +508,58 @@ object ComparisonSeed {
                     mt("This bread is hard, but their friendship is rock-solid.", "هذا الخبز قاسٍ، لكن صداقتهما متينة.", "Ce pain est dur, mais leur amitié est solide.", "Das Brot ist hart, aber ihre Freundschaft fest.", "Este pan está duro, pero su amistad es firme.", "这面包很硬，但两人的友谊很坚定。"))
             ),
             commonMistakes = "Using 硬い for a firm handshake or steady job (堅い仕事)."
+        ),
+        WordComparison(
+            id = "wd_013", left = "探す", leftReading = "さがす", right = "捜す", rightReading = "さがす",
+            jlptLevel = JlptLevel.N3,
+            meaningSummary = mt("探す = look for something desired/new. 捜す = search for something lost/missing.", "探す للبحث عما تريده، و捜す للبحث عما فُقد.", "探す = chercher ce qu'on veut ; 捜す = rechercher ce qui est perdu.", "探す = Gewünschtes suchen; 捜す = Vermisstes suchen.", "探す = buscar algo nuevo; 捜す = buscar algo perdido.", "探す指寻找想要的东西；捜す指搜寻丢失的人或物。"),
+            nuanceExplanation = mt("Use 探す for apartments, jobs, restaurants. Use 捜す for lost wallets, missing keys, or missing persons.", "استخدم 探す للشقق والوظائف و捜す للمفقودات.", "Appartement/emploi : 探す ; objet perdu : 捜す.", "Wohnung: 探す; Schlüssel/Person: 捜す.", "Piso/trabajo: 探す; perdido: 捜す.", "找工作租房用探す；找钥匙或寻人用捜す。"),
+            contextNotes = "In everyday messaging, hiragana さがす is also common.",
+            formalityNote = "Useful kanji distinction in JLPT N3–N1 reading.",
+            examples = listOf(
+                ExampleSentence("駅で落とした鍵を捜しながら、新しい家も探している。", "駅[えき]で落[お]とした鍵[かぎ]を捜[さが]しながら、新[あたら]しい家[いえ]も探[さが]している。", "Eki de otoshita kagi o sagashinagara, atarashii ie mo sagashite iru.",
+                    mt("While searching for the key I dropped at the station, I'm also looking for a new home.", "أبحث عن المفتاح المفقود بينما أبحث عن منزل جديد أيضاً.", "Je cherche mes clés perdues et un nouvel appartement.", "Ich suche den verlorenen Schlüssel und eine neue Wohnung.", "Busco la llave perdida y una casa nueva.", "一边寻找在车站弄丢的钥匙，一边也在找新房子。"))
+            ),
+            commonMistakes = "Using 捜す for browsing jobs or recipes (use 探す)."
+        ),
+        WordComparison(
+            id = "wd_014", left = "直る", leftReading = "なおる", right = "治る", rightReading = "なおる",
+            jlptLevel = JlptLevel.N4,
+            meaningSummary = mt("直る = get fixed/repaired (objects, habits). 治る = heal/recover (illness, injuries).", "直る لإصلاح الأشياء والعادات، و治る للشفاء من المرض.", "直る = être réparé ; 治る = guérir.", "直る = repariert werden; 治る = heilen.", "直る = arreglarse; 治る = curarse.", "直る指物体修好或改正；治る指疾病伤痛痊愈。"),
+            nuanceExplanation = mt("Match the transitive forms too: 直す (fix a PC/mistake) vs 治す (cure a cold/illness).", "قابل الفعلين المتعديين: 直す للأجهزة و治す للأمراض.", "Transitif : 直す vs 治す.", "Transitiv: 直す vs. 治す.", "Transitivo: 直す vs 治す.", "他动词对应同样区分：直す（修理）与治す（治愈）。"),
+            contextNotes = "The water radical 氵 in 治 hints at calm healing.",
+            formalityNote = "Standard.",
+            examples = listOf(
+                ExampleSentence("パソコンが直って、風邪もすっかり治りました。", "パソコンが直[なお]って、風邪[かぜ]もすっかり治[なお]りました。", "Pasokon ga naotte, kaze mo sukkari naorimashita.",
+                    mt("My PC is fixed, and my cold has completely healed.", "تم إصلاح حاسوبي وشُفيت تماماً من نزلة البرد.", "Mon PC est réparé et mon rhume est guéri.", "Mein PC geht wieder und die Erkältung ist weg.", "Se arregló mi PC y se me curó el resfriado.", "电脑修好了，感冒也完全好了。"))
+            ),
+            commonMistakes = "Writing *風邪が直る instead of 風邪が治る."
+        ),
+        WordComparison(
+            id = "wd_015", left = "答える", leftReading = "こたえる", right = "応える", rightReading = "こたえる",
+            jlptLevel = JlptLevel.N2,
+            meaningSummary = mt("答える = answer a question. 応える = live up to / respond to expectations or feelings.", "答える للإجابة عن سؤال، و応える للاستجابة للتوقعات والمشاعر.", "答える = répondre à une question ; 応える = répondre à une attente.", "答える = Frage beantworten; 応える = Erwartung erfüllen.", "答える = contestar; 応える = responder a expectativas.", "答える指回答问题；応える指回应期待或呼声。"),
+            nuanceExplanation = mt("Use 質問に答える for quizzes/interviews; use 期待に応える or 要望に応える for fulfilling hopes/requests.", "استخدم 答える للأسئلة و応える للتوقعات.", "Questions : 答える ; attentes : 応える.", "Fragen: 答える; Erwartungen: 応える.", "Preguntas: 答える; expectativas: 応える.", "答题用答える；不负众望（期待に応える）用応える。"),
+            contextNotes = "Same reading こたえる, also compare 堪える (bear/endure).",
+            formalityNote = "Elevated written nuance for 応える.",
+            examples = listOf(
+                ExampleSentence("質問に丁寧に答え、みんなの期待に応えた。", "質問[しつもん]に丁寧[ていねい]に答[こた]え、みんなの期待[きたい]に応[こた]えた。", "Shitsumon ni teinei ni kotae, minna no kitai ni kotaeta.",
+                    mt("She answered the questions politely and lived up to everyone's expectations.", "أجابت بأدب ولبّت توقعات الجميع.", "Elle a répondu poliment et comblé les attentes.", "Sie antwortete höflich und erfüllte alle Erwartungen.", "Respondió con cortesía y cumplió las expectativas.", "她礼貌地回答了问题，回应了大家的期待。"))
+            ),
+            commonMistakes = "Using 答える in 期待に〜."
+        ),
+        WordComparison(
+            id = "wd_016", left = "作る", leftReading = "つくる", right = "造る", rightReading = "つくる",
+            jlptLevel = JlptLevel.N3,
+            meaningSummary = mt("作る = make/create generally. 造る = build/manufacture on a large scale (ships, sake, buildings).", "作る للصنع العام، و造る للتصنيع الضخم كالسفن والمباني والساكي.", "作る = faire en général ; 造る = bâtir/brasser.", "作る = herstellen; 造る = groß bauen/brauen.", "作る = hacer; 造る = construir/elaborar.", "作る泛指制作；造る指大规模建造、酿造（船、酒、建筑）。"),
+            nuanceExplanation = mt("Also note 創る means create something original/artistic (作品, 歴史).", "كما تعني 創る الإبداع الفني الأصيل.", "創る = créer une œuvre originale.", "創る = schöpferisch erschaffen.", "創る = crear algo original.", "另有創る，指原创性创作（作品、未来）。"),
+            contextNotes = "Everyday meals, plans, and apps always use 作る.",
+            formalityNote = "Written distinction.",
+            examples = listOf(
+                ExampleSentence("母が料理を作る一方、兄は酒を造る仕事をしている。", "母[はは]が料理[りょうり]を作[つく]る一方[いっぽう]、兄[あに]は酒[さけ]を造[つく]る仕事[しごと]をしている。", "Haha ga ryōri o tsukuru ippō, ani wa sake o tsukuru shigoto o shite iru.",
+                    mt("While my mother makes meals, my older brother brews sake.", "بينما تعدّ أمي الطعام يعمل أخي في تصنيع الساكي.", "Ma mère cuisine tandis que mon frère brasse du saké.", "Meine Mutter kocht, mein Bruder braut Sake.", "Mi madre cocina y mi hermano elabora sake.", "妈妈做饭，而哥哥从事酿酒工作。"))
+            ),
+            commonMistakes = "Using 造る for simple everyday cooking (*ご飯を造る×)."
         )
     )
 }

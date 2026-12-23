@@ -21,8 +21,8 @@ class QuizAndSearchTest {
 
     @Test
     fun comparisonSeedsIncludeAllRequestedPairs() {
-        assertEquals(18, ComparisonSeed.grammarComparisons.size)
-        assertEquals(12, ComparisonSeed.wordComparisons.size)
+        assertEquals(24, ComparisonSeed.grammarComparisons.size)
+        assertEquals(16, ComparisonSeed.wordComparisons.size)
         assertTrue(ComparisonSeed.grammarComparisons.any { it.left.contains("は") && it.right.contains("が") })
         assertTrue(ComparisonSeed.wordComparisons.any { it.left.contains("聞く") && it.right.contains("聴く") })
     }
@@ -36,10 +36,10 @@ class QuizAndSearchTest {
         assertTrue(JlptLevel.N2 in vocabLevels)
         assertTrue(JlptLevel.N1 in vocabLevels)
         assertTrue(JlptLevel.BEYOND_N1 in vocabLevels)
-        assertTrue(KanjiSeed.entries.size >= 28)
+        assertTrue(KanjiSeed.entries.size >= 115)
         assertEquals(KanjiSeed.entries.size, KanjiSeed.entries.map { it.character }.toSet().size)
-        assertTrue(GrammarSeed.lessons.size >= 156)
-        assertTrue(ReadingSeed.passages.size >= 37)
+        assertTrue(GrammarSeed.lessons.size >= 200)
+        assertTrue(ReadingSeed.passages.size >= 45)
         assertEquals(ReadingSeed.passages.size, ReadingSeed.passages.map { it.id }.toSet().size)
         val readingLevels = ReadingSeed.passages.map { it.jlptLevel }.toSet()
         JlptLevel.entries.forEach { lvl ->
@@ -209,5 +209,53 @@ class QuizAndSearchTest {
         assertEquals(10, mixedQuiz.size)
         assertTrue("Mixed quiz should include sentence questions", mixedQuiz.any { it.id.startsWith("sq_") })
         assertTrue("Mixed quiz should include reading questions", mixedQuiz.any { it.id.endsWith("_mix") })
+    }
+
+    @Test
+    fun conjugationAndSentenceOrderQuizzesGenerateValidItems() {
+        val conjQuiz = QuizEngine.generateQuiz(
+            mode = QuizMode.CONJUGATION,
+            pool = QuizPool.ALL_LEVEL,
+            level = JlptLevel.N5,
+            count = 10,
+            lang = AppLanguage.EN,
+            vocab = VocabSeed.entries,
+            kanji = KanjiSeed.entries,
+            grammar = GrammarSeed.lessons,
+            readings = ReadingSeed.passages,
+            vocabProgress = emptyMap(),
+            kanjiProgress = emptyMap(),
+            grammarProgress = emptyMap(),
+            seed = 55L
+        )
+        assertEquals(10, conjQuiz.size)
+        conjQuiz.forEach { q ->
+            assertEquals(4, q.options.size)
+            assertEquals(4, q.options.toSet().size)
+            assertTrue(q.correctIndex in q.options.indices)
+            assertTrue(!q.audioText.isNullOrBlank())
+        }
+
+        val orderQuiz = QuizEngine.generateQuiz(
+            mode = QuizMode.SENTENCE_ORDER,
+            pool = QuizPool.ALL_LEVEL,
+            level = null,
+            count = 10,
+            lang = AppLanguage.AR,
+            vocab = VocabSeed.entries,
+            kanji = KanjiSeed.entries,
+            grammar = GrammarSeed.lessons,
+            readings = ReadingSeed.passages,
+            vocabProgress = emptyMap(),
+            kanjiProgress = emptyMap(),
+            grammarProgress = emptyMap(),
+            seed = 77L
+        )
+        assertEquals(10, orderQuiz.size)
+        orderQuiz.forEach { q ->
+            assertTrue(q.sentenceFragments.size >= 3)
+            assertTrue(!q.correctOrderSentence.isNullOrBlank())
+            assertEquals(q.correctOrderSentence!!.length, q.sentenceFragments.sumOf { it.length })
+        }
     }
 }

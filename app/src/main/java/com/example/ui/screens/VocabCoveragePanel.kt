@@ -60,6 +60,16 @@ fun VocabCoveragePanel(
     onSelectCategory: (String) -> Unit,
     onSelectLevel: (JlptLevel) -> Unit,
     onImportJsonPack: (String) -> Unit,
+    kanjiCount: Int = 0,
+    grammarCount: Int = 0,
+    grammarDiffCount: Int = 0,
+    wordDiffCount: Int = 0,
+    readingPassageCount: Int = 0,
+    readingQuestionCount: Int = 0,
+    quizModeCount: Int = 0,
+    conjugationVerbCount: Int = 0,
+    sentenceOrderCount: Int = 0,
+    pitchAccentCount: Int = 0,
     modifier: Modifier = Modifier
 ) {
     val uiLang = LocalAppLanguage.current
@@ -70,6 +80,40 @@ fun VocabCoveragePanel(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        if (grammarCount > 0 || kanjiCount > 0 || readingPassageCount > 0) {
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    shape = RoundedCornerShape(22.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("ecosystem_summary_card")
+                ) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            if (uiLang == AppLanguage.AR) "ملخص منظومة KotoPath" else "Ecosystem Completeness Summary",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            if (uiLang == AppLanguage.AR) "أعداد حية وموثّقة عبر جميع وحدات التعلم."
+                            else "Live verified counts across every learning module in this build.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        AuditMetricRow("Vocabulary (N5–Beyond N1)", "${report.totalEntries} (${report.countsByLevel.entries.joinToString(" · ") { "${it.key.label}: ${it.value}" }})")
+                        AuditMetricRow("Kanji Encyclopedia", "$kanjiCount characters")
+                        AuditMetricRow("Grammar Academy", "$grammarCount lessons")
+                        AuditMetricRow("Comparisons (Grammar / Words)", "$grammarDiffCount / $wordDiffCount pairs")
+                        AuditMetricRow("Reading & Listening", "$readingPassageCount passages · $readingQuestionCount questions")
+                        AuditMetricRow("Conjugation Lab & Builder", "$conjugationVerbCount verbs · $sentenceOrderCount sentences")
+                        AuditMetricRow("Quiz Studio Modes", "$quizModeCount modes")
+                        AuditMetricRow("Verified Pitch Accent", "$pitchAccentCount entries")
+                    }
+                }
+            }
+        }
+
         // Summary & Honesty Disclaimer Card
         item {
             Card(

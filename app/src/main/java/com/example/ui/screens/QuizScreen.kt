@@ -1,17 +1,21 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,6 +42,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -76,6 +81,7 @@ import com.example.ui.theme.LocalExplanationLanguage
 import com.example.ui.theme.LocalSuccessColor
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuizScreen(
     viewModel: KotoPathViewModel,
@@ -298,6 +304,13 @@ fun QuizScreen(
         }
 
         val q = activeQuestions[currentIndex.coerceIn(0, activeQuestions.lastIndex)]
+        val isSentenceOrder = q.sentenceFragments.isNotEmpty() && !q.correctOrderSentence.isNullOrBlank()
+        val assembledIndices = remember(q.id) { mutableStateListOf<Int>() }
+        var orderChecked by remember(q.id) { mutableStateOf(false) }
+        val assembledText = assembledIndices.joinToString("") { q.sentenceFragments[it] }
+        val orderIsCorrect = orderChecked && assembledText == q.correctOrderSentence
+        val isQuestionAnswered = if (isSentenceOrder) orderChecked else selectedOption != null
+
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -333,7 +346,7 @@ fun QuizScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        if (!q.annotatedPrompt.isNullOrBlank()) {
+                        if (!isSentenceOrder && !q.annotatedPrompt.isNullOrBlank()) {
                             val promptLen = q.annotatedPrompt.length
                             val isMultiLine = q.annotatedPrompt.contains('\n')
                             val promptFontSize = when {
@@ -387,7 +400,7 @@ fun QuizScreen(
                                 textAlign = TextAlign.Center
                             )
                         }
-                        if (!q.audioText.isNullOrBlank()) {
+                        if (!q.audioText.isNullOrBlank() && (!isSentenceOrder || orderChecked)) {
                             AudioControlBar(
                                 audioPlayer = audioPlayer,
                                 text = q.audioText,
@@ -398,53 +411,236 @@ fun QuizScreen(
                 }
             }
 
-            items(q.options.size) { idx ->
-                val opt = q.options[idx]
-                val isCorrect = idx == q.correctIndex
-                val isPicked = selectedOption == idx
-                val bg = when {
-                    selectedOption == null -> MaterialTheme.colorScheme.surface
-                    isCorrect -> LocalSuccessColor.current.copy(alpha = 0.2f)
-                    isPicked -> MaterialTheme.colorScheme.errorContainer
-                    else -> MaterialTheme.colorScheme.surface
-                }
-                Surface(
-                    color = bg,
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = selectedOption == null) {
-                            selectedOption = idx
-                            if (idx == q.correctIndex) score++ else weakIds.add(q.entryId)
-                        }
-                        .testTag("quiz_option_$idx")
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+            if (isSentenceOrder) {
+                item {
+                    val slotColor = when {
+                        !orderChecked -> MaterialTheme.colorScheme.surfaceContainerLow
+                        orderIsCorrect -> LocalSuccessColor.current.copy(alpha = 0.16f)
+                        else -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.65f)
+                    }
+                    Surface(
+                        color = slotColor,
+                        shape = RoundedCornerShape(18.dp),
+                        border = BorderStroke(
+                            1.dp,
+                            when {
+                                !orderChecked -> MaterialTheme.colorScheme.outlineVariant
+                                orderIsCorrect -> LocalSuccessColor.current
+                                else -> MaterialTheme.colorScheme.error
+                            }
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 84.dp)
+                            .testTag("order_answer_area")
                     ) {
-                        Text(opt, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                        if (selectedOption != null && isCorrect) {
-                            Icon(Icons.Default.CheckCircle, contentDescription = "Correct", tint = LocalSuccessColor.current)
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = if (assembledIndices.isEmpty()) "Tap phrases below to build the sentence..." else "Your sentence:",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (assembledIndices.isNotEmpty()) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    assembledIndices.forEachIndexed { pos, fragIdx ->
+                                        Surface(
+                                            color = MaterialTheme.colorScheme.primaryContainer,
+                                            shape = RoundedCornerShape(12.dp),
+                                            modifier = Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .clickable(enabled = !orderChecked) {
+                                                    assembledIndices.removeAt(pos)
+                                                }
+                                                .testTag("order_selected_$pos")
+                                        ) {
+                                            Text(
+                                                text = q.sentenceFragments[fragIdx],
+                                                fontFamily = JapaneseFontFamily,
+                                                style = MaterialTheme.typography.titleMedium,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        q.sentenceFragments.forEachIndexed { idx, frag ->
+                            val isUsed = idx in assembledIndices
+                            if (!isUsed) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.surface,
+                                    shape = RoundedCornerShape(12.dp),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .clickable(enabled = !orderChecked) {
+                                            assembledIndices.add(idx)
+                                            audioPlayer.speak(frag)
+                                        }
+                                        .testTag("order_frag_$idx")
+                                ) {
+                                    Text(
+                                        text = frag,
+                                        fontFamily = JapaneseFontFamily,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (!orderChecked) {
+                    item {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    if (assembledIndices.isNotEmpty()) {
+                                        assembledIndices.removeAt(assembledIndices.lastIndex)
+                                    }
+                                },
+                                enabled = assembledIndices.isNotEmpty(),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp)
+                                    .testTag("order_undo_button")
+                            ) {
+                                Text("Undo")
+                            }
+                            OutlinedButton(
+                                onClick = { assembledIndices.clear() },
+                                enabled = assembledIndices.isNotEmpty(),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp)
+                                    .testTag("order_clear_button")
+                            ) {
+                                Text("Clear")
+                            }
+                            Button(
+                                onClick = {
+                                    orderChecked = true
+                                    if (assembledText == q.correctOrderSentence) {
+                                        score++
+                                    } else {
+                                        weakIds.add(q.entryId)
+                                    }
+                                    q.correctOrderSentence?.let { audioPlayer.speak(it) }
+                                },
+                                enabled = assembledIndices.size == q.sentenceFragments.size,
+                                modifier = Modifier
+                                    .weight(1.4f)
+                                    .heightIn(min = 48.dp)
+                                    .testTag("order_check_button")
+                            ) {
+                                Text("Check")
+                            }
+                        }
+                    }
+                }
+            } else {
+                items(q.options.size) { idx ->
+                    val opt = q.options[idx]
+                    val isCorrect = idx == q.correctIndex
+                    val isPicked = selectedOption == idx
+                    val bg = when {
+                        selectedOption == null -> MaterialTheme.colorScheme.surface
+                        isCorrect -> LocalSuccessColor.current.copy(alpha = 0.2f)
+                        isPicked -> MaterialTheme.colorScheme.errorContainer
+                        else -> MaterialTheme.colorScheme.surface
+                    }
+                    Surface(
+                        color = bg,
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable(enabled = selectedOption == null) {
+                                selectedOption = idx
+                                if (idx == q.correctIndex) score++ else weakIds.add(q.entryId)
+                            }
+                            .testTag("quiz_option_$idx")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(opt, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                            if (selectedOption != null && isCorrect) {
+                                Icon(Icons.Default.CheckCircle, contentDescription = "Correct", tint = LocalSuccessColor.current)
+                            }
                         }
                     }
                 }
             }
 
-            if (selectedOption != null) {
+            if (isQuestionAnswered) {
                 item {
                     Surface(
                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            text = q.explanation,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(14.dp)
-                        )
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (isSentenceOrder) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    if (orderIsCorrect) {
+                                        Icon(Icons.Default.CheckCircle, contentDescription = "Correct", tint = LocalSuccessColor.current, modifier = Modifier.size(20.dp))
+                                    }
+                                    Text(
+                                        text = if (orderIsCorrect) "Correct order!" else "Correct sentence:",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (orderIsCorrect) LocalSuccessColor.current else MaterialTheme.colorScheme.error,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                                if (!q.annotatedPrompt.isNullOrBlank()) {
+                                    JapaneseReadingText(
+                                        annotatedText = q.annotatedPrompt,
+                                        romaji = q.romajiPrompt,
+                                        fontSize = 18.sp,
+                                        horizontalAlignment = Alignment.Start
+                                    )
+                                } else {
+                                    Text(
+                                        text = q.correctOrderSentence.orEmpty(),
+                                        fontFamily = JapaneseFontFamily,
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                }
+                            }
+                            Text(
+                                text = q.explanation,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
                     }
                 }
                 item {
@@ -453,6 +649,8 @@ fun QuizScreen(
                             if (currentIndex < activeQuestions.lastIndex) {
                                 currentIndex++
                                 selectedOption = null
+                                assembledIndices.clear()
+                                orderChecked = false
                             } else {
                                 val elapsed = ((System.currentTimeMillis() - startedAtMillis) / 1000L).toInt().coerceAtLeast(1)
                                 viewModel.finishQuiz(score, activeQuestions.size, weakIds.toList(), elapsed)
@@ -505,6 +703,8 @@ fun QuizScreen(
                     ) {
                         QuizMode.entries.forEach { mode ->
                             val chipLabel = when (mode) {
+                                QuizMode.CONJUGATION -> "CONJUGATION"
+                                QuizMode.SENTENCE_ORDER -> "SENTENCE BUILDER"
                                 QuizMode.SENTENCE_LISTENING -> "SENTENCE AUDIO"
                                 else -> mode.name.replace("_", " ")
                             }

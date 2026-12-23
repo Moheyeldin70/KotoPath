@@ -6,6 +6,7 @@ import com.example.data.curriculum.grammar.GrammarN2
 import com.example.data.curriculum.grammar.GrammarN3
 import com.example.data.curriculum.grammar.GrammarN4
 import com.example.data.curriculum.grammar.GrammarN5
+import com.example.data.curriculum.grammar.GrammarN5Extra
 import com.example.domain.GrammarLesson
 
 /**
@@ -29,6 +30,7 @@ object GrammarSeed {
 
     val lessons: List<GrammarLesson> = (
         GrammarN5.lessons +
+            GrammarN5Extra.lessons +
             GrammarN4.lessons +
             GrammarN3.lessons +
             GrammarN2.lessons +

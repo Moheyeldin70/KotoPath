@@ -265,5 +265,253 @@ internal val readingN5Passages: List<ReadingPassage> = listOf(
                 rMt("お正月にみんなが集まる = gather at New Year's.", "في رأس السنة اليابانية.", "Au Nouvel An.", "An Neujahr.", "En Año Nuevo.", "お正月に＝在新年时。")
             )
         )
+    ),
+    ReadingPassage(
+        id = "r_n5_009", title = "ラーメン屋さんで", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "Food", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("店員：いらっしゃいませ。何名様ですか。", "店員[てんいん]：いらっしゃいませ。何名様[なんめいさま]ですか。",
+                rMt("Staff: Welcome! How many guests?", "الموظف: أهلاً بكم! كم عددكم؟", "Employé : Bienvenue ! Combien de personnes ?", "Personal: Willkommen! Wie viele Personen?", "Empleado: ¡Bienvenido! ¿Cuántas personas?", "店员：欢迎光临！请问几位？")),
+            ReadingSentence("客：一人です。みそラーメンを一つお願いします。", "客[きゃく]：一人[ひとり]です。みそラーメンを一[ひと]つお願[ねが]いします。",
+                rMt("Guest: Just one. One miso ramen, please.", "الزبون: شخص واحد. رامن ميسو واحد من فضلك.", "Client : Une personne. Un miso ramen svp.", "Gast: Eine Person. Einmal Miso-Ramen bitte.", "Cliente: Uno. Un miso ramen por favor.", "顾客：一位。请给我一碗味噌拉面。")),
+            ReadingSentence("店員：お飲み物はいりますか。お水は無料です。", "店員[てんいん]：お飲[の]み物[もの]はいりますか。お水[みず]は無料[むりょう]です。",
+                rMt("Staff: Would you like a drink? Water is free.", "الموظف: هل تريد مشروباً؟ الماء مجاني.", "Employé : Une boisson ? L'eau est gratuite.", "Personal: Ein Getränk? Wasser ist kostenlos.", "Empleado: ¿Quiere bebida? El agua es gratis.", "店员：需要饮料吗？水是免费的。")),
+            ReadingSentence("客：じゃあ、お水とぎょうざをください。", "客[きゃく]：じゃあ、お水[みず]とぎょうざをください。",
+                rMt("Guest: Then, water and gyoza, please.", "الزبون: إذن، الماء والغيوزا من فضلك.", "Client : Alors de l'eau et des gyoza svp.", "Gast: Dann Wasser und Gyoza bitte.", "Cliente: Entonces agua y gyoza por favor.", "顾客：那请给我水和煎饺。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("店員", "てんいん", "shop staff", "موظف متجر"),
+            ReadingVocabToken("無料", "むりょう", "free of charge", "مجاني"),
+            ReadingVocabToken("お願いします", "おねがいします", "please", "من فضلك")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("What did the customer order to eat?", "ماذا طلب الزبون للأكل؟", "Qu'a commandé le client ?", "Was hat der Gast bestellt?", "¿Qué pidió el cliente?", "顾客点了什么吃的？"),
+                listOf("Sushi and tea", "Miso ramen and gyoza", "Curry and rice", "Only water"), 1,
+                rMt("みそラーメンとぎょうざを注文しました。", "طلب رامن ميسو وغيوزا.", "Miso ramen et gyoza.", "Miso-Ramen und Gyoza.", "Miso ramen y gyoza.", "点了味噌拉面和煎饺。")
+            ),
+            ComprehensionQuestion(
+                rMt("How much does water cost?", "كم سعر الماء؟", "Combien coûte l'eau ?", "Was kostet das Wasser?", "¿Cuánto cuesta el agua?", "水多少钱？"),
+                listOf("100 yen", "Free", "200 yen", "300 yen"), 1,
+                rMt("お水は無料です = water is free.", "無料 تعني مجاني.", "無料 = gratuit.", "無料 = kostenlos.", "無料 = gratis.", "無料＝免费。")
+            )
+        )
+    ),
+    ReadingPassage(
+        id = "r_n5_010", title = "洋服を買う", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "Shopping", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("土曜日にデパートで新しいセーターを探しました。", "土曜日[どようび]にデパートで新[あたら]しいセーターを探[さが]しました。",
+                rMt("On Saturday I looked for a new sweater at a department store.", "يوم السبت بحثت عن سترة جديدة في المتجر.", "Samedi j'ai cherché un nouveau pull.", "Samstags suchte ich einen neuen Pullover.", "El sábado busqué un suéter nuevo.", "周六我在百货商店找了一件新毛衣。")),
+            ReadingSentence("赤いセーターはとてもきれいでしたが、少し大きかったです。", "赤[あか]いセーターはとてもきれいでしたが、少[すこ]し大[おお]きかったです。",
+                rMt("The red sweater was very pretty, but it was a little big.", "السترة الحمراء جميلة جداً لكنها كبيرة قليلاً.", "Le pull rouge était joli mais un peu grand.", "Der rote Pullover war hübsch, aber etwas groß.", "El suéter rojo era bonito pero un poco grande.", "红色毛衣很漂亮，但有点大。")),
+            ReadingSentence("それで、青いSサイズを着てみました。", "それで、青[あお]いSサイズを着[き]てみました。",
+                rMt("So I tried on the blue size S.", "لذلك جربت الزرقاء بمقاس S.", "Alors j'ai essayé le bleu taille S.", "Also probierte ich den blauen in Größe S.", "Así que probé el azul talla S.", "所以我试穿了蓝色的S码。")),
+            ReadingSentence("値段は四千五百円で、ぴったりでしたから買いました。", "値段[ねだん]は四千五百円[よんせんごひゃくえん]で、ぴったりでしたから買[か]いました。",
+                rMt("The price was 4,500 yen and it fit perfectly, so I bought it.", "كان السعر 4500 ين ومقاسها مضبوط فاشتريتها.", "Il coûtait 4 500 yens et allait parfaitement.", "Er kostete 4.500 Yen und passte perfekt.", "Costaba 4.500 yenes y quedaba perfecto.", "价格是4500日元，正合身，所以买下了。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("探す", "さがす", "to search for", "يبحث عن"),
+            ReadingVocabToken("値段", "ねだん", "price", "سعر"),
+            ReadingVocabToken("ぴったり", "ぴったり", "exact fit", "مناسب تماماً")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("Why didn't the speaker buy the red sweater?", "لماذا لم يشترِ السترة الحمراء؟", "Pourquoi n'a-t-il pas pris le rouge ?", "Warum nicht den roten Pullover?", "¿Por qué no compró el rojo?", "为什么没买红色毛衣？"),
+                listOf("It was too expensive", "It was a little big", "It was sold out", "It was dirty"), 1,
+                rMt("少し大きかったです = it was a little big.", "كانت كبيرة قليلاً.", "Un peu grand.", "Etwas zu groß.", "Un poco grande.", "有点大。")
+            ),
+            ComprehensionQuestion(
+                rMt("How much was the blue sweater?", "كم كان سعر السترة الزرقاء؟", "Quel était le prix du pull bleu ?", "Wie viel kostete der blaue?", "¿Cuánto costó el azul?", "蓝色毛衣多少钱？"),
+                listOf("3,500 yen", "4,000 yen", "4,500 yen", "5,400 yen"), 2,
+                rMt("四千五百円 = 4,500 yen.", "4500 ين.", "4 500 yens.", "4.500 Yen.", "4.500 yenes.", "4500日元。")
+            )
+        )
+    ),
+    ReadingPassage(
+        id = "r_n5_011", title = "病院へ行く", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "Health", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("今朝から熱があって、のども痛かったです。", "今朝[けさ]から熱[ねつ]があって、のども痛[いた]かったです。",
+                rMt("Since this morning I have had a fever and a sore throat.", "منذ الصباح عندي حمى وألم في حلقي.", "Depuis ce matin j'ai de la fièvre et mal à la gorge.", "Seit heute Morgen habe ich Fieber und Halsschmerzen.", "Desde hoy tengo fiebre y dolor de garganta.", "从今天早上起我发烧了，喉咙也疼。")),
+            ReadingSentence("それで、午前中に近くのクリニックへ行きました。", "それで、午前中[ごぜんちゅう]に近[ちか]くのクリニックへ行[い]きました。",
+                rMt("So in the morning I went to a nearby clinic.", "لذلك ذهبت صباحاً إلى عيادة قريبة.", "Alors je suis allé à la clinique voisine.", "Also ging ich vormittags in eine nahe Klinik.", "Así que fui a una clínica cercana.", "所以上午去了附近的诊所。")),
+            ReadingSentence("先生は「かぜですね。薬を出しますよ」と言いました。", "先生[せんせい]は「かぜですね。薬[くすり]を出[だ]しますよ」と言[い]いました。",
+                rMt("The doctor said, 'It's a cold. I'll prescribe medicine.'", "قال الطبيب: إنه زكام، سأصف لك دواءً.", "Le médecin a dit : « C'est un rhume. Je prescris un médicament. »", "Der Arzt sagte: „Eine Erkältung. Ich gebe Ihnen Medizin.“", "El médico dijo: 'Es un resfriado. Le receto medicina.'", "医生说：“是感冒呢。我给你开药。”")),
+            ReadingSentence("薬局で薬をもらって、今日は早く寝ます。", "薬局[やっきょく]で薬[くすり]をもらって、今日[きょう]は早[はや]く寝[ね]ます。",
+                rMt("I picked up medicine at the pharmacy and will sleep early today.", "أخذت الدواء من الصيدلية وسأنام باكراً اليوم.", "J'ai pris le médicament à la pharmacie et je vais me coucher tôt.", "Ich holte Medizin aus der Apotheke und schlafe früh.", "Recogí la medicina en la farmacia y dormiré temprano.", "在药店取了药，今天要早点睡。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("熱", "ねつ", "fever", "حمى / حرارة"),
+            ReadingVocabToken("薬", "くすり", "medicine", "دواء"),
+            ReadingVocabToken("薬局", "やっきょく", "pharmacy", "صيدلية")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("What symptoms did the speaker have?", "ما الأعراض التي شعر بها؟", "Quels symptômes avait-il ?", "Welche Symptome?", "¿Qué síntomas tenía?", "说话人有什么症状？"),
+                listOf("Headache and toothache", "Fever and sore throat", "Stomachache", "Hurt leg"), 1,
+                rMt("熱があって、のども痛かった = fever and sore throat.", "حمى وألم حلق.", "Fièvre et gorge.", "Fieber und Hals.", "Fiebre y garganta.", "发烧和喉咙痛。")
+            ),
+            ComprehensionQuestion(
+                rMt("Where did the speaker get the medicine?", "من أين حصل على الدواء؟", "Où a-t-il pris le médicament ?", "Wo holte er die Medizin?", "¿Dónde obtuvo la medicina?", "在哪里取的药？"),
+                listOf("At the supermarket", "At the pharmacy", "At home", "At school"), 1,
+                rMt("薬局で薬をもらった = got medicine at the pharmacy.", "من الصيدلية (薬局).", "À la pharmacie.", "In der Apotheke.", "En la farmacia.", "在药店。")
+            )
+        )
+    ),
+    ReadingPassage(
+        id = "r_n5_012", title = "週末の天気予報", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "Weather", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("土曜日は一日中晴れて、とても暖かくなります。", "土曜日[どようび]は一日中[いちにちじゅう]晴[は]れて、とても暖[あたた]かくなります。",
+                rMt("Saturday will be sunny all day and become very warm.", "سيكون السبت مشمساً طوال اليوم ودافئاً جداً.", "Samedi sera ensoleillé et très doux.", "Am Samstag wird es den ganzen Tag sonnig und warm.", "El sábado estará soleado y muy templado.", "周六全天晴朗，会变得很暖和。")),
+            ReadingSentence("ですから、家族で公園へピクニックに行く予定です。", "ですから、家族[かぞく]で公園[こうえん]へピクニックに行[い]く予定[よてい]です。",
+                rMt("So we plan to go on a picnic in the park with my family.", "لذلك نخطط للنزهة في الحديقة مع العائلة.", "Nous irons pique-niquer au parc en famille.", "Wir planen ein Picknick im Park.", "Planeamos ir de picnic al parque.", "所以计划和家人去公园野餐。")),
+            ReadingSentence("でも、日曜日は朝から雨が降って風も強いです。", "でも、日曜日[にちようび]は朝[あさ]から雨[あめ]が降[ふ]って風[かぜ]も強[つよ]いです。",
+                rMt("However, on Sunday it will rain from morning with strong wind.", "لكن يوم الأحد سيمطر منذ الصباح مع رياح قوية.", "Mais dimanche il pleuvra avec du vent fort.", "Sonntags regnet es mit starkem Wind.", "Pero el domingo lloverá con viento fuerte.", "但是周日从早上起就会下雨刮大风。")),
+            ReadingSentence("日曜日は家でゆっくり本を読むつもりです。", "日曜日[にちようび]は家[いえ]でゆっくり本[ほん]を読[よ]むつもりです。",
+                rMt("On Sunday I intend to read books calmly at home.", "يوم الأحد أنوي القراءة بهدوء في المنزل.", "Dimanche je lirai tranquillement à la maison.", "Sonntags lese ich gemütlich zu Hause.", "El domingo leeré tranquilo en casa.", "周日打算在家里悠闲地看书。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("晴れる", "はれる", "to be sunny", "يصفو الجو"),
+            ReadingVocabToken("風", "かぜ", "wind", "رياح"),
+            ReadingVocabToken("予定", "よてい", "plan; schedule", "خطة / موعد")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("What is the plan for Saturday?", "ما الخطة ليوم السبت؟", "Quel est le plan de samedi ?", "Was ist für Samstag geplant?", "¿Cuál es el plan del sábado?", "周六的计划是什么？"),
+                listOf("Stay home and read", "Picnic in the park", "Go swimming", "Visit a hospital"), 1,
+                rMt("公園へピクニックに行く予定です。", "نزهة في الحديقة.", "Pique-nique au parc.", "Picknick im Park.", "Picnic en el parque.", "去公园野餐。")
+            ),
+            ComprehensionQuestion(
+                rMt("How will the weather be on Sunday?", "كيف سيكون الطقس يوم الأحد؟", "Quel temps fera-t-il dimanche ?", "Wie wird das Wetter am Sonntag?", "¿Cómo estará el clima el domingo?", "周日天气怎么样？"),
+                listOf("Sunny and warm", "Snowy", "Rainy and windy", "Cloudy and calm"), 2,
+                rMt("雨が降って風も強いです = rainy and windy.", "ممطر وعاصف.", "Pluie et vent fort.", "Regen und starker Wind.", "Lluvia y viento fuerte.", "下雨刮大风。")
+            )
+        )
+    ),
+    ReadingPassage(
+        id = "r_n5_013", title = "道を聞く", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "Directions", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("旅行者：すみません、一番近い地下鉄の駅はどこですか。", "旅行者[りょこうしゃ]：すみません、一番[いちばん]近[ちか]い地下鉄[ちかてつ]の駅[えき]はどこですか。",
+                rMt("Traveler: Excuse me, where is the nearest subway station?", "المسافر: عفواً، أين أقرب محطة مترو؟", "Voyageur : Où est la station de métro la plus proche ?", "Reisender: Wo ist die nächste U-Bahn-Station?", "Viajero: ¿Dónde está la estación de metro más cercana?", "游客：请问最近的地铁站在哪里？")),
+            ReadingSentence("町の人：この道をまっすぐ行って、二つ目の角を右に曲がってください。", "町[まち]の人[ひと]：この道[みち]をまっすぐ行[い]って、二[ふた]つ目[め]の角[かど]を右[みぎ]に曲[ま]がってください。",
+                rMt("Local: Go straight on this road and turn right at the second corner.", "أحد السكان: سر مستقيماً ثم انعطف يميناً عند الزاوية الثانية.", "Habitant : Allez tout droit et tournez à droite au deuxième coin.", "Einwohner: Geradeaus und an der zweiten Ecke rechts.", "Local: Siga recto y gire a la derecha en la segunda esquina.", "当地人：沿着这条路直走，在第二个拐角向右转。")),
+            ReadingSentence("交差点の前に白いコンビニがあります。駅はその隣です。", "交差点[こうさてん]の前[まえ]に白[しろ]いコンビニがあります。駅[えき]はその隣[となり]です。",
+                rMt("There is a white convenience store in front of the intersection. The station is next to it.", "أمام التقاطع متجر كونبيني أبيض، والمحطة بجانبه.", "Devant le carrefour il y a une supérette blanche ; la gare est à côté.", "Vor der Kreuzung steht ein weißer Laden, daneben der Bahnhof.", "Frente al cruce hay una tienda blanca; la estación está al lado.", "十字路口前有家白色便利店，车站就在旁边。")),
+            ReadingSentence("歩いて五分くらいかかりますよ。", "歩[ある]いて五分[ごふん]くらいかかりますよ。",
+                rMt("It takes about five minutes on foot.", "يستغرق نحو خمس دقائق مشياً.", "Il faut environ cinq minutes à pied.", "Zu Fuß dauert es etwa fünf Minuten.", "Tarda unos cinco minutos a pie.", "走路大约需要五分钟。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("地下鉄", "ちかてつ", "subway", "مترو الأنفاق"),
+            ReadingVocabToken("角", "かど", "corner", "زاوية"),
+            ReadingVocabToken("交差点", "こうさてん", "intersection", "تقاطع طرق")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("Which corner should the traveler turn right at?", "عند أي زاوية ينعطف المسافر يميناً؟", "À quel coin tourner à droite ?", "An welcher Ecke rechts?", "¿En qué esquina girar?", "要在第几个拐角右转？"),
+                listOf("First corner", "Second corner", "Third corner", "Left at first corner"), 1,
+                rMt("二つ目の角を右に曲がる = right at the second corner.", "الزاوية الثانية.", "Deuxième coin.", "Zweite Ecke.", "Segunda esquina.", "第二个拐角右转。")
+            ),
+            ComprehensionQuestion(
+                rMt("How long does it take to walk to the station?", "كم يستغرق المشي للمحطة؟", "Combien de temps à pied ?", "Wie lange zu Fuß?", "¿Cuánto tarda a pie?", "走到车站要多久？"),
+                listOf("2 minutes", "5 minutes", "10 minutes", "15 minutes"), 1,
+                rMt("歩いて五分くらい = about five minutes on foot.", "خمس دقائق مشياً.", "Environ 5 minutes.", "Etwa 5 Minuten.", "Unos 5 minutos.", "大约五分钟。")
+            )
+        )
+    ),
+    ReadingPassage(
+        id = "r_n5_014", title = "コンビニの買い物", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "Daily Life", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("夜九時にコンビニでお弁当とお茶を買いました。", "夜[よる]九時[くじ]にコンビニでお弁当[べんとう]とお茶[ちゃ]を買[か]いました。",
+                rMt("At 9 PM I bought a bento box and tea at a convenience store.", "الساعة التاسعة مساءً اشتريت بينتو وشاياً من المتجر.", "À 21h j'ai acheté un bento et du thé.", "Um 21 Uhr kaufte ich ein Bento und Tee.", "A las 9 PM compré un bento y té.", "晚上九点我在便利店买了便当和茶。")),
+            ReadingSentence("店員さんは「お弁当は温めますか」と聞きました。", "店員[てんいん]さんは「お弁当[べんとう]は温[あたた]めますか」と聞[き]きました。",
+                rMt("The clerk asked, 'Shall I warm up the bento?'", "سأل الموظف: هل أسخّن لك علبة البينتو؟", "L'employé a demandé : « Je chauffe le bento ? »", "Der Verkäufer fragte: „Soll ich das Bento aufwärmen?“", "El empleado preguntó: '¿Caliento el bento?'", "店员问：“便当需要加热吗？”")),
+            ReadingSentence("「はい、お願いします。袋はいりません」と答えました。", "「はい、お願[ねが]いします。袋[ふくろ]はいりません」と答[こた]えました。",
+                rMt("I replied, 'Yes, please. I don't need a bag.'", "أجبت: نعم من فضلك، لا أحتاج كيساً.", "J'ai répondu : « Oui svp. Pas de sac. »", "„Ja bitte. Keine Tüte“, antwortete ich.", "Respondí: 'Sí, por favor. No necesito bolsa.'", "我回答：“好的，麻烦了。不需要袋子。”")),
+            ReadingSentence("自分のエコバッグに入れて、カードで払いました。", "自分[じぶん]のエコバッグに入[い]れて、カードで払[はら]いました。",
+                rMt("I put it in my own eco-bag and paid by card.", "وضعتها في حقيبتي القماشية ودفعت بالبطاقة.", "Je l'ai mis dans mon sac et payé par carte.", "Ich tat es in meinen Beutel und zahlte mit Karte.", "Lo guardé en mi bolsa y pagué con tarjeta.", "放进自己的环保袋里，刷卡付了款。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("温める", "あたためる", "to warm up", "يسخّن"),
+            ReadingVocabToken("袋", "ふくろ", "bag", "كيس"),
+            ReadingVocabToken("払う", "はらう", "to pay", "يدفع")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("Did the customer take a store plastic bag?", "هل أخذ الزبون كيساً من المتجر؟", "A-t-il pris un sac ?", "Nahm er eine Tüte?", "¿Tomó bolsa?", "顾客要便利店的袋子了吗？"),
+                listOf("Yes, two bags", "No, used own eco-bag", "Yes, one large bag", "Doesn't say"), 1,
+                rMt("袋はいりません・自分のエコバッグに入れた。", "لا يحتاج كيساً واستخدم حقيبته.", "Non, son propre sac.", "Nein, eigener Beutel.", "No, bolsa propia.", "不要袋子，用了环保袋。")
+            ),
+            ComprehensionQuestion(
+                rMt("How did the customer pay?", "كيف دفع الزبون؟", "Comment a-t-il payé ?", "Wie hat er gezahlt?", "¿Cómo pagó?", "顾客怎么付款的？"),
+                listOf("Cash", "Card", "Coupon", "Coins"), 1,
+                rMt("カードで払いました = paid by card.", "دفع بالبطاقة.", "Par carte.", "Mit Karte.", "Con tarjeta.", "刷卡付款。")
+            )
+        )
+    ),
+    ReadingPassage(
+        id = "r_n5_015", title = "友達からの電話", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "Communication", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("もしもし、たかしです。今、少し時間がありますか。", "もしもし、たかしです。今[いま]、少[すこ]し時間[じかん]がありますか。",
+                rMt("Hello, it's Takashi. Do you have a little time right now?", "ألو، معك تاكاشي. هل لديك قليل من الوقت الآن؟", "Allô, c'est Takashi. Tu as un moment ?", "Hallo, hier ist Takashi. Hast du kurz Zeit?", "Hola, soy Takashi. ¿Tienes un momento?", "喂，我是隆。现在有点时间吗？")),
+            ReadingSentence("今週の金曜日の夜、駅前の新しいカフェに行きませんか。", "今週[こんしゅう]の金曜日[きんようび]の夜[よる]、駅前[えきまえ]の新[あたら]しいカフェに行[い]きませんか。",
+                rMt("Won't you go to the new café in front of the station Friday night?", "ألا نذهب إلى المقهى الجديد أمام المحطة مساء الجمعة؟", "Tu veux aller au nouveau café vendredi soir ?", "Wollen wir Freitagabend ins neue Café?", "¿Vamos al café nuevo el viernes por la noche?", "这周五晚上一起去车站前的新咖啡馆吗？")),
+            ReadingSentence("さくらさんも一緒に来ますよ。七時ごろはどうですか。", "さくらさんも一緒[いっしょ]に来[き]ますよ。七時[しちじ]ごろはどうですか。",
+                rMt("Sakura is coming too. How about around 7 o'clock?", "ساكورا ستأتي معنا أيضاً. ما رأيك بحوالي السابعة؟", "Sakura vient aussi. Vers 19h ?", "Sakura kommt auch. Gegen 19 Uhr?", "Sakura también viene. ¿Hacia las 7?", "樱也会一起来。七点左右怎么样？")),
+            ReadingSentence("わあ、うれしいです！ぜひ行きます。金曜日に会いましょう。", "わあ、うれしいです！ぜひ行[い]きます。金曜日[きんようび]に会[あ]いましょう。",
+                rMt("Wow, I'm happy! I'll definitely go. Let's meet on Friday.", "رائع، يسعدني ذلك! سآتي بالتأكيد.", "Super ! J'y vais sûrement. À vendredi.", "Toll! Ich komme gern. Bis Freitag.", "¡Genial! Iré sin falta. Hasta el viernes.", "哇，真开心！我一定去，周五见。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("もしもし", "もしもし", "hello (phone)", "ألو (هاتف)"),
+            ReadingVocabToken("駅前", "えきまえ", "in front of station", "أمام المحطة"),
+            ReadingVocabToken("ぜひ", "ぜひ", "by all means", "بكل سرور")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("When are they planning to meet?", "متى يخططون للقاء؟", "Quand vont-ils se retrouver ?", "Wann treffen sie sich?", "¿Cuándo quedarán?", "他们打算什么时候见面？"),
+                listOf("Thursday at 6", "Friday around 7 PM", "Saturday morning", "Sunday night"), 1,
+                rMt("今週の金曜日の夜、七時ごろ。", "مساء الجمعة حوالي السابعة.", "Vendredi vers 19h.", "Freitag gegen 19 Uhr.", "Viernes hacia las 7.", "周五晚上七点左右。")
+            ),
+            ComprehensionQuestion(
+                rMt("Who else is joining them?", "من سينضم إليهما أيضاً؟", "Qui vient aussi ?", "Wer kommt noch?", "¿Quién más viene?", "还有谁一起来？"),
+                listOf("Mr. Tanaka", "Sakura", "Takashi's brother", "Nobody else"), 1,
+                rMt("さくらさんも一緒に来ますよ。", "ساكورا أيضاً.", "Sakura.", "Sakura.", "Sakura.", "樱也一起来。")
+            )
+        )
+    ),
+    ReadingPassage(
+        id = "r_n5_016", title = "新しい学校の初日", jlptLevel = JlptLevel.N5,
+        difficulty = "Gentle", topic = "School", estimatedMinutes = 2,
+        sentences = listOf(
+            ReadingSentence("今日は日本語学校の初めての日でした。", "今日[きょう]は日本語学校[にほんごがっこう]の初[はじ]めての日[ひ]でした。",
+                rMt("Today was my first day at Japanese language school.", "كان اليوم أول يوم لي في مدرسة اللغة اليابانية.", "Aujourd'hui était mon premier jour à l'école de japonais.", "Heute war mein erster Tag an der Sprachschule.", "Hoy fue mi primer día en la escuela de japonés.", "今天是我在日语学校的第一天。")),
+            ReadingSentence("教室にはいろいろな国から来た学生が十二人いました。", "教室[きょうしつ]にはいろいろな国[くに]から来[き]た学生[がくせい]が十二人[じゅうににん]いました。",
+                rMt("In the classroom there were twelve students from various countries.", "كان في الصف اثنا عشر طالباً من بلدان مختلفة.", "Il y avait douze étudiants de divers pays.", "Im Raum waren zwölf Schüler aus vielen Ländern.", "Había doce estudiantes de varios países.", "教室里有十二名来自不同国家的学生。")),
+            ReadingSentence("みんなの前で自分の名前と趣味を日本語で話しました。", "みんなの前[まえ]で自分[じぶん]の名前[なまえ]と趣味[しゅみ]を日本語[にほんご]で話[はな]しました。",
+                rMt("In front of everyone I spoke about my name and hobbies in Japanese.", "أمام الجميع تحدثت عن اسمي وهواياتي باليابانية.", "J'ai présenté mon nom et mes loisirs en japonais.", "Ich nannte Namen und Hobbys auf Japanisch.", "Dije mi nombre y pasatiempos en japonés.", "我在大家面前用日语介绍了名字和爱好。")),
+            ReadingSentence("少し緊張しましたが、友達が二人できて楽しかったです。", "少[すこ]し緊張[きんちょう]しましたが、友達[ともだち]が二人[ふたり]できて楽[たの]しかったです。",
+                rMt("I was a little nervous, but I made two friends and it was fun.", "كنت متوتراً قليلاً لكنني تعرفت على صديقين وكان ممتعاً.", "Un peu stressé, mais j'ai fait deux amis.", "Etwas nervös, aber ich fand zwei Freunde.", "Un poco nervioso, pero hice dos amigos.", "虽然有点紧张，但交到了两个朋友，很开心。"))
+        ),
+        vocabTokens = listOf(
+            ReadingVocabToken("教室", "きょうしつ", "classroom", "فصل دراسي"),
+            ReadingVocabToken("趣味", "しゅみ", "hobby", "هواية"),
+            ReadingVocabToken("緊張する", "きんちょうする", "to feel nervous", "يتوتر")
+        ),
+        questions = listOf(
+            ComprehensionQuestion(
+                rMt("How many students were in the classroom?", "كم طالباً كان في الفصل؟", "Combien d'étudiants y avait-il ?", "Wie viele Schüler?", "¿Cuántos estudiantes había?", "教室里有多少学生？"),
+                listOf("Two", "Ten", "Twelve", "Twenty"), 2,
+                rMt("学生が十二人いました = twelve students.", "اثنا عشر طالباً.", "Douze étudiants.", "Zwölf Schüler.", "Doce estudiantes.", "十二名学生。")
+            ),
+            ComprehensionQuestion(
+                rMt("What did the speaker talk about in front of everyone?", "عن ماذا تحدث أمام الجميع؟", "De quoi a-t-il parlé ?", "Worüber sprach er?", "¿De qué habló?", "在大家面前说了什么？"),
+                listOf("Favorite food and family", "Name and hobbies", "Homework and test", "Travel plans"), 1,
+                rMt("自分の名前と趣味を話しました。", "الاسم والهوايات.", "Nom et loisirs.", "Name und Hobbys.", "Nombre y pasatiempos.", "名字和爱好。")
+            )
+        )
     )
 )

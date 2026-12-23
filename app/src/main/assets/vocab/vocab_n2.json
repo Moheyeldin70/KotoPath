@@ -2,7 +2,7 @@
   "packId": "n2_core",
   "jlptLevel": "N2",
   "schemaVersion": 1,
-  "contentVersion": "2.3.0",
+  "contentVersion": "2.4.0",
   "entries": [
     {
       "id": "v_n2_001",
@@ -3202,6 +3202,588 @@
         "academic",
         "policy"
       ],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_047",
+      "word": "妥当性",
+      "kanjiSpelling": "妥当性",
+      "reading": "だとうせい",
+      "furigana": "妥当性[だとうせい]",
+      "romaji": "datōsei",
+      "meanings": {
+        "en": "validity; soundness",
+        "ar": "صلاحية؛ منطقية",
+        "fr": "validité",
+        "de": "Stichhaltigkeit",
+        "es": "validez",
+        "zh": "合理性；妥当性"
+      },
+      "partOfSpeech": "noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Academic Vocabulary",
+      "categories": [
+        "Academic Vocabulary",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Logic"
+      ],
+      "example": {
+        "japanese": "提案の妥当性を専門家が検討した。",
+        "furigana": "提案[ていあん]の妥当性[だとうせい]を専門家[せんもんか]が検討[けんとう]した。",
+        "romaji": "Teian no datōsei o senmonka ga kentō shita.",
+        "translations": {
+          "en": "Experts examined the validity of the proposal.",
+          "ar": "درس الخبراء مدى وجاهة المقترح.",
+          "fr": "Les experts ont évalué la validité du projet.",
+          "de": "Experten prüften die Stichhaltigkeit des Vorschlags.",
+          "es": "Expertos evaluaron la validez de la propuesta.",
+          "zh": "专家们审查了该提案的合理性。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Abstract noun from 妥当 (appropriate/valid).",
+        "ar": "اسم مجرد مشتق من 妥当.",
+        "fr": "Nom abstrait de 妥当.",
+        "de": "Abstraktum von 妥当.",
+        "es": "De 妥当.",
+        "zh": "在妥当后加性构成抽象名词。"
+      },
+      "mnemonic": "Appropriate (妥当) + -ity (性).",
+      "commonMistake": "Very common in research and business writing.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_048",
+      "word": "見直し",
+      "kanjiSpelling": "見直し",
+      "reading": "みなおし",
+      "furigana": "見直[みなお]し",
+      "romaji": "minaoshi",
+      "meanings": {
+        "en": "review; revision; overhaul",
+        "ar": "مراجعة؛ إعادة نظر",
+        "fr": "révision",
+        "de": "Überprüfung",
+        "es": "revisión",
+        "zh": "重新审视；修改"
+      },
+      "partOfSpeech": "noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Politics & Government"
+      ],
+      "subcategories": [
+        "Policy"
+      ],
+      "example": {
+        "japanese": "現行の計画を見直す必要がある。",
+        "furigana": "現行[げんこう]の計画[けいかく]を見直[みなお]す必要[ひつよう]がある。",
+        "romaji": "Genkō no keikaku o minaosu hitsuyō ga aru.",
+        "translations": {
+          "en": "We need to review and revise the current plan.",
+          "ar": "نحتاج لإعادة النظر في الخطة الحالية.",
+          "fr": "Il faut réviser le plan actuel.",
+          "de": "Der aktuelle Plan muss überarbeitet werden.",
+          "es": "Hay que revisar el plan actual.",
+          "zh": "有必要重新审视现行计划。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Verb form: 見直す (godan).",
+        "ar": "الفعل: 見直す.",
+        "fr": "Verbe : 見直す.",
+        "de": "Verb: 見直す.",
+        "es": "Verbo: 見直す.",
+        "zh": "动词形式：見直す。"
+      },
+      "mnemonic": "Look (見) again to fix (直す)!",
+      "commonMistake": "Use 見直す for policy/law revisions.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_049",
+      "word": "軽減",
+      "kanjiSpelling": "軽減",
+      "reading": "けいげん",
+      "furigana": "軽減[けいげん]",
+      "romaji": "keigen",
+      "meanings": {
+        "en": "reduction; alleviation",
+        "ar": "تخفيف؛ تقليل",
+        "fr": "réduction; allègement",
+        "de": "Verringerung",
+        "es": "reducción; alivio",
+        "zh": "减轻；缓解"
+      },
+      "partOfSpeech": "noun / suru-verb",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Politics & Government",
+      "categories": [
+        "Politics & Government",
+        "Health & Body",
+        "Business & Economics"
+      ],
+      "subcategories": [
+        "Policy"
+      ],
+      "example": {
+        "japanese": "負担を軽減するための新しい支援策だ。",
+        "furigana": "負担[ふたん]を軽減[けいげん]するための新[あたら]しい支援策[しえんさく]だ。",
+        "romaji": "Futan o keigen suru tame no atarashii shiensaku da.",
+        "translations": {
+          "en": "It's a new support measure aimed at easing the burden.",
+          "ar": "إنها مبادرة دعم جديدة لتخفيف العبء.",
+          "fr": "Une nouvelle mesure pour alléger la charge.",
+          "de": "Eine neue Maßnahme zur Entlastung.",
+          "es": "Una nueva medida para aliviar la carga.",
+          "zh": "这是旨在减轻负担的新支援政策。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Often pairs with 負担, リスク, 痛み.",
+        "ar": "تُقترن مع العبء أو المخاطر أو الألم.",
+        "fr": "Avec charge, risque, douleur.",
+        "de": "Mit Last, Risiko, Schmerz.",
+        "es": "Con carga, riesgo, dolor.",
+        "zh": "常搭配負担を軽減する。"
+      },
+      "mnemonic": "Make light (軽) and decrease (減).",
+      "commonMistake": "Stronger and more formal than 減らす.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_050",
+      "word": "枠組み",
+      "kanjiSpelling": "枠組み",
+      "reading": "わくぐみ",
+      "furigana": "枠組[わくぐ]み",
+      "romaji": "wakugumi",
+      "meanings": {
+        "en": "framework",
+        "ar": "إطار عمل",
+        "fr": "cadre",
+        "de": "Rahmenwerk",
+        "es": "marco de trabajo",
+        "zh": "框架"
+      },
+      "partOfSpeech": "noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Academic Vocabulary",
+        "Programming & Software"
+      ],
+      "subcategories": [
+        "Structure"
+      ],
+      "example": {
+        "japanese": "国際協力の新たな枠組みが合意された。",
+        "furigana": "国際協力[こくさいきょうりょく]の新[あら]たな枠組[わくぐ]みが合意[ごうい]された。",
+        "romaji": "Kokusai kyōryoku no arata na wakugumi ga gōi sareta.",
+        "translations": {
+          "en": "A new framework for international cooperation was agreed upon.",
+          "ar": "تم الاتفاق على إطار عمل جديد للتعاون الدولي.",
+          "fr": "Un nouveau cadre de coopération a été adopté.",
+          "de": "Ein neuer Kooperationsrahmen wurde vereinbart.",
+          "es": "Se acordó un nuevo marco de cooperación.",
+          "zh": "就国际合作的新框架达成了共识。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Also translates 'framework' in software/law.",
+        "ar": "تُترجم أيضاً إطار عمل في البرمجة والقانون.",
+        "fr": "Cadre juridique ou logiciel.",
+        "de": "Rahmen in Recht oder Software.",
+        "es": "Marco legal o técnico.",
+        "zh": "在法律和软件领域均可使用。"
+      },
+      "mnemonic": "Frame (枠) assembled together (組み).",
+      "commonMistake": "Pairs with を構築する / を設ける.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_051",
+      "word": "恩恵",
+      "kanjiSpelling": "恩恵",
+      "reading": "おんけい",
+      "furigana": "恩恵[おんけい]",
+      "romaji": "onkei",
+      "meanings": {
+        "en": "benefit; blessing",
+        "ar": "فائدة؛ نعمة",
+        "fr": "bienfait; avantage",
+        "de": "Vorteil; Nutzen",
+        "es": "beneficio",
+        "zh": "恩惠；实惠"
+      },
+      "partOfSpeech": "noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Formal & Business Japanese",
+      "categories": [
+        "Formal & Business Japanese",
+        "Society & Culture"
+      ],
+      "subcategories": [
+        "Impact"
+      ],
+      "example": {
+        "japanese": "高速通信の恩恵を多くの人が受けている。",
+        "furigana": "高速通信[こうそくつうしん]の恩恵[おんけい]を多[おお]くの人[ひと]が受[う]けている。",
+        "romaji": "Kōsoku tsūshin no onkei o ōku no hito ga ukete iru.",
+        "translations": {
+          "en": "Many people receive the benefits of high-speed connectivity.",
+          "ar": "يستفيد كثيرون من نعمة الاتصال السريع.",
+          "fr": "Beaucoup profitent du haut débit.",
+          "de": "Viele profitieren vom schnellen Internet.",
+          "es": "Muchos disfrutan de la alta velocidad.",
+          "zh": "许多人受益于高速通信。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Standard collocation: 恩恵を受ける.",
+        "ar": "التعبير: 恩恵を受ける.",
+        "fr": "Collocation : を受ける.",
+        "de": "Kollokation: を受ける.",
+        "es": "Colocación: を受ける.",
+        "zh": "固定搭配：恩恵を受ける。"
+      },
+      "mnemonic": "Kindness (恩) + favor/grace (恵).",
+      "commonMistake": "More formal and grateful than 利益.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_052",
+      "word": "過密",
+      "kanjiSpelling": "過密",
+      "reading": "かみつ",
+      "furigana": "過密[かみつ]",
+      "romaji": "kamitsu",
+      "meanings": {
+        "en": "overcrowding; over-dense",
+        "ar": "ازدحام مفرط",
+        "fr": "surcharge; surpeuplement",
+        "de": "Überfüllung",
+        "es": "hacinamiento",
+        "zh": "过度密集；拥挤"
+      },
+      "partOfSpeech": "na-adjective / noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Geography"
+      ],
+      "subcategories": [
+        "Urban"
+      ],
+      "example": {
+        "japanese": "過密なスケジュールで体調を崩してしまった。",
+        "furigana": "過密[かみつ]なスケジュールで体調[たいちょう]を崩[くず]してしまった。",
+        "romaji": "Kamitsu na sukejūru de taichō o kuzushite shimatta.",
+        "translations": {
+          "en": "I fell ill due to an overly packed schedule.",
+          "ar": "تدهورت صحتي بسبب جدول مزدحم للغاية.",
+          "fr": "Mon emploi du temps surchargé m'a épuisé.",
+          "de": "Mein überfüllter Zeitplan machte mich krank.",
+          "es": "Mi agenda saturada me enfermó.",
+          "zh": "因日程过密把身体搞垮了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Used for cities (過密都市) and tight schedules.",
+        "ar": "للمدن المزدحمة والجداول المضغوطة.",
+        "fr": "Villes ou agendas.",
+        "de": "Städte oder Termine.",
+        "es": "Ciudades o agendas.",
+        "zh": "常说過密スケジュール、過密都市。"
+      },
+      "mnemonic": "Excessively (過) dense/tight (密).",
+      "commonMistake": "Opposite: 過疎 (depopulation).",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_053",
+      "word": "過疎",
+      "kanjiSpelling": "過疎",
+      "reading": "かそ",
+      "furigana": "過疎[かそ]",
+      "romaji": "kaso",
+      "meanings": {
+        "en": "depopulation; sparsity",
+        "ar": "ندرة السكان؛ هجرة ريفية",
+        "fr": "dépopulation",
+        "de": "Entvölkerung",
+        "es": "despoblación",
+        "zh": "人口过疏"
+      },
+      "partOfSpeech": "noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture",
+        "Geography"
+      ],
+      "subcategories": [
+        "Demographics"
+      ],
+      "example": {
+        "japanese": "地方の過疎化が進み、学校が統合された。",
+        "furigana": "地方[ちほう]の過疎化[かそか]が進[すす]み、学校[がっこう]が統合[とうごう]された。",
+        "romaji": "Chihō no kasoka ga susumi, gakkō ga tōgō sareta.",
+        "translations": {
+          "en": "Rural depopulation advanced and schools were merged.",
+          "ar": "تقدم تناقص السكان في الريف فدُمجت المدارس.",
+          "fr": "La dépopulation rurale a entraîné des fusions d'écoles.",
+          "de": "Die Landflucht führte zur Zusammenlegung von Schulen.",
+          "es": "La despoblación rural fusionó escuelas.",
+          "zh": "地方过疏化加剧，学校进行了合并。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Very common as 過疎化 (depopulation trend).",
+        "ar": "شائعة بصيغة 過疎化.",
+        "fr": "Souvent 過疎化.",
+        "de": "Oft 過疎化.",
+        "es": "Frecuente 過疎化.",
+        "zh": "新闻常说過疎化、過疎地域。"
+      },
+      "mnemonic": "Excessively (過) sparse (疎).",
+      "commonMistake": "Opposite of 過密 (overcrowding).",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_054",
+      "word": "普及率",
+      "kanjiSpelling": "普及率",
+      "reading": "ふきゅうりつ",
+      "furigana": "普及率[ふきゅうりつ]",
+      "romaji": "fukyūritsu",
+      "meanings": {
+        "en": "diffusion/adoption rate",
+        "ar": "معدل الانتشار",
+        "fr": "taux de pénétration",
+        "de": "Verbreitungsgrad",
+        "es": "tasa de adopción",
+        "zh": "普及率"
+      },
+      "partOfSpeech": "noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Technology & Computers",
+      "categories": [
+        "Technology & Computers",
+        "Business & Economics"
+      ],
+      "subcategories": [
+        "Statistics"
+      ],
+      "example": {
+        "japanese": "スマートフォンの普及率は九割を超えた。",
+        "furigana": "スマートフォンの普及率[ふきゅうりつ]は九割[きゅうわり]を超[こ]えた。",
+        "romaji": "Sumātofon no fukyūritsu wa kyūwari o koeta.",
+        "translations": {
+          "en": "The smartphone adoption rate has surpassed 90 percent.",
+          "ar": "تجاوز معدل انتشار الهواتف الذكية 90٪.",
+          "fr": "Le taux d'équipement dépasse 90 %.",
+          "de": "Die Smartphone-Verbreitung liegt über 90 %.",
+          "es": "La adopción de móviles supera el 90 %.",
+          "zh": "智能手机普及率已超过九成。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Derived from 普及 (spread) + 率 (rate).",
+        "ar": "مشتقة من 普及 + 率.",
+        "fr": "De 普及 + 率.",
+        "de": "Aus 普及 + 率.",
+        "es": "De 普及 + 率.",
+        "zh": "由普及（N2词）加率构成。"
+      },
+      "mnemonic": "Widely spread (普及) percentage (率).",
+      "commonMistake": "High-frequency business & exam noun.",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_055",
+      "word": "前向き",
+      "kanjiSpelling": "前向き",
+      "reading": "まえむき",
+      "furigana": "前向[まえむ]き",
+      "romaji": "maemuki",
+      "meanings": {
+        "en": "positive; forward-looking",
+        "ar": "إيجابي؛ متفائل",
+        "fr": "positif; constructif",
+        "de": "positiv; zukunftsorientiert",
+        "es": "positivo; constructivo",
+        "zh": "积极的；面向未来的"
+      },
+      "partOfSpeech": "na-adjective",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Personality",
+      "categories": [
+        "Personality",
+        "Formal & Business Japanese"
+      ],
+      "subcategories": [
+        "Mindset"
+      ],
+      "example": {
+        "japanese": "失敗しても前向きに捉える姿勢が大切だ。",
+        "furigana": "失敗[しっぱい]しても前向[まえむ]きに捉[とら]える姿勢[しせい]が大切[たいせつ]だ。",
+        "romaji": "Shippai shite mo maemuki ni toraeru shisei ga taisetsu da.",
+        "translations": {
+          "en": "Even after failing, keeping a positive mindset matters.",
+          "ar": "حتى بعد الفشل من المهم الحفاظ على نظرة إيجابية.",
+          "fr": "Même après un échec, restez positif.",
+          "de": "Auch nach Fehlern zählt eine positive Haltung.",
+          "es": "Ante el fallo, importa una actitud positiva.",
+          "zh": "即使失败，积极看待的态度也很重要。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Opposite: 後ろ向き (negative/backward-looking).",
+        "ar": "العكس: 後ろ向き.",
+        "fr": "Contraire : 後ろ向き.",
+        "de": "Gegenteil: 後ろ向き.",
+        "es": "Opuesto: 後ろ向き.",
+        "zh": "反义词：後ろ向き。"
+      },
+      "mnemonic": "Facing (向き) straight forward (前)!",
+      "commonMistake": "Used in both daily life and business (前向きに検討します).",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n2_056",
+      "word": "見通し",
+      "kanjiSpelling": "見通し",
+      "reading": "みとおし",
+      "furigana": "見通[みとお]し",
+      "romaji": "mitōshi",
+      "meanings": {
+        "en": "outlook; forecast; prospect",
+        "ar": "توقع؛ رؤية مستقبلية",
+        "fr": "perspective; prévision",
+        "de": "Aussicht; Prognose",
+        "es": "previsión; perspectiva",
+        "zh": "展望；预期；前景"
+      },
+      "partOfSpeech": "noun",
+      "jlptLevel": "N2",
+      "difficulty": 4,
+      "topic": "Business & Economics",
+      "categories": [
+        "Business & Economics",
+        "Abstract Concepts"
+      ],
+      "subcategories": [
+        "Planning"
+      ],
+      "example": {
+        "japanese": "回復の見通しはまだ立っていない。",
+        "furigana": "回復[かいふく]の見通[みとお]しはまだ立[た]っていない。",
+        "romaji": "Kaifuku no mitōshi wa mada tatte inai.",
+        "translations": {
+          "en": "There is still no clear prospect of recovery.",
+          "ar": "لا توجد رؤية واضحة للتعافي بعد.",
+          "fr": "Pas encore de perspective de reprise.",
+          "de": "Es gibt noch keine klare Erholungsperspektive.",
+          "es": "Aún no hay perspectiva de recuperación.",
+          "zh": "目前尚未形成明确的复苏预期。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "Collocation: 見通しが立つ / 明るい見通し.",
+        "ar": "التعبير: 見通しが立つ.",
+        "fr": "Collocation : が立つ.",
+        "de": "Kollokation: が立つ.",
+        "es": "Colocación: が立つ.",
+        "zh": "常用搭配：見通しが立つ。"
+      },
+      "mnemonic": "Seeing (見) all the way through (通し) to the future.",
+      "commonMistake": "Also means physical visibility along a road.",
+      "kanjiIds": [],
+      "tags": [],
       "jlptEstimated": false,
       "verificationStatus": "VERIFIED"
     }

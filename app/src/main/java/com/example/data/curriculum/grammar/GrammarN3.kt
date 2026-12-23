@@ -1176,6 +1176,106 @@ object GrammarN3 {
                 mt("Use dictionary form 見る + たびに.", "استخدم صيغة القاموس 見る + たびに.", "Forme dictionnaire 見る + たびに.", "Wörterbuchform 見る + たびに.", "Forma diccionario 見る + たびに.", "たびに前接动词辞书形：見るたびに。")),
             prerequisites = listOf("g_n5_032", "g_n4_016"),
             relatedIds = listOf("g_n3_022")
+        ),
+        lesson(
+            id = "g_n3_030", orderIndex = 30, level = JlptLevel.N3,
+            name = "〜に決まっている (Bound To / Definitely)",
+            structure = "Plain form (N・な-Adj no だ) + に決まっている",
+            formation = "Attach に決まっている directly to plain verbs, い-adj, な-adj stems, or nouns (polite: に決まっています).",
+            topic = "Probability & Certainty",
+            meaning = mt("is definitely / bound to be", "لا بد أن / مؤكد تماماً", "c'est certain que", "es ist bestimmt / sicher", "seguro que sí", "肯定是…… / 一定……"),
+            explanation = mt("Expresses strong, subjective conviction based on common sense or emotion — often slightly more conversational and emotional than 〜に違いない.", "تعبر عن قناعة شخصية جازمة تستند إلى المنطق السليم أو العاطفة.", "Conviction forte et naturelle.", "Starke subjektive Überzeugung.", "Convicción fuerte y natural.", "基于常识或情绪的强烈断定，语气比に違いない更口语。"),
+            politeForm = "おいしいに決まっています", casualForm = "おいしいに決まってる",
+            positiveForm = "勝つに決まっている", negativeForm = "来ないに決まっている",
+            conjugations = listOf(conj("Verb", "成功するに決まっています", "成功するに決まってる"), conj("Noun", "嘘に決まっています", "嘘に決まってる")),
+            examples = listOf(
+                ex("そんなに練習したんだから、合格するに決まっているよ。", "そんなに練習[れんしゅう]したんだから、合格[ごうかく]するに決[き]まっているよ。", mt("Since you practiced that much, you're bound to pass!", "بما أنك تدربت كثيراً فمن المؤكد أنك ستنجح!", "Vu ton entraînement, tu vas forcément réussir !", "Bei so viel Übung bestehst du sicher!", "Con tanta práctica, seguro que apruebas.", "你练了那么多，肯定能通过的！")),
+                ex("そんな安い話、嘘に決まっている。", "そんな安[やす]い話[はなし]、嘘[うそ]に決[き]まっている。", mt("A deal that cheap has to be a lie.", "عرض بهذا الرخص لا بد أنه كذب.", "Une telle offre est sûrement fausse.", "So ein billiges Angebot ist bestimmt gelogen.", "Eso tan barato seguro es mentira.", "那么便宜的事肯定是骗人的。"))
+            ),
+            usageSituations = mt("Encouraging friends, expressing confident common-sense guesses.", "تشجيع الأصدقاء والتوقع الواثق.", "Encourager, affirmer.", "Ermutigen, sicher vermuten.", "Animar, suponer con certeza.", "鼓励朋友或表示当然如此。"),
+            commonMistakes = "Never insert だ before に決まっている (*嘘だに決まっている×).",
+            exceptions = "In casual speech ている often contracts to てる.",
+            similarPatterns = listOf("〜に違いない", "〜はずだ"),
+            detailedComparison = "はずだ leans on objective proof; に違いない is formal deduction; に決まっている is passionate everyday certainty.",
+            memoryTip = "Already decided (決まっている) in the universe!",
+            exercise = exercise("It's raining heavily, so the game is definitely canceled: 雨だから試合は（　）に決まっている。", listOf("中止", "中止だ", "中止な", "中止の"), 0, mt("Nouns attach directly without だ/な/の.", "تتصل الأسماء مباشرة بدون だ أو な أو の.", "Le nom s'attache directement.", "Nomen direkt ohne だ.", "Sustantivo directo.", "名词直接接に決まっている，不加だ/な/の。")),
+            prerequisites = listOf("g_n3_003", "g_n3_004"),
+            relatedIds = listOf("g_n3_004")
+        ),
+        lesson(
+            id = "g_n3_031", orderIndex = 31, level = JlptLevel.N3,
+            name = "〜にわたって (Throughout / Spanning)",
+            structure = "N (time / space / count) + にわたって / にわたる N",
+            formation = "Attach にわたって before a verb/clause, or にわたる before a noun.",
+            topic = "Scope & Duration",
+            meaning = mt("over / throughout / spanning", "على مدى / طوال / عبر", "tout au long de / sur", "über ... hinweg", "a lo largo de", "长达…… / 遍及……"),
+            explanation = mt("Highlights the impressive breadth or continuous span of time, distance, or categories involved in an event.", "تبرز اتساع النطاق أو طول المدة الزمنية أو المساحة التي يغطيها حدث ما.", "Souligne l'ampleur d'une durée ou d'un espace.", "Betont die Länge oder Breite einer Zeit-/Raumspanne.", "Destaca la extensión o duración.", "强调时间、空间、范围或数量之长之广。"),
+            politeForm = "三日間にわたって開催されました", casualForm = "三日間にわたって開かれた",
+            positiveForm = "全国にわたる調査", negativeForm = "N/A",
+            conjugations = listOf(conj("Clause", "十年間にわたって研究した", "広範囲にわたって"), conj("Modifier", "三時間にわたる会議", "全国にわたる放送")),
+            examples = listOf(
+                ex("その祭りは三日間にわたって行われた。", "その祭[まつ]りは三日間[みっかかん]にわたって行[おこな]われた。", mt("The festival was held over three days.", "أقيم المهرجان على مدى ثلاثة أيام.", "Le festival s'est déroulé sur trois jours.", "Das Fest fand über drei Tage hinweg statt.", "El festival duró tres días.", "那个节庆活动连续举办了三天。")),
+                ex("長年にわたる努力がようやく実を結んだ。", "長年[ながねん]にわたる努力[どりょく]がようやく実[み]を結[むす]んだ。", mt("Years of sustained effort finally bore fruit.", "أثمرت سنوات طويلة من الجهد أخيراً.", "Des années d'efforts ont enfin porté leurs fruits.", "Jahrelange Mühe trug endlich Früchte.", "Años de esfuerzo por fin dieron frutos.", "多年的努力终于结出了硕果。"))
+            ),
+            usageSituations = mt("News reports, biographies, academic summaries, weather advisories.", "الأخبار والسير والتقارير العلمية.", "Actualités, résumés.", "Nachrichten, Berichte.", "Noticias, informes.", "新闻报道、总结报告、持续时间说明。"),
+            commonMistakes = "Use にわたる (not にわたって) when directly modifying a noun.",
+            exceptions = "Short spans usually use 間 or 中 instead of にわたって.",
+            similarPatterns = listOf("〜を通じて", "〜にかけて"),
+            detailedComparison = "にわたって stresses the entire unbroken span; にかけて stresses a fuzzy start-to-end window.",
+            memoryTip = "渡る (cross over) spans the whole bridge from end to end!",
+            exercise = exercise("The research lasted over ten years: 十年（　）研究を続けた。", listOf("にわたる", "にわたって", "にかけて", "によって"), 0, mt("Directly modifying the noun 研究 takes にわたる.", "قبل الاسم مباشرة نستخدم にわたる.", "Devant un nom : にわたる.", "Vor Nomen: にわたる.", "Antes de sustantivo: にわたる.", "直接修饰名词研究用にわたる。")),
+            prerequisites = listOf("g_n5_029", "g_n3_020"),
+            relatedIds = listOf("g_n3_020")
+        ),
+        lesson(
+            id = "g_n3_032", orderIndex = 32, level = JlptLevel.N3,
+            name = "〜さえ〜ば (If Only / As Long As)",
+            structure = "N + さえ + V(ば) / V(ます-stem) + さえすれば",
+            formation = "Mark the single essential condition with さえ, then put the following predicate into conditional ば-form.",
+            topic = "Conditions",
+            meaning = mt("if only / as long as", "فقط لو / طالما أن", "pourvu que / il suffit que", "solange nur / wenn nur", "con tal de que / si solo", "只要……就……"),
+            explanation = mt("Pinpoints the ONE indispensable requirement needed for a desired outcome: nothing else matters if that condition is met.", "تحدد الشرط الوحيد الكافي لتحقيق النتيجة المنشودة.", "Isole la condition unique suffisante.", "Hebt die eine entscheidende Bedingung hervor.", "Marca la única condición necesaria.", "突出唯一必备条件：只要满足这一条，其余都不在话下。"),
+            politeForm = "時間さえあれば行けます", casualForm = "時間さえあれば行ける",
+            positiveForm = "健康でありさえすればいい", negativeForm = "無理さえしなければ大丈夫",
+            conjugations = listOf(conj("Noun", "お金さえあれば", "やる気さえあれば"), conj("Verb", "努力しさえすれば", "練習しさえすれば")),
+            examples = listOf(
+                ex("毎日少しずつ練習しさえすれば、必ず上達します。", "毎日[まいにち]少[すこ]しずつ練習[れんしゅう]しさえすれば、必[かなら]ず上達[じょうたつ]します。", mt("As long as you practice a little every day, you will definitely improve.", "طالما تتدرب قليلاً كل يوم، فستتقدم حتماً.", "Pourvu que vous pratiquiez chaque jour, vous progresserez.", "Solange Sie täglich üben, verbessern Sie sich sicher.", "Con que practiques cada día, mejorarás.", "只要每天坚持练习一点，就一定会进步。")),
+                ex("健康でありさえすれば、他に何もいりません。", "健康[けんこう]でありさえすれば、他[ほか]に何[なに]もいりません。", mt("As long as I have my health, I need nothing else.", "طالما أنني بصحة جيدة لا أحتاج لشيء آخر.", "Tant que j'ai la santé, je n'ai besoin de rien d'autre.", "Solange ich gesund bin, brauche ich nichts weiter.", "Mientras tenga salud, no necesito nada más.", "只要身体健康，别的什么都不要。"))
+            ),
+            usageSituations = mt("Setting minimum criteria, offering encouragement, expressing priorities.", "وضع الحد الأدنى والتشجيع وترتيب الأولويات.", "Critère minimal, priorité.", "Mindestbedingung.", "Prioridad mínima.", "强调唯一核心条件。"),
+            commonMistakes = "Don't forget the conditional ば/なら ending after さえ.",
+            exceptions = "With い-adj: 安くさえあれば; な-adj/N: 静かでさえあれば.",
+            similarPatterns = listOf("〜ば", "〜だけ"),
+            detailedComparison = "Simple 〜ば states a condition neutrally; 〜さえ〜ば emphasizes it is the sole condition required.",
+            memoryTip = "さえ zooms a spotlight onto the ONE requirement.",
+            exercise = exercise("As long as there is time, I want to go: 時間（　）あれば行きたいです。", listOf("さえ", "しか", "だけ", "まで"), 0, mt("Pair さえ with 〜ば for 'as long as'.", "اقتران さえ بـ 〜ば يعطي معنى «طالما أن».", "さえ + 〜ば = pourvu que.", "さえ + 〜ば = solange nur.", "さえ + 〜ば = con tal de que.", "固定搭配さえ〜ば。")),
+            prerequisites = listOf("g_n4_015"),
+            relatedIds = listOf("g_n4_015", "g_n3_022")
+        ),
+        lesson(
+            id = "g_n3_033", orderIndex = 33, level = JlptLevel.N3,
+            name = "〜てたまらない (Unbearably / Dying To)",
+            structure = "Adj(て-form) / V(て-form) + たまらない",
+            formation = "Attach たまらない (polite: たまりません) to the て-form of feelings, bodily sensations, or 〜たい desires.",
+            topic = "Emotions & Degree",
+            meaning = mt("unbearably / terribly / dying to", "لا يُطاق / بشدة لا تُوصف", "terriblement / insupportablement", "unerträglich / unbändig", "insoportablemente / morir por", "……得受不了；非常想……"),
+            explanation = mt("Expresses an overwhelming natural emotion or physical urge that the speaker simply cannot hold back (usually first-person).", "تعبّر عن شعور أو رغبة جارفة لا يستطيع المتكلم كبحها.", "Émotion ou sensation irrépressible.", "Überwältigendes Gefühl oder Verlangen.", "Sensación abrumadora.", "表示难以忍受的强烈感情、生理感觉或迫切愿望。"),
+            politeForm = "会いたくてたまりません", casualForm = "会いたくてたまらない",
+            positiveForm = "眠くてたまらない", negativeForm = "N/A",
+            conjugations = listOf(conj("い-Adj", "暑くてたまらない", "嬉しくてたまらない"), conj("な-Adj", "残念でたまらない", "心配でたまらない"), conj("Desire", "行きたくてたまらない", "食べたくてたまらない")),
+            examples = listOf(
+                ex("試験に受かって、嬉しくてたまらない。", "試験[しけん]に受[う]かって、嬉[うれ]しくてたまらない。", mt("I passed the exam and I'm unbelievably happy!", "نجحت في الاختبار وأنا سعيد إلى أبعد حد!", "J'ai réussi et je suis fou de joie !", "Ich habe bestanden und bin überglücklich!", "Aprobé y estoy feliz a más no poder.", "考试通过了，高兴得不得了！")),
+                ex("家族に会いたくてたまりません。", "家族[かぞく]に会[あ]いたくてたまりません。", mt("I'm dying to see my family.", "أشتاق لرؤية عائلتي بشدة لا توصف.", "J'ai terriblement hâte de revoir ma famille.", "Ich vermisse meine Familie wahnsinnig.", "Me muero por ver a mi familia.", "我想见家人想得受不了。"))
+            ),
+            usageSituations = mt("Strong first-person feelings, cravings, longing, heat/cold/exhaustion.", "المشاعر الشخصية القوية والشوق والإرهاق.", "Émotions fortes, envie.", "Starke Gefühle.", "Emociones intensas.", "表达极度开心、担心、想念或冷热困倦。"),
+            commonMistakes = "Avoid describing third-person feelings directly unless quoting or adding 〜ようだ / 〜そうだ.",
+            exceptions = "Slightly softer cousin: 〜てしかたがない.",
+            similarPatterns = listOf("〜てしかたがない", "〜すぎる"),
+            detailedComparison = "〜すぎる judges something negatively as excessive; 〜てたまらない captures raw personal overwhelm.",
+            memoryTip = "たまらない = cannot endure/contain it anymore!",
+            exercise = exercise("I'm so sleepy I can't stand it: 今日は（　）たまらない。", listOf("眠くて", "眠いで", "眠かった", "眠いなら"), 0, mt("い-adjective 眠い converts to て-form 眠くて.", "صفة い تتحول إلى 眠くて.", "Adjectif い → 眠くて.", "い-Adjektiv → 眠くて.", "Adjetivo い → 眠くて.", "い形容词接たまらない需用て形眠くて。")),
+            prerequisites = listOf("g_n5_015", "g_n5_022"),
+            relatedIds = listOf("g_n5_030")
         )
     )
 }
