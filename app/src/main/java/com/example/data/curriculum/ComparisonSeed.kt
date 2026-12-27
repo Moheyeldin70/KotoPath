@@ -349,6 +349,440 @@ object ComparisonSeed {
                     mt("I gave my brother a watch, and my mother gave me a scarf.", "أعطيتُ أخي ساعة، وأعطتني أمي وشاحاً.", "J'ai offert une montre à mon frère ; ma mère m'a offert une écharpe.", "Ich gab meinem Bruder eine Uhr, meine Mutter mir einen Schal.", "Di un reloj a mi hermano y mi madre me dio una bufanda.", "我给了弟弟一块表，妈妈给了我一条围巾。"))
             ),
             commonMistakes = "Using あげる when someone gives something to you."
+        ),
+        GrammarComparison(
+            id = "gd_025", left = "ところだ", right = "たばかり", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("just did ~", "فعلت للتو", "venir de faire", "gerade erst getan", "acabar de hacer", "刚刚……"),
+            mainDifference = mt("V-たところだ is strictly objective and immediate (seconds/minutes ago). V-たばかり reflects the speaker's subjective feeling of recency — even days or months later!", "V-たところだ موضوعية وفورية (قبل لحظات فقط)، أما V-たばかり فتعبر عن شعور ذاتي بالقرب الزمني حتى لو مرّ أسبوع أو شهر.", "たところだ = objectif et immédiat ; たばかり = ressenti subjectif.", "たところだ = unmittelbar; たばかり = subjektiv kürzlich.", "たところだ = inmediato; たばかり = subjetivo.", "たところだ客观强调刚结束瞬间；たばかり强调说话人主观觉得没多久。"),
+            whenLeft = mt("Just hung up, just finished eating, just walked in the door.", "لحظة الانتهاء الفوري من الفعل.", "Action tout juste achevée.", "Sekunden/Minuten nach Ende.", "Justo al terminar.", "几秒或几分钟前刚结束。"),
+            whenRight = mt("Moved to Japan last month, bought a phone last week, just graduated.", "أحداث يشعر المتكلم بأنها جديدة عليه.", "Événement ressenti comme récent.", "Vor Tagen/Monaten, gefühlt neu.", "Algo sentido como reciente.", "上周买的、上月来的等主观新近感。"),
+            interchangeable = "When something literally just finished moments ago (さっき帰ったところ / 帰ったばかり).",
+            notInterchangeable = "*先月来たところだ× (unnatural!) → 先月来たばかりだ○.",
+            examples = listOf(
+                ExampleSentence("今着いたところです。／ 先月、日本に来たばかりです。", "今着[いまつ]いたところです。／ 先月[せんげつ]、日本[にほん]に来[き]たばかりです。", "Ima tsuita tokoro desu. / Sengetsu, Nihon ni kita bakari desu.",
+                    mt("I just arrived right now. / I just came to Japan last month.", "وصلتُ الآن تماماً. / جئتُ إلى اليابان الشهر الماضي فقط.", "Je viens d'arriver. / Je suis arrivé au Japon le mois dernier.", "Bin gerade angekommen. / Kam erst letzten Monat nach Japan.", "Acabo de llegar. / Llegué a Japón el mes pasado.", "我刚刚才到。／ 我上个月才刚来日本。"))
+            ),
+            commonMistakes = "Using 〜ところだ with distant time adverbs like 先週 or 先月."
+        ),
+        GrammarComparison(
+            id = "gd_026", left = "間", right = "間に", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("while / during", "طوال / خلال", "pendant", "während", "mientras / durante", "在……期间"),
+            mainDifference = mt("間 (no に) pairs with a continuous action spanning the ENTIRE duration. 間に (with に) marks a single event happening at ONE point inside that period.", "間 (بدون に) لحدث يستمر طوال المدة كلها، و間に (مع に) لحدث واحد يقع في لحظة داخل المدة.", "間 = toute la durée ; 間に = à un moment pendant.", "間 = gesamte Dauer; 間に = irgendwann darin.", "間 = todo el lapso; 間に = un momento dentro.", "間表示贯穿整个期间；間に表示在该期间内发生一次。"),
+            whenLeft = mt("Reading all summer, waiting the whole meeting (ずっと〜していた).", "فعل مستمر طوال الوقت المذكور.", "Action continue sur tout l'intervalle.", "Durchgehende Handlung.", "Acción continua.", "一直持续的动作。"),
+            whenRight = mt("A package arriving while sleeping, making a call during lunch break.", "حدث عابر أو مكتمل أثناء فترة أخرى.", "Événement ponctuel pendant.", "Einmaliges Ereignis.", "Evento puntual.", "在某时段内完成的单一动作。"),
+            interchangeable = "Rarely interchangeable — adding or dropping に changes the aspect completely.",
+            notInterchangeable = "*赤ちゃんが寝ている間、郵便が来ました× → 寝ている間に○.",
+            examples = listOf(
+                ExampleSentence("私がシャワーを浴びている間に、電話がありました。", "私[わたし]がシャワーを浴[あ]びている間[あいだ]に、電話[でんわ]がありました。", "Watashi ga shawā o abite iru aida ni, denwa ga arimashita.",
+                    mt("There was a phone call while I was taking a shower.", "رنّ الهاتف بينما كنت أستحم.", "On a appelé pendant ma douche.", "Während ich duschte, rief jemand an.", "Llamaron mientras me duchaba.", "我洗澡期间来了通电话。"))
+            ),
+            commonMistakes = "Forgetting に when an event only takes a moment inside a longer window."
+        ),
+        GrammarComparison(
+            id = "gd_027", left = "尊敬語", right = "謙譲語", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("polite respect language (keigo)", "لغة الاحترام اليابانية (كيغو)", "langage de politesse (keigo)", "Höflichkeitssprache (Keigo)", "lenguaje de respeto (keigo)", "敬语"),
+            mainDifference = mt("尊敬語 raises the actions of the OTHER person (boss, teacher, guest). 謙譲語 lowers YOUR OWN actions (or your in-group's) toward them.", "尊敬語 ترفع من شأن فعل المخاطب أو الغائب المحترم، و謙譲語 تخفض من شأن فعلك أنت احتراماً له.", "尊敬語 élève l'autre ; 謙譲語 abaisse sa propre action.", "尊敬語 hebt andere; 謙譲語 senkt eigene Handlungen.", "尊敬語 eleva al otro; 謙譲語 humilla la propia acción.", "尊敬语抬高对方动作；谦让语谦称自己一方的动作。"),
+            whenLeft = mt("お読みになる, いらっしゃる, 召し上がる, おっしゃる, ご覧になる.", "لأفعال المعلم والمدير والعميل.", "Pour le client, le prof, le chef.", "Für Kunden, Lehrer, Vorgesetzte.", "Para superiores y clientes.", "用于老师、上司、客人。"),
+            whenRight = mt("お読みする, 参る, いただく, 申す, 伺う, いたす.", "لأفعالك أنت عند مخاطبة من تحترمهم.", "Pour vos propres actions respectueuses.", "Für eigene bescheidene Handlungen.", "Para acciones propias.", "用于自己对尊长的行为。"),
+            interchangeable = "Never interchangeable — swapping them reverses who is being respected!",
+            notInterchangeable = "*私が召し上がります× (sounds arrogant) → 私がいただきます○.",
+            examples = listOf(
+                ExampleSentence("先生はもういらっしゃいましたか。／ 私が駅までご案内いたします。", "先生[せんせい]はもういらっしゃいましたか。／ 私[わたし]が駅[えき]までご案内[あんない]いたします。", "Sensei wa mō irasshaimashita ka. / Watashi ga eki made goannai itashimasu.",
+                    mt("Has the teacher arrived yet? / I will guide you to the station.", "هل وصل الأستاذ بالفعل؟ / سأرشدك بنفسي إلى المحطة.", "Le professeur est-il arrivé ? / Je vous guide à la gare.", "Ist der Lehrer schon da? / Ich begleite Sie zum Bahnhof.", "¿Ya llegó el profesor? / Le guío a la estación.", "老师已经到了吗？／ 我来带您去车站。"))
+            ),
+            commonMistakes = "Using honorific verbs like おっしゃる or いらっしゃる for yourself."
+        ),
+        GrammarComparison(
+            id = "gd_028", left = "つもりだ", right = "予定だ", jlptLevel = JlptLevel.N4,
+            sharedMeaning = mt("plan to / going to", "يخطط لـ / من المقرر أن", "prévoir de", "vorhaben / geplant sein", "planear / estar previsto", "打算 / 预定"),
+            mainDifference = mt("つもりだ expresses a personal, subjective intention or willpower. 予定だ states an objective schedule or official arrangement.", "つもりだ تعبر عن نية وإرادة شخصية، و予定だ تصف جدولاً زمنياً أو موعداً رسمياً.", "つもりだ = intention personnelle ; 予定だ = programme officiel.", "つもりだ = persönliche Absicht; 予定だ = fester Zeitplan.", "つもりだ = intención; 予定だ = horario oficial.", "つもりだ偏主观意愿与打算；予定だ偏客观日程安排。"),
+            whenLeft = mt("Resolutions, study goals, personal decisions (毎日走るつもりです).", "القرارات والأهداف الشخصية.", "Résolutions et projets personnels.", "Eigene Vorsätze.", "Metas personales.", "个人决心和打算。"),
+            whenRight = mt("Flight arrivals, business meetings, event calendars (会議は3時の予定です).", "مواعيد الرحلات والاجتماعات الرسمية.", "Horaires de vol, réunions.", "Flüge, Meetings, Kalender.", "Vuelos y reuniones.", "航班时刻、会议日程。"),
+            interchangeable = "Casual personal trips (来月京都へ行くつもり / 行く予定).",
+            notInterchangeable = "*電車は五時に到着するつもりです× → 到着する予定です○ (trains don't have willpower!).",
+            examples = listOf(
+                ExampleSentence("来月留学するつもりです。飛行機は八時に出る予定です。", "来月留学[らいげつりゅうがく]するつもりです。飛行機[ひこうき]は八時[はちじ]に出[で]る予定[よてい]です。", "Raigetsu ryūgaku suru tsumori desu. Hikōki wa hachiji ni deru yotei desu.",
+                    mt("I intend to study abroad next month. The plane is scheduled to leave at 8.", "أنوي الدراسة بالخارج الشهر القادم. من المقرر إقلاع الطائرة الثامنة.", "Je pars étudier le mois prochain. L'avion décolle à 8h.", "Ich will nächsten Monat im Ausland studieren. Abflug um 8 Uhr.", "Planeo estudiar fuera el mes próximo. El vuelo sale a las 8.", "我打算下个月留学。飞机预定八点起飞。"))
+            ),
+            commonMistakes = "Using つもりだ for inanimate objects (trains, meetings, weather)."
+        ),
+        GrammarComparison(
+            id = "gd_029", left = "わりには", right = "にしては", jlptLevel = JlptLevel.N3,
+            sharedMeaning = mt("considering ~ / for a ~", "بالنظر إلى / بالنسبة لـ", "pour un(e) / compte tenu de", "für ~ / angesichts", "para ser / considerando", "照……来看 / 作为……来说"),
+            mainDifference = mt("わりには weighs a general scale or proportion (price, effort, age). にしては compares a case against a specific benchmark category or role.", "わりには تقيس على معيار نسبي عام (السعر/الجهد)، وにしては تقارن بفئة أو دور محدد تماماً.", "わりには = proportion générale ; にしては = norme précise.", "わりには = Verhältnis; にしては = konkreter Maßstab.", "わりには = proporción; にしては = estándar concreto.", "わりには侧重比例反差；にしては侧重特定身份或标准反差。"),
+            whenLeft = mt("Prices, amount of studying, general effort (安いわりに美味しい).", "السعر والوقت وكمية الجهد.", "Prix, temps, effort.", "Preis, Mühe, Zeit.", "Precio y esfuerzo.", "价格、努力量等比例对比。"),
+            whenRight = mt("Specific labels/dates with NO の (プロにしては / 真冬にしては).", "فئة محددة أو تاريخ محدد دون の.", "Catégorie/date sans の.", "Konkrete Rolle ohne の.", "Rol o fecha sin の.", "具体身份、季节等（名词后不加の）。"),
+            interchangeable = "Age/duration phrases slightly overlap (年のわりに / 六十歳にしては).",
+            notInterchangeable = "*プロのにしては× → プロにしては○.",
+            examples = listOf(
+                ExampleSentence("安いわりに美味しい。／ 初心者にしてはとても上手だ。", "安[やす]いわりに美味[おい]しい。／ 初心者[しょしんしゃ]にしてはとても上手[じょうず]だ。", "Yasui wari ni oishii. / Shoshinsha ni shite wa totemo jōzu da.",
+                    mt("Delicious considering it's cheap. / Very skilled for a beginner.", "لذيذ بالنظر إلى رخصه. / بارع جداً بالنسبة لمبتدئ.", "Bon pour le prix. / Très doué pour un débutant.", "Lecker für den Preis. / Gut für einen Anfänger.", "Rico para su precio. / Muy hábil para ser novato.", "以这价格算很美味。／ 作为初学者非常厉害。"))
+            ),
+            commonMistakes = "Inserting の before にしては after nouns."
+        ),
+        GrammarComparison(
+            id = "gd_030", left = "がち", right = "ぎみ", jlptLevel = JlptLevel.N3,
+            sharedMeaning = mt("prone to / slightly ~", "يميل إلى / قليل من", "tendance à / un peu", "neigend zu / leicht", "propenso a / un poco", "容易…… / 有点……"),
+            mainDifference = mt("がち describes a frequent, recurring negative tendency or habit. ぎみ describes a mild current symptom or slight temporary state.", "がち تصف ميلاً متكرراً وعادة سلبية، وぎみ تصف عَرَضاً حالياً خفيفاً أو حالة مؤقتة.", "がち = habitude fréquente ; ぎみ = léger état actuel.", "がち = häufige Tendenz; ぎみ = leichter Zustand.", "がち = hábito frecuente; ぎみ = síntoma leve.", "がち强调反复发生的消极倾向；ぎみ强调当下轻微的状态或苗头。"),
+            whenLeft = mt("Often late, prone to illness, forgetting (休みがち, 曇りがち).", "العادات المتكررة والميل العام.", "Tendances régulières.", "Wiederkehrende Neigung.", "Tendencia repetida.", "经常请假、多云等高频倾向。"),
+            whenRight = mt("A touch of a cold, running slightly late today (風邪ぎみ, 遅れぎみ).", "البوادر الخفيفة الحالية.", "Symptôme débutant.", "Leichte Anzeichen.", "Estado pasajero leve.", "有点感冒、略微滞后等轻微现状。"),
+            interchangeable = "Rarely exact matches — swapping shifts frequency vs mildness.",
+            notInterchangeable = "Saying *風邪がち feels odd for today's mild sniffle → 風邪ぎみ○.",
+            examples = listOf(
+                ExampleSentence("最近休みがちですが、今日は少し風邪ぎみです。", "最近休[さいきんやす]みがちですが、今日[きょう]は少[すこ]し風邪[かぜ]ぎみです。", "Saikin yasumigachi desu ga, kyō wa sukoshi kazegimi desu.",
+                    mt("I've tended to take days off lately, and today I have a touch of a cold.", "أميل للغياب مؤخراً، واليوم أشعر ببداية زكام.", "Souvent absent récemment, aujourd'hui j'ai un petit rhume.", "Zuletzt oft gefehlt, heute leicht erkältet.", "Últimamente falto mucho y hoy estoy algo resfriado.", "最近容易请假，今天有点感冒。"))
+            ),
+            commonMistakes = "Using either suffix for strongly positive compliments."
+        ),
+        GrammarComparison(
+            id = "gd_031", left = "というより", right = "というか", jlptLevel = JlptLevel.N3,
+            sharedMeaning = mt("rather than / or rather", "بدلاً من / أو بالأحرى", "plutôt que / ou plutôt", "eher als / oder besser", "más que / o más bien", "与其说 / 或者说"),
+            mainDifference = mt("というより firmly replaces label A with the more accurate label B. というか softly hesitates or searches for a better word in casual speech.", "というより تستبدل الوصف الأول بوصف أدقّ، وというか تلطف وتراجع الصياغة بعفوية.", "というより = correction nette ; というか = hésitation douce.", "というより = klare Korrektur; というか = weiches Suchen.", "というより = precisión; というか = matiz oral.", "というより明确更正描述；というか口语中委婉改口或补充。"),
+            whenLeft = mt("Clear comparisons in essays, reviews, and explanations.", "المقارنة الدقيقة في الشرح والمقالات.", "Précision structurée.", "Klare Nuance.", "Descripción precisa.", "书面或明确区分两个说法。"),
+            whenRight = mt("Natural spoken hedging (緊張しているというか、ワクワクしている).", "المحادثة اليومية التلقائية.", "Reformulation spontanée.", "Spontane Rede.", "Habla coloquial.", "口语自然斟酌措辞。"),
+            interchangeable = "Often both work in relaxed descriptions with slight tone shifts.",
+            notInterchangeable = "Formal reports strongly prefer というより over conversational というか.",
+            examples = listOf(
+                ExampleSentence("涼しいというより寒い。／ 緊張というか、ワクワクする。", "涼[すず]しいというより寒[さむ]い。／ 緊張[きんちょう]というか、ワクワクする。", "Suzushii to iu yori samui. / Kinchō to iu ka, wakuwaku suru.",
+                    mt("Rather than cool, it's cold. / Nervous, or rather excited.", "بدلاً من منعش فهو بارد. / متوتر، أو بالأحرى متحمس.", "Froid plutôt que frais. / Tendu, ou plutôt excité.", "Eher kalt als kühl. / Nervös oder eher aufgeregt.", "Más que fresco, frío. / Nervioso o más bien emocionado.", "与其说凉爽不如说冷。／ 紧张，或者说兴奋。"))
+            ),
+            commonMistakes = "Adding だ before というより after nouns."
+        ),
+        GrammarComparison(
+            id = "gd_032", left = "ことになっている", right = "ことにしている", jlptLevel = JlptLevel.N3,
+            sharedMeaning = mt("supposed to / rule vs habit", "مقرّر كقاعدة مقابل عادة شخصية", "règle fixée vs habitude personnelle", "Regel vs. eigene Gewohnheit", "regla vs hábito personal", "规定如此 vs 自己坚持"),
+            mainDifference = mt("ことになっている states an EXTERNAL rule, schedule, or social norm. ことにしている states a PERSONAL habit or rule YOU chose to follow.", "ことになっている تعبر عن قاعدة أو موعد خارجي، وことにしている عن عادة شخصية قررتها بنفسك.", "ことになっている = règle externe ; ことにしている = règle personnelle.", "ことになっている = Regel; ことにしている = Vorsatz.", "ことになっている = norma; ことにしている = hábito propio.", "ことになっている指外部规定或安排；ことにしている指个人坚持的习惯。"),
+            whenLeft = mt("Company rules, library bans, scheduled events.", "قوانين العمل والمكتبة والمواعيد الرسمية.", "Règlements officiels.", "Feste Regeln.", "Normas externas.", "公司规定、学校制度、既定日程。"),
+            whenRight = mt("Daily jogging, limiting coffee, journaling every night.", "الرياضة اليومية أو تنظيم الأكل أو المذاكرة.", "Habitudes personnelles.", "Eigene Routinen.", "Rutinas personales.", "每天跑步、睡前读书等自律习惯。"),
+            interchangeable = "Never interchangeable — one is external, one is personal choice.",
+            notInterchangeable = "*ここでは靴を脱ぐことにしています× (for a public rule) → ことになっています○.",
+            examples = listOf(
+                ExampleSentence("毎朝走ることにしています。この部屋は禁煙のことになっています。", "毎朝走[まいあさはし]ることにしています。この部屋[へや]は禁煙[きんえん]のことになっています。", "Maiasa hashiru koto ni shite imasu. Kono heya wa kin'en no koto ni natte imasu.",
+                    mt("I make it a rule to run every morning. Smoking is prohibited in this room.", "أحرص على الجري كل صباح. التدخين ممنوع في هذه الغرفة.", "Je cours chaque matin. Ici, interdiction de fumer.", "Ich jogge jeden Morgen. Hier gilt Rauchverbot.", "Corro cada mañana. Está prohibido fumar aquí.", "我坚持每天早上跑步。这个房间规定禁止吸烟。"))
+            ),
+            commonMistakes = "Swapping する (personal) and なる (external)."
+        ),
+        GrammarComparison(
+            id = "gd_033", left = "っぱなし", right = "たまま", jlptLevel = JlptLevel.N3,
+            sharedMeaning = mt("leaving ~ in that state", "ترك الشيء على حاله", "laisser tel quel", "etwas so belassen", "dejar así", "保持……状态"),
+            mainDifference = mt("たまま is neutral and works for any unchanged state (including clothes or memories). っぱなし carries a stronger nuance of carelessness, neglect, or exhaustion.", "たまま محايدة لأي حالة بقيت كما هي، وっぱなし توحي بالإهمال أو الإرهاق أو الترك غير المرغوب.", "たまま = neutre ; っぱなし = négligence ou fatigue.", "たまま = neutral; っぱなし = Nachlässigkeit.", "たまま = neutro; っぱなし = descuido.", "たまま中性客观；っぱなし多带疏忽没关好或一直保持的疲惫感。"),
+            whenLeft = mt("Leaving lights/water/windows open carelessly, or standing for hours.", "ترك الأنوار أو النوافذ مفتوحة أو الوقوف طويلاً.", "Oublis ou longue station.", "Offen gelassen.", "Descuidos cotidianos.", "忘关水电门窗、长时间站立等。"),
+            whenRight = mt("Wearing shoes indoors, sleeping with glasses on, neutral static states.", "الوصف المحايد لأي حالة ثابتة.", "États neutres inchangés.", "Neutrale Zustände.", "Estados neutros.", "穿着鞋、戴着眼镜睡着等客观描述。"),
+            interchangeable = "Open windows/lights often allow both (開けっぱなし / 開けたまま).",
+            notInterchangeable = "*コートを着っぱなし× is harsh/odd → コートを着たまま○.",
+            examples = listOf(
+                ExampleSentence("電気をつけっぱなしにして寝た。／ 靴を履いたまま入った。", "電気[でんき]をつけっぱなしにして寝[ね]た。／ 靴[くつ]を履[は]いたまま入[はい]った。", "Denki o tsukeppanashi ni shite neta. / Kutsu o haita mama haitta.",
+                    mt("I slept leaving the light on. / Entered with shoes still on.", "نمت تاركاً الضوء مشغلاً. / دخل وهو مرتدٍ حذاءه.", "Dormi lumière allumée. / Entré en chaussures.", "Schlief bei Licht. / Ging mit Schuhen hinein.", "Dormí con la luz encendida. / Entró con zapatos.", "开着灯睡着了。／ 穿着鞋进来了。"))
+            ),
+            commonMistakes = "Attaching っぱなし to the て-form instead of the ます-stem."
+        ),
+        GrammarComparison(
+            id = "gd_034", left = "だけあって", right = "だけに", jlptLevel = JlptLevel.N2,
+            sharedMeaning = mt("precisely because / matching ~", "لأن / كما يليق بـ", "précisément parce que", "gerade weil / wie erwartet", "precisamente porque", "正因为 / 不愧是"),
+            mainDifference = mt("だけあって expresses admiration for a fitting positive result. だけに stresses a proportionally amplified consequence—positive OR negative (like strong disappointment).", "だけあって تعبّر عن الإعجاب بنتيجة إيجابية متوقعة، وだけに تؤكد مضاعفة النتيجة إيجاباً أو سلباً.", "だけあって = éloge logique ; だけに = conséquence amplifiée (positive ou négative).", "だけあって = verdientes Lob; だけに = verstärkte Folge (auch negativ).", "だけあって = elogio merecido; だけに = efecto amplificado (positivo o negativo).", "だけあって多用于称赞名副其实的好结果；だけに强调因原因突出而加倍的结果（好坏皆可）。"),
+            whenLeft = mt("Complimenting a veteran chef, famous landmark, or long-term learner.", "مدح خبير أو مكان مشهور أو متعلم متمرس.", "Louer une réputation confirmée.", "Ruf oder Erfahrung loben.", "Elogiar experiencia.", "称赞老店、专家或长期努力者的成果。"),
+            whenRight = mt("Heightened disappointment after high hopes, or justified high quality for a high price.", "خيبة أمل أشد بعد توقعات عالية أو جودة تبرر السعر.", "Déception amplifiée ou prix justifié.", "Enttäuschung trotz Hoffnung oder Preis-Leistung.", "Decepción o precio acorde.", "期待越大失望越大、价格高故品质好。"),
+            interchangeable = "Positive evaluations of fitting quality often allow both.",
+            notInterchangeable = "*期待していただけあって、残念だった× → 期待していただけに、残念だった○.",
+            examples = listOf(
+                ExampleSentence("さすがプロだけあってうまい。／ 期待していただけにショックだ。", "さすがプロだけあってうまい。／ 期待[きたい]していただけにショックだ。", "Sasuga puro dake atte umai. / Kitai shite ita dake ni shokku da.",
+                    mt("As expected of a pro, it's great. / Precisely because I hoped so much, it's a shock.", "كما هو متوقع من محترف، إنه رائع. / لأنني كنت متفائلاً فالأمر صادم.", "Digne d'un pro. / Tant d'espoir rend le choc plus dur.", "Wie ein Profi erwartet. / Bei der Hoffnung ist es ein Schock.", "Como un profesional. / Con tanta ilusión, duele más.", "不愧是专业的，真棒。／ 正因为寄予厚望，才更受打击。"))
+            ),
+            commonMistakes = "Using だけあって for negative outcomes like shock or regret."
+        ),
+        GrammarComparison(
+            id = "gd_035", left = "あげく", right = "すえに", jlptLevel = JlptLevel.N2,
+            sharedMeaning = mt("in the end / after long ~", "في النهاية وبعد طول...", "au bout du compte / au terme de", "nach langem Hin und Her", "al final tras mucho", "经过……后最终"),
+            mainDifference = mt("あげく emphasizes a regrettable, wasted, or negative outcome. すえに is neutral or positive, highlighting hard-won resolution after long effort or thought.", "あげく تركز على خاتمة سلبية أو مؤسفة، وすえに على قرار أو إنجاز بعد طول جهد وتفكير.", "あげく = issue négative ; すえに = conclusion mûrie/positive.", "あげく = negatives Ende; すえに = reifes/positives Ergebnis.", "あげく = final negativo; すえに = logro meditado.", "あげく多用于消极遗憾的结局；すえに中性或积极，常指深思熟虑或努力后的结果。"),
+            whenLeft = mt("Long arguments ending in divorce, agonizing then buying nothing, overworking then falling ill.", "جدال طويل ينتهي بالانفصال، أو تردد ينتهي بعدم الشراء.", "Disputes ou hésitations stériles.", "Streit oder vergebliche Mühe.", "Discusiones sin fruto.", "争吵到最后、折腾半天后结果很糟。"),
+            whenRight = mt("Months of research producing a breakthrough, family talks reaching a clear move decision.", "أبحاث تثمر اختراعاً أو نقاش ينتهي بقرار مدروس.", "Recherches abouties ou décision réfléchie.", "Forschungserfolg oder reife Entscheidung.", "Esfuerzo con éxito.", "反复讨论后决定、长期实验后成功。"),
+            interchangeable = "Rarely — the speaker's emotional judgment differs sharply.",
+            notInterchangeable = "*苦労したあげく新薬が完成した× → 苦労したすえに新薬が完成した○.",
+            examples = listOf(
+                ExampleSentence("悩んだあげく諦めた。／ 議論のすえに新方針が決まった。", "悩[なや]んだあげく諦[あきら]めた。／ 議論[ぎろん]のすえに新方針[しんほうしん]が決[き]まった。", "Nayanda ageku akirameta. / Giron no sue ni shinhōshin ga kimatta.",
+                    mt("After agonizing, I gave up. / After debate, a new policy was decided.", "بعد طول تردد استسلمت. / بعد نقاش تقررت سياسة جديدة.", "Après hésitation j'ai abandonné. / Après débat, une ligne fut adoptée.", "Nach langem Grübeln gab ich auf. / Nach Debatte stand der Plan fest.", "Tras dudar abandoné. / Tras debatir se fijó el plan.", "纠结半天最后放弃了。／ 经过讨论最终定下了新方针。"))
+            ),
+            commonMistakes = "Pairing あげく with happy achievements."
+        ),
+        GrammarComparison(
+            id = "gd_036", left = "に際して", right = "にあたって", jlptLevel = JlptLevel.N2,
+            sharedMeaning = mt("on the occasion of (formal)", "بمناسبة / عند (رسمي)", "à l'occasion de (formel)", "anlässlich (formell)", "con motivo de (formal)", "之际 / 在……之时（正式）"),
+            mainDifference = mt("に際して is objective and covers instructions or official ceremonies at a milestone. にあたって feels more personal, forward-looking, and tied to starting an ambitious endeavor.", "に際して أكثر موضوعية ورسمية للإجراءات والمراسم، وにあたって تحمل نبرة استعداد إيجابي للمستقبل.", "に際して = objectif/officiel ; にあたって = élan vers un nouveau projet.", "に際して = sachlich/zeremoniell; にあたって = Aufbruchsstimmung.", "に際して = oficial/objetivo; にあたって = impulso hacia algo nuevo.", "に際して偏向客观、官方手续与规定；にあたって更具积极准备、面向新开端的语气。"),
+            whenLeft = mt("Contracts, warnings, enrollment procedures, departure notices.", "العقود والتحذيرات وإجراءات التسجيل.", "Contrats et consignes.", "Verträge und Hinweise.", "Contratos y normas.", "签约、报名须知、公告注意事项。"),
+            whenRight = mt("Opening remarks, launching a dream project, starting university.", "خطاب الافتتاح أو إطلاق مشروع طموح.", "Discours d'ouverture et projets.", "Eröffnungsreden und Neustarts.", "Discursos e inicios.", "开幕致辞、开启新项目或人生新阶段。"),
+            interchangeable = "Major ceremonial launches often accept both.",
+            notInterchangeable = "*契約にあたって規約をお読みください (slightly odd) → 契約に際して○.",
+            examples = listOf(
+                ExampleSentence("契約に際し規約を確認する。／ 開業にあたってご挨拶申し上げます。", "契約[けいやく]に際[さい]し規約[きやく]を確認[かくにん]する。／ 開業[かいぎょう]にあたってご挨拶申[あいさつもう]し上[あ]げます。", "Keiyaku ni saishi kiyaku o kakunin suru. / Kaigyō ni atatte goaisatsu mōshiagemasu.",
+                    mt("Check the terms upon signing. / I offer greetings on opening our business.", "تأكد من الشروط عند التوقيع. / أتقدم بالتحية بمناسبة الافتتاح.", "Vérifiez les règles à la signature. / Salutations pour l'ouverture.", "Prüfen Sie die Bedingungen beim Abschluss. / Grußwort zur Eröffnung.", "Revise normas al firmar. / Saludo por la apertura.", "签约之际确认条款。／ 在开业之际谨致问候。"))
+            ),
+            commonMistakes = "Using either formal expression for trivial daily habits."
+        ),
+        GrammarComparison(
+            id = "gd_037", left = "かねる", right = "かねない", jlptLevel = JlptLevel.N2,
+            sharedMeaning = mt("polite refusal vs. risk of bad outcome", "الاعتذار اللبق مقابل خطر حدوث أمر سيئ", "refus poli vs. risque négatif", "höfliche Ablehnung vs. Risiko", "negativa cortés vs. riesgo", "难以……（婉拒）vs 很有可能……（不良风险）"),
+            mainDifference = mt("かねる politely means 'I am unable to do X' (used by staff/speakers). かねない means 'there is a real danger that X (bad) could happen'. Completely opposite meanings!", "かねる تعني بأدب «يتعذّر عليّ فعل ذلك»، بينما かねない تعني «هناك خطر أن يحدث أمر سيئ». معنيان متضادان تماماً!", "かねる = impossible poliment ; かねない = risque qu'un mal arrive.", "かねる = leider nicht möglich; かねない = könnte leicht passieren.", "かねる = no poder (cortés); かねない = podría acabar pasando.", "かねる表礼貌婉拒“难以……”；かねない表担心坏事发生“搞不好会……”。语义完全不同！"),
+            whenLeft = mt("Customer service refusals: 回答しかねます, 賛成しかねます.", "رفض مهذب في خدمة العملاء والعمل.", "Refus polis professionnels.", "Höfliche Absagen.", "Rechazos corteses.", "商务客服中婉拒：恕难回答、难以赞成。"),
+            whenRight = mt("Warnings about accidents, losses, misunderstandings: 事故を起こしかねない.", "التحذير من وقوع حادث أو سوء فهم.", "Mises en garde contre un danger.", "Warnungen vor Risiken.", "Alertas de riesgo.", "警示风险：搞不好会出事故、导致亏损。"),
+            interchangeable = "Never interchangeable—confusing them flips the meaning.",
+            notInterchangeable = "*お答えしかねない× → お答えしかねます○.",
+            examples = listOf(
+                ExampleSentence("そのご質問にはお答えしかねます。／ 無理をすると病気になりかねない。", "そのご質問[しつもん]にはお答[こた]えしかねます。／ 無理[むり]をすると病気[びょうき]になりかねない。", "Sono goshitsumon ni wa okotae shikanemasu. / Muri o suru to byōki ni narikanenai.",
+                    mt("I'm unable to answer that question. / Overdoing it could lead to illness.", "يتعذّر عليّ الإجابة عن ذلك السؤال. / الإفراط قد يؤدي إلى المرض.", "Je ne peux répondre à cette question. / Trop forcer peut rendre malade.", "Ich kann das leider nicht beantworten. / Überlastung kann krank machen.", "No puedo responder eso. / Excederse puede enfermar.", "那个问题恕难回答。／ 太勉强的话搞不好会生病。"))
+            ),
+            commonMistakes = "Misreading the negative form かねない as 'cannot'."
+        ),
+        GrammarComparison(
+            id = "gd_038", left = "一方で", right = "反面", jlptLevel = JlptLevel.N2,
+            sharedMeaning = mt("on the other hand / while", "من جهة أخرى / في المقابل", "d'un autre côté / en revanche", "einerseits... andererseits", "por otro lado / en contrapartida", "另一方面 / 反过来"),
+            mainDifference = mt("一方で can contrast two different subjects or list two simultaneous roles. 反面 strictly shows two opposite traits (pros and cons) of the exact same subject.", "一方で تقارن بين موضوعين أو دورين متزامنين، بينما 反面 تبرز وجهي عملة واحدة متناقضين للشيء ذاته.", "一方で = deux rôles ou sujets ; 反面 = revers d'une même chose.", "一方で = zwei Rollen/Subjekte; 反面 = zwei Seiten derselben Sache.", "一方で = dos roles o temas; 反面 = dos caras de lo mismo.", "一方で可对比两个不同主体或并列两种角色；反面仅用于同一事物的相反两面（利弊）。"),
+            whenLeft = mt("Comparing cities vs rural areas, or working while studying.", "مقارنة المدن بالأرياف أو الجمع بين العمل والدراسة.", "Comparaisons larges et rôles doubles.", "Vergleiche zweier Subjekte.", "Comparaciones amplias.", "对比两个群体，或一人身兼两职。"),
+            whenRight = mt("Pros and cons of ONE thing: convenient yet expensive, strict yet kind.", "ذكر ميزة وعيب الشيء ذاته.", "Avantage et inconvénient d'un même sujet.", "Vor- und Nachteil einer Sache.", "Pros y contras de algo.", "分析同一事物的优点与缺点。"),
+            interchangeable = "When contrasting pros & cons of one topic, both are valid.",
+            notInterchangeable = "*兄が背が高い反面、弟は低い× → 兄が背が高い一方で○.",
+            examples = listOf(
+                ExampleSentence("働く一方で小説を書く。／ 都会は便利な反面、騒がしい。", "働[はたら]く一方[いっぽう]で小説[しょうせつ]を書[か]く。／ 都会[とかい]は便利[べんり]な反面[はんめん]、騒[さわ]がしい。", "Hataraku ippō de shōsetsu o kaku. / Tokai wa benri na hanmen, sawagashii.",
+                    mt("He works while writing novels. / Cities are convenient yet noisy.", "يعمل بينما يكتب روايات. / المدينة مريحة لكنها صاخبة.", "Il travaille tout en écrivant. / La ville est pratique mais bruyante.", "Er arbeitet und schreibt Romane. / Die Stadt ist praktisch, aber laut.", "Trabaja y escribe novelas. / La ciudad es útil pero ruidosa.", "一边工作一边写小说。／ 城市虽然方便，但反过来很吵闹。"))
+            ),
+            commonMistakes = "Using 反面 for two completely separate people."
+        ),
+        GrammarComparison(
+            id = "gd_039", left = "に越したことはない", right = "べきだ", jlptLevel = JlptLevel.N2,
+            sharedMeaning = mt("it's best to vs. must/should", "من الأفضل مقابل يجب", "il vaut mieux vs. devoir", "am besten vs. sollte/muss", "mejor hacer vs. deber", "再好不过 vs 应该"),
+            mainDifference = mt("に越したことはない gently advises the ideal, safest option—it's fine if not strictly met. べきだ states a firm moral, logical, or social obligation.", "に越したことはない تنصح بالخيار المثالي والأسلم بلطف، بينما べきだ تُلزم بواجب أخلاقي أو منطقي حازم.", "に越したことはない = conseil idéal ; べきだ = obligation ferme.", "に越したことはない = ideale Empfehlung; べきだ = klare Pflicht.", "に越したことはない = consejo ideal; べきだ = obligación firme.", "に越したことはない委婉建议最稳妥的选择；べきだ表达强烈的道义或逻辑义务。"),
+            whenLeft = mt("Preparing extra supplies, arriving early, staying healthy.", "الاستعداد الإضافي والحضور مبكراً والحفاظ على الصحة.", "Conseils prudents.", "Vorsorge und Tipps.", "Consejos prudentes.", "多做准备、早点出发、保重身体。"),
+            whenRight = mt("Keeping promises, apologizing after errors, honoring duties.", "الالتزام بالوعود والاعتذار وتحمل الواجبات.", "Devoirs moraux.", "Moralische Pflichten.", "Deberes morales.", "遵守诺言、犯错道歉、履行职责。"),
+            interchangeable = "Only marginally—tonal strength is very different.",
+            notInterchangeable = "*約束は守るに越したことはない sounds weirdly casual → 守るべきだ○.",
+            examples = listOf(
+                ExampleSentence("備えは多いに越したことはない。／ 過ちはすぐ認めるべきだ。", "備[そな]えは多[おお]いに越[こ]したことはない。／ 過[あやま]ちはすぐ認[みと]めるべきだ。", "Sonae wa ōi ni koshita koto wa nai. / Ayamachi wa sugu mitomeru beki da.",
+                    mt("More preparation is always best. / You should admit mistakes promptly.", "كثرة الاستعداد هي الأفضل دوماً. / يجب الاعتراف بالخطأ فوراً.", "Mieux vaut trop prévoir. / Il faut reconnaître ses erreurs.", "Mehr Vorsorge ist am besten. / Fehler sollte man sofort zugeben.", "Más prevención es mejor. / Debes admitir errores.", "准备越充分越好。／ 应该立刻承认错误。"))
+            ),
+            commonMistakes = "Using べきだ directly toward a superior (sounds preachy)."
+        ),
+        GrammarComparison(
+            id = "gd_040", left = "べく", right = "ために", jlptLevel = JlptLevel.N1,
+            sharedMeaning = mt("in order to", "بغية أن / من أجل", "afin de", "um zu", "con el fin de", "为了"),
+            mainDifference = mt("べく is a solemn literary purpose marker (する → すべく), typical in news and strategy. ために is the neutral everyday purpose construction.", "べく أداة غاية أدبية رسمية شائعة في الأخبار والاستراتيجيات، بينما ために محايدة ويومية.", "べく = littéraire ; ために = neutre.", "べく = gehoben; ために = neutral.", "べく = literario; ために = neutro.", "べく为庄重书面目的语；ために为通用中性目的语。"),
+            whenLeft = mt("Official goals, corporate initiatives, formal journalism (改革を進めるべく).", "الأهداف الرسمية والمبادرات الاستراتيجية.", "Objectifs officiels.", "Formelle Ziele.", "Metas oficiales.", "战略举措、正式新闻。"),
+            whenRight = mt("Daily errands, studying, speaking to friends (合格するために勉強する).", "الأهداف اليومية والدراسة والحديث العادي.", "Vie quotidienne.", "Alltag.", "Vida diaria.", "日常交流与学习。"),
+            interchangeable = "In written essays both convey purpose, though べく raises the register sharply.",
+            notInterchangeable = "*牛乳を買うべくコンビニに行く× (overly dramatic!) → 買うために○.",
+            examples = listOf(
+                ExampleSentence("課題を解決すべく検討を進めた。／ 健康のために毎朝歩く。", "課題[かだい]を解決[かいけつ]すべく検討[けんとう]を進[すす]めた。／ 健康[けんこう]のために毎朝歩[まいあさある]く。", "Kadai o kaiketsu subeku kentō o susumeta. / Kenkō no tame ni maiasa aruku.",
+                    mt("We pushed forward deliberations to solve the issue. / I walk daily for health.", "مضينا في البحث لحلّ القضية. / أمشي كل صباح لأجل صحتي.", "Délibérations pour résoudre le problème. / Marche pour la santé.", "Beratung zur Lösung. / Täglich gehen für Gesundheit.", "Avanzamos para resolverlo. / Camino por salud.", "推进研讨以解决课题。／ 为了健康每天早上散步。"))
+            ),
+            commonMistakes = "Using べく for trivial everyday errands."
+        ),
+        GrammarComparison(
+            id = "gd_041", left = "が早いか", right = "や否や", jlptLevel = JlptLevel.N1,
+            sharedMeaning = mt("the instant that / no sooner than", "في اللحظة التي / ما إن", "à peine ... que", "kaum dass", "apenas ... cuando", "刚一……就……"),
+            mainDifference = mt("が早いか vividly depicts a snappy physical reaction triggered in a flash. や否や is more objective and journalistic, fitting sudden external announcements or alarms.", "が早いか تبرز ردّ فعل حركياً سريعاً وخاطفاً، وや否や أسلوب صحفي موضوعي لحدوث أمر مفاجئ.", "が早いか = réaction vive ; や否や = journalistique objectif.", "が早いか = rasche Reaktion; や否や = sachlich-journalistisch.", "が早いか = reacción rápida; や否や = formal.", "が早いか侧重动作迅速紧凑；や否や侧重客观书面叙述。"),
+            whenLeft = mt("Sprinters lunging, kids dashing out when the bell rings.", "انطلاق سريع أو حركة فورية.", "Réaction rapide et visuelle.", "Schnelle Bewegung.", "Reacción viva.", "迅速起跑、冲出教室等画面感强的动作。"),
+            whenRight = mt("Results announced, alarms sounding, crowds reacting.", "إعلان نتائج أو دويّ جرس أو رد فعل عام.", "Annonce ou alarme.", "Bekanntgabe, Alarm.", "Anuncio repentino.", "结论公布、响铃等客观事件。"),
+            interchangeable = "Often interchangeable in novels depicting sudden chains of events.",
+            notInterchangeable = "Avoid future wishes/commands after either pattern.",
+            examples = listOf(
+                ExampleSentence("ベルが鳴るが早いか飛び出した。／ 発表されるや否や質問が飛んだ。", "ベルが鳴[な]るが早[はや]いか飛[と]び出[だ]した。／ 発表[はっぴょう]されるや否[いな]や質問[しつもん]が飛[と]んだ。", "Beru ga naru ga hayai ka tobidashita. / Happyō sareru ya ina ya shitsumon ga tonda.",
+                    mt("No sooner had the bell rung than he dashed out. / Questions flew the instant it was announced.", "ما إن دق الجرس حتى انطلق خارجاً. / فور الإعلان توالت الأسئلة.", "À peine la cloche sonnée, il fila. / Questions dès l'annonce.", "Kaum läutete es, rannte er los. / Sofort kamen Fragen.", "Apenas sonó salió. / Apenas anunciado hubo preguntas.", "铃刚一响他就冲了出去。／ 刚一公布问题就接踵而至。"))
+            ),
+            commonMistakes = "Attaching either pattern to past た-form instead of dictionary form."
+        ),
+        GrammarComparison(
+            id = "gd_042", left = "に堪えない", right = "を禁じ得ない", jlptLevel = JlptLevel.N1,
+            sharedMeaning = mt("deeply moved / unbearable vs. cannot suppress emotion", "لا يُطاق / بالغ التأثر مقابل لا يُكبح", "insoutenable vs. ne pouvoir retenir", "unerträglich vs. nicht unterdrücken", "insoportable vs. incontenible", "不堪/无比 vs 禁不住"),
+            mainDifference = mt("に堪えない expresses either intense revulsion/hardship ('unbearable to watch') or deep gratitude ('deeply grateful'). を禁じ得ない focuses strictly on failing to hold back a surging emotion noun like anger, shock, or pity.", "に堪えない تفيد عدم الاحتمال أو بالغ الامتنان، وを禁じ得ない تقتصر على العجز عن كبح شعور جارف كالغضب أو التعاطف.", "に堪えない = insoutenable/profond ; を禁じ得ない = émotion incontrôlable.", "に堪えない = unerträglich; を禁じ得ない = Gefühl nicht zu halten.", "に堪えない = intolerable; を禁じ得ない = emoción incontenible.", "に堪えない可表难以忍受或无比感激；を禁じ得ない专指抑制不住愤怒/同情等情绪。"),
+            whenLeft = mt("見るに堪えない (unbearable to watch), 感謝に堪えない (deeply grateful).", "الشعور بعدم الاحتمال أو الامتنان العميق.", "Dégoût ou gratitude profonde.", "Ekel oder tiefer Dank.", "Asco o gratitud.", "目不忍睹、不胜感激等。"),
+            whenRight = mt("怒りを禁じ得ない, 同情を禁じ得ない, 驚きを禁じ得ない.", "الغضب أو الصدمة أو التعاطف الجارف.", "Colère, pitié, surprise.", "Wut, Mitleid, Staunen.", "Ira, compasión.", "禁不住愤怒、同情、惊讶等。"),
+            interchangeable = "Both sit in elevated formal essays and editorials.",
+            notInterchangeable = "*怒りに堪えない sounds unnatural compared to 怒りを禁じ得ない○.",
+            examples = listOf(
+                ExampleSentence("感謝に堪えない。／ その無責任さに怒りを禁じ得ない。", "感謝[かんしゃ]に堪[た]えない。／ その無責任[むせきにん]さに怒[いか]りを禁[きん]じ得[え]ない。", "Kansha ni taenai. / Sono musekinin sa ni ikari o kinjienai.",
+                    mt("I am deeply grateful. / I cannot suppress my anger at that irresponsibility.", "أشعر بامتنان بالغ. / لا يسعني كبح غضبي إزاء ذلك الإهمال.", "Profonde gratitude. / Colère incontenable.", "Tiefer Dank. / Wut nicht zu unterdrücken.", "Profunda gratitud. / Ira incontenible.", "不胜感激。／ 对如此不负责任禁不住感到愤怒。"))
+            ),
+            commonMistakes = "Confusing に堪えない (unbearable) with homophonous にかたくない (easy to imagine)."
+        ),
+        GrammarComparison(
+            id = "gd_043", left = "と相まって", right = "に伴って", jlptLevel = JlptLevel.N1,
+            sharedMeaning = mt("combined with vs. along with", "مقترناً بـ مقابل بالترافق مع", "conjugué à vs. au fil de", "im Zusammenspiel mit vs. einhergehend mit", "junto con vs. a medida que", "与……相结合 vs 随着"),
+            mainDifference = mt("と相まって highlights synergy — two distinct factors combining to amplify an effect. に伴って tracks parallel progression — as A shifts, B shifts accordingly.", "と相まって تبرز تآزر عاملين يضاعفان الأثر، بينما に伴って ترصد تغيراً متوازياً بين عاملين.", "と相まって = synergie ; に伴って = évolution parallèle.", "と相まって = Zusammenspiel; に伴って = paralleler Wandel.", "と相まって = sinergia; に伴って = cambio paralelo.", "と相まって强调两因素相互作用产生叠加效果；に伴って强调随A变化B也同步变化。"),
+            whenLeft = mt("Taste + ambiance boosting charm; talent + effort creating success.", "تضافر ميزتين لتضخيم النتيجة.", "Synergie de facteurs.", "Verstärkendes Zusammenspiel.", "Sinergia.", "优势叠加放大效果。"),
+            whenRight = mt("Aging society increasing costs; warming melting glaciers.", "تغير متدرج متزامن بين ظاهرتين.", "Évolution corrélée.", "Parallele Entwicklung.", "Evolución paralela.", "社会老龄化伴随成本上升等同步变化。"),
+            interchangeable = "Rarely identical; と相まって emphasizes harmony/amplification.",
+            notInterchangeable = "*高齢化と相まって医療費が増える (unnatural synergy) → に伴って○.",
+            examples = listOf(
+                ExampleSentence("好天と相まって大盛況だった。／ 高齢化に伴って需要が増す。", "好天[こうてん]と相[あい]まって大盛況[だいせいきょう]だった。／ 高齢化[こうれいか]に伴[ともな]って需要[じゅよう]が増[ま]す。", "Kōten to aimatte daiseikyō datta. / Kōreika ni tomonatte juyō ga masu.",
+                    mt("Combined with fine weather, it was a huge hit. / Demand rises with aging.", "بفضل الطقس الصحو حقق الحدث نجاحاً باهراً. / يزداد الطلب مع تقدم السكان بالعمر.", "Avec le beau temps, grand succès. / Demande liée au vieillissement.", "Gepaart mit gutem Wetter großer Erfolg. / Bedarf steigt mit Alterung.", "Con buen tiempo fue éxito. / Sube la demanda.", "加之天气晴好，活动盛况空前。／ 随着老龄化需求增加。"))
+            ),
+            commonMistakes = "Using と相まって when one factor merely follows a trend over time."
+        ),
+        GrammarComparison(
+            id = "gd_044", left = "ならいざ知らず", right = "はともかく", jlptLevel = JlptLevel.N1,
+            sharedMeaning = mt("maybe for ~ (but not here) vs. setting ~ aside", "إن كان في ~ فلا بأس مقابل بغض النظر عن", "peut-être pour ~ vs. mis à part", "bei ~ vielleicht vs. abgesehen von", "si fuera ~ quizá vs. aparte de", "……倒也罢了 vs 暂且不论"),
+            mainDifference = mt("ならいざ知らず is an elevated literary dismissal contrasting an irrelevant extreme/past case ('perhaps back then, NOT today!'). はともかく neutrally shelves one aspect to focus on another.", "ならいざ知らず أسلوب أدبي حاد يقارن حالة بعيدة/قديمة بالواقع الحالي، وはともかく يضع جانباً نقطةً للتركيز على أخرى.", "ならいざ知らず = contraste incisif ; はともかく = neutralité.", "ならいざ知らず = scharfer Kontrast; はともかく = neutral beiseite.", "ならいざ知らず = contraste; はともかく = neutro.", "ならいざ知らず书面语语气犀利，表示当年/别人倒也罢了如今绝不行；はともかく中性搁置某点。"),
+            whenLeft = mt("Past eras, strangers, extreme situations (昔ならいざ知らず).", "الأزمان الغابرة أو الحالات البعيدة عن الواقع.", "Passé révolu ou cas extrême.", "Vergangenheit/Extrem.", "Pasado lejano.", "过去时代或极端情况与当下的对比。"),
+            whenRight = mt("Price aside let's buy it; taste aside it's healthy.", "تأجيل جانب معين كالسعر للتركيز على غيره.", "Mettre un critère de côté.", "Einen Aspekt zurückstellen.", "Dejar un punto aparte.", "不管价格/口味等中性话题转移。"),
+            interchangeable = "はともかく fits both polite and casual; ならいざ知らず is formal/literary.",
+            notInterchangeable = "*値段ならいざ知らず、味はいい× → 値段はともかく○.",
+            examples = listOf(
+                ExampleSentence("昔ならいざ知らず、今は通じない。／ 結果はともかく努力した。", "昔[むかし]ならいざ知[し]らず、今[いま]は通[つう]じない。／ 結果[けっか]はともかく努力[どりょく]した。", "Mukashi nara izashirazu, ima wa tsūjinai. / Kekka wa tomokaku doryoku shita.",
+                    mt("Perhaps in the old days, but not now. / Results aside, I worked hard.", "ربما قديماً أما الآن فلا. / بغض النظر عن النتيجة بذلت جهدي.", "Autrefois peut-être, plus aujourd'hui. / Résultat à part, j'ai essayé.", "Früher vielleicht, heute nicht. / Ergebnis egal, ich habe geübt.", "Antes quizá, ahora no. / Resultado aparte, me esforcé.", "过去或许行得通，如今可不行。／ 暂且不论结果，我努力过了。"))
+            ),
+            commonMistakes = "Using ならいざ知らず for neutral topic pivots."
+        ),
+        GrammarComparison(
+            id = "gd_045", left = "ともなると", right = "になると", jlptLevel = JlptLevel.N1,
+            sharedMeaning = mt("once it reaches the level of vs. when it becomes", "حين يبلغ مستوى ~ مقابل عندما يصبح", "une fois au niveau de vs. quand", "erst auf dem Niveau von vs. sobald", "al llegar al nivel de vs. cuando", "一旦到了……（高阶段） vs 到了……的时候"),
+            mainDifference = mt("ともなると marks a major milestone, prestige rank, or peak season carrying weighty expectations. になると states a plain factual transition of time or condition.", "ともなると تشير لمرحلة رفيعة أو موسم ذروة يستتبع توقعات ثقيلة، بينما になると تصف تحولاً زمنياً أو حالياً عادياً.", "ともなると = rang/palier majeur ; になると = transition simple.", "ともなると = hohes Niveau; になると = normaler Wechsel.", "ともなると = nivel alto; になると = cambio normal.", "ともなると强调达到重要地位/阶段带来显著变化或压力；になると仅表客观时间或状态转变。"),
+            whenLeft = mt("Executive positions, national finals, peak winter, turning 30/50.", "المناصب الكبرى والنهائيات والمراحل الفاصلة.", "Rang élevé, saison de pointe.", "Hohe Ämter, Meilensteine.", "Cargos altos, hitos.", "管理层、决赛、盛夏等重要关口。"),
+            whenRight = mt("Simple clock times, seasons, routine moods (春になると暖かい).", "الأوقات والفصول والروتين العادي.", "Transitions ordinaires.", "Alltägliche Übergänge.", "Cambios simples.", "日常时间、季节更替。"),
+            interchangeable = "Only for notable seasons/ages where ともなると adds dramatic weight.",
+            notInterchangeable = "*七時ともなると朝ご飯を食べる× → 七時になると○.",
+            examples = listOf(
+                ExampleSentence("部長ともなると責任が重い。／ 冬になると日が短くなる。", "部長[ぶちょう]ともなると責任[せきにん]が重[おも]い。／ 冬[ふゆ]になると日[ひ]が短[みじか]くなる。", "Buchō to mo naru to sekinin ga omoi. / Fuyu ni naru to hi ga mijikaku naru.",
+                    mt("Once you reach department head, responsibility weighs heavy. / Days shorten in winter.", "حين تبلغ منصب رئيس قسم تثقل المسؤولية. / يقصر النهار في الشتاء.", "Chef de service, lourde charge. / En hiver les jours raccourcissent.", "Als Abteilungsleiter trägt man schwere Last. / Im Winter kurze Tage.", "Siendo jefe pesa la carga. / En invierno anochece antes.", "一旦做到部长级别，责任就很重。／ 到了冬天白天变短。"))
+            ),
+            commonMistakes = "Using ともなると for mundane daily transitions."
+        ),
+        GrammarComparison(
+            id = "gd_046", left = "〜べし", right = "〜べからず", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("classical obligation vs. prohibition", "الإلزام مقابل النهي الكلاسيكي", "obligation vs interdiction classique", "klassisches Gebot vs. Verbot", "obligación vs prohibición clásica", "文言应当 vs 禁止"),
+            mainDifference = mt("〜べし commands or recommends an ideal action ('one ought to'). 〜べからず issues a stern prohibition ('must not').", "〜べし تُلزم بفعل مأمول، بينما 〜べからず تنهى بحزم عن فعل محظور.", "〜べし ordonne ; 〜べからず interdit.", "〜べし gebietet; 〜べからず verbietet.", "〜べし ordena; 〜べからず prohíbe.", "〜べし表示应当做；〜べからず表示严禁做。"),
+            whenLeft = mt("Maxims, mottos, scholarly norms (基本を尊ぶべし).", "الحكم والمبادئ والقواعد الإيجابية.", "Maximes positives.", "Positive Grundsätze.", "Máximas positivas.", "积极准则与格言。"),
+            whenRight = mt("Posted bans, ethical prohibitions (立ち入るべからず).", "اللافتات والتحذيرات والمحظورات.", "Interdictions formelles.", "Formelle Verbote.", "Prohibiciones estrictas.", "告示禁令与道德禁忌。"),
+            interchangeable = "Opposite polarities — never interchangeable.",
+            notInterchangeable = "Modern する becomes すべし / すべからず.",
+            examples = listOf(
+                ExampleSentence("礼儀を重んずべし。／ 嘘をつくべからず。", "礼儀[れいぎ]を重[おも]んずべし。／ 嘘[うそ]をつくべからず。", "Reigi o omonzu beshi. / Uso o tsuku bekarazu.",
+                    mt("One ought to value courtesy. / One must not tell lies.", "ينبغي تعظيم الأدب. / لا يجوز قول الكذب.", "Honorer la politesse. / Ne point mentir.", "Höflichkeit achten. / Nicht lügen.", "Honrar la cortesía. / No mentir.", "应当注重礼仪。／ 不可说谎。"))
+            ),
+            commonMistakes = "Attaching べからず to the ない-stem instead of the dictionary form."
+        ),
+        GrammarComparison(
+            id = "gd_047", left = "〜をもってしても", right = "〜を以てすれば", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("even using (fail) vs. if using (succeed)", "حتى مع (عجز) مقابل بفضل (نجاح)", "même avec (échec) vs grâce à (succès)", "selbst mit (Scheitern) vs dank (Erfolg)", "incluso con vs contando con", "即便凭借（仍难） vs 若凭借（必成）"),
+            mainDifference = mt("〜をもってしても stresses that even the best tool/person falls short (negative conclusion). 〜を以てすれば expresses high confidence that the capability succeeds (positive conclusion).", "〜をもってしても تؤكد العجز حتى بأقوى وسيلة، و〜を以てすれば تعبر عن الثقة التامة بالنجاح.", "をもってしても = insuffisant ; を以てすれば = suffisant.", "をもってしても = negativ; を以てすれば = positiv.", "をもってしても = negativo; を以てすれば = positivo.", "をもってしても接否定表即便如此也难；を以てすれば接肯定表凭借它必能达成。"),
+            whenLeft = mt("Daunting puzzles, incurable problems, overwhelming odds.", "المعضلات العصية والظروف القاهرة.", "Problèmes ardus.", "Schwierige Hürden.", "Retos arduos.", "难以逾越的难题。"),
+            whenRight = mt("Celebrating mastery, reliable tools, swift solutions.", "القدرات الفائقة والحلول الموثوقة.", "Solutions fiables.", "Zuverlässige Stärke.", "Gran capacidad.", "实力雄厚、水到渠成。"),
+            interchangeable = "Opposite outcomes — swapping reverses the argument!",
+            notInterchangeable = "*最新技術をもってしても成功する× → を以てすれば○.",
+            examples = listOf(
+                ExampleSentence("現代科学をもってしても解明できぬ。／ 彼の腕を以てすれば容易だ。", "現代科学[げんだいかがく]をもってしても解明[かいめい]できぬ。／ 彼[かれ]の腕[うで]を以[もっ]てすれば容易[ようい]だ。", "Gendai kagaku o motte shite mo kaimei dekinu. / Kare no ude o motte sureba yōi da.",
+                    mt("Even modern science cannot solve it. / With his skill, it is easy.", "حتى العلم الحديث يعجز عنها. / بمهارته الأمر يسير.", "Même la science échoue. / Avec son talent, c'est simple.", "Selbst moderne Wissenschaft scheitert. / Mit seinem Können leicht.", "Ni la ciencia lo aclara. / Con su habilidad es fácil.", "即便现代科学也难以解开。／ 凭他的本事轻而易举。"))
+            ),
+            commonMistakes = "Using 〜をもってしても with an optimistic ending."
+        ),
+        GrammarComparison(
+            id = "gd_048", left = "〜に足る", right = "〜に値する", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("sufficient/worthy enough vs. truly meriting", "جدير/كافٍ لـ مقابل يستحق بجدارة", "suffisant pour vs digne de", "ausreichend vs würdig", "suficiente vs merecedor", "足以…… vs 值得……"),
+            mainDifference = mt("〜に足る emphasizes meeting a threshold of sufficiency or credibility (信頼に足る = trustworthy enough). 〜に値する stresses intrinsic merit or deserved praise/blame (敬意に値する).", "〜に足る تركز على بلوغ حد الكفاية والثقة، و〜に値する على القيمة الذاتية والاستحقاق.", "に足る = seuil suffisant ; に値する = mérite intrinsèque.", "に足る = hinreichend; に値する = verdienstvoll.", "に足る = suficiencia; に値する = mérito.", "に足る侧重达到足够可信的标准；に値する侧重本身值得尊敬或批评。"),
+            whenLeft = mt("信頼に足る, 驚くに足らない, 取るに足りない.", "التثبت والمصداقية أو قلة الشأن.", "Crédibilité ou insignifiance.", "Glaubwürdigkeit.", "Credibilidad.", "可信、不足为奇、微不足道。"),
+            whenRight = mt("称賛に値する, 注目に値する, 一読に値する.", "الثناء والاهتمام والقراءة الجادة.", "Éloge ou intérêt.", "Lob oder Beachtung.", "Elogio o atención.", "值得称赞、值得关注、值得一读。"),
+            interchangeable = "Occasional overlap in scholarly praise (評価に足る / 評価に値する).",
+            notInterchangeable = "*取るに値しない has a harsher tone than 取るに足りない.",
+            examples = listOf(
+                ExampleSentence("信頼に足る証言であり、徹底検証に値する。", "信頼[しんらい]に足[た]る証言[しょうげん]であり、徹底検証[てっていけんしょう]に値[あたい]する。", "Shinrai ni taru shōgen de ari, tettei kenshō ni atai suru.",
+                    mt("It is credible testimony worthy of thorough verification.", "هي شهادة موثوقة جديرة بالتحقق الدقيق.", "Témoignage fiable méritant vérification.", "Glaubwürdiges Zeugnis, wert der Prüfung.", "Testimonio fiable digno de estudio.", "这是可信的证言，值得彻底核查。"))
+            ),
+            commonMistakes = "Mixing 〜に足る with casual spoken requests."
+        ),
+        GrammarComparison(
+            id = "gd_049", left = "〜ずにはおかない", right = "〜ずにはおれない", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("inevitably causes others vs. personally cannot resist", "يفرض أثرًا على الآخرين مقابل لا يملك المرء نفسه", "provoque forcément vs ne peut s'empêcher", "bewirkt zwingend vs kann nicht anders", "induce a otros vs no puede evitar", "必然让人…… vs 自己忍不住……"),
+            mainDifference = mt("〜ずにはおかない describes an external force/masterpiece that inevitably moves everyone. 〜ずにはおれない highlights the speaker's own irresistible urge.", "〜ずにはおかない تصف أثر الشيء الحتمي في الجميع، و〜ずにはおれない اندفاع المتكلم الشخصي.", "おかない = effet inévitable ; おれない = pulsion personnelle.", "おかない = äußere Wirkung; おれない = innerer Drang.", "おかない = efecto seguro; おれない = impulso propio.", "おかない强调事物必然引发某种效果；おれない强调自己内心实在忍不住。"),
+            whenLeft = mt("Great art, severe laws, historical turning points.", "الروائع والأحداث التي تهز الجميع.", "Œuvres puissantes.", "Starke Wirkung.", "Obras impactantes.", "撼动人心的作品或局势。"),
+            whenRight = mt("Personal empathy, sudden laughter, urge to speak out.", "رد الفعل العاطفي الشخصي الفوري.", "Élan intime.", "Eigene Regung.", "Impulso íntimo.", "个人无法抑制的情感冲动。"),
+            interchangeable = "Close meaning; おかない sounds slightly more objective and dramatic.",
+            notInterchangeable = "Do not use 〜ずにはおれない for impersonal laws or physics.",
+            examples = listOf(
+                ExampleSentence("その名作は読む者を感動させずにはおかない。／ 思わず涙を流さずにはおれなかった。", "その名作[めいさく]は読[よ]む者[もの]を感動[かんどう]させずにはおかない。／ 思[おも]わず涙[なみだ]を流[なが]さずにはおれなかった。", "Sono meisaku wa yomu mono o kandō sasezu ni wa okanai. / Omowazu namida o nagasazu ni wa orenakatta.",
+                    mt("That masterpiece never fails to move readers. / I couldn't help shedding tears.", "تلك التحفة لا تخطئ هزّ مشاعر قرائها. / لم أملك إلا أن أذرف الدموع.", "Ce chef-d'œuvre émeut forcément. / Je n'ai pu retenir mes larmes.", "Das Werk bewegt jeden. / Ich konnte die Tränen nicht halten.", "La obra conmueve siempre. / No pude evitar llorar.", "那部名作必令读者动容。／ 我忍不住流下了眼泪。"))
+            ),
+            commonMistakes = "Forgetting the irregular form せずにはおかない / せずにはおれない."
+        ),
+        GrammarComparison(
+            id = "gd_050", left = "〜んばかりに", right = "〜といわんばかりに", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("brimming / about to vs. as if speaking unspoken words", "يكاد يقع مقابل وكأنه يقول بلسان الحال", "sur le point de vs comme pour dire", "als ob gleich vs als wollte man sagen", "a punto de vs como diciendo", "简直要…… vs 仿佛在说……"),
+            mainDifference = mt("〜んばかりに attaches to physical/emotional verbs (overflow, burst, shatter). 〜といわんばかりに quotes an unspoken attitude, demand, or retort.", "〜んばかりに تصف شدة فعل مادي أو عاطفي، و〜といわんばかりに تصوّر كلامًا غير منطوق.", "んばかり = acte imminent ; といわんばかり = propos tacite.", "んばかり = Handlung; といわんばかり = stumme Aussage.", "んばかり = acción; といわんばかり = frase tácita.", "んばかり描述动作即将爆发；といわんばかり描述神态仿佛在说某句话。"),
+            whenLeft = mt("溢れんばかり, 割れんばかり, 張り裂けんばかり.", "الدموع والابتسامة والتصفيق المدوّي.", "Intensité sensorielle.", "Körperliche Intensität.", "Intensidad viva.", "掌声雷动、笑容洋溢等画面。"),
+            whenRight = mt("「静かにしろ」といわんばかりに睨む.", "النظرات والإيماءات الموحية بكلام.", "Regard éloquent.", "Stummer Vorwurf.", "Mirada elocuente.", "眼神或举动仿佛在抗议或催促。"),
+            interchangeable = "Do not swap directly; one attaches to verb stem, the other to a quoted clause.",
+            notInterchangeable = "*帰れんなばかり× → 帰れといわんばかり○.",
+            examples = listOf(
+                ExampleSentence("溢れんばかりの熱意と、「任せろ」といわんばかりの眼差しだった。", "溢[あふ]れんばかりの熱意[ねつい]と、「任[まか]せろ」といわんばかりの眼差[まなざ]しだった。", "Afuren bakari no netsui to, 'makasero' to iwan bakari no manazashi datta.",
+                    mt("He had brimming enthusiasm and a gaze as if to say 'leave it to me.'", "كان مفعماً بحماس فائض ونظرة كأنها تقول: اعتمد عليّ.", "Enthousiasme débordant et regard confiant.", "Überströmender Eifer und fester Blick.", "Entusiasmo desbordante y mirada segura.", "满腔热忱，眼神仿佛在说“交给我吧”。"))
+            ),
+            commonMistakes = "Using しばかり instead of せんばかり for する verbs."
+        ),
+        GrammarComparison(
+            id = "gd_051", left = "〜の極み", right = "〜の至り", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("the extreme / height of", "غاية ومنتهى (شدة أو شرف)", "le comble / le summum", "der Gipfel / das Höchste", "el colmo / el ápice", "……之极 vs ……之至"),
+            mainDifference = mt("〜の極み works broadly for intense dramatic states (luxury, folly, irony, terror). 〜の至り is largely reserved for ceremonial humility, honor, or gratitude.", "〜の極み أوسع استخدامًا للمشاعر والمواقف الحادة، و〜の至り مخصصة غالبًا للتحايا والمراسم الرسمية.", "の極み = intensité dramatique ; の至り = formule cérémonielle.", "の極み = drastisch; の至り = feierlich.", "の極み = intenso; の至り = ceremonial.", "の極み可用于奢华/愚蠢/恐惧等强烈状态；の至り多用于荣幸/惶恐等礼仪措辞。"),
+            whenLeft = mt("贅沢の極み, 滑稽の極み, 皮肉の極み.", "البذخ والسخرية والحماقة القصوى.", "Ironie, luxe, drame.", "Ironie, Luxus.", "Ironía, drama.", "奢华之极、讽刺之极。"),
+            whenRight = mt("光栄の至り, 恐縮の至り, 痛恨の至り.", "غاية الشرف والامتنان والأسف الرسمي.", "Politesse solennelle.", "Ehrerbietung.", "Cortesía solemne.", "荣幸之至、惶恐之至、痛恨之至。"),
+            interchangeable = "Limited overlap in elevated essays.",
+            notInterchangeable = "In formal thank-you speeches, always prefer 光栄の至り over *光栄の極み.",
+            examples = listOf(
+                ExampleSentence("これほどの栄誉は光栄の至りだ。／ あの振る舞いは無礼の極みである。", "これほどの栄誉[えいよ]は光栄[こうえい]の至[いた]りだ。／ あの振[ふ]る舞[ま]いは無礼[ぶれい]の極[きわ]みである。", "Kore hodo no eiyo wa kōei no itari da. / Ano furumai wa burei no kiwami de aru.",
+                    mt("Such an honor is the utmost privilege. / That behavior is the height of rudeness.", "هذا التكريم غاية الشرف. / ذلك التصرف منتهى الوقاحة.", "Suprême honneur. / Comble de l'impolitesse.", "Höchste Ehre. / Gipfel der Unhöflichkeit.", "Supremo honor. / Colmo de descortesía.", "获此殊荣真是荣幸之至。／ 那种举止真是无礼之极。"))
+            ),
+            commonMistakes = "Using 〜の至り for casual hyperbole."
+        ),
+        GrammarComparison(
+            id = "gd_052", left = "〜にしかず", right = "〜に勝る", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("nothing equals ~ vs. surpasses ~", "لا يضاهيه شيء مقابل يفوق على", "rien n'égale vs surpasse", "nichts übertrifft vs überragt", "nada iguala vs supera", "莫如…… vs 胜过……"),
+            mainDifference = mt("〜にしかず concludes a proverb by declaring the best option ('nothing beats X'). 〜に勝る directly compares two things ('X surpasses Y').", "〜にしかず تُختم بها الأمثال لتفضيل الخيار الأفضل، و〜に勝る للمقارنة المباشرة بين شيئين.", "にしかず = adage optimal ; に勝る = comparaison directe.", "にしかず = Sprichwort; に勝る = Vergleich.", "にしかず = proverbio; に勝る = comparación.", "にしかず多用于谚语收尾表“莫如”；に勝る直接对比两者优劣。"),
+            whenLeft = mt("百聞は一見に如かず, 逃ぐるに如かず.", "الحكم والأمثال الكلاسيكية.", "Maximes classiques.", "Klassische Sprüche.", "Refranes.", "百闻不如一见等古谚。"),
+            whenRight = mt("健康に勝る宝はない, 経験に勝る師はない.", "التفضيل المباشر في الجمل المعاصرة.", "Comparaison claire.", "Klare Wertung.", "Valoración clara.", "明确比较高低。"),
+            interchangeable = "Structurally reversed: A は B に如かず vs B は A に勝る.",
+            notInterchangeable = "Check subject direction carefully!",
+            examples = listOf(
+                ExampleSentence("百聞は一見に如かず。健康に勝る財産はない。", "百聞[ひゃくぶん]は一見[いっけん]に如[し]かず。健康[けんこう]に勝[まさ]る財産[ざいさん]はない。", "Hyakubun wa ikken ni shikazu. Kenkō ni masaru zaisan wa nai.",
+                    mt("Seeing once beats hearing a hundred times. No wealth surpasses health.", "رؤية مرة خير من سماع مئة مرة. لا ثروة تفوق الصحة.", "Mieux vaut voir une fois. Rien ne vaut la santé.", "Einmal sehen schlägt hundertmal hören. Gesundheit geht vor.", "Vale más ver una vez. Nada supera la salud.", "百闻不如一见。没有什么财富胜过健康。"))
+            ),
+            commonMistakes = "Reversing the compared nouns when using にしかず."
+        ),
+        GrammarComparison(
+            id = "gd_053", left = "〜と相容れない", right = "〜と軌を一にする", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("mutually incompatible vs. fully aligned", "متعارض تمامًا مقابل متسق في المسار", "incompatible vs convergent", "unvereinbar vs deckungsgleich", "incompatible vs coincidente", "水火不容 vs 如出一辙"),
+            mainDifference = mt("Direct logical antonyms in academic writing: 〜と相容れない marks fundamental contradiction; 〜と軌を一にする marks remarkable convergence.", "متضادان منطقيان في الكتابة الأكاديمية: الأول للتنافر الكلي والثاني للتطابق التام.", "Antonymes académiques directs.", "Klare akademische Gegensätze.", "Antónimos académicos.", "学术写作中的一对反义高阶句型。"),
+            whenLeft = mt("Clashing ethics, contradictory hypotheses, opposing policies.", "تضارب المبادئ أو النظريات.", "Principes opposés.", "Widersprüchliche Werte.", "Valores opuestos.", "原则冲突或假设矛盾。"),
+            whenRight = mt("Matching studies, aligned reforms, parallel philosophies.", "تلاقي النتائج أو الفلسفات.", "Thèses convergentes.", "Übereinstimmende Trends.", "Enfoques paralelos.", "研究结论一致或理念相通。"),
+            interchangeable = "Never interchangeable — exact opposites.",
+            notInterchangeable = "Both always require particle と.",
+            examples = listOf(
+                ExampleSentence("旧来の慣行とは相容れないが、国際基準とは軌を一にする。", "旧来[きゅうらい]の慣行[かんこう]とは相容[あいい]れないが、国際基準[こくさいきじゅん]とは軌[き]を一[いつ]にする。", "Kyūrai no kankō to wa aiirenai ga, kokusai kijun to wa ki o itsu ni suru.",
+                    mt("It clashes with old customs, yet aligns squarely with international standards.", "يتعارض مع العرف القديم لكنه يتسق تمامًا مع المعايير الدولية.", "Contraire aux usages anciens, conforme aux normes mondiales.", "Unvereinbar mit alten Bräuchen, im Einklang mit Weltstandards.", "Choca con viejos hábitos pero coincide con normas globales.", "虽与旧习格格不入，却与国际标准步调一致。"))
+            ),
+            commonMistakes = "Using に instead of と before either expression."
+        ),
+        GrammarComparison(
+            id = "gd_054", left = "〜に拠る", right = "〜に即して", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("grounded on authority vs. conforming closely to reality", "استنادًا إلى مرجع مقابل اتساقًا مع الواقع", "fondé sur vs conforme à", "fußend auf vs gemäß", "basado en vs conforme a", "依据（权威） vs 切合（实际）"),
+            mainDifference = mt("〜に拠る cites the authoritative source, text, or doctrine behind a claim. 〜に即して tailors action faithfully to concrete facts, context, or rules.", "〜に拠る تحيل إلى المرجع أو المصدر الأصلي، و〜に即して تؤكد الملاءمة الدقيقة للواقع.", "に拠る = source ; に即して = adéquation au réel.", "に拠る = Quelle; に即して = Wirklichkeitsnähe.", "に拠る = fuente; に即して = ajuste real.", "に拠る强调权威依据；に即して强调紧扣实际情况。"),
+            whenLeft = mt("Manuscripts, classical codes, scholarly doctrines.", "المخطوطات والنصوص والمذاهب المعتمدة.", "Sources primaires.", "Quellenbasis.", "Fuentes primarias.", "典籍、史料、法条依据。"),
+            whenRight = mt("Field conditions, actual facts, concrete law application.", "ملابسات الواقع والتطبيق الميداني.", "Faits concrets.", "Konkrete Lage.", "Hechos reales.", "事实、现场、具体情况。"),
+            interchangeable = "Laws sometimes permit both with slight nuance shift.",
+            notInterchangeable = "Don't cite a historical manuscript with に即して when you mean textual dependence (に拠って).",
+            examples = listOf(
+                ExampleSentence("写本に拠って校訂し、現実に即して運用する。", "写本[しゃほん]に拠[よ]って校訂[こうてい]し、現実[げんじつ]に即[そく]して運用[うんよう]する。", "Shahon ni yotte kōtei shi, genjitsu ni sokushite un'yō suru.",
+                    mt("Edited from manuscripts, and applied in line with reality.", "حُقِّق استنادًا إلى المخطوطات، ويُطبَّق بما يوافق الواقع.", "Établi sur manuscrit, appliqué au réel.", "Nach Handschrift ediert, praxisnah angewandt.", "Editado según manuscritos y aplicado a la realidad.", "依抄本校订，并切合实际加以运用。"))
+            ),
+            commonMistakes = "Using 〜に即して when attributing a citation."
+        ),
+        GrammarComparison(
+            id = "gd_055", left = "〜すら", right = "〜だに", jlptLevel = JlptLevel.BEYOND_N1,
+            sharedMeaning = mt("even (nouns) vs. even (mental verbs / dreaming)", "حتى (للأسماء) مقابل حتى (لأفعال الذهن والتخيل)", "même (noms) vs ne serait-ce que (verbes)", "sogar (Nomen) vs auch nur (denken)", "incluso (nombres) vs siquiera (imaginar)", "甚至……（名词） vs 连想都……"),
+            mainDifference = mt("〜すら works broadly with nouns and pronouns for stark emphasis. 〜だに is deeply archaic and pairs mostly with verbs of thinking/dreaming (想像だにしない, 夢にだに).", "〜すら أوسع للأسماء، و〜だに كلاسيكية جدًا تُقترن بأفعال التخيل والتفكير والحلم.", "すら = noms ; だに = verbes mentaux archaïques.", "すら = Nomen; だに = Denken/Träumen.", "すら = nombres; だに = imaginar.", "すら多接名词；だに极具古风，常接想像・思う・聞く等动词。"),
+            whenLeft = mt("専門家すら, 名前すら, 子どもすら.", "الخبير، الاسم، الطفل حتى في أبسط حال.", "Cas extrêmes.", "Extrembeispiele.", "Casos extremos.", "连专家/名字/孩子都。"),
+            whenRight = mt("想像だにしない, 夢にだに見なかった, 聞くにだに恐ろしい.", "لم أتصور قط، لم أره في حلمي، مخيف مجرد سماعه.", "Verbes mentaux.", "Innere Vorstellung.", "Verbos mentales.", "连想都不敢想、闻所未闻。"),
+            interchangeable = "Limited to dramatic negative statements.",
+            notInterchangeable = "*スマホだに忘れた× → スマホすら忘れた○.",
+            examples = listOf(
+                ExampleSentence("専門家すら驚いたが、そんな結末は想像だにしなかった。", "専門家[せんもんか]すら驚[おどろ]いたが、そんな結末[けつまつ]は想像[そうぞう]だにしなかった。", "Senmonka sura odoroita ga, sonna ketsumatsu wa sōzō dani shinakatta.",
+                    mt("Even experts were shocked; nobody had even imagined such an outcome.", "حتى الخبراء ذُهلوا، ولم يتخيل أحد قط مثل هذه الخاتمة.", "Même les experts furent surpris ; nul ne l'imaginait.", "Selbst Experten staunten; niemand hätte es geahnt.", "Hasta expertos se asombraron; nadie lo imaginó.", "连专家都震惊了，谁也没想到会是这种结局。"))
+            ),
+            commonMistakes = "Using 〜だに for everyday tangible objects."
         )
     ).sortedBy { it.jlptLevel.rank }
 
@@ -560,6 +994,110 @@ object ComparisonSeed {
                     mt("While my mother makes meals, my older brother brews sake.", "بينما تعدّ أمي الطعام يعمل أخي في تصنيع الساكي.", "Ma mère cuisine tandis que mon frère brasse du saké.", "Meine Mutter kocht, mein Bruder braut Sake.", "Mi madre cocina y mi hermano elabora sake.", "妈妈做饭，而哥哥从事酿酒工作。"))
             ),
             commonMistakes = "Using 造る for simple everyday cooking (*ご飯を造る×)."
+        ),
+        WordComparison(
+            id = "wd_017", left = "見る", leftReading = "みる", right = "観る", rightReading = "みる",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("見る = look/see generally. 観る = view appreciatively (film, art, play, scenery).", "見る للرؤية العامة، و観る للتأمل والمشاهدة الفنية أو السينمائية.", "見る = voir ; 観る = contempler/visionner.", "見る = sehen; 観る = betrachten/anschauen.", "見る = ver; 観る = contemplar/ver obra.", "見る泛指看；観る指观赏电影、戏剧、风景。"),
+            nuanceExplanation = mt("Also distinguish 診る (examine a patient), 視る (inspect/scrutinize), and 看る (nurse/watch over).", "وتُفرَّق أيضًا: 診る (فحص طبي)، 視る (تفحّص)، 看る (تمريض).", "Aussi : 診る, 視る, 看る.", "Auch: 診る, 視る, 看る.", "También: 診る, 視る, 看る.", "另有診る（诊察）、視る（视察）、看る（看护）。"),
+            contextNotes = "Classic N1+ joyo-kun homophone family.",
+            formalityNote = "High literacy distinction.",
+            examples = listOf(
+                ExampleSentence("映画を観た後、医師に喉を診てもらった。", "映画[えいが]を観[み]た後[あと]、医師[いし]に喉[のど]を診[み]てもらった。", "Eiga o mita ato, ishi ni nodo o mite moratta.",
+                    mt("After watching a film, I had a doctor examine my throat.", "بعد مشاهدة الفيلم، فحص الطبيب حلقي.", "Après le film, le médecin examina ma gorge.", "Nach dem Film untersuchte der Arzt meinen Hals.", "Tras ver la película, el médico revisó mi garganta.", "看完电影后，请医生诊察了喉咙。"))
+            ),
+            commonMistakes = "Writing *医者に診る instead of 医者に診てもらう."
+        ),
+        WordComparison(
+            id = "wd_018", left = "聞く", leftReading = "きく", right = "聴く", rightReading = "きく",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("聞く = hear passively or ask. 聴く = listen attentively (music, lecture, counsel).", "聞く للسماع العفوي أو السؤال، و聴く للإنصات العميق بانتباه.", "聞く = entendre/demander ; 聴く = écouter attentivement.", "聞く = hören/fragen; 聴く = aufmerksam lauschen.", "聞く = oír/preguntar ; 聴く = escuchar atentamente.", "聞く指听到或询问；聴く指倾听音乐、演讲、心声。"),
+            nuanceExplanation = mt("The kanji 聴 combines ear 耳, eye 目, and heart 心 — listening with full presence!", "كانجي 聴 يجمع الأذن والعين والقلب: الإنصات بكل الجوارح.", "聴 = oreille + œil + cœur.", "聴 = Ohr + Auge + Herz.", "聴 = oído + ojo + corazón.", "聴字包含耳、目、心，寓意全神贯注地倾听。"),
+            contextNotes = "Also note 訊く (inquire formally/interrogate).",
+            formalityNote = "Literary & journalistic polish.",
+            examples = listOf(
+                ExampleSentence("遠くの騒音を聞きながら、静かに交響曲を聴いた。", "遠[とお]くの騒音[そうおん]を聞[き]きながら、静[しず]かに交響曲[こうきょうきょく]を聴[き]いた。", "Tōku no sōon o kikinagara, shizuka ni kōkyōkyoku o kiita.",
+                    mt("Hearing distant noise, I quietly listened to the symphony.", "وأنا أسمع ضجيجًا بعيدًا، أنصتُ بهدوء للسيمفونية.", "Malgré le bruit lointain, j'écoutais la symphonie.", "Bei fernem Lärm lauschte ich still der Sinfonie.", "Oyendo ruido lejano, escuché la sinfonía.", "耳边传来远处喧嚣，我静心倾听交响曲。"))
+            ),
+            commonMistakes = "Using 聴く to mean 'ask a question' (*道を聴く×)."
+        ),
+        WordComparison(
+            id = "wd_019", left = "測る", leftReading = "はかる", right = "図る", rightReading = "はかる",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("測る = measure physically (length, depth, temp). 図る = plan/aim for (efficiency, revival).", "測る للقياس الفيزيائي، و図る للتخطيط والسعي لتحقيق غاية.", "測る = mesurer ; 図る = projeter/viser.", "測る = messen; 図る = anstreben.", "測る = medir; 図る = procurar.", "測る指物理测量；図る指谋划、推进（效率、解决）。"),
+            nuanceExplanation = mt("Complete family: 量る (weight/volume), 計る (time/numbers), 謀る (plot secretly), 諮る (consult a board).", "بقية العائلة: 量る للوزن، 計る للزمن، 謀る للتآمر، 諮る للاستشارة.", "Autres : 量る, 計る, 謀る, 諮る.", "Weitere: 量る, 計る, 謀る, 諮る.", "Otros: 量る, 計る, 謀る, 諮る.", "同音族还有量る（重量）、計る（时间）、謀る（谋算）、諮る（咨询）。"),
+            contextNotes = "A quintessential Beyond-N1 kanji mastery benchmark.",
+            formalityNote = "Formal written accuracy.",
+            examples = listOf(
+                ExampleSentence("温度を測りつつ、省エネの徹底を図った。", "温度[おんど]を測[はか]りつつ、省[しょう]エネの徹底[てってい]を図[はか]った。", "Ondo o hakaritsutsu, shōene no tettei o hakatta.",
+                    mt("While measuring temperature, they pursued thorough energy saving.", "أثناء قياس الحرارة، سعوا لتطبيق ترشيد الطاقة بدقة.", "En mesurant la température, on visa la sobriété énergétique.", "Beim Temperaturmessen verfolgte man Energiesparen.", "Midiendo la temperatura buscaron ahorrar energía.", "测量温度的同时，着力推进节能措施。"))
+            ),
+            commonMistakes = "Writing *時間を測る (use 計る) or *解決を測る (use 図る)."
+        ),
+        WordComparison(
+            id = "wd_020", left = "納める", leftReading = "おさめる", right = "修める", rightReading = "おさめる",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("納める = pay/deliver/put away. 修める = master/cultivate (studies, virtue).", "納める للدفع والإيداع، و修める لإتقان العلم والفضيلة.", "納める = payer/ranger ; 修める = maîtriser/étudier.", "納める = zahlen/verstauen; 修める = meistern/studieren.", "納める = pagar/guardar; 修める = dominar/cursar.", "納める指缴纳/收存；修める指修习学问或品行。"),
+            nuanceExplanation = mt("Also 治める (govern a realm, quell strife) and 収める (harvest/achieve results/contain).", "وكذلك 治める (يحكم/يهدئ) و収める (يحقق نتائج/يجمع).", "Aussi 治める (gouverner) et 収める (récolter).", "Auch 治める (regieren) und 収める (erzielen).", "También 治める y 収める.", "另有治める（治理平定）与収める（取得成果/收录）。"),
+            contextNotes = "Tested frequently in Kanji Kentei Level 2–Pre-1.",
+            formalityNote = "High precision writing.",
+            examples = listOf(
+                ExampleSentence("税金を納め、大学で古典文学を修めた。", "税金[ぜいきん]を納[おさ]め、大学[だいがく]で古典文学[こてんぶんがく]を修[おさ]めた。", "Zeikin o osame, daigaku de koten bungaku o osameta.",
+                    mt("I paid taxes and mastered classical literature at university.", "دفعت الضرائب وتعمقت في دراسة الأدب الكلاسيكي بالجامعة.", "J'ai payé mes impôts et étudié les classiques.", "Ich zahlte Steuern und studierte Klassik.", "Pagué impuestos y cursé literatura clásica.", "缴纳了税款，并在大学修习了古典文学。"))
+            ),
+            commonMistakes = "Writing *成功を納める instead of 成功を収める."
+        ),
+        WordComparison(
+            id = "wd_021", left = "変える", leftReading = "かえる", right = "替える", rightReading = "かえる",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("変える = alter state/nature. 替える = swap/replace with another item.", "変える لتغيير الصفة أو الحالة، و替える للاستبدال بآخر.", "変える = modifier ; 替える = échanger/remplacer.", "変える = verändern; 替える = auswechseln.", "変える = cambiar estado; 替える = reemplazar.", "変える指改变性质；替える指更换替代物。"),
+            nuanceExplanation = mt("Also 代える (substitute one role/person for another) and 換える (exchange money/air).", "إضافة إلى 代える (يحل محل) و換える (يستبدل مالاً أو هواءً).", "Aussi 代える (substituer) et 換える (convertir).", "Auch 代える (ersetzen) und 換える (tauschen).", "También 代える y 換える.", "另有代える（代替角色）与換える（兑换/换气）。"),
+            contextNotes = "Key distinction for native-like business & literary writing.",
+            formalityNote = "Written nuance.",
+            examples = listOf(
+                ExampleSentence("方針を変え、古い部品を新品に替えた。", "方針[ほうしん]を変[か]え、古[ふる]い部品[ぶひん]を新品[しんぴん]に替[か]えた。", "Hōshin o kae, furui buhin o shinpin ni kaeta.",
+                    mt("We changed the policy and replaced old parts with new ones.", "غيّرنا السياسة واستبدلنا القطع القديمة بأخرى جديدة.", "Nous avons changé de cap et remplacé les pièces.", "Wir änderten den Kurs und tauschten Teile.", "Cambiamos el plan y repusimos piezas.", "改变了方针，并将旧零件更换为新品。"))
+            ),
+            commonMistakes = "Writing *外貨に変える instead of 外貨に換える."
+        ),
+        WordComparison(
+            id = "wd_022", left = "上げる", leftReading = "あげる", right = "挙げる", rightReading = "あげる",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("上げる = raise/give upward. 挙げる = cite/stage/round up (examples, ceremony).", "上げる للرفع العام أو العطاء، و挙げる لذكر مثال أو إقامة حفل.", "上げる = lever ; 挙げる = citer/célébrer.", "上げる = heben; 挙げる = nennen/feiern.", "上げる = alzar; 挙げる = citar/celebrar.", "上げる泛指举起/提高；挙げる指列举、举行。"),
+            nuanceExplanation = mt("Also 揚げる (deep-fry, fly a flag/kite, unload cargo).", "وكذلك 揚げる (يقلي بالزيت أو يرفع علمًا).", "Aussi 揚げる (frire / hisser).", "Auch 揚げる (frittieren / hissen).", "También 揚げる (freír / izar).", "另有揚げる（油炸、升旗）。"),
+            contextNotes = "Essential in editorial and academic writing (例を挙げる).",
+            formalityNote = "Formal orthography.",
+            examples = listOf(
+                ExampleSentence("具体例を挙げて、成果を上げる方法を論じた。", "具体例[ぐたいれい]を挙[あ]げて、成果[せいか]を上[あ]げる方法[ほうほう]を論[ろん]じた。", "Gutairei o agete, seika o ageru hōhō o ronjita.",
+                    mt("Citing concrete examples, she discussed how to yield results.", "بذكر أمثلة ملموسة، ناقشت سبل تحقيق النتائج.", "En citant des exemples, elle expliqua comment réussir.", "Mit Beispielen erläuterte sie Erfolgswege.", "Citando ejemplos explicó cómo lograr resultados.", "列举具体事例，论述了取得成果的方法。"))
+            ),
+            commonMistakes = "Writing *例を上げる instead of 例を挙げる."
+        ),
+        WordComparison(
+            id = "wd_023", left = "会う", leftReading = "あう", right = "遭う", rightReading = "あう",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("会う = meet a person. 遭う = encounter misfortune/accident/disaster.", "会う للقاء شخص، و遭う للتعرض لمصيبة أو حادث أو عاصفة.", "会う = rencontrer quelqu'un ; 遭う = subir un malheur.", "会う = jemanden treffen; 遭う = Pech/Unfall erleiden.", "会う = encontrarse con alguien; 遭う = sufrir accidente.", "会う指会见人；遭う指遭遇灾祸或事故。"),
+            nuanceExplanation = mt("Also 逢う (romantic/fateful literary reunion) and 合う (fit/match/agree).", "إضافة إلى 逢う (لقاء عاطفي أو قدري أدبي) و合う (يناسب).", "Aussi 逢う (retrouvailles poétiques) et 合う.", "Auch 逢う (poetisches Wiedersehen) und 合う.", "También 逢う y 合う.", "另有逢う（文学中的重逢/约会）与合う（相合）。"),
+            contextNotes = "Classic emotional/register split.",
+            formalityNote = "High literary nuance.",
+            examples = listOf(
+                ExampleSentence("旧友に会う途中、思いがけず豪雨に遭った。", "旧友[きゅうゆう]に会[あ]う途中[とちゅう]、思[おも]いがけず豪雨[ごうう]に遭[あ]った。", "Kyūyū ni au tochū, omoigakezu gōu ni atta.",
+                    mt("On my way to meet an old friend, I unexpectedly ran into a downpour.", "في طريقي للقاء صديق قديم، باغتني مطر غزير.", "En allant voir un ami, j'ai essuyé un déluge.", "Auf dem Weg zu einem Freund geriet ich in Starkregen.", "Camino a ver a un amigo me sorprendió un aguacero.", "去见老友的途中，意外遭遇了暴雨。"))
+            ),
+            commonMistakes = "Writing *事故に会う instead of 事故に遭う."
+        ),
+        WordComparison(
+            id = "wd_024", left = "表す", leftReading = "あらわす", right = "現す", rightReading = "あらわす",
+            jlptLevel = JlptLevel.BEYOND_N1,
+            meaningSummary = mt("表す = express/represent (ideas, feelings). 現す = reveal/manifest visibly (true colors, form).", "表す للتعبير عن معنى أو شعور، و現す لإظهار شكل أو حقيقة للعيان.", "表す = exprimer ; 現す = manifester/révéler.", "表す = ausdrücken; 現す = offenbaren.", "表す = expresar; 現す = revelar.", "表す指表达意义或情感；現す指显现真面目或身影。"),
+            nuanceExplanation = mt("Also 著す (author/publish a distinguished book or treatise).", "وكذلك 著す (يؤلف كتابًا أو دراسة علمية رفيعة).", "Aussi 著す (écrire un ouvrage).", "Auch 著す (ein Werk verfassen).", "También 著す (escribir obra).", "另有著す（著书立说）。"),
+            contextNotes = "Refined tri-way kanji mastery.",
+            formalityNote = "Formal scholarly precision.",
+            examples = listOf(
+                ExampleSentence("敬意を言葉で表し、真価を行動で現した。", "敬意[けいい]を言葉[ことば]で表[あらわ]し、真価[しんか]を行動[こうどう]で現[あらわ]した。", "Keii o kotoba de arawashi, shinka o kōdō de arawashita.",
+                    mt("She expressed respect in words and revealed her true worth through action.", "عبّرت عن احترامها بالكلمات وأظهرت قيمتها الحقيقية بالأفعال.", "Elle exprima le respect en mots et sa valeur en actes.", "Sie zeigte Respekt in Worten und Wert in Taten.", "Expresó respeto con palabras y su valía con hechos.", "用言语表达敬意，用行动展现真价值。"))
+            ),
+            commonMistakes = "Confusing 気持ちを現す (should be 表す) and 姿を現す (correct!)."
         )
     ).sortedBy { it.jlptLevel.rank }
 }

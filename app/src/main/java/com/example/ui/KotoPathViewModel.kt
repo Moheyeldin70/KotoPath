@@ -7,21 +7,33 @@ import com.example.domain.AppLanguage
 import com.example.domain.AppRoute
 import com.example.domain.BookmarkItem
 import com.example.domain.BookmarkKind
+import com.example.domain.CardEntityType
 import com.example.domain.CustomList
+import com.example.domain.FsrsOptimizer
+import com.example.domain.FsrsWeightsBackup
 import com.example.domain.GrammarProgress
 import com.example.domain.GrammarStatus
 import com.example.domain.JlptLevel
+import com.example.domain.JournalEntryRecord
+import com.example.domain.KanjiEntry
 import com.example.domain.KanjiProgress
 import com.example.domain.NavPosition
+import com.example.domain.VocabKanjiGraph
 import com.example.domain.QuizEngine
 import com.example.domain.QuizMode
 import com.example.domain.QuizPool
 import com.example.domain.QuizQuestion
 import com.example.domain.QuizRecord
 import com.example.domain.ReadingDisplayMode
+import com.example.domain.ReadingNoteRecord
+import com.example.domain.ReviewDirection
+import com.example.domain.ReviewLogRecord
 import com.example.domain.ReviewRating
+import com.example.domain.SrsCardRecord
+import com.example.domain.SrsCardType
 import com.example.domain.SrsEngine
 import com.example.domain.SrsStatus
+import com.example.domain.SrsTrack
 import com.example.domain.StudyLog
 import com.example.domain.SyncState
 import com.example.domain.ThemeMode
@@ -49,11 +61,27 @@ class KotoPathViewModel(
 ) : ViewModel() {
 
     val vocabState: StateFlow<List<VocabEntry>> = repository.vocabState
+    val kanjiState: StateFlow<List<KanjiEntry>> = repository.kanjiState
+    val graphState: StateFlow<VocabKanjiGraph> = repository.graphState
     val vocabContentVersion: StateFlow<String> = repository.vocabContentVersion
     val vocabImportStatus: StateFlow<String?> = repository.vocabImportStatus
     val vocab: List<VocabEntry>
         get() = repository.vocab
-    val kanji = repository.kanji
+    val kanji: List<KanjiEntry>
+        get() = repository.kanji
+    val graph: VocabKanjiGraph
+        get() = repository.graphState.value
+
+    private val _focusedKanjiId = MutableStateFlow<String?>(null)
+    val focusedKanjiId: StateFlow<String?> = _focusedKanjiId.asStateFlow()
+
+    fun focusKanji(kanjiId: String) {
+        _focusedKanjiId.value = kanjiId
+    }
+
+    fun clearFocusedKanji() {
+        _focusedKanjiId.value = null
+    }
     val grammar = repository.grammar
     val grammarComparisons = repository.grammarComparisons
     val wordComparisons = repository.wordComparisons
@@ -88,6 +116,27 @@ class KotoPathViewModel(
 
     val studyLogs: StateFlow<List<StudyLog>> = repository.studyLogsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
+
+    val srsCards: StateFlow<Map<String, SrsCardRecord>> = repository.srsCardsFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyMap())
+
+    val reviewLogs: StateFlow<List<ReviewLogRecord>> = repository.reviewLogsFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
+
+    val readingNotes: StateFlow<Map<String, ReadingNoteRecord>> = repository.readingNotesFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyMap())
+
+    val journalEntries: StateFlow<List<JournalEntryRecord>> = repository.journalEntriesFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
+
+    val fsrsBackups: StateFlow<List<FsrsWeightsBackup>> = repository.fsrsBackupsFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000L), emptyList())
+
+    private val _optimizationOutcome = MutableStateFlow<FsrsOptimizer.OptimizationOutcome?>(null)
+    val optimizationOutcome: StateFlow<FsrsOptimizer.OptimizationOutcome?> = _optimizationOutcome.asStateFlow()
+
+    private val _isOptimizing = MutableStateFlow(false)
+    val isOptimizing: StateFlow<Boolean> = _isOptimizing.asStateFlow()
 
     private val _syncState = MutableStateFlow(SyncState.IDLE)
     val syncState: StateFlow<SyncState> = _syncState.asStateFlow()
@@ -244,10 +293,22 @@ class KotoPathViewModel(
     }
 
     // ==================== VOCABULARY SRS ====================
-    fun reviewVocab(entryId: String, rating: ReviewRating) {
+    fun reviewVocab(
+        entryId: String,
+        rating: ReviewRating,
+        direction: ReviewDirection = ReviewDirection.JP_TO_MEANING,
+        responseTimeMillis: Long = 0L
+    ) {
         viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val config = profile.value.toSrsConfig()
             val current = vocabProgress.value[entryId] ?: VocabProgress(entryId = entryId)
             val wasNew = current.status == SrsStatus.NEW
+            val elapsedDays = if (current.lastReviewAtMillis > 0L) {
+                ((now - current.lastReviewAtMillis).toDouble() / SrsEngine.DAY_MILLIS).coerceAtLeast(0.0)
+            } else 0.0
+            val cardKey = "${CardEntityType.VOCAB.name}_${entryId}_${direction.name}"
+            val existingCard = srsCards.value[cardKey]
             val res = SrsEngine.review(
                 currentStatus = current.status,
                 difficulty = current.difficulty,
@@ -256,7 +317,12 @@ class KotoPathViewModel(
                 reps = current.reps,
                 lapses = current.lapses,
                 lastReviewAtMillis = current.lastReviewAtMillis,
-                rating = rating
+                rating = rating,
+                nowMillis = now,
+                config = config,
+                learningStepIndex = existingCard?.learningStepIndex ?: 0,
+                step = existingCard?.step,
+                dueAtMillis = current.dueAtMillis.takeIf { it > 0L } ?: now
             )
             val updated = current.copy(
                 status = res.status,
@@ -271,26 +337,260 @@ class KotoPathViewModel(
                 known = res.status == SrsStatus.MASTERED || res.status == SrsStatus.REVIEW || current.known
             )
             repository.saveVocabProgress(updated)
+            val cardType = when (direction) {
+                ReviewDirection.MEANING_TO_JP -> SrsCardType.VOCAB_MEANING_TO_JP
+                ReviewDirection.AUDIO_TO_WORD -> SrsCardType.VOCAB_AUDIO_TO_WORD
+                ReviewDirection.KANJI_TO_READING -> SrsCardType.VOCAB_KANJI_TO_READING
+                ReviewDirection.CONTEXT_SENTENCE -> SrsCardType.VOCAB_SENTENCE_CLOZE
+                else -> SrsCardType.VOCAB_JP_TO_MEANING
+            }
+            repository.saveSrsCard(
+                SrsCardRecord(
+                    cardKey = cardKey,
+                    entityId = entryId,
+                    entityType = CardEntityType.VOCAB,
+                    direction = direction,
+                    status = res.status,
+                    difficulty = res.difficulty,
+                    stability = res.stability,
+                    intervalDays = res.intervalDays,
+                    easeFactor = res.easeFactor,
+                    reps = res.reps,
+                    lapses = res.lapses,
+                    learningStepIndex = res.learningStepIndex,
+                    dueAtMillis = res.dueAtMillis,
+                    lastReviewAtMillis = res.lastReviewAtMillis,
+                    updatedAtMillis = now,
+                    step = res.step,
+                    track = if (direction == ReviewDirection.AUDIO_TO_WORD) SrsTrack.LISTENING else SrsTrack.VOCAB,
+                    cardType = cardType,
+                    createdAtMillis = existingCard?.createdAtMillis?.takeIf { it > 0L } ?: now,
+                    fsrsVersion = SrsEngine.FSRS_VERSION
+                )
+            )
+            repository.insertReviewLog(
+                ReviewLogRecord(
+                    id = "rl_${UUID.randomUUID().toString().take(12)}",
+                    entityId = entryId,
+                    entityType = CardEntityType.VOCAB,
+                    direction = direction,
+                    rating = rating,
+                    stateBefore = current.status,
+                    stabilityBefore = current.stability,
+                    stabilityAfter = res.stability,
+                    difficultyBefore = current.difficulty,
+                    difficultyAfter = res.difficulty,
+                    elapsedDays = elapsedDays,
+                    scheduledDays = res.intervalDays,
+                    responseTimeMillis = responseTimeMillis,
+                    reviewedAtMillis = now,
+                    scheduledAtMillis = current.dueAtMillis,
+                    desiredRetention = config.desiredRetention,
+                    weightsVersion = config.weightsVersion
+                )
+            )
             repository.recordActivity(
                 reviewsDelta = 1,
                 newWordsDelta = if (wasNew) 1 else 0,
                 minutesDelta = 0
             )
+            // Vocab -> Kanji knowledge-graph synergy: bump exposure count on already-tracked linked kanji
+            // without disrupting their independent FSRS-6 due schedule.
+            if (rating == ReviewRating.GOOD || rating == ReviewRating.EASY) {
+                val entry = vocab.firstOrNull { it.id == entryId }
+                if (entry != null) {
+                    val linkedKanji = graph.kanjiForVocab(entry)
+                    val currentKanjiMap = kanjiProgress.value
+                    linkedKanji.forEach { k ->
+                        val kp = currentKanjiMap[k.id]
+                        if (kp != null) {
+                            repository.saveKanjiProgress(
+                                kp.copy(practicedCount = kp.practicedCount + 1, updatedAtMillis = now)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fun reviewDirectionCard(
+        entityId: String,
+        entityType: CardEntityType,
+        direction: ReviewDirection,
+        rating: ReviewRating,
+        responseTimeMillis: Long = 0L
+    ) {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val config = profile.value.toSrsConfig()
+            val cardKey = "${entityType.name}_${entityId}_${direction.name}"
+            val current = srsCards.value[cardKey] ?: SrsCardRecord(
+                cardKey = cardKey,
+                entityId = entityId,
+                entityType = entityType,
+                direction = direction
+            )
+            val elapsedDays = if (current.lastReviewAtMillis > 0L) {
+                ((now - current.lastReviewAtMillis).toDouble() / SrsEngine.DAY_MILLIS).coerceAtLeast(0.0)
+            } else 0.0
+            val res = SrsEngine.review(
+                currentStatus = current.status,
+                difficulty = current.difficulty,
+                stability = current.stability,
+                easeFactor = current.easeFactor,
+                reps = current.reps,
+                lapses = current.lapses,
+                lastReviewAtMillis = current.lastReviewAtMillis,
+                rating = rating,
+                nowMillis = now,
+                config = config,
+                learningStepIndex = current.learningStepIndex,
+                step = current.step,
+                dueAtMillis = current.dueAtMillis.takeIf { it > 0L } ?: now
+            )
+            repository.saveSrsCard(
+                current.copy(
+                    status = res.status,
+                    difficulty = res.difficulty,
+                    stability = res.stability,
+                    intervalDays = res.intervalDays,
+                    easeFactor = res.easeFactor,
+                    reps = res.reps,
+                    lapses = res.lapses,
+                    learningStepIndex = res.learningStepIndex,
+                    step = res.step,
+                    dueAtMillis = res.dueAtMillis,
+                    lastReviewAtMillis = res.lastReviewAtMillis,
+                    updatedAtMillis = now,
+                    createdAtMillis = current.createdAtMillis.takeIf { it > 0L } ?: now,
+                    fsrsVersion = SrsEngine.FSRS_VERSION
+                )
+            )
+            repository.insertReviewLog(
+                ReviewLogRecord(
+                    id = "rl_${UUID.randomUUID().toString().take(12)}",
+                    entityId = entityId,
+                    entityType = entityType,
+                    direction = direction,
+                    rating = rating,
+                    stateBefore = current.status,
+                    stabilityBefore = current.stability,
+                    stabilityAfter = res.stability,
+                    difficultyBefore = current.difficulty,
+                    difficultyAfter = res.difficulty,
+                    elapsedDays = elapsedDays,
+                    scheduledDays = res.intervalDays,
+                    responseTimeMillis = responseTimeMillis,
+                    reviewedAtMillis = now,
+                    scheduledAtMillis = current.dueAtMillis,
+                    desiredRetention = config.desiredRetention,
+                    weightsVersion = config.weightsVersion
+                )
+            )
+            repository.recordActivity(reviewsDelta = 1, minutesDelta = 0)
+        }
+    }
+
+    fun saveVocabFromReading(entryId: String) {
+        viewModelScope.launch {
+            val existing = vocabProgress.value[entryId] ?: VocabProgress(entryId = entryId)
+            val updated = existing.copy(
+                favorite = true,
+                status = if (existing.status == SrsStatus.NEW) SrsStatus.LEARNING else existing.status,
+                dueAtMillis = if (existing.dueAtMillis == 0L) System.currentTimeMillis() else existing.dueAtMillis
+            )
+            repository.saveVocabProgress(updated)
+            _toastMessage.value = "Saved to SRS & favorites"
         }
     }
 
     fun setVocabKnown(entryId: String, known: Boolean) {
         viewModelScope.launch {
             val current = vocabProgress.value[entryId] ?: VocabProgress(entryId = entryId)
+            val now = System.currentTimeMillis()
+            val config = profile.value.toSrsConfig()
+            if (known) {
+                val res = SrsEngine.markAsKnown(nowMillis = now, config = config)
+                repository.saveVocabProgress(
+                    current.copy(
+                        known = true,
+                        status = res.status,
+                        difficulty = res.difficulty,
+                        stability = res.stability,
+                        intervalDays = res.intervalDays,
+                        reps = maxOf(current.reps, 1),
+                        dueAtMillis = res.dueAtMillis,
+                        lastReviewAtMillis = now
+                    )
+                )
+                _toastMessage.value = "Marked as known (${res.intervalDays}d FSRS-6 interval)"
+            } else {
+                repository.saveVocabProgress(
+                    current.copy(
+                        known = false,
+                        status = SrsStatus.NEW,
+                        intervalDays = 0,
+                        stability = 0.0,
+                        dueAtMillis = 0L
+                    )
+                )
+            }
+        }
+    }
+
+    fun markVocabAsKnown(entryId: String) = setVocabKnown(entryId, true)
+
+    fun addToSrsQueue(entryId: String) {
+        viewModelScope.launch {
+            val existing = vocabProgress.value[entryId]
+            if (existing != null && existing.status != SrsStatus.NEW && existing.status != SrsStatus.SUSPENDED) {
+                _toastMessage.value = "Already in your SRS queue"
+                return@launch
+            }
+            val now = System.currentTimeMillis()
             repository.saveVocabProgress(
-                current.copy(
-                    known = known,
-                    status = if (known) SrsStatus.MASTERED else SrsStatus.NEW,
-                    intervalDays = if (known) 30 else 0,
-                    stability = if (known) 30.0 else 0.0,
-                    dueAtMillis = if (known) System.currentTimeMillis() + 30L * 86_400_000L else 0L
+                (existing ?: VocabProgress(entryId = entryId)).copy(
+                    status = SrsStatus.LEARNING,
+                    dueAtMillis = now
                 )
             )
+            _toastMessage.value = "Added to SRS review queue"
+        }
+    }
+
+    fun buryVocabUntilTomorrow(entryId: String) {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val tomorrow = SrsEngine.nextLocalMidnightMillis(now)
+            val current = vocabProgress.value[entryId] ?: VocabProgress(entryId = entryId)
+            repository.saveVocabProgress(current.copy(status = SrsStatus.BURIED, dueAtMillis = tomorrow))
+            val cardKey = "${CardEntityType.VOCAB.name}_${entryId}_${ReviewDirection.JP_TO_MEANING.name}"
+            val card = srsCards.value[cardKey] ?: SrsCardRecord(
+                cardKey = cardKey,
+                entityId = entryId,
+                entityType = CardEntityType.VOCAB,
+                direction = ReviewDirection.JP_TO_MEANING
+            )
+            repository.saveSrsCard(card.copy(status = SrsStatus.BURIED, buriedUntilMillis = tomorrow, dueAtMillis = tomorrow))
+            _toastMessage.value = "Buried until tomorrow"
+        }
+    }
+
+    fun rescheduleVocab(entryId: String, daysFromNow: Int) {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val clamped = daysFromNow.coerceIn(0, 365)
+            val current = vocabProgress.value[entryId] ?: VocabProgress(entryId = entryId)
+            val newDue = now + clamped * SrsEngine.DAY_MILLIS
+            repository.saveVocabProgress(
+                current.copy(
+                    status = if (current.status == SrsStatus.NEW) SrsStatus.REVIEW else current.status,
+                    dueAtMillis = newDue,
+                    intervalDays = clamped.coerceAtLeast(1)
+                )
+            )
+            _toastMessage.value = if (clamped == 0) "Rescheduled for today" else "Rescheduled in ${clamped}d"
         }
     }
 
@@ -304,7 +604,10 @@ class KotoPathViewModel(
     fun setVocabSuspended(entryId: String, suspended: Boolean) {
         viewModelScope.launch {
             val current = vocabProgress.value[entryId] ?: VocabProgress(entryId = entryId)
-            repository.saveVocabProgress(current.copy(status = if (suspended) SrsStatus.SUSPENDED else SrsStatus.NEW))
+            repository.saveVocabProgress(
+                current.copy(status = if (suspended) SrsStatus.SUSPENDED else if (current.reps > 0) SrsStatus.REVIEW else SrsStatus.NEW)
+            )
+            _toastMessage.value = if (suspended) "Card suspended" else "Card resumed"
         }
     }
 
@@ -314,6 +617,7 @@ class KotoPathViewModel(
             repository.saveVocabProgress(
                 VocabProgress(entryId = entryId, favorite = current.favorite, note = current.note)
             )
+            _toastMessage.value = "Card scheduling reset"
         }
     }
 
@@ -325,10 +629,102 @@ class KotoPathViewModel(
         }
     }
 
-    // ==================== KANJI SRS & TRACING ====================
-    fun reviewKanji(entryId: String, rating: ReviewRating) {
+    // ==================== FSRS-6 PARAMETER OPTIMIZATION ====================
+    fun runFsrsOptimization() {
         viewModelScope.launch {
+            _isOptimizing.value = true
+            try {
+                val allLogs = repository.getAllReviewLogsAsc()
+                val currentWeights = SrsEngine.parseWeights(profile.value.fsrsWeightsCsv)
+                val outcome = FsrsOptimizer.optimize(allLogs, currentWeights)
+                _optimizationOutcome.value = outcome
+                _toastMessage.value = outcome.message
+            } finally {
+                _isOptimizing.value = false
+            }
+        }
+    }
+
+    fun applyOptimizedWeights() {
+        val outcome = _optimizationOutcome.value ?: return
+        if (!outcome.succeeded || !outcome.improved) return
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val prevCsv = SrsEngine.formatWeightsCsv(outcome.previousWeights)
+            val nextCsv = SrsEngine.formatWeightsCsv(outcome.optimizedWeights)
+            val newVersion = "fsrs6-opt-${now / 1000L}"
+            repository.saveFsrsBackup(
+                FsrsWeightsBackup(
+                    id = "bk_${now}",
+                    weightsCsv = prevCsv,
+                    weightsVersion = profile.value.fsrsWeightsVersion,
+                    optimizedAtMillis = now,
+                    reviewCountUsed = outcome.reviewCountUsed,
+                    logLossBefore = outcome.logLossBefore,
+                    logLossAfter = outcome.logLossAfter,
+                    brierBefore = outcome.brierBefore,
+                    brierAfter = outcome.brierAfter,
+                    note = "Backup before applying $newVersion"
+                )
+            )
+            updateProfile {
+                it.copy(
+                    previousFsrsWeightsCsv = prevCsv,
+                    fsrsWeightsCsv = nextCsv,
+                    fsrsWeightsVersion = newVersion,
+                    lastFsrsOptimizedAtMillis = now
+                )
+            }
+            _optimizationOutcome.value = null
+            _toastMessage.value = "Optimized FSRS-6 weights applied ($newVersion)"
+        }
+    }
+
+    fun clearOptimizationPreview() {
+        _optimizationOutcome.value = null
+    }
+
+    fun restorePreviousWeights() {
+        val prev = profile.value.previousFsrsWeightsCsv
+        if (prev.isBlank()) {
+            restoreDefaultWeights()
+            return
+        }
+        updateProfile {
+            it.copy(
+                fsrsWeightsCsv = prev,
+                previousFsrsWeightsCsv = it.fsrsWeightsCsv,
+                fsrsWeightsVersion = "fsrs6-restored"
+            )
+        }
+        _toastMessage.value = "Restored previous FSRS-6 parameters"
+    }
+
+    fun restoreDefaultWeights() {
+        updateProfile {
+            it.copy(
+                previousFsrsWeightsCsv = it.fsrsWeightsCsv,
+                fsrsWeightsCsv = "",
+                fsrsWeightsVersion = SrsEngine.DEFAULT_WEIGHTS_VERSION
+            )
+        }
+        _toastMessage.value = "Restored official FSRS-6 default parameters"
+    }
+
+    // ==================== KANJI SRS & TRACING ====================
+    fun reviewKanji(
+        entryId: String,
+        rating: ReviewRating,
+        direction: ReviewDirection = ReviewDirection.KANJI_TO_READING,
+        responseTimeMillis: Long = 0L
+    ) {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val config = profile.value.toSrsConfig()
             val current = kanjiProgress.value[entryId] ?: KanjiProgress(entryId = entryId)
+            val elapsedDays = if (current.lastReviewAtMillis > 0L) {
+                ((now - current.lastReviewAtMillis).toDouble() / SrsEngine.DAY_MILLIS).coerceAtLeast(0.0)
+            } else 0.0
             val res = SrsEngine.review(
                 currentStatus = current.status,
                 difficulty = current.difficulty,
@@ -337,7 +733,10 @@ class KotoPathViewModel(
                 reps = current.reps,
                 lapses = current.lapses,
                 lastReviewAtMillis = current.lastReviewAtMillis,
-                rating = rating
+                rating = rating,
+                nowMillis = now,
+                config = config,
+                dueAtMillis = current.dueAtMillis.takeIf { it > 0L } ?: now
             )
             repository.saveKanjiProgress(
                 current.copy(
@@ -350,6 +749,27 @@ class KotoPathViewModel(
                     lapses = res.lapses,
                     dueAtMillis = res.dueAtMillis,
                     lastReviewAtMillis = res.lastReviewAtMillis
+                )
+            )
+            repository.insertReviewLog(
+                ReviewLogRecord(
+                    id = "rl_${UUID.randomUUID().toString().take(12)}",
+                    entityId = entryId,
+                    entityType = CardEntityType.KANJI,
+                    direction = direction,
+                    rating = rating,
+                    stateBefore = current.status,
+                    stabilityBefore = current.stability,
+                    stabilityAfter = res.stability,
+                    difficultyBefore = current.difficulty,
+                    difficultyAfter = res.difficulty,
+                    elapsedDays = elapsedDays,
+                    scheduledDays = res.intervalDays,
+                    responseTimeMillis = responseTimeMillis,
+                    reviewedAtMillis = now,
+                    scheduledAtMillis = current.dueAtMillis,
+                    desiredRetention = config.desiredRetention,
+                    weightsVersion = config.weightsVersion
                 )
             )
             repository.recordActivity(reviewsDelta = 1, kanjiDelta = 1, minutesDelta = 0)
@@ -554,6 +974,68 @@ class KotoPathViewModel(
                 _toastMessage.value = "Import failed: ${err.message ?: "invalid JSON"}"
             }
             onDone(res)
+        }
+    }
+
+    // ==================== READING NOTES & JOURNAL ====================
+    fun saveReadingNote(record: ReadingNoteRecord) {
+        viewModelScope.launch {
+            repository.saveReadingNote(record)
+            if (record.completed) {
+                repository.recordActivity(minutesDelta = maxOf(1, record.timeSpentSeconds / 60))
+            }
+            _toastMessage.value = "Reading progress saved"
+        }
+    }
+
+    fun saveJournalEntry(
+        id: String? = null,
+        title: String,
+        bodyJapanese: String,
+        translationNote: String,
+        jlptLevel: JlptLevel
+    ) {
+        if (title.isBlank() && bodyJapanese.isBlank()) return
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            val existing = id?.let { target -> journalEntries.value.firstOrNull { it.id == target } }
+            val record = JournalEntryRecord(
+                id = existing?.id ?: "jr_${UUID.randomUUID().toString().take(10)}",
+                title = title.trim().take(120).ifBlank { "Journal Entry" },
+                bodyJapanese = bodyJapanese.trim().take(4000),
+                translationNote = translationNote.trim().take(2000),
+                jlptLevel = jlptLevel,
+                createdAtMillis = existing?.createdAtMillis ?: now,
+                updatedAtMillis = now
+            )
+            repository.saveJournalEntry(record)
+            repository.recordActivity(minutesDelta = 2)
+            _toastMessage.value = "Journal entry saved"
+        }
+    }
+
+    fun deleteJournalEntry(id: String) {
+        viewModelScope.launch {
+            repository.deleteJournalEntry(id)
+            _toastMessage.value = "Entry deleted"
+        }
+    }
+
+    fun recordMockExamResult(level: JlptLevel, score: Int, total: Int, weakIds: List<String>, durationSeconds: Int) {
+        viewModelScope.launch {
+            val accuracy = if (total > 0) (score.toDouble() / total) * 100.0 else 0.0
+            val record = QuizRecord(
+                id = "mock_${UUID.randomUUID().toString().take(10)}",
+                mode = "MOCK_EXAM_${level.label}",
+                jlptLevel = level,
+                score = score,
+                total = total.coerceAtLeast(1),
+                accuracy = accuracy,
+                weakIds = weakIds.distinct().take(50),
+                durationSeconds = durationSeconds.coerceAtLeast(1),
+                completedAtMillis = System.currentTimeMillis()
+            )
+            repository.saveQuizRecord(record)
         }
     }
 

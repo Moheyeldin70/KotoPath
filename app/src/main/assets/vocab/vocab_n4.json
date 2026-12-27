@@ -2,7 +2,7 @@
   "packId": "n4_core",
   "jlptLevel": "N4",
   "schemaVersion": 1,
-  "contentVersion": "2.6.0",
+  "contentVersion": "2.7.0",
   "entries": [
     {
       "id": "v_n4_001",
@@ -46553,6 +46553,3479 @@
           "de": "Vor Freude weinte ich.",
           "es": "No paraba de llorar de alegría.",
           "zh": "喜悦的泪水止不住地流。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_804",
+      "word": "受ける",
+      "kanjiSpelling": "受ける",
+      "reading": "うける",
+      "furigana": "受[う]ける",
+      "romaji": "ukeru",
+      "meanings": {
+        "en": "to receive; to take (an exam)",
+        "ar": "يتلقى؛ يؤدي (امتحاناً)",
+        "fr": "recevoir; passer (un examen)",
+        "de": "erhalten; ablegen",
+        "es": "recibir; hacer (examen)",
+        "zh": "接受；参加（考试）"
+      },
+      "partOfSpeech": "Ichidan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "来週、日本語のテストを受けます。",
+        "furigana": "来週[らいしゅう]、日本語[にほんご]のテストを受[う]けます。",
+        "romaji": "Raishū, Nihongo no tesuto o ukemasu.",
+        "translations": {
+          "en": "I will take a Japanese test next week.",
+          "ar": "سأخوض اختبار اليابانية الأسبوع القادم.",
+          "fr": "Je passe un test de japonais la semaine prochaine.",
+          "de": "Nächste Woche mache ich einen Japanischtest.",
+          "es": "Haré un examen de japonés la próxima semana.",
+          "zh": "下周我要参加日语测试。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_805",
+      "word": "内",
+      "kanjiSpelling": "内",
+      "reading": "うち",
+      "furigana": "内[うち]",
+      "romaji": "uchi",
+      "meanings": {
+        "en": "inside; within; while",
+        "ar": "داخل؛ خلال؛ ضمن",
+        "fr": "intérieur; pendant",
+        "de": "innen; innerhalb",
+        "es": "dentro; mientras",
+        "zh": "内部；之内；趁"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "暗くならない内に帰りましょう。",
+        "furigana": "暗[くら]くならない内[うち]に帰[かえ]りましょう。",
+        "romaji": "Kuraku naranai uchi ni kaerimashō.",
+        "translations": {
+          "en": "Let's go home before it gets dark.",
+          "ar": "لنعد إلى البيت قبل أن يحل الظلام.",
+          "fr": "Rentrons avant la nuit.",
+          "de": "Gehen wir heim, bevor es dunkel wird.",
+          "es": "Volvamos antes de que anochezca.",
+          "zh": "趁天还没黑，我们回家吧。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_806",
+      "word": "うまい",
+      "kanjiSpelling": "旨い",
+      "reading": "うまい",
+      "furigana": "うまい",
+      "romaji": "umai",
+      "meanings": {
+        "en": "delicious; skillful",
+        "ar": "لذيذ؛ ماهر",
+        "fr": "délicieux; habile",
+        "de": "lecker; geschickt",
+        "es": "delicioso; hábil",
+        "zh": "好吃；擅长"
+      },
+      "partOfSpeech": "I-Adjective",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "この店のラーメンは本当にうまいです。",
+        "furigana": "この店[みせ]のラーメンは本当[ほんとう]にうまいです。",
+        "romaji": "Kono mise no rāmen wa hontō ni umai desu.",
+        "translations": {
+          "en": "The ramen at this shop is really delicious.",
+          "ar": "الرامن في هذا المطعم لذيذ حقاً.",
+          "fr": "Les ramen de ce restaurant sont délicieux.",
+          "de": "Der Ramen hier ist wirklich lecker.",
+          "es": "El ramen de este local está buenísimo.",
+          "zh": "这家店的拉面真是太好吃了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_807",
+      "word": "行う",
+      "kanjiSpelling": "行う",
+      "reading": "おこなう",
+      "furigana": "行[おこな]う",
+      "romaji": "okonau",
+      "meanings": {
+        "en": "to carry out; to hold (an event)",
+        "ar": "يجري؛ يقيم (فعالية)",
+        "fr": "effectuer; organiser",
+        "de": "durchführen",
+        "es": "realizar; celebrar",
+        "zh": "举行；实施"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "式は体育館で行われます。",
+        "furigana": "式[しき]は体育館[たいいくかん]で行[おこな]われます。",
+        "romaji": "Shiki wa taiikukan de okonawaremasu.",
+        "translations": {
+          "en": "The ceremony will be held in the gym.",
+          "ar": "سيُقام الحفل في الصالة الرياضية.",
+          "fr": "La cérémonie a lieu au gymnase.",
+          "de": "Die Feier findet in der Halle statt.",
+          "es": "La ceremonia se celebra en el gimnasio.",
+          "zh": "仪式将在体育馆举行。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_808",
+      "word": "踊る",
+      "kanjiSpelling": "踊る",
+      "reading": "おどる",
+      "furigana": "踊[おど]る",
+      "romaji": "odoru",
+      "meanings": {
+        "en": "to dance",
+        "ar": "يرقص",
+        "fr": "danser",
+        "de": "tanzen",
+        "es": "bailar",
+        "zh": "跳舞"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "みんなで音楽に合わせて踊りました。",
+        "furigana": "みんなで音楽[おんがく]に合[あ]わせて踊[おど]りました。",
+        "romaji": "Minna de ongaku ni awasete odorimashita.",
+        "translations": {
+          "en": "Everyone danced together to the music.",
+          "ar": "رقص الجميع معاً على أنغام الموسيقى.",
+          "fr": "Tous ont dansé en rythme.",
+          "de": "Alle tanzten gemeinsam zur Musik.",
+          "es": "Todos bailaron al ritmo de la música.",
+          "zh": "大家一起伴着音乐跳舞。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_809",
+      "word": "終わり",
+      "kanjiSpelling": "終わり",
+      "reading": "おわり",
+      "furigana": "終[お]わり",
+      "romaji": "owari",
+      "meanings": {
+        "en": "end; finish; conclusion",
+        "ar": "نهاية؛ ختام",
+        "fr": "fin; conclusion",
+        "de": "Ende",
+        "es": "fin; final",
+        "zh": "结束；结尾"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "映画の終わりがとても感動的でした。",
+        "furigana": "映画[えいが]の終[お]わりがとても感動的[かんどうてき]でした。",
+        "romaji": "Eiga no owari ga totemo kandōteki deshita.",
+        "translations": {
+          "en": "The ending of the movie was very moving.",
+          "ar": "كانت نهاية الفيلم مؤثرة جداً.",
+          "fr": "La fin du film était très émouvante.",
+          "de": "Das Filmende war sehr bewegend.",
+          "es": "El final de la película fue emotivo.",
+          "zh": "电影的结局非常感人。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_810",
+      "word": "会場",
+      "kanjiSpelling": "会場",
+      "reading": "かいじょう",
+      "furigana": "会場[かいじょう]",
+      "romaji": "kaijō",
+      "meanings": {
+        "en": "venue; assembly hall",
+        "ar": "مكان الفعالية؛ قاعة",
+        "fr": "lieu; salle",
+        "de": "Veranstaltungsort",
+        "es": "sede; salón",
+        "zh": "会场"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "会場は駅から歩いて五分です。",
+        "furigana": "会場[かいじょう]は駅[えき]から歩[ある]いて五分[ごふん]です。",
+        "romaji": "Kaijō wa eki kara aruite gofun desu.",
+        "translations": {
+          "en": "The venue is a five-minute walk from the station.",
+          "ar": "مكان الفعالية على بُعد خمس دقائق سيراً من المحطة.",
+          "fr": "Le lieu est à cinq minutes de la gare.",
+          "de": "Der Ort liegt fünf Gehminuten vom Bahnhof.",
+          "es": "El lugar está a cinco minutos andando.",
+          "zh": "会场距离车站步行五分钟。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_811",
+      "word": "勝つ",
+      "kanjiSpelling": "勝つ",
+      "reading": "かつ",
+      "furigana": "勝[か]つ",
+      "romaji": "katsu",
+      "meanings": {
+        "en": "to win",
+        "ar": "يفوز",
+        "fr": "gagner",
+        "de": "gewinnen",
+        "es": "ganar",
+        "zh": "赢；获胜"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "練習したおかげで試合に勝ちました。",
+        "furigana": "練習[れんしゅう]したおかげで試合[しあい]に勝[か]ちました。",
+        "romaji": "Renshū shita okage de shiai ni kachimashita.",
+        "translations": {
+          "en": "Thanks to practicing, we won the match.",
+          "ar": "بفضل التدريب فزنا بالمباراة.",
+          "fr": "Grâce à l'entraînement, nous avons gagné.",
+          "de": "Dank Training haben wir gewonnen.",
+          "es": "Gracias a entrenar ganamos el partido.",
+          "zh": "多亏了练习，我们赢了比赛。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_812",
+      "word": "負ける",
+      "kanjiSpelling": "負ける",
+      "reading": "まける",
+      "furigana": "負[ま]ける",
+      "romaji": "makeru",
+      "meanings": {
+        "en": "to lose; to be defeated",
+        "ar": "يخسر؛ يُهزم",
+        "fr": "perdre",
+        "de": "verlieren",
+        "es": "perder",
+        "zh": "输；败北"
+      },
+      "partOfSpeech": "Ichidan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "負けてもあきらめないでください。",
+        "furigana": "負[ま]けてもあきらめないでください。",
+        "romaji": "Makete mo akiramenaide kudasai.",
+        "translations": {
+          "en": "Please don't give up even if you lose.",
+          "ar": "لا تستسلم حتى لو خسرت.",
+          "fr": "N'abandonnez pas même en perdant.",
+          "de": "Gib nicht auf, auch wenn du verlierst.",
+          "es": "No te rindas aunque pierdas.",
+          "zh": "就算输了也不要放弃。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_813",
+      "word": "構う",
+      "kanjiSpelling": "構う",
+      "reading": "かまう",
+      "furigana": "構[かま]う",
+      "romaji": "kamau",
+      "meanings": {
+        "en": "to mind; to care about",
+        "ar": "يبالي؛ يمانع؛ يهتم بـ",
+        "fr": "se soucier; déranger",
+        "de": "etwas ausmachen",
+        "es": "importar; molestar",
+        "zh": "介意；在意"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Emotions & Feelings",
+      "categories": [
+        "Emotions & Feelings"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "どうぞ私に構わないでください。",
+        "furigana": "どうぞ私[わたし]に構[かま]わないでください。",
+        "romaji": "Dōzo watashi ni kamawanaide kudasai.",
+        "translations": {
+          "en": "Please don't worry about me.",
+          "ar": "من فضلك لا تشغل بالك بي.",
+          "fr": "Ne vous occupez pas de moi.",
+          "de": "Bitte kümmern Sie sich nicht um mich.",
+          "es": "Por favor, no se preocupe por mí.",
+          "zh": "请不用管我。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_814",
+      "word": "ガラス",
+      "kanjiSpelling": "ガラス",
+      "reading": "がらす",
+      "furigana": "ガラス",
+      "romaji": "garasu",
+      "meanings": {
+        "en": "glass (material)",
+        "ar": "زجاج",
+        "fr": "verre",
+        "de": "Glas",
+        "es": "vidrio; cristal",
+        "zh": "玻璃"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "ガラスのコップを割ってしまいました。",
+        "furigana": "ガラスのコップを割[わ]ってしまいました。",
+        "romaji": "Garasu no koppu o watte shimaimashita.",
+        "translations": {
+          "en": "I accidentally broke a glass cup.",
+          "ar": "كسرت كوباً زجاجياً بالخطأ.",
+          "fr": "J'ai cassé un verre.",
+          "de": "Ich habe ein Glas zerbrochen.",
+          "es": "Rompí un vaso de cristal.",
+          "zh": "我不小心打碎了玻璃杯。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_815",
+      "word": "彼ら",
+      "kanjiSpelling": "彼ら",
+      "reading": "かれら",
+      "furigana": "彼[かれ]ら",
+      "romaji": "karera",
+      "meanings": {
+        "en": "they; them",
+        "ar": "هم",
+        "fr": "eux; ils",
+        "de": "sie (Plural)",
+        "es": "ellos",
+        "zh": "他们"
+      },
+      "partOfSpeech": "Pronoun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Family & Relationships",
+      "categories": [
+        "Family & Relationships"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "彼らは高校からの親友です。",
+        "furigana": "彼[かれ]らは高校[こうこう]からの親友[しんゆう]です。",
+        "romaji": "Karera wa kōkō kara no shinyū desu.",
+        "translations": {
+          "en": "They have been close friends since high school.",
+          "ar": "هم أصدقاء مقربون منذ الثانوية.",
+          "fr": "Ils sont amis depuis le lycée.",
+          "de": "Sie sind seit der Oberschule befreundet.",
+          "es": "Son amigos desde el instituto.",
+          "zh": "他们从高中起就是好朋友。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_816",
+      "word": "代わり",
+      "kanjiSpelling": "代わり",
+      "reading": "かわり",
+      "furigana": "代[か]わり",
+      "romaji": "kawari",
+      "meanings": {
+        "en": "substitute; replacement; instead of",
+        "ar": "بديل؛ عوضاً عن",
+        "fr": "remplaçant; à la place",
+        "de": "Ersatz; statt",
+        "es": "reemplazo; en lugar de",
+        "zh": "代替；替代品"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "山田さんの代わりに会議へ出ます。",
+        "furigana": "山田[やまだ]さんの代[か]わりに会議[かいぎ]へ出[で]ます。",
+        "romaji": "Yamada-san no kawari ni kaigi e demasu.",
+        "translations": {
+          "en": "I will attend the meeting instead of Mr. Yamada.",
+          "ar": "سأحضر الاجتماع بدلاً من السيد يامادا.",
+          "fr": "J'assiste à la réunion à la place de M. Yamada.",
+          "de": "Ich gehe statt Herrn Yamada ins Meeting.",
+          "es": "Asistiré por el Sr. Yamada.",
+          "zh": "我替山田先生去开会。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_817",
+      "word": "気分",
+      "kanjiSpelling": "気分",
+      "reading": "きぶん",
+      "furigana": "気分[きぶん]",
+      "romaji": "kibun",
+      "meanings": {
+        "en": "mood; feeling",
+        "ar": "مزاج؛ شعور جسدي",
+        "fr": "humeur; sentiment",
+        "de": "Laune; Befinden",
+        "es": "ánimo; humor",
+        "zh": "心情；身体感觉"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Emotions & Feelings",
+      "categories": [
+        "Emotions & Feelings",
+        "Health & Body"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "少し外を歩いたら気分がよくなりました。",
+        "furigana": "少[すこ]し外[そと]を歩[ある]いたら気分[きぶん]がよくなりました。",
+        "romaji": "Sukoshi soto o aruitara kibun ga yoku narimashita.",
+        "translations": {
+          "en": "After walking outside a little, I felt better.",
+          "ar": "بعد المشي قليلاً في الخارج تحسّن مزاجي.",
+          "fr": "Marcher dehors m'a fait du bien.",
+          "de": "Draußen gehen hob meine Laune.",
+          "es": "Al caminar fuera me sentí mejor.",
+          "zh": "在外面走了走，心情好多了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_818",
+      "word": "客",
+      "kanjiSpelling": "客",
+      "reading": "きゃく",
+      "furigana": "客[きゃく]",
+      "romaji": "kyaku",
+      "meanings": {
+        "en": "guest; customer; passenger",
+        "ar": "ضيف؛ عميل؛ راكب",
+        "fr": "client; invité",
+        "de": "Gast; Kunde",
+        "es": "cliente; invitado",
+        "zh": "客人；顾客"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Shopping & Money",
+      "categories": [
+        "Shopping & Money"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "週末はいつもお客さんが多いです。",
+        "furigana": "週末[しゅうまつ]はいつもお客[きゃく]さんが多[おお]いです。",
+        "romaji": "Shūmatsu wa itsumo okyakusan ga ōi desu.",
+        "translations": {
+          "en": "There are always many customers on weekends.",
+          "ar": "يكثر الزبائن دائماً في عطلة نهاية الأسبوع.",
+          "fr": "Il y a toujours beaucoup de clients le week-end.",
+          "de": "Am Wochenende kommen viele Kunden.",
+          "es": "Siempre hay muchos clientes el finde.",
+          "zh": "周末总是有很多客人。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_819",
+      "word": "教会",
+      "kanjiSpelling": "教会",
+      "reading": "きょうかい",
+      "furigana": "教会[きょうかい]",
+      "romaji": "kyōkai",
+      "meanings": {
+        "en": "church",
+        "ar": "كنيسة",
+        "fr": "église",
+        "de": "Kirche",
+        "es": "iglesia",
+        "zh": "教堂"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "丘の上に古い教会があります。",
+        "furigana": "丘[おか]の上[うえ]に古[ふる]い教会[きょうかい]があります。",
+        "romaji": "Oka no ue ni furui kyōkai ga arimasu.",
+        "translations": {
+          "en": "There is an old church on top of the hill.",
+          "ar": "توجد كنيسة قديمة أعلى التل.",
+          "fr": "Il y a une vieille église sur la colline.",
+          "de": "Auf dem Hügel steht eine alte Kirche.",
+          "es": "Hay una vieja iglesia en la colina.",
+          "zh": "山丘上有一座古老的教堂。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_820",
+      "word": "興味",
+      "kanjiSpelling": "興味",
+      "reading": "きょうみ",
+      "furigana": "興味[きょうみ]",
+      "romaji": "kyōmi",
+      "meanings": {
+        "en": "interest (in something)",
+        "ar": "اهتمام؛ شغف",
+        "fr": "intérêt",
+        "de": "Interesse",
+        "es": "interés",
+        "zh": "兴趣"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Emotions & Feelings",
+      "categories": [
+        "Emotions & Feelings",
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "日本の歴史に興味があります。",
+        "furigana": "日本[にほん]の歴史[れきし]に興味[きょうみ]があります。",
+        "romaji": "Nihon no rekishi ni kyōmi ga arimasu.",
+        "translations": {
+          "en": "I am interested in Japanese history.",
+          "ar": "لدي اهتمام بتاريخ اليابان.",
+          "fr": "Je m'intéresse à l'histoire japonaise.",
+          "de": "Ich interessiere mich für Japans Geschichte.",
+          "es": "Me interesa la historia japonesa.",
+          "zh": "我对日本历史很感兴趣。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_821",
+      "word": "決して",
+      "kanjiSpelling": "決して",
+      "reading": "けっして",
+      "furigana": "決[けっ]して",
+      "romaji": "kesshite",
+      "meanings": {
+        "en": "never; by no means (with negative)",
+        "ar": "أبداً؛ إطلاقاً (مع النفي)",
+        "fr": "jamais",
+        "de": "niemals",
+        "es": "nunca",
+        "zh": "决不（接否定）"
+      },
+      "partOfSpeech": "Adverb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Emotions & Feelings",
+      "categories": [
+        "Emotions & Feelings"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "このことは決して忘れません。",
+        "furigana": "このことは決[けっ]して忘[わす]れません。",
+        "romaji": "Kono koto wa kesshite wasuremasen.",
+        "translations": {
+          "en": "I will never forget this.",
+          "ar": "لن أنسى هذا الأمر أبداً.",
+          "fr": "Je n'oublierai jamais cela.",
+          "de": "Das vergesse ich niemals.",
+          "es": "Nunca olvidaré esto.",
+          "zh": "这件事我决不会忘记。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_822",
+      "word": "喧嘩",
+      "kanjiSpelling": "喧嘩",
+      "reading": "けんか",
+      "furigana": "喧嘩[けんか]",
+      "romaji": "kenka",
+      "meanings": {
+        "en": "quarrel; fight; argument",
+        "ar": "شجار؛ خصام",
+        "fr": "dispute; bagarre",
+        "de": "Streit",
+        "es": "pelea; discusión",
+        "zh": "吵架"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Family & Relationships",
+      "categories": [
+        "Family & Relationships",
+        "Emotions & Feelings"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "兄弟で喧嘩をしてはいけません。",
+        "furigana": "兄弟[きょうだい]で喧嘩[けんか]をしてはいけません。",
+        "romaji": "Kyōdai de kenka o shite wa ikemasen.",
+        "translations": {
+          "en": "Brothers and sisters shouldn't fight.",
+          "ar": "لا ينبغي أن يتشاجر الإخوة.",
+          "fr": "Il ne faut pas se disputer entre frères.",
+          "de": "Geschwister sollen nicht streiten.",
+          "es": "Los hermanos no deben pelear.",
+          "zh": "兄弟姐妹之间不能吵架。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_823",
+      "word": "高校",
+      "kanjiSpelling": "高校",
+      "reading": "こうこう",
+      "furigana": "高校[こうこう]",
+      "romaji": "kōkō",
+      "meanings": {
+        "en": "high school",
+        "ar": "مدرسة ثانوية",
+        "fr": "lycée",
+        "de": "Oberschule",
+        "es": "instituto",
+        "zh": "高中"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "妹は来年高校に入ります。",
+        "furigana": "妹[いもうと]は来年高校[らいねんこうこう]に入[はい]ります。",
+        "romaji": "Imōto wa rainen kōkō ni hairimasu.",
+        "translations": {
+          "en": "My younger sister will enter high school next year.",
+          "ar": "ستلتحق أختي الصغرى بالثانوية العام القادم.",
+          "fr": "Ma sœur entre au lycée l'an prochain.",
+          "de": "Meine Schwester kommt nächstes Jahr aufs Gymnasium.",
+          "es": "Mi hermana entra al instituto el próximo año.",
+          "zh": "妹妹明年上高中。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_824",
+      "word": "今夜",
+      "kanjiSpelling": "今夜",
+      "reading": "こんや",
+      "furigana": "今夜[こんや]",
+      "romaji": "konya",
+      "meanings": {
+        "en": "tonight; this evening",
+        "ar": "الليلة؛ هذا المساء",
+        "fr": "ce soir",
+        "de": "heute Abend",
+        "es": "esta noche",
+        "zh": "今晚"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "今夜は星がとてもきれいですね。",
+        "furigana": "今夜[こんや]は星[ほし]がとてもきれいですね。",
+        "romaji": "Konya wa hoshi ga totemo kirei desu ne.",
+        "translations": {
+          "en": "The stars are very pretty tonight, aren't they?",
+          "ar": "النجوم جميلة جداً الليلة.",
+          "fr": "Les étoiles sont très belles ce soir.",
+          "de": "Die Sterne sind heute Nacht schön.",
+          "es": "Las estrellas brillan mucho esta noche.",
+          "zh": "今晚的星星真美啊。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_825",
+      "word": "誘う",
+      "kanjiSpelling": "誘う",
+      "reading": "さそう",
+      "furigana": "誘[さそ]う",
+      "romaji": "sasou",
+      "meanings": {
+        "en": "to invite; to ask out",
+        "ar": "يدعو؛ يطلب مرافقته",
+        "fr": "inviter",
+        "de": "einladen",
+        "es": "invitar",
+        "zh": "邀请；约"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Family & Relationships",
+      "categories": [
+        "Family & Relationships"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "友達を映画に誘ってみました。",
+        "furigana": "友達[ともだち]を映画[えいが]に誘[さそ]ってみました。",
+        "romaji": "Tomodachi o eiga ni sasotte mimashita.",
+        "translations": {
+          "en": "I tried inviting my friend to a movie.",
+          "ar": "جرّبت دعوة صديقي لمشاهدة فيلم.",
+          "fr": "J'ai invité un ami au cinéma.",
+          "de": "Ich lud einen Freund ins Kino ein.",
+          "es": "Invité a un amigo al cine.",
+          "zh": "我试着约朋友去看电影。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_826",
+      "word": "辞典",
+      "kanjiSpelling": "辞典",
+      "reading": "じてん",
+      "furigana": "辞典[じてん]",
+      "romaji": "jiten",
+      "meanings": {
+        "en": "dictionary (reference book)",
+        "ar": "قاموس؛ معجم",
+        "fr": "dictionnaire",
+        "de": "Wörterbuch",
+        "es": "diccionario",
+        "zh": "词典；字典"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "分からない漢字は辞典で調べます。",
+        "furigana": "分[わ]からない漢字[かんじ]は辞典[じてん]で調[しら]べます。",
+        "romaji": "Wakaranai kanji wa jiten de shirabemasu.",
+        "translations": {
+          "en": "I look up unfamiliar kanji in a dictionary.",
+          "ar": "أبحث عن الكانجي غير المعروف في القاموس.",
+          "fr": "Je cherche les kanji inconnus dans le dictionnaire.",
+          "de": "Unbekannte Kanji schlage ich nach.",
+          "es": "Busco los kanji en el diccionario.",
+          "zh": "不懂的汉字用词典查。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_827",
+      "word": "失礼",
+      "kanjiSpelling": "失礼",
+      "reading": "しつれい",
+      "furigana": "失礼[しつれい]",
+      "romaji": "shitsurei",
+      "meanings": {
+        "en": "rude; impolite; excuse me",
+        "ar": "وقح؛ عذراً للمقاطعة",
+        "fr": "impoli; excusez-moi",
+        "de": "unhöflich; Entschuldigung",
+        "es": "maleducado; disculpe",
+        "zh": "失礼；冒昧；打扰"
+      },
+      "partOfSpeech": "Na-Adjective / Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "遅れてしまい、大変失礼しました。",
+        "furigana": "遅[おく]れてしまい、大変失礼[たいへんしつれい]しました。",
+        "romaji": "Okurete shimai, taihen shitsurei shimashita.",
+        "translations": {
+          "en": "I am terribly sorry for being late.",
+          "ar": "عذراً شديداً على التأخر.",
+          "fr": "Veuillez excuser mon retard.",
+          "de": "Entschuldigen Sie die Verspätung.",
+          "es": "Disculpe mucho el retraso.",
+          "zh": "迟到了，非常抱歉。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_828",
+      "word": "自動車",
+      "kanjiSpelling": "自動車",
+      "reading": "じどうしゃ",
+      "furigana": "自動車[じどうしゃ]",
+      "romaji": "jidōsha",
+      "meanings": {
+        "en": "automobile; car",
+        "ar": "سيارة",
+        "fr": "automobile",
+        "de": "Automobil; Auto",
+        "es": "automóvil",
+        "zh": "汽车"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Transportation",
+      "categories": [
+        "Transportation",
+        "Technology & Computers"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "この工場で自動車を作っています。",
+        "furigana": "この工場[こうじょう]で自動車[じどうしゃ]を作[つく]っています。",
+        "romaji": "Kono kōjō de jidōsha o tsukutte imasu.",
+        "translations": {
+          "en": "They manufacture automobiles at this factory.",
+          "ar": "تُصنع السيارات في هذا المصنع.",
+          "fr": "Cette usine fabrique des voitures.",
+          "de": "Diese Fabrik baut Autos.",
+          "es": "En esta fábrica hacen coches.",
+          "zh": "这家工厂生产汽车。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_829",
+      "word": "成績",
+      "kanjiSpelling": "成績",
+      "reading": "せいせき",
+      "furigana": "成績[せいせき]",
+      "romaji": "seiseki",
+      "meanings": {
+        "en": "grades; results; score",
+        "ar": "درجات دراسية؛ نتائج",
+        "fr": "notes; résultats",
+        "de": "Noten; Ergebnis",
+        "es": "notas; resultados",
+        "zh": "成绩"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "毎日復習したら成績が上がりました。",
+        "furigana": "毎日復習[まいにちふくしゅう]したら成績[せいせき]が上[あ]がりました。",
+        "romaji": "Mainichi fukushū shitara seiseki ga agarimashita.",
+        "translations": {
+          "en": "When I reviewed daily, my grades went up.",
+          "ar": "ارتفعت درجاتي عندما راجعت يومياً.",
+          "fr": "En révisant chaque jour, mes notes ont monté.",
+          "de": "Durch tägliches Lernen stiegen meine Noten.",
+          "es": "Al repasar cada día subieron mis notas.",
+          "zh": "每天复习后，成绩提高了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_830",
+      "word": "大事",
+      "kanjiSpelling": "大事",
+      "reading": "だいじ",
+      "furigana": "大事[だいじ]",
+      "romaji": "daiji",
+      "meanings": {
+        "en": "important; precious",
+        "ar": "مهم؛ ثمين؛ عزيز",
+        "fr": "important; précieux",
+        "de": "wichtig; wertvoll",
+        "es": "importante; valioso",
+        "zh": "重要；宝贵"
+      },
+      "partOfSpeech": "Na-Adjective / Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Health & Body",
+      "categories": [
+        "Health & Body"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "お体を大事にしてください。",
+        "furigana": "お体[からだ]を大事[だいじ]にしてください。",
+        "romaji": "Okarada o daiji ni shite kudasai.",
+        "translations": {
+          "en": "Please take good care of your health.",
+          "ar": "يرجى الاعتناء بصحتك جيداً.",
+          "fr": "Prenez soin de votre santé.",
+          "de": "Achten Sie auf Ihre Gesundheit.",
+          "es": "Cuide bien su salud.",
+          "zh": "请多保重身体。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_831",
+      "word": "助ける",
+      "kanjiSpelling": "助ける",
+      "reading": "たすける",
+      "furigana": "助[たす]ける",
+      "romaji": "tasukeru",
+      "meanings": {
+        "en": "to help; to rescue; to save",
+        "ar": "يساعد؛ ينقذ",
+        "fr": "aider; sauver",
+        "de": "helfen; retten",
+        "es": "ayudar; salvar",
+        "zh": "帮助；救助"
+      },
+      "partOfSpeech": "Ichidan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "困っている人を助けてあげました。",
+        "furigana": "困[こま]っている人[ひと]を助[たす]けてあげました。",
+        "romaji": "Komatte iru hito o tasukete agemashita.",
+        "translations": {
+          "en": "I helped a person who was in trouble.",
+          "ar": "ساعدت شخصاً كان في مأزق.",
+          "fr": "J'ai aidé une personne en difficulté.",
+          "de": "Ich half jemandem in Not.",
+          "es": "Ayudé a una persona en apuros.",
+          "zh": "我帮助了遇到困难的人。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_832",
+      "word": "楽しみ",
+      "kanjiSpelling": "楽しみ",
+      "reading": "たのしみ",
+      "furigana": "楽[たの]しみ",
+      "romaji": "tanoshimi",
+      "meanings": {
+        "en": "pleasure; looking forward to",
+        "ar": "متعة؛ تطلّع بشوق",
+        "fr": "plaisir; impatience",
+        "de": "Vorfreude",
+        "es": "ilusión; placer",
+        "zh": "乐趣；期待"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Emotions & Feelings",
+      "categories": [
+        "Emotions & Feelings"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "週末の旅行がとても楽しみです。",
+        "furigana": "週末[しゅうまつ]の旅行[りょこう]がとても楽[たの]しみです。",
+        "romaji": "Shūmatsu no ryokō ga totemo tanoshimi desu.",
+        "translations": {
+          "en": "I am really looking forward to the weekend trip.",
+          "ar": "أتطلع بشوق كبير لرحلة نهاية الأسبوع.",
+          "fr": "J'attends le voyage avec impatience.",
+          "de": "Ich freue mich auf die Reise.",
+          "es": "Me ilusiona mucho el viaje.",
+          "zh": "非常期待周末的旅行。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_833",
+      "word": "だめ",
+      "kanjiSpelling": "だめ",
+      "reading": "だめ",
+      "furigana": "だめ",
+      "romaji": "dame",
+      "meanings": {
+        "en": "no good; useless; not allowed",
+        "ar": "غير مسموح؛ غير صالح",
+        "fr": "interdit; inutile",
+        "de": "verboten; nicht gut",
+        "es": "prohibido; inútil",
+        "zh": "不行；不可以"
+      },
+      "partOfSpeech": "Na-Adjective",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "ここでは写真を撮ってはだめです。",
+        "furigana": "ここでは写真[しゃしん]を撮[と]ってはだめです。",
+        "romaji": "Koko de wa shashin o totte wa dame desu.",
+        "translations": {
+          "en": "You must not take photos here.",
+          "ar": "ممنوع التقاط الصور هنا.",
+          "fr": "Interdit de prendre des photos ici.",
+          "de": "Fotografieren ist hier verboten.",
+          "es": "No se permite sacar fotos aquí.",
+          "zh": "这里不可以拍照。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_834",
+      "word": "調査",
+      "kanjiSpelling": "調査",
+      "reading": "ちょうさ",
+      "furigana": "調査[ちょうさ]",
+      "romaji": "chōsa",
+      "meanings": {
+        "en": "survey; investigation; research",
+        "ar": "مسح؛ استطلاع؛ تحقيق",
+        "fr": "enquête; étude",
+        "de": "Untersuchung; Umfrage",
+        "es": "encuesta; investigación",
+        "zh": "调查；研究"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "学生の生活について調査をしました。",
+        "furigana": "学生[がくせい]の生活[せいかつ]について調査[ちょうさ]をしました。",
+        "romaji": "Gakusei no seikatsu ni tsuite chōsa o shimashita.",
+        "translations": {
+          "en": "We conducted a survey on student life.",
+          "ar": "أجرينا استطلاعاً حول حياة الطلاب.",
+          "fr": "Nous avons mené une enquête étudiante.",
+          "de": "Wir führten eine Umfrage durch.",
+          "es": "Hicimos una encuesta estudiantil.",
+          "zh": "我们调查了学生的生活。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_835",
+      "word": "調子",
+      "kanjiSpelling": "調子",
+      "reading": "ちょうし",
+      "furigana": "調子[ちょうし]",
+      "romaji": "chōshi",
+      "meanings": {
+        "en": "condition; tune; state",
+        "ar": "حالة؛ مزاج؛ أداء",
+        "fr": "état; forme",
+        "de": "Zustand; Verfassung",
+        "es": "estado; forma",
+        "zh": "状态；状况"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Health & Body",
+      "categories": [
+        "Health & Body"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "今日はパソコンの調子が悪いです。",
+        "furigana": "今日[きょう]はパソコンの調子[ちょうし]が悪[わる]いです。",
+        "romaji": "Kyō wa pasokon no chōshi ga warui desu.",
+        "translations": {
+          "en": "My computer is acting up today.",
+          "ar": "حاسوبي لا يعمل بحالة جيدة اليوم.",
+          "fr": "Mon ordinateur marche mal aujourd'hui.",
+          "de": "Mein PC spinnt heute.",
+          "es": "Hoy mi ordenador va mal.",
+          "zh": "今天电脑状况不太好。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_836",
+      "word": "転勤",
+      "kanjiSpelling": "転勤",
+      "reading": "てんきん",
+      "furigana": "転勤[てんきん]",
+      "romaji": "tenkin",
+      "meanings": {
+        "en": "job transfer; relocation",
+        "ar": "نقل وظيفي",
+        "fr": "mutation",
+        "de": "Versetzung",
+        "es": "traslado laboral",
+        "zh": "调动工作"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "父は来月大阪へ転勤します。",
+        "furigana": "父[ちち]は来月大阪[らいげつおおさか]へ転勤[てんきん]します。",
+        "romaji": "Chichi wa raigetsu Ōsaka e tenkin shimasu.",
+        "translations": {
+          "en": "My father is transferring to Osaka next month.",
+          "ar": "سينتقل والدي للعمل في أوساكا الشهر القادم.",
+          "fr": "Mon père est muté à Osaka.",
+          "de": "Mein Vater wird nach Osaka versetzt.",
+          "es": "Mi padre se traslada a Osaka.",
+          "zh": "爸爸下个月调去大阪工作。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_837",
+      "word": "道具",
+      "kanjiSpelling": "道具",
+      "reading": "どうぐ",
+      "furigana": "道具[どうぐ]",
+      "romaji": "dōgu",
+      "meanings": {
+        "en": "tool; instrument; utensil",
+        "ar": "أداة؛ معدّة",
+        "fr": "outil",
+        "de": "Werkzeug",
+        "es": "herramienta",
+        "zh": "工具；器具"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "料理の道具をきれいに洗いました。",
+        "furigana": "料理[りょうり]の道具[どうぐ]をきれいに洗[あら]いました。",
+        "romaji": "Ryōri no dōgu o kirei ni araimashita.",
+        "translations": {
+          "en": "I washed the cooking utensils thoroughly.",
+          "ar": "غسلت أدوات الطبخ جيداً.",
+          "fr": "J'ai bien lavé les ustensiles.",
+          "de": "Ich wusch das Kochgeschirr sauber.",
+          "es": "Lavé bien los utensilios.",
+          "zh": "我把厨具洗干净了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_838",
+      "word": "当日",
+      "kanjiSpelling": "当日",
+      "reading": "とうじつ",
+      "furigana": "当日[とうじつ]",
+      "romaji": "tōjitsu",
+      "meanings": {
+        "en": "that very day; day of the event",
+        "ar": "يوم الحدث ذاته",
+        "fr": "le jour même",
+        "de": "Tag der Veranstaltung",
+        "es": "el mismo día",
+        "zh": "当天"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "試験の当日は早く起きます。",
+        "furigana": "試験[しけん]の当日[とうじつ]は早[はや]く起[お]きます。",
+        "romaji": "Shiken no tōjitsu wa hayaku okimasu.",
+        "translations": {
+          "en": "On the day of the exam, I'll wake up early.",
+          "ar": "سأستيقظ مبكراً في يوم الامتحان نفسه.",
+          "fr": "Le jour de l'examen, je me lève tôt.",
+          "de": "Am Prüfungstag stehe ich früh auf.",
+          "es": "El día del examen madrugaré.",
+          "zh": "考试当天我会早起。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_839",
+      "word": "投げる",
+      "kanjiSpelling": "投げる",
+      "reading": "なげる",
+      "furigana": "投[な]げる",
+      "romaji": "nageru",
+      "meanings": {
+        "en": "to throw; to cast",
+        "ar": "يرمي؛ يقذف",
+        "fr": "lancer; jeter",
+        "de": "werfen",
+        "es": "lanzar; tirar",
+        "zh": "扔；投掷"
+      },
+      "partOfSpeech": "Ichidan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "公園でボールを投げて遊びました。",
+        "furigana": "公園[こうえん]でボールを投[な]げて遊[あそ]びました。",
+        "romaji": "Kōen de bōru o nagete asobimashita.",
+        "translations": {
+          "en": "We played by throwing a ball in the park.",
+          "ar": "لعبنا برمي الكرة في الحديقة.",
+          "fr": "Nous avons lancé le ballon au parc.",
+          "de": "Wir warfen im Park einen Ball.",
+          "es": "Jugamos a lanzar la pelota.",
+          "zh": "我们在公园里扔球玩。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_840",
+      "word": "なさる",
+      "kanjiSpelling": "なさる",
+      "reading": "なさる",
+      "furigana": "なさる",
+      "romaji": "nasaru",
+      "meanings": {
+        "en": "to do (honorific)",
+        "ar": "يفعل (تبجيل)",
+        "fr": "faire (honorifique)",
+        "de": "tun (honorifisch)",
+        "es": "hacer (honorífico)",
+        "zh": "做（尊敬语）"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "週末は何をなさいますか。",
+        "furigana": "週末[しゅうまつ]は何[なに]をなさいますか。",
+        "romaji": "Shūmatsu wa nani o nasaimasu ka.",
+        "translations": {
+          "en": "What will you be doing this weekend? (polite)",
+          "ar": "ماذا ستفعلون في عطلة نهاية الأسبوع؟",
+          "fr": "Que ferez-vous ce week-end ?",
+          "de": "Was unternehmen Sie am Wochenende?",
+          "es": "¿Qué hará este fin de semana?",
+          "zh": "您周末打算做什么？"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_841",
+      "word": "乗り換える",
+      "kanjiSpelling": "乗り換える",
+      "reading": "のりかえる",
+      "furigana": "乗[の]り換[か]える",
+      "romaji": "norikaeru",
+      "meanings": {
+        "en": "to transfer (trains/buses)",
+        "ar": "يبدّل (القطار/الحافلة)",
+        "fr": "changer de train",
+        "de": "umsteigen",
+        "es": "hacer transbordo",
+        "zh": "换乘"
+      },
+      "partOfSpeech": "Ichidan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Transportation",
+      "categories": [
+        "Transportation",
+        "Travel & Tourism"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "新宿で中央線に乗り換えます。",
+        "furigana": "新宿[しんじゅく]で中央線[ちゅうおうせん]に乗[の]り換[か]えます。",
+        "romaji": "Shinjuku de Chūōsen ni norikaemasu.",
+        "translations": {
+          "en": "I will transfer to the Chuo Line at Shinjuku.",
+          "ar": "سأبدّل القطار إلى خط تشوو في شينجوكو.",
+          "fr": "Je change pour la ligne Chuo à Shinjuku.",
+          "de": "In Shinjuku steige ich um.",
+          "es": "Hago transbordo en Shinjuku.",
+          "zh": "在新宿换乘中央线。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_842",
+      "word": "乗り場",
+      "kanjiSpelling": "乗り場",
+      "reading": "のりば",
+      "furigana": "乗[の]り場[ば]",
+      "romaji": "noriba",
+      "meanings": {
+        "en": "boarding platform; bus/taxi stand",
+        "ar": "موقف الركوب؛ رصيف الصعود",
+        "fr": "quai; arrêt",
+        "de": "Haltestelle; Bahnsteig",
+        "es": "parada; andén",
+        "zh": "乘车处；站台"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Transportation",
+      "categories": [
+        "Transportation",
+        "Travel & Tourism"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "タクシー乗り場は東口にあります。",
+        "furigana": "タクシー乗[の]り場[ば]は東口[ひがしぐち]にあります。",
+        "romaji": "Takushī noriba wa higashiguchi ni arimasu.",
+        "translations": {
+          "en": "The taxi stand is at the east exit.",
+          "ar": "موقف سيارات الأجرة عند المخرج الشرقي.",
+          "fr": "La station de taxis est sortie est.",
+          "de": "Der Taxistand ist am Ostausgang.",
+          "es": "La parada de taxi está al este.",
+          "zh": "出租车乘车处在东口。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_843",
+      "word": "発表",
+      "kanjiSpelling": "発表",
+      "reading": "はっぴょう",
+      "furigana": "発表[はっぴょう]",
+      "romaji": "happyō",
+      "meanings": {
+        "en": "presentation; announcement",
+        "ar": "عرض تقديمي؛ إعلان",
+        "fr": "présentation; annonce",
+        "de": "Präsentation",
+        "es": "presentación",
+        "zh": "发表；公布"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "来週クラスの前で発表をします。",
+        "furigana": "来週[らいしゅう]クラスの前[まえ]で発表[はっぴょう]をします。",
+        "romaji": "Raishū kurasu no mae de happyō o shimasu.",
+        "translations": {
+          "en": "I'll give a presentation in front of the class next week.",
+          "ar": "سأقدّم عرضاً أمام الفصل الأسبوع القادم.",
+          "fr": "Je fais un exposé la semaine prochaine.",
+          "de": "Nächste Woche halte ich einen Vortrag.",
+          "es": "Haré una presentación la próxima semana.",
+          "zh": "下周我要在全班面前做发表。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_844",
+      "word": "触れる",
+      "kanjiSpelling": "触れる",
+      "reading": "ふれる",
+      "furigana": "触[ふ]れる",
+      "romaji": "fureru",
+      "meanings": {
+        "en": "to touch; to come into contact",
+        "ar": "يلمس؛ يمس",
+        "fr": "toucher",
+        "de": "berühren",
+        "es": "tocar",
+        "zh": "触碰；接触"
+      },
+      "partOfSpeech": "Ichidan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "この展示物には触れないでください。",
+        "furigana": "この展示物[てんじぶつ]には触[ふ]れないでください。",
+        "romaji": "Kono tenjibutsu ni wa furenaide kudasai.",
+        "translations": {
+          "en": "Please do not touch this exhibit.",
+          "ar": "يرجى عدم لمس هذه القطعة المعروضة.",
+          "fr": "Ne touchez pas cette œuvre.",
+          "de": "Bitte nicht berühren.",
+          "es": "No toque esta pieza.",
+          "zh": "请勿触摸此展品。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_845",
+      "word": "周り",
+      "kanjiSpelling": "周り",
+      "reading": "まわり",
+      "furigana": "周[まわ]り",
+      "romaji": "mawari",
+      "meanings": {
+        "en": "surroundings; around",
+        "ar": "محيط؛ حوالى",
+        "fr": "environs; autour",
+        "de": "Umgebung",
+        "es": "alrededores",
+        "zh": "周围；四周"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "駅の周りには店がたくさんあります。",
+        "furigana": "駅[えき]の周[まわ]りには店[みせ]がたくさんあります。",
+        "romaji": "Eki no mawari ni wa mise ga takusan arimasu.",
+        "translations": {
+          "en": "There are many shops around the station.",
+          "ar": "توجد متاجر كثيرة حول المحطة.",
+          "fr": "Il y a plein de magasins autour de la gare.",
+          "de": "Rund um den Bahnhof gibt es Läden.",
+          "es": "Hay tiendas alrededor de la estación.",
+          "zh": "车站周围有很多商店。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_846",
+      "word": "向かう",
+      "kanjiSpelling": "向かう",
+      "reading": "むかう",
+      "furigana": "向[む]かう",
+      "romaji": "mukau",
+      "meanings": {
+        "en": "to head toward; to face",
+        "ar": "يتجه نحو؛ يقابل",
+        "fr": "se diriger vers",
+        "de": "sich wenden nach",
+        "es": "dirigirse hacia",
+        "zh": "朝向；前往"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Transportation",
+      "categories": [
+        "Transportation"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "今、空港へ向かっています。",
+        "furigana": "今[いま]、空港[くうこう]へ向[む]かっています。",
+        "romaji": "Ima, kūkō e mukatte imasu.",
+        "translations": {
+          "en": "I am heading to the airport right now.",
+          "ar": "أتجه الآن نحو المطار.",
+          "fr": "Je me dirige vers l'aéroport.",
+          "de": "Ich bin auf dem Weg zum Flughafen.",
+          "es": "Voy camino al aeropuerto.",
+          "zh": "我现在正前往机场。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_847",
+      "word": "息子",
+      "kanjiSpelling": "息子",
+      "reading": "むすこ",
+      "furigana": "息子[むすこ]",
+      "romaji": "musuko",
+      "meanings": {
+        "en": "son",
+        "ar": "ابن",
+        "fr": "fils",
+        "de": "Sohn",
+        "es": "hijo",
+        "zh": "儿子"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Family & Relationships",
+      "categories": [
+        "Family & Relationships"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "息子は今年小学生になりました。",
+        "furigana": "息子[むすこ]は今年小学生[ことししょうがくせい]になりました。",
+        "romaji": "Musuko wa kotoshi shōgakusei ni narimashita.",
+        "translations": {
+          "en": "My son became an elementary school student this year.",
+          "ar": "أصبح ابني تلميذاً في الابتدائية هذا العام.",
+          "fr": "Mon fils entre à l'école primaire.",
+          "de": "Mein Sohn ist jetzt Grundschüler.",
+          "es": "Mi hijo empezó primaria este año.",
+          "zh": "我儿子今年上小学了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_848",
+      "word": "娘",
+      "kanjiSpelling": "娘",
+      "reading": "むすめ",
+      "furigana": "娘[むすめ]",
+      "romaji": "musume",
+      "meanings": {
+        "en": "daughter",
+        "ar": "ابنة",
+        "fr": "fille",
+        "de": "Tochter",
+        "es": "hija",
+        "zh": "女儿"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Family & Relationships",
+      "categories": [
+        "Family & Relationships"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "娘はピアノを習っています。",
+        "furigana": "娘[むすめ]はピアノを習[なら]っています。",
+        "romaji": "Musume wa piano o naratte imasu.",
+        "translations": {
+          "en": "My daughter is taking piano lessons.",
+          "ar": "تتعلّم ابنتي العزف على البيانو.",
+          "fr": "Ma fille apprend le piano.",
+          "de": "Meine Tochter lernt Klavier.",
+          "es": "Mi hija aprende piano.",
+          "zh": "我女儿正在学钢琴。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_849",
+      "word": "燃やす",
+      "kanjiSpelling": "燃やす",
+      "reading": "もやす",
+      "furigana": "燃[も]やす",
+      "romaji": "moyasu",
+      "meanings": {
+        "en": "to burn (something)",
+        "ar": "يحرق",
+        "fr": "brûler",
+        "de": "verbrennen",
+        "es": "quemar",
+        "zh": "燃烧；烧掉"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Nature & Environment",
+      "categories": [
+        "Nature & Environment"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "落ち葉を集めて燃やしました。",
+        "furigana": "落[お]ち葉[ば]を集[あつ]めて燃[も]やしました。",
+        "romaji": "Ochiba o atsumete moyashimashita.",
+        "translations": {
+          "en": "We gathered the fallen leaves and burned them.",
+          "ar": "جمعنا أوراق الشجر المتساقطة وأحرقناها.",
+          "fr": "On a brûlé les feuilles mortes.",
+          "de": "Wir verbrannten das Laub.",
+          "es": "Quemamos las hojas caídas.",
+          "zh": "我们把落叶收集起来烧掉了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_850",
+      "word": "辞める",
+      "kanjiSpelling": "辞める",
+      "reading": "やめる",
+      "furigana": "辞[や]める",
+      "romaji": "yameru",
+      "meanings": {
+        "en": "to quit (a job/school); resign",
+        "ar": "يستقيل؛ يترك عملاً أو مدرسة",
+        "fr": "démissionner; quitter",
+        "de": "kündigen",
+        "es": "dimitir; dejar",
+        "zh": "辞职；退学"
+      },
+      "partOfSpeech": "Ichidan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "先月、十年勤めた会社を辞めました。",
+        "furigana": "先月[せんげつ]、十年勤[じゅうねんつと]めた会社[かいしゃ]を辞[や]めました。",
+        "romaji": "Sengetsu, jūnen tsutometa kaisha o yamemashita.",
+        "translations": {
+          "en": "Last month I quit the company where I worked for ten years.",
+          "ar": "الشهر الماضي تركت الشركة التي عملت فيها عشر سنوات.",
+          "fr": "J'ai quitté mon entreprise le mois dernier.",
+          "de": "Letzten Monat kündigte ich nach zehn Jahren.",
+          "es": "Dejé mi empresa el mes pasado.",
+          "zh": "上个月我从工作了十年的公司辞职了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_851",
+      "word": "用意",
+      "kanjiSpelling": "用意",
+      "reading": "ようい",
+      "furigana": "用意[ようい]",
+      "romaji": "yōi",
+      "meanings": {
+        "en": "preparation; readiness",
+        "ar": "تجهيز؛ استعداد",
+        "fr": "préparation",
+        "de": "Vorbereitung",
+        "es": "preparación",
+        "zh": "准备；预备"
+      },
+      "partOfSpeech": "Noun / Suru-verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "旅行の用意はもうできましたか。",
+        "furigana": "旅行[りょこう]の用意[ようい]はもうできましたか。",
+        "romaji": "Ryokō no yōi wa mō dekimashita ka.",
+        "translations": {
+          "en": "Have you finished preparing for the trip?",
+          "ar": "هل أنهيت الاستعداد للسفر؟",
+          "fr": "Vos préparatifs sont-ils prêts ?",
+          "de": "Sind die Reisevorbereitungen fertig?",
+          "es": "¿Ya preparó el viaje?",
+          "zh": "旅行的准备已经做好了吗？"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_852",
+      "word": "訳",
+      "kanjiSpelling": "訳",
+      "reading": "わけ",
+      "furigana": "訳[わけ]",
+      "romaji": "wake",
+      "meanings": {
+        "en": "reason; meaning; circumstance",
+        "ar": "سبب؛ معنى؛ مبرر",
+        "fr": "raison; sens",
+        "de": "Grund; Bedeutung",
+        "es": "razón; motivo",
+        "zh": "原因；理由；含义"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "何か大切な訳があると思います。",
+        "furigana": "何[なに]か大切[たいせつ]な訳[わけ]があると思[おも]います。",
+        "romaji": "Nanika taisetsu na wake ga aru to omoimasu.",
+        "translations": {
+          "en": "I think there must be an important reason.",
+          "ar": "أعتقد أن هناك سبباً مهماً.",
+          "fr": "Il doit y avoir une raison importante.",
+          "de": "Es gibt sicher einen wichtigen Grund.",
+          "es": "Debe haber una razón importante.",
+          "zh": "我觉得一定有重要的理由。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_853",
+      "word": "忘れ物",
+      "kanjiSpelling": "忘れ物",
+      "reading": "わすれもの",
+      "furigana": "忘[わす]れ物[もの]",
+      "romaji": "wasuremono",
+      "meanings": {
+        "en": "lost / forgotten item",
+        "ar": "غرض منسي؛ مفقودات",
+        "fr": "objet oublié",
+        "de": "vergessener Gegenstand",
+        "es": "objeto olvidado",
+        "zh": "遗忘物；失物"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Transportation",
+      "categories": [
+        "Transportation"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "電車に忘れ物をしないよう注意してください。",
+        "furigana": "電車[でんしゃ]に忘[わす]れ物[もの]をしないよう注意[ちゅうい]してください。",
+        "romaji": "Densha ni wasuremono o shinai yō chūi shite kudasai.",
+        "translations": {
+          "en": "Please be careful not to leave belongings on the train.",
+          "ar": "يرجى الانتباه لعدم نسيان أغراضكم في القطار.",
+          "fr": "N'oubliez rien dans le train.",
+          "de": "Vergessen Sie nichts im Zug.",
+          "es": "No olvide nada en el tren.",
+          "zh": "请注意不要把物品忘在电车上。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_854",
+      "word": "傷つく",
+      "kanjiSpelling": "傷つく",
+      "reading": "きずつく",
+      "furigana": "傷[きず]つく",
+      "romaji": "kizutsuku",
+      "meanings": {
+        "en": "to get hurt; to be injured",
+        "ar": "يُجرح؛ يتأذى",
+        "fr": "se blesser",
+        "de": "verletzt werden",
+        "es": "herirse",
+        "zh": "受伤；受损"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Health & Body",
+      "categories": [
+        "Health & Body",
+        "Emotions & Feelings"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "心ない一言で深く傷つきました。",
+        "furigana": "心[こころ]ない一言[ひとこと]で深[ふか]く傷[きず]つきました。",
+        "romaji": "Kokoronai hitokoto de fukaku kizutsukimashita.",
+        "translations": {
+          "en": "I was deeply hurt by a careless remark.",
+          "ar": "جُرحت بشدة من كلمة غير مسؤولة.",
+          "fr": "Une parole blessante m'a peiné.",
+          "de": "Ein unbedachtes Wort verletzte mich.",
+          "es": "Una frase descuidada me hirió.",
+          "zh": "一句无心的话深深伤害了我。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_855",
+      "word": "賢い",
+      "kanjiSpelling": "賢い",
+      "reading": "かしこい",
+      "furigana": "賢[かしこ]い",
+      "romaji": "kashikoi",
+      "meanings": {
+        "en": "clever; smart; wise",
+        "ar": "ذكي؛ حكيم",
+        "fr": "intelligent; sage",
+        "de": "klug",
+        "es": "listo; sabio",
+        "zh": "聪明；贤明"
+      },
+      "partOfSpeech": "I-Adjective",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "隣の犬はとても賢いです。",
+        "furigana": "隣[となり]の犬[いぬ]はとても賢[かしこ]いです。",
+        "romaji": "Tonari no inu wa totemo kashikoi desu.",
+        "translations": {
+          "en": "The neighbor's dog is very smart.",
+          "ar": "كلب الجيران ذكي للغاية.",
+          "fr": "Le chien du voisin est très malin.",
+          "de": "Der Hund des Nachbarn ist klug.",
+          "es": "El perro del vecino es muy listo.",
+          "zh": "邻居家的狗非常聪明。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_856",
+      "word": "不幸",
+      "kanjiSpelling": "不幸",
+      "reading": "ふこう",
+      "furigana": "不幸[ふこう]",
+      "romaji": "fukō",
+      "meanings": {
+        "en": "unhappy; unfortunate",
+        "ar": "تعيس؛ سوء حظ",
+        "fr": "malheureux",
+        "de": "unglücklich",
+        "es": "desgraciado",
+        "zh": "不幸；不顺"
+      },
+      "partOfSpeech": "Na-Adjective / Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Emotions & Feelings",
+      "categories": [
+        "Emotions & Feelings"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "不幸にも雨で試合が中止になりました。",
+        "furigana": "不幸[ふこう]にも雨[あめ]で試合[しあい]が中止[ちゅうし]になりました。",
+        "romaji": "Fukō ni mo ame de shiai ga chūshi ni narimashita.",
+        "translations": {
+          "en": "Unfortunately, the match was canceled due to rain.",
+          "ar": "للأسف أُلغيت المباراة بسبب المطر.",
+          "fr": "Hélas, le match est annulé pour pluie.",
+          "de": "Leider fiel das Spiel wegen Regen aus.",
+          "es": "Por desgracia se canceló por lluvia.",
+          "zh": "不幸的是，比赛因雨取消了。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_857",
+      "word": "木綿",
+      "kanjiSpelling": "木綿",
+      "reading": "もめん",
+      "furigana": "木綿[もめん]",
+      "romaji": "momen",
+      "meanings": {
+        "en": "cotton",
+        "ar": "قطن",
+        "fr": "coton",
+        "de": "Baumwolle",
+        "es": "algodón",
+        "zh": "棉；棉布"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Shopping & Money",
+      "categories": [
+        "Shopping & Money"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "このシャツは木綿でできています。",
+        "furigana": "このシャツは木綿[もめん]でできています。",
+        "romaji": "Kono shatsu wa momen de dekite imasu.",
+        "translations": {
+          "en": "This shirt is made of cotton.",
+          "ar": "هذا القميص مصنوع من القطن.",
+          "fr": "Cette chemise est en coton.",
+          "de": "Dieses Hemd ist aus Baumwolle.",
+          "es": "Esta camisa es de algodón.",
+          "zh": "这件衬衫是棉做的。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_858",
+      "word": "薬指",
+      "kanjiSpelling": "薬指",
+      "reading": "くすりゆび",
+      "furigana": "薬指[くすりゆび]",
+      "romaji": "kusuriyubi",
+      "meanings": {
+        "en": "ring finger",
+        "ar": "البنصر (إصبع الخاتم)",
+        "fr": "annulaire",
+        "de": "Ringfinger",
+        "es": "dedo anular",
+        "zh": "无名指"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Health & Body",
+      "categories": [
+        "Health & Body"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "左手の薬指に指輪をしています。",
+        "furigana": "左手[ひだりて]の薬指[くすりゆび]に指輪[ゆびわ]をしています。",
+        "romaji": "Hidarite no kusuriyubi ni yubiwa o shite imasu.",
+        "translations": {
+          "en": "She wears a ring on her left ring finger.",
+          "ar": "ترتدي خاتماً في بنصر يدها اليسرى.",
+          "fr": "Elle porte une bague à l'annulaire gauche.",
+          "de": "Sie trägt einen Ring am Ringfinger.",
+          "es": "Lleva un anillo en el anular izquierdo.",
+          "zh": "她左手无名指上戴着戒指。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_859",
+      "word": "講堂",
+      "kanjiSpelling": "講堂",
+      "reading": "こうどう",
+      "furigana": "講堂[こうどう]",
+      "romaji": "kōdō",
+      "meanings": {
+        "en": "auditorium; lecture hall",
+        "ar": "مدرّج؛ قاعة محاضرات",
+        "fr": "auditorium",
+        "de": "Aula; Hörsaal",
+        "es": "auditorio",
+        "zh": "礼堂；大讲堂"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Education & School",
+      "categories": [
+        "Education & School"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "入学式は大学の講堂であります。",
+        "furigana": "入学式[にゅうがくしき]は大学[だいがく]の講堂[こうどう]であります。",
+        "romaji": "Nyūgakushiki wa daigaku no kōdō de arimasu.",
+        "translations": {
+          "en": "The entrance ceremony takes place in the university auditorium.",
+          "ar": "يُقام حفل الافتتاح في قاعة الجامعة الكبرى.",
+          "fr": "La cérémonie a lieu dans l'auditorium.",
+          "de": "Die Feier ist in der Aula.",
+          "es": "La ceremonia es en el auditorio.",
+          "zh": "开学典礼在大学礼堂举行。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_860",
+      "word": "汽車",
+      "kanjiSpelling": "汽車",
+      "reading": "きしゃ",
+      "furigana": "汽車[きしゃ]",
+      "romaji": "kisha",
+      "meanings": {
+        "en": "train (esp. steam / rural)",
+        "ar": "قطار (تقليدي/بخاري)",
+        "fr": "train",
+        "de": "Zug",
+        "es": "tren",
+        "zh": "火车"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Transportation",
+      "categories": [
+        "Transportation",
+        "Travel & Tourism"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "昔の汽車が駅に展示されています。",
+        "furigana": "昔[むかし]の汽車[きしゃ]が駅[えき]に展示[てんじ]されています。",
+        "romaji": "Mukashi no kisha ga eki ni tenji sarete imasu.",
+        "translations": {
+          "en": "An old steam train is displayed at the station.",
+          "ar": "يُعرض قطار قديم في المحطة.",
+          "fr": "Un vieux train est exposé en gare.",
+          "de": "Eine alte Lok steht am Bahnhof.",
+          "es": "Un tren antiguo se exhibe en la estación.",
+          "zh": "车站展示着一列老式火车。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_861",
+      "word": "度々",
+      "kanjiSpelling": "度々",
+      "reading": "たびたび",
+      "furigana": "度々[たびたび]",
+      "romaji": "tabitabi",
+      "meanings": {
+        "en": "often; repeatedly; time and again",
+        "ar": "مراراً؛ تكراراً",
+        "fr": "souvent; à maintes reprises",
+        "de": "oftmals",
+        "es": "a menudo",
+        "zh": "屡次；经常"
+      },
+      "partOfSpeech": "Adverb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "度々お電話をしてすみません。",
+        "furigana": "度々[たびたび]お電話[でんわ]をしてすみません。",
+        "romaji": "Tabitabi odenwa o shite sumimasen.",
+        "translations": {
+          "en": "Sorry for calling you repeatedly.",
+          "ar": "آسف على الاتصال بك مراراً.",
+          "fr": "Désolé d'appeler si souvent.",
+          "de": "Entschuldigung für die häufigen Anrufe.",
+          "es": "Disculpe llamar tantas veces.",
+          "zh": "真抱歉屡次给您打电话。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_862",
+      "word": "西洋",
+      "kanjiSpelling": "西洋",
+      "reading": "せいよう",
+      "furigana": "西洋[せいよう]",
+      "romaji": "seiyō",
+      "meanings": {
+        "en": "the West; Western countries",
+        "ar": "الغرب؛ الدول الغربية",
+        "fr": "l'Occident",
+        "de": "der Westen",
+        "es": "Occidente",
+        "zh": "西洋；西方"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Society & Culture",
+      "categories": [
+        "Society & Culture"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "西洋の建築が好きな人が多いです。",
+        "furigana": "西洋[せいよう]の建築[けんちく]が好[す]きな人[ひと]が多[おお]いです。",
+        "romaji": "Seiyō no kenchiku ga suki na hito ga ōi desu.",
+        "translations": {
+          "en": "Many people like Western architecture.",
+          "ar": "يحب كثير من الناس العمارة الغربية.",
+          "fr": "Beaucoup aiment l'architecture occidentale.",
+          "de": "Viele mögen westliche Architektur.",
+          "es": "A muchos les gusta la arquitectura occidental.",
+          "zh": "很多人喜欢西洋建筑。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_863",
+      "word": "自分で",
+      "kanjiSpelling": "自分で",
+      "reading": "じぶんで",
+      "furigana": "自分[じぶん]で",
+      "romaji": "jibun de",
+      "meanings": {
+        "en": "by oneself; on one's own",
+        "ar": "بنفسه؛ ذاتياً",
+        "fr": "par soi-même",
+        "de": "selbst; allein",
+        "es": "por sí mismo",
+        "zh": "自己亲手；独自"
+      },
+      "partOfSpeech": "Expression",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "これは全部自分で作りました。",
+        "furigana": "これは全部自分[ぜんぶじぶん]で作[つく]りました。",
+        "romaji": "Kore wa zenbu jibun de tsukurimashita.",
+        "translations": {
+          "en": "I made all of this by myself.",
+          "ar": "صنعتُ كل هذا بنفسي.",
+          "fr": "J'ai tout fait moi-même.",
+          "de": "Ich habe alles selbst gemacht.",
+          "es": "Lo hice todo yo mismo.",
+          "zh": "这些全都是我自己做的。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_864",
+      "word": "それほど",
+      "kanjiSpelling": "それほど",
+      "reading": "それほど",
+      "furigana": "それほど",
+      "romaji": "sorehodo",
+      "meanings": {
+        "en": "not so much; to that extent",
+        "ar": "إلى ذلك الحد (غالباً مع النفي)",
+        "fr": "pas tellement",
+        "de": "nicht so sehr",
+        "es": "no tanto",
+        "zh": "不怎么；没那么"
+      },
+      "partOfSpeech": "Adverb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "思ったほどそれほど寒くありません。",
+        "furigana": "思[おも]ったほどそれほど寒[さむ]くありません。",
+        "romaji": "Omotta hodo sorehodo samuku arimasen.",
+        "translations": {
+          "en": "It isn't as cold as I expected.",
+          "ar": "الجو ليس بارداً إلى الحد الذي ظننته.",
+          "fr": "Il ne fait pas si froid.",
+          "de": "Es ist gar nicht so kalt.",
+          "es": "No hace tanto frío.",
+          "zh": "没有想象中那么冷。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_865",
+      "word": "謎",
+      "kanjiSpelling": "謎",
+      "reading": "なぞ",
+      "furigana": "謎[なぞ]",
+      "romaji": "nazo",
+      "meanings": {
+        "en": "mystery; puzzle; riddle",
+        "ar": "لغز؛ سر",
+        "fr": "énigme; mystère",
+        "de": "Rätsel",
+        "es": "misterio; enigma",
+        "zh": "谜；谜题"
+      },
+      "partOfSpeech": "Noun",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Daily Activities",
+      "categories": [
+        "Daily Activities"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "その事件はまだ謎のままです。",
+        "furigana": "その事件[じけん]はまだ謎[なぞ]のままです。",
+        "romaji": "Sono jiken wa mada nazo no mama desu.",
+        "translations": {
+          "en": "That incident remains a mystery.",
+          "ar": "ما زالت تلك الحادثة لغزاً غامضاً.",
+          "fr": "Cette affaire reste un mystère.",
+          "de": "Der Fall bleibt ein Rätsel.",
+          "es": "El caso sigue siendo un misterio.",
+          "zh": "那个事件至今仍是个谜。"
+        }
+      },
+      "relatedWords": [],
+      "synonyms": [],
+      "antonyms": [],
+      "collocations": [],
+      "usageNote": {
+        "en": "",
+        "ar": "",
+        "fr": "",
+        "de": "",
+        "es": "",
+        "zh": ""
+      },
+      "mnemonic": "",
+      "commonMistake": "",
+      "kanjiIds": [],
+      "tags": [],
+      "jlptEstimated": false,
+      "verificationStatus": "VERIFIED"
+    },
+    {
+      "id": "v_n4_866",
+      "word": "薫る",
+      "kanjiSpelling": "薫る",
+      "reading": "かおる",
+      "furigana": "薫[かお]る",
+      "romaji": "kaoru",
+      "meanings": {
+        "en": "to smell sweet; to be fragrant",
+        "ar": "يفوح عطراً؛ تعبق رائحته",
+        "fr": "embaumer",
+        "de": "duften",
+        "es": "perfumar",
+        "zh": "散发芬芳"
+      },
+      "partOfSpeech": "Godan Verb",
+      "jlptLevel": "N4",
+      "difficulty": 2,
+      "topic": "Nature & Environment",
+      "categories": [
+        "Nature & Environment"
+      ],
+      "subcategories": [],
+      "example": {
+        "japanese": "春の風が花の香りを運んで薫ります。",
+        "furigana": "春[はる]の風[かぜ]が花[はな]の香[かお]りを運[はこ]んで薫[かお]ります。",
+        "romaji": "Haru no kaze ga hana no kaori o hakonde kaorimasu.",
+        "translations": {
+          "en": "The spring breeze carries the fragrant scent of flowers.",
+          "ar": "تحمل نسائم الربيع عطر الأزهار الفواح.",
+          "fr": "La brise de printemps embaume de fleurs.",
+          "de": "Der Frühlingswind duftet nach Blumen.",
+          "es": "La brisa primaveral huele a flores.",
+          "zh": "春风吹来花朵的芬芳。"
         }
       },
       "relatedWords": [],

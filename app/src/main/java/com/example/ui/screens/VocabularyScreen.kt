@@ -56,6 +56,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -113,6 +114,8 @@ fun VocabularyScreen(
     val importStatus by viewModel.vocabImportStatus.collectAsStateWithLifecycle()
     val progressMap by viewModel.vocabProgress.collectAsStateWithLifecycle()
     val customLists by viewModel.customLists.collectAsStateWithLifecycle()
+    val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val srsConfig = remember(profile) { profile.toSrsConfig() }
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
 
     val uiLang = LocalAppLanguage.current
@@ -164,12 +167,35 @@ fun VocabularyScreen(
         }
     }
 
-    val studyQueue = remember(filteredList, progressMap) {
-        val now = System.currentTimeMillis()
+    var nowTick by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(30_000L)
+            nowTick = System.currentTimeMillis()
+        }
+    }
+
+    val studyQueue = remember(filteredList, progressMap, nowTick) {
+        val now = nowTick
         filteredList.filter { entry ->
             val p = progressMap[entry.id]
             p == null || SrsEngine.isDue(p.status, p.dueAtMillis, now)
-        }.ifEmpty { filteredList.filter { progressMap[it.id]?.status != SrsStatus.SUSPENDED } }
+        }.sortedWith(
+            compareBy<VocabEntry>(
+                { entry ->
+                    when (progressMap[entry.id]?.status) {
+                        SrsStatus.RELEARNING -> 0
+                        SrsStatus.LEARNING -> 1
+                        SrsStatus.REVIEW -> 2
+                        SrsStatus.MASTERED -> 3
+                        null, SrsStatus.NEW -> 4
+                        SrsStatus.BURIED -> 5
+                        SrsStatus.SUSPENDED -> 6
+                    }
+                },
+                { entry -> progressMap[entry.id]?.dueAtMillis ?: Long.MAX_VALUE }
+            )
+        ).ifEmpty { filteredList.filter { progressMap[it.id]?.status != SrsStatus.SUSPENDED } }
     }
 
     val currentCard = studyQueue.firstOrNull()
@@ -404,7 +430,8 @@ fun VocabularyScreen(
                                     audioPlayer = audioPlayer,
                                     text = currentCard.word,
                                     activeKey = "vword_${currentCard.id}",
-                                    isActive = activeAudioKey == "vword_${currentCard.id}"
+                                    isActive = activeAudioKey == "vword_${currentCard.id}",
+                                    vocabId = currentCard.id
                                 )
 
                                 if (showAnswer) {
@@ -442,8 +469,9 @@ fun VocabularyScreen(
                                         style = MaterialTheme.typography.headlineSmall,
                                         color = MaterialTheme.colorScheme.primary
                                     )
+                                    val hasHumanClip = remember(currentCard.id) { audioPlayer.hasHumanAudioForVocab(currentCard.id) }
                                     Text(
-                                        "${PartOfSpeechClassifier.displayLabel(currentCard.partOfSpeech, uiLang)}  •  ${if (currentCard.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
+                                        "${PartOfSpeechClassifier.displayLabel(currentCard.partOfSpeech, uiLang)}  •  ${if (hasHumanClip) "Human Audio" else "Audio unavailable"}",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -541,7 +569,7 @@ fun VocabularyScreen(
                                                 }
                                             }
                                             Text(
-                                                "FSRS • D: ${"%.1f".format(p.difficulty)} • S: ${"%.1f".format(p.stability)}d • Reps: ${p.reps} • Lapses: ${p.lapses}",
+                                                "FSRS-6 • D: ${"%.1f".format(p.difficulty)} • S: ${"%.1f".format(p.stability)}d • Reps: ${p.reps} • Lapses: ${p.lapses}",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
@@ -568,6 +596,14 @@ fun VocabularyScreen(
                                             Spacer(Modifier.width(4.dp))
                                             Text(s.customLists)
                                         }
+                                        TextButton(onClick = { viewModel.buryVocabUntilTomorrow(currentCard.id); showAnswer = false }) {
+                                            Icon(Icons.Default.PauseCircle, null, Modifier.size(16.dp))
+                                            Spacer(Modifier.width(4.dp))
+                                            Text("Bury")
+                                        }
+                                        TextButton(onClick = { viewModel.rescheduleVocab(currentCard.id, 3); showAnswer = false }) {
+                                            Text("+3d")
+                                        }
                                         TextButton(onClick = { viewModel.setVocabSuspended(currentCard.id, true); showAnswer = false }) {
                                             Icon(Icons.Default.PauseCircle, null, Modifier.size(16.dp))
                                             Spacer(Modifier.width(4.dp))
@@ -590,7 +626,7 @@ fun VocabularyScreen(
                             ) {
                                 SrsRatingButton(
                                     label = s.again,
-                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.AGAIN),
+                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.AGAIN, config = srsConfig),
                                     color = Color(0xFFD32F2F),
                                     modifier = Modifier.weight(1f).testTag("srs_again")
                                 ) {
@@ -600,7 +636,7 @@ fun VocabularyScreen(
                                 }
                                 SrsRatingButton(
                                     label = s.hard,
-                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.HARD),
+                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.HARD, config = srsConfig),
                                     color = Color(0xFFE65100),
                                     modifier = Modifier.weight(1f).testTag("srs_hard")
                                 ) {
@@ -610,7 +646,7 @@ fun VocabularyScreen(
                                 }
                                 SrsRatingButton(
                                     label = s.good,
-                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.GOOD),
+                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.GOOD, config = srsConfig),
                                     color = LocalSuccessColor.current,
                                     modifier = Modifier.weight(1f).testTag("srs_good")
                                 ) {
@@ -620,7 +656,7 @@ fun VocabularyScreen(
                                 }
                                 SrsRatingButton(
                                     label = s.easy,
-                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.EASY),
+                                    interval = SrsEngine.formatIntervalPreview(p, ReviewRating.EASY, config = srsConfig),
                                     color = LocalInfoColor.current,
                                     modifier = Modifier.weight(1f).testTag("srs_easy")
                                 ) {
@@ -842,15 +878,17 @@ fun VocabularyScreen(
                         audioPlayer = audioPlayer,
                         text = entry.word,
                         activeKey = "vdlg_${entry.id}",
-                        isActive = activeAudioKey == "vdlg_${entry.id}"
+                        isActive = activeAudioKey == "vdlg_${entry.id}",
+                        vocabId = entry.id
                     )
                     Text(entry.meanings.get(explLang), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         JlptBadge(entry.jlptLevel)
                         PosBadge(entry.partOfSpeech, compact = false)
                     }
+                    val dlgHasHuman = remember(entry.id) { audioPlayer.hasHumanAudioForVocab(entry.id) }
                     Text(
-                        "Difficulty ${entry.difficulty}/5  •  ${if (entry.audioUrl.isNullOrBlank()) "Japanese TTS" else "Native Audio"}",
+                        "Difficulty ${entry.difficulty}/5  •  ${if (dlgHasHuman) "Human Audio" else "Audio unavailable"}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

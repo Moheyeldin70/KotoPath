@@ -155,6 +155,15 @@ object QuizEngine {
                 }
                 questions.shuffle(rng)
             }
+            QuizMode.DICTATION -> {
+                questions += buildDictationQuestions(filteredVocab, vocab, lang, count, rng)
+            }
+            QuizMode.ERROR_CORRECTION -> {
+                questions += buildErrorCorrectionQuestions(filteredGrammar, level, lang, count, rng)
+            }
+            QuizMode.TRANSLATION -> {
+                questions += buildTranslationQuestions(filteredVocab, vocab, lang, count, rng)
+            }
         }
         return questions.take(count)
     }
@@ -536,6 +545,114 @@ object QuizEngine {
                 romajiPrompt = item.romaji,
                 sentenceFragments = shuffled,
                 correctOrderSentence = item.fullSentence
+            )
+        }
+    }
+
+    private fun buildDictationQuestions(
+        pool: List<VocabEntry>,
+        allVocab: List<VocabEntry>,
+        lang: AppLanguage,
+        count: Int,
+        rng: Random
+    ): List<QuizQuestion> {
+        val source = pool.ifEmpty { allVocab }
+        if (source.isEmpty()) return emptyList()
+        return source.shuffled(rng).take(count).map { entry ->
+            val distractors = allVocab
+                .filter { it.id != entry.id && it.reading != entry.reading }
+                .shuffled(rng)
+                .map { it.reading }
+                .distinct()
+                .take(3)
+            val options = (distractors + entry.reading).shuffled(rng)
+            QuizQuestion(
+                id = "dict_${entry.id}",
+                entryId = entry.id,
+                promptTitle = "🎧 Dictation",
+                promptSubtitle = "${entry.jlptLevel.label} · Listen and select the exact Japanese kana spelling",
+                audioText = entry.word,
+                options = options,
+                correctIndex = options.indexOf(entry.reading),
+                explanation = "${entry.word} (${entry.reading} / ${entry.romaji}) = ${entry.meanings.get(lang)}"
+            )
+        }
+    }
+
+    private fun buildErrorCorrectionQuestions(
+        grammarPool: List<GrammarLesson>,
+        level: JlptLevel?,
+        lang: AppLanguage,
+        count: Int,
+        rng: Random
+    ): List<QuizQuestion> {
+        val curated = listOf(
+            Triple(JlptLevel.N5, "学校は行きます。(to school)", listOf("学校に行きます。", "学校は行きます。", "学校が行きます。", "学校で行きます。") to 0),
+            Triple(JlptLevel.N5, "水は飲みます。(drink water)", listOf("水を飲みます。", "水に飲みます。", "水で飲みます。", "水へ飲みます。") to 0),
+            Triple(JlptLevel.N5, "図書館に勉強します。(study at library)", listOf("図書館で勉強します。", "図書館を勉強します。", "図書館へ勉強します。", "図書館の勉強します。") to 0),
+            Triple(JlptLevel.N4, "雨を降っています。(it is raining)", listOf("雨が降っています。", "雨で降っています。", "雨に降っています。", "雨へ降っています。") to 0),
+            Triple(JlptLevel.N4, "日本語を話しますことができます。", listOf("日本語を話すことができます。", "日本語が話しますことができます。", "日本語に話すことができます。", "日本語で話したことができます。") to 0),
+            Triple(JlptLevel.N4, "駅に行くのために走りました。", listOf("駅に行くために走りました。", "駅に行くのに走りました。", "駅に行きために走りました。", "駅に行けばために走りました。") to 0),
+            Triple(JlptLevel.N3, "時間があるだのに遅れました。", listOf("時間があるのに遅れました。", "時間があるだのに遅れました。", "時間があらのに遅れました。", "時間があるのだから遅れました。") to 0),
+            Triple(JlptLevel.N3, "努力するのによって成功した。", listOf("努力することによって成功した。", "努力するためによって成功した。", "努力したによって成功した。", "努力するをよって成功した。") to 0),
+            Triple(JlptLevel.N2, "彼に会うのに対してお礼を言った。", listOf("彼に会った際にお礼を言った。", "彼に会うのに対してお礼を言った。", "彼に会うにわたってお礼を言った。", "彼に会うをめぐってお礼を言った。") to 0),
+            Triple(JlptLevel.N1, "反対意見をよそに、彼は強行した。", listOf("反対意見をよそに、彼は強行した。", "反対意見をもろとも、彼は強行した。", "反対意見にかわらず、彼は強行した。", "反対意見にまつわり、彼は強行した。") to 0)
+        ).filter { level == null || it.first == level }.ifEmpty {
+            listOf(
+                Triple(JlptLevel.N5, "学校は行きます。(to school)", listOf("学校に行きます。", "学校は行きます。", "学校が行きます。", "学校で行きます。") to 0),
+                Triple(JlptLevel.N4, "雨を降っています。(it is raining)", listOf("雨が降っています。", "雨で降っています。", "雨に降っています。", "雨へ降っています。") to 0),
+                Triple(JlptLevel.N3, "時間があるだのに遅れました。", listOf("時間があるのに遅れました。", "時間があるだのに遅れました。", "時間があらのに遅れました。", "時間があるのだから遅れました。") to 0)
+            )
+        }
+        val items = mutableListOf<QuizQuestion>()
+        curated.shuffled(rng).take(count).forEachIndexed { idx, (lvl, prompt, pair) ->
+            val (rawOpts, correctIdx) = pair
+            val correctText = rawOpts[correctIdx]
+            val opts = rawOpts.shuffled(rng)
+            items += QuizQuestion(
+                id = "err_${lvl.name}_$idx",
+                entryId = "err_${lvl.name}_$idx",
+                promptTitle = "Find the Natural Sentence",
+                promptSubtitle = "${lvl.label} · Fix: $prompt",
+                audioText = correctText,
+                options = opts,
+                correctIndex = opts.indexOf(correctText),
+                explanation = "Natural Japanese: $correctText"
+            )
+        }
+        if (items.size < count) {
+            items += buildGrammarQuestions(grammarPool, lang, count - items.size, rng)
+        }
+        return items.take(count)
+    }
+
+    private fun buildTranslationQuestions(
+        pool: List<VocabEntry>,
+        allVocab: List<VocabEntry>,
+        lang: AppLanguage,
+        count: Int,
+        rng: Random
+    ): List<QuizQuestion> {
+        val source = pool.ifEmpty { allVocab }
+        if (source.isEmpty()) return emptyList()
+        return source.shuffled(rng).take(count).map { entry ->
+            val promptMeaning = entry.meanings.get(lang)
+            val distractors = allVocab
+                .filter { it.id != entry.id && it.word != entry.word }
+                .shuffled(rng)
+                .map { it.word }
+                .distinct()
+                .take(3)
+            val options = (distractors + entry.word).shuffled(rng)
+            QuizQuestion(
+                id = "tr_${entry.id}",
+                entryId = entry.id,
+                promptTitle = promptMeaning,
+                promptSubtitle = "${entry.jlptLevel.label} · Translate into Japanese",
+                audioText = entry.word,
+                options = options,
+                correctIndex = options.indexOf(entry.word),
+                explanation = "$promptMeaning → ${entry.word} (${entry.reading} / ${entry.romaji})"
             )
         }
     }

@@ -52,12 +52,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audio.JapaneseAudioPlayer
 import com.example.domain.AppLanguage
 import com.example.domain.AppRoute
+import com.example.domain.ConjugationEngine
+import com.example.domain.ConjugationVerb
 import com.example.domain.CustomList
 import com.example.domain.GrammarLesson
 import com.example.domain.JlptLevel
 import com.example.domain.KanjiEntry
 import com.example.domain.PartOfSpeechClassifier
 import com.example.domain.VocabEntry
+import com.example.domain.VocabVerificationStatus
 import com.example.domain.WordComparison
 import com.example.ui.KotoPathViewModel
 import com.example.ui.components.AudioPlayButton
@@ -106,6 +109,9 @@ fun DictionaryScreen(
     val explLang = LocalExplanationLanguage.current
     val customLists by viewModel.customLists.collectAsStateWithLifecycle()
     val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
+    val kanjiList by viewModel.kanjiState.collectAsStateWithLifecycle()
+    val vocabProgress by viewModel.vocabProgress.collectAsStateWithLifecycle()
+    val graph by viewModel.graphState.collectAsStateWithLifecycle()
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
 
     var tab by remember { mutableIntStateOf(0) }
@@ -113,20 +119,32 @@ fun DictionaryScreen(
     var levelFilter by remember { mutableStateOf<JlptLevel?>(null) }
     var showCreateListDialog by remember { mutableStateOf(false) }
     var activeList by remember { mutableStateOf<CustomList?>(null) }
+    var searchHistory by remember { mutableStateOf(listOf<String>()) }
+    var exploredVerb by remember { mutableStateOf<ConjugationVerb?>(null) }
 
-    val results = remember(query, levelFilter, vocabList, viewModel.kanji, viewModel.grammar, viewModel.wordComparisons) {
-        val q = query.trim().lowercase()
+    fun normalizeKana(text: String): String = buildString(text.length) {
+        text.forEach { ch ->
+            if (ch in '\u30A1'..'\u30F6') append((ch.code - 0x60).toChar())
+            else append(ch.lowercaseChar())
+        }
+    }
+
+    val (results, totalMatches) = remember(query, levelFilter, vocabList, kanjiList, viewModel.grammar, viewModel.wordComparisons) {
+        val q = normalizeKana(query.trim())
         val list = mutableListOf<DictResult>()
 
         fun matchesAnyLang(text: com.example.domain.MultiText): Boolean =
             AppLanguage.entries.any { text.get(it).lowercase().contains(q) }
 
         vocabList.filter { levelFilter == null || it.jlptLevel == levelFilter }.forEach { v ->
+            val wNorm = normalizeKana(v.word)
+            val rNorm = normalizeKana(v.reading)
+            val romNorm = v.romaji.lowercase()
             val rank = when {
                 q.isEmpty() -> 5
-                v.word.lowercase() == q || v.reading.lowercase() == q || v.romaji.lowercase() == q -> 0
-                v.word.lowercase().startsWith(q) || v.reading.lowercase().startsWith(q) || v.romaji.lowercase().startsWith(q) -> 1
-                v.word.lowercase().contains(q) || v.reading.lowercase().contains(q) || v.romaji.lowercase().contains(q) -> 2
+                wNorm == q || rNorm == q || romNorm == q -> 0
+                wNorm.startsWith(q) || rNorm.startsWith(q) || romNorm.startsWith(q) -> 1
+                wNorm.contains(q) || rNorm.contains(q) || romNorm.contains(q) -> 2
                 matchesAnyLang(v.meanings) -> 3
                 PartOfSpeechClassifier.matchesSearch(v.partOfSpeech, q) -> 4
                 else -> 99
@@ -134,11 +152,12 @@ fun DictionaryScreen(
             if (rank < 99) list.add(DictResult.Vocab(v, rank))
         }
 
-        viewModel.kanji.filter { levelFilter == null || it.jlptLevel == levelFilter }.forEach { k ->
+        kanjiList.filter { levelFilter == null || it.jlptLevel == levelFilter }.forEach { k ->
             val rank = when {
                 q.isEmpty() -> 6
                 k.character == q -> 0
-                k.onyomi.any { it.contains(q) } || k.kunyomi.any { it.contains(q) } -> 2
+                k.onyomi.any { normalizeKana(it).contains(q) } || k.kunyomi.any { normalizeKana(it.replace(".", "")).contains(q) } -> 2
+                k.radical == q -> 2
                 matchesAnyLang(k.meanings) -> 3
                 else -> 99
             }
@@ -165,7 +184,8 @@ fun DictionaryScreen(
             if (rank < 99) list.add(DictResult.WordDiff(w, rank))
         }
 
-        list.sortedWith(compareBy({ it.rank }, { it.jlptLevel.rank })).take(60)
+        val sorted = list.sortedWith(compareBy({ it.rank }, { it.jlptLevel.rank }))
+        sorted.take(150) to sorted.size
     }
 
     Column(
@@ -186,7 +206,13 @@ fun DictionaryScreen(
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
                     value = query,
-                    onValueChange = { query = it },
+                    onValueChange = { next ->
+                        query = next
+                        val trimmed = next.trim()
+                        if (trimmed.length >= 2 && trimmed !in searchHistory) {
+                            searchHistory = (listOf(trimmed) + searchHistory).take(6)
+                        }
+                    },
                     placeholder = { Text(s.searchHint) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     trailingIcon = {
@@ -202,6 +228,20 @@ fun DictionaryScreen(
                         .fillMaxWidth()
                         .testTag("dictionary_search_input")
                 )
+                if (searchHistory.isNotEmpty() && query.isBlank()) {
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        searchHistory.forEach { prev ->
+                            FilterChip(
+                                selected = false,
+                                onClick = { query = prev },
+                                label = { Text(prev) }
+                            )
+                        }
+                    }
+                }
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -224,6 +264,15 @@ fun DictionaryScreen(
             ) {
                 if (results.isEmpty()) {
                     item { EmptyStateCard(Icons.Default.Search, s.noItemsFound, "Try searching kanji, hiragana, romaji, or any of the 6 languages.") }
+                } else {
+                    item(key = "dict_match_summary") {
+                        Text(
+                            "Showing ${results.size} of $totalMatches matches (${vocabList.size} vocab · ${kanjiList.size} kanji)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                        )
+                    }
                 }
                 items(results, key = { it.key }) { item ->
                     when (item) {
@@ -240,6 +289,19 @@ fun DictionaryScreen(
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                             JlptBadge(item.entry.jlptLevel)
                                             PosBadge(item.entry.partOfSpeech)
+                                            if (item.entry.verificationStatus == VocabVerificationStatus.PARTIAL) {
+                                                Surface(
+                                                    color = MaterialTheme.colorScheme.surfaceVariant,
+                                                    shape = RoundedCornerShape(6.dp)
+                                                ) {
+                                                    Text(
+                                                        "JMdict",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                                    )
+                                                }
+                                            }
                                         }
                                         JapaneseWordText(
                                             word = item.entry.word,
@@ -249,12 +311,92 @@ fun DictionaryScreen(
                                             fontSize = 18.sp
                                         )
                                         Text(item.entry.meanings.get(explLang), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        val conjMatch = remember(item.entry.word) {
+                                            ConjugationEngine.verbs.firstOrNull { it.dictionary == item.entry.word }
+                                        }
+                                        val linkedKanji = remember(item.entry.id, graph) {
+                                            graph.kanjiForVocab(item.entry)
+                                        }
+                                        if (linkedKanji.isNotEmpty() || conjMatch != null) {
+                                            Row(
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier
+                                                    .padding(top = 4.dp)
+                                                    .horizontalScroll(rememberScrollState())
+                                            ) {
+                                                linkedKanji.forEach { k ->
+                                                    Surface(
+                                                        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
+                                                        shape = RoundedCornerShape(8.dp),
+                                                        modifier = Modifier
+                                                            .clickable {
+                                                                viewModel.focusKanji(k.id)
+                                                                onNavigate(AppRoute.KANJI)
+                                                            }
+                                                            .testTag("dict_kanji_link_${k.id}")
+                                                    ) {
+                                                        Text(
+                                                            k.character,
+                                                            fontFamily = JapaneseFontFamily,
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                                        )
+                                                    }
+                                                }
+                                                if (conjMatch != null) {
+                                                    Text(
+                                                        "15 Forms →",
+                                                        style = MaterialTheme.typography.labelSmall,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = MaterialTheme.colorScheme.primary,
+                                                        modifier = Modifier
+                                                            .clickable { exploredVerb = conjMatch }
+                                                            .padding(horizontal = 6.dp, vertical = 4.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        val entryProgress = vocabProgress[item.entry.id]
+                                        val isQueued = entryProgress != null && entryProgress.status != com.example.domain.SrsStatus.NEW
+                                        val isKnown = entryProgress?.known == true
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier.padding(top = 4.dp)
+                                        ) {
+                                            TextButton(
+                                                onClick = { viewModel.addToSrsQueue(item.entry.id) },
+                                                enabled = !isQueued,
+                                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                                                modifier = Modifier.testTag("dict_add_srs_${item.entry.id}")
+                                            ) {
+                                                Text(
+                                                    if (isQueued) "In SRS" else "+ SRS",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.SemiBold
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = { viewModel.markVocabAsKnown(item.entry.id) },
+                                                enabled = !isKnown,
+                                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                                                modifier = Modifier.testTag("dict_mark_known_${item.entry.id}")
+                                            ) {
+                                                Text(
+                                                    if (isKnown) "Known" else "Mark Known",
+                                                    style = MaterialTheme.typography.labelSmall
+                                                )
+                                            }
+                                        }
                                     }
                                     CompactAudioPair(
                                         audioPlayer = audioPlayer,
                                         text = item.entry.reading,
                                         activeKey = "dv_${item.entry.id}",
-                                        isActive = activeAudioKey == "dv_${item.entry.id}"
+                                        isActive = activeAudioKey == "dv_${item.entry.id}",
+                                        vocabId = item.entry.id
                                     )
                                 }
                             }
@@ -266,14 +408,23 @@ fun DictionaryScreen(
                                 shape = RoundedCornerShape(16.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable { onNavigate(AppRoute.KANJI) }
+                                    .clickable {
+                                        viewModel.focusKanji(item.entry.id)
+                                        onNavigate(AppRoute.KANJI)
+                                    }
                             ) {
                                 Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                     Text(item.entry.character, fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
                                     Column(modifier = Modifier.weight(1f)) {
                                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                             JlptBadge(item.entry.jlptLevel)
-                                            Text("KANJI · ${item.entry.strokeCount} strokes", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            val gradeBadge = when {
+                                                !item.entry.isJoyo -> "Hyōgai"
+                                                item.entry.schoolGrade == "S" -> "Jōyō · S"
+                                                !item.entry.schoolGrade.isNullOrBlank() -> "Jōyō · G${item.entry.schoolGrade}"
+                                                else -> "Jōyō"
+                                            }
+                                            Text("$gradeBadge · ${item.entry.strokeCount} strokes", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                         Text(item.entry.meanings.get(explLang), style = MaterialTheme.typography.titleMedium)
                                         Text("On: ${item.entry.onyomi.joinToString(", ")}  Kun: ${item.entry.kunyomi.joinToString(", ")}", fontFamily = JapaneseFontFamily, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -456,6 +607,90 @@ fun DictionaryScreen(
             },
             confirmButton = {
                 TextButton(onClick = { activeList = null }) { Text("Close") }
+            }
+        )
+    }
+
+    if (exploredVerb != null) {
+        val verb = exploredVerb!!
+        val forms = remember(verb.id) { ConjugationEngine.extended15Forms(verb) }
+        AlertDialog(
+            onDismissRequest = { exploredVerb = null },
+            modifier = Modifier.testTag("verb_explorer_dialog"),
+            title = {
+                Column {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            verb.dictionary,
+                            fontFamily = JapaneseFontFamily,
+                            style = MaterialTheme.typography.headlineSmall
+                        )
+                        JlptBadge(verb.jlptLevel)
+                    }
+                    Text(
+                        "${verb.reading} · ${verb.group.shortLabel} · ${verb.meaning.get(explLang)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            },
+            text = {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(360.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(forms, key = { it.label }) { entry ->
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        entry.label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Text(
+                                        entry.value,
+                                        fontFamily = JapaneseFontFamily,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    if (entry.note.isNotBlank()) {
+                                        Text(
+                                            entry.note,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                                CompactAudioPair(
+                                    audioPlayer = audioPlayer,
+                                    text = entry.value,
+                                    activeKey = "ve_${verb.id}_${entry.label}",
+                                    isActive = activeAudioKey == "ve_${verb.id}_${entry.label}"
+                                )
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { exploredVerb = null },
+                    modifier = Modifier.testTag("verb_explorer_close_button")
+                ) { Text("Close") }
             }
         )
     }

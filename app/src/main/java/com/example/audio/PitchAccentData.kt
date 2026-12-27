@@ -273,4 +273,111 @@ object PitchAccentData {
             kunyomi.firstOrNull()?.replace(".", "")?.let { add(KanjiReadingExample(it, it, "Kunyomi reading", "Kunyomi")) }
         }
     }
+
+    data class PitchMinimalPairWord(
+        val kanji: String,
+        val reading: String,
+        val meaning: String,
+        val carrierSentence: String,
+        val pitch: PitchAccentInfo
+    )
+
+    data class PitchMinimalPair(
+        val id: String,
+        val reading: String,
+        val note: String,
+        val first: PitchMinimalPairWord,
+        val second: PitchMinimalPairWord
+    )
+
+    /**
+     * Verified Tokyo standard minimal pairs (NHK Accent Dictionary / OJAD convention).
+     * Each pair shares the exact same kana spelling and differs strictly in pitch downstep.
+     */
+    val minimalPairs: List<PitchMinimalPair> = listOf(
+        PitchMinimalPair(
+            id = "mp_hashi",
+            reading = "はし",
+            note = "Bridge drops on the particle (はし が = L-H-L); chopsticks drops after mora 1 (はし が = H-L-L).",
+            first = PitchMinimalPairWord("橋", "はし", "bridge", "橋が長いです。", info("はし", 2)),
+            second = PitchMinimalPairWord("箸", "はし", "chopsticks", "箸で食べます。", info("はし", 1))
+        ),
+        PitchMinimalPair(
+            id = "mp_ame",
+            reading = "あめ",
+            note = "Candy is flat Heiban (L-H-H); rain is Atamadaka (H-L-L).",
+            first = PitchMinimalPairWord("飴", "あめ", "candy", "飴を一つください。", info("あめ", 0)),
+            second = PitchMinimalPairWord("雨", "あめ", "rain", "雨が降っています。", info("あめ", 1))
+        ),
+        PitchMinimalPair(
+            id = "mp_kaki",
+            reading = "かき",
+            note = "Persimmon is Heiban (L-H-H); oyster is Atamadaka (H-L-L).",
+            first = PitchMinimalPairWord("柿", "かき", "persimmon", "柿は甘いです。", info("かき", 0)),
+            second = PitchMinimalPairWord("牡蠣", "かき", "oyster", "牡蠣を食べました。", info("かき", 1))
+        ),
+        PitchMinimalPair(
+            id = "mp_sake",
+            reading = "さけ",
+            note = "Alcohol (sake) is Heiban (L-H-H); salmon is Atamadaka (H-L-L).",
+            first = PitchMinimalPairWord("酒", "さけ", "sake / alcohol", "お酒を飲みます。", info("さけ", 0)),
+            second = PitchMinimalPairWord("鮭", "さけ", "salmon", "鮭を焼きました。", info("さけ", 1))
+        ),
+        PitchMinimalPair(
+            id = "mp_kami",
+            reading = "かみ",
+            note = "Paper is Odaka (かみ が = L-H-L); god/spirit is Atamadaka (かみ が = H-L-L).",
+            first = PitchMinimalPairWord("紙", "かみ", "paper", "紙に書いてください。", info("かみ", 2)),
+            second = PitchMinimalPairWord("神", "かみ", "god / deity", "神社で祈ります。", info("かみ", 1))
+        ),
+        PitchMinimalPair(
+            id = "mp_kumo",
+            reading = "くも",
+            note = "Spider is Atamadaka (H-L-L); cloud is Odaka (L-H-L with particle).",
+            first = PitchMinimalPairWord("蜘蛛", "くも", "spider", "蜘蛛がいます。", info("くも", 1)),
+            second = PitchMinimalPairWord("雲", "くも", "cloud", "白い雲が見えます。", info("くも", 2))
+        ),
+        PitchMinimalPair(
+            id = "mp_hana",
+            reading = "はな",
+            note = "Nose is Heiban (はな が = L-H-H); flower is Odaka (はな が = L-H-L).",
+            first = PitchMinimalPairWord("鼻", "はな", "nose", "鼻が高いです。", info("はな", 0)),
+            second = PitchMinimalPairWord("花", "はな", "flower", "花が咲きました。", info("はな", 2))
+        ),
+        PitchMinimalPair(
+            id = "mp_shiro",
+            reading = "しろ",
+            note = "Castle is Heiban (L-H-H); white (noun) is Atamadaka (H-L-L).",
+            first = PitchMinimalPairWord("城", "しろ", "castle", "古い城を見ました。", info("しろ", 0)),
+            second = PitchMinimalPairWord("白", "しろ", "white", "白が好きです。", info("しろ", 1))
+        ),
+        PitchMinimalPair(
+            id = "mp_ima",
+            reading = "いま",
+            note = "Now is Atamadaka (H-L); living room is Odaka (L-H-L with particle).",
+            first = PitchMinimalPairWord("今", "いま", "now", "今、何時ですか？", info("いま", 1)),
+            second = PitchMinimalPairWord("居間", "いま", "living room", "居間で休みます。", info("いま", 2))
+        ),
+        PitchMinimalPair(
+            id = "mp_atsui",
+            reading = "あつい",
+            note = "Thick is Heiban (あつい [0]); hot is Nakadaka (あつい [2]).",
+            first = PitchMinimalPairWord("厚い", "あつい", "thick", "厚い本を読みます。", info("あつい", 0)),
+            second = PitchMinimalPairWord("暑い", "あつい", "hot (weather)", "今日はとても暑いです。", info("あつい", 2))
+        ),
+        PitchMinimalPair(
+            id = "mp_kasa_kata",
+            reading = "かえる",
+            note = "Frog is Heiban [0]; to return home is Atamadaka [1].",
+            first = PitchMinimalPairWord("蛙", "かえる", "frog", "蛙が鳴いています。", info("かえる", 0)),
+            second = PitchMinimalPairWord("帰る", "かえる", "to return home", "六時に家へ帰ります。", info("かえる", 1))
+        ),
+        PitchMinimalPair(
+            id = "mp_kiru",
+            reading = "きる",
+            note = "To wear is Heiban [0]; to cut is Atamadaka [1].",
+            first = PitchMinimalPairWord("着る", "きる", "to wear", "コートを着ます。", info("きる", 0)),
+            second = PitchMinimalPairWord("切る", "きる", "to cut", "紙を切ります。", info("きる", 1))
+        )
+    )
 }

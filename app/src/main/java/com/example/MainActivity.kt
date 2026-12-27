@@ -42,15 +42,18 @@ import com.example.domain.ThemeMode
 import com.example.ui.KotoPathViewModel
 import com.example.ui.auth.AuthScreen
 import com.example.ui.components.AdaptiveNavScaffold
+import com.example.ui.components.AppLaunchOverlay
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.DictionaryScreen
 import com.example.ui.screens.GrammarScreen
 import com.example.ui.screens.KanjiScreen
+import com.example.ui.screens.MockExamScreen
 import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.PronunciationStudioScreen
 import com.example.ui.screens.QuizScreen
 import com.example.ui.screens.ReadingScreen
 import com.example.ui.screens.SettingsScreen
+import com.example.ui.screens.ToolsHubScreen
 import com.example.ui.screens.VocabularyScreen
 import com.example.ui.theme.KotoPathTheme
 import com.google.firebase.Firebase
@@ -98,8 +101,10 @@ private fun KotoPathRoot() {
 
     val isGuestMode = guestModeState ?: return
     val user = currentUser
+    var showLaunchAnimation by remember { mutableStateOf(true) }
 
-    if ((user == null && !isGuestMode) || (showAuthScreen && user == null)) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        if ((user == null && !isGuestMode) || (showAuthScreen && user == null)) {
         KotoPathTheme(
             themeMode = ThemeMode.SYSTEM,
             accentHex = "#FF6500",
@@ -145,6 +150,21 @@ private fun KotoPathRoot() {
                     currentUser = null
                 }
             )
+        }
+    }
+
+        if (showLaunchAnimation) {
+            KotoPathTheme(
+                themeMode = ThemeMode.SYSTEM,
+                accentHex = "#FF6500",
+                uiLanguage = preAuthLanguage,
+                explanationLanguage = preAuthLanguage
+            ) {
+                AppLaunchOverlay(
+                    reducedMotion = false,
+                    onFinished = { showLaunchAnimation = false }
+                )
+            }
         }
     }
 }
@@ -196,11 +216,22 @@ private fun KotoPathApp(
     )
 
     val profile by viewModel.profile.collectAsStateWithLifecycle()
+    val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
     val isProfileLoaded by viewModel.isProfileLoaded.collectAsStateWithLifecycle()
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
     val isOnboardingDone = profile.onboardingDone || onboardingCompleted
     val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(vocabList) {
+        if (vocabList.isNotEmpty()) {
+            audioPlayer.repository.indexVocabWords(vocabList)
+        }
+    }
+
+    LaunchedEffect(profile.audioOfflineOnly) {
+        audioPlayer.setOfflineOnly(profile.audioOfflineOnly)
+    }
 
     LaunchedEffect(toastMessage) {
         val msg = toastMessage ?: return@LaunchedEffect
@@ -295,7 +326,8 @@ private fun KotoPathApp(
                         AppRoute.READING -> ReadingScreen(
                             viewModel = viewModel,
                             audioPlayer = audioPlayer,
-                            onBack = { navigate(AppRoute.DASHBOARD) }
+                            onBack = { navigate(AppRoute.DASHBOARD) },
+                            onOpenDictionary = { navigate(AppRoute.DICTIONARY) }
                         )
 
                         AppRoute.PRONUNCIATION -> PronunciationStudioScreen(
@@ -307,7 +339,20 @@ private fun KotoPathApp(
                         AppRoute.QUIZ -> QuizScreen(
                             viewModel = viewModel,
                             audioPlayer = audioPlayer,
+                            onBack = { navigate(AppRoute.DASHBOARD) },
+                            onOpenMockExam = { navigate(AppRoute.MOCK_EXAM) }
+                        )
+
+                        AppRoute.TOOLS -> ToolsHubScreen(
+                            viewModel = viewModel,
+                            audioPlayer = audioPlayer,
                             onBack = { navigate(AppRoute.DASHBOARD) }
+                        )
+
+                        AppRoute.MOCK_EXAM -> MockExamScreen(
+                            viewModel = viewModel,
+                            audioPlayer = audioPlayer,
+                            onBack = { navigate(AppRoute.QUIZ) }
                         )
 
                         AppRoute.SETTINGS -> SettingsScreen(

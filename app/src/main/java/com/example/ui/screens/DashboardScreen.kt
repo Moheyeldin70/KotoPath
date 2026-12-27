@@ -21,7 +21,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -33,6 +35,7 @@ import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -85,10 +88,30 @@ fun DashboardScreen(
     val grammarProgress by viewModel.grammarProgress.collectAsStateWithLifecycle()
     val quizHistory by viewModel.quizHistory.collectAsStateWithLifecycle()
     val studyLogs by viewModel.studyLogs.collectAsStateWithLifecycle()
+    val reviewLogs by viewModel.reviewLogs.collectAsStateWithLifecycle()
+    val srsCards by viewModel.srsCards.collectAsStateWithLifecycle()
     val syncState by viewModel.syncState.collectAsStateWithLifecycle()
     val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
 
     val now = System.currentTimeMillis()
+    val activeWeights = SrsEngine.parseWeights(profile.fsrsWeightsCsv)
+    val analytics = SrsEngine.computeAnalytics(
+        totalCatalogSize = vocabList.size + viewModel.kanji.size,
+        vocabProgress = vocabProgress.values,
+        kanjiProgress = kanjiProgress.values,
+        srsCards = srsCards.values,
+        reviewLogs = reviewLogs,
+        nowMillis = now,
+        weights = activeWeights
+    )
+    val weakCards = SrsEngine.detectWeakCards(
+        vocabProgress = vocabProgress.values,
+        kanjiProgress = kanjiProgress.values,
+        reviewLogs = reviewLogs,
+        nowMillis = now,
+        desiredRetention = profile.desiredRetention,
+        weights = activeWeights
+    )
     val dueVocabCount = vocabList.count {
         val p = vocabProgress[it.id]
         p == null || SrsEngine.isDue(p.status, p.dueAtMillis, now)
@@ -279,11 +302,148 @@ fun DashboardScreen(
 
             // Quick Studio Shortcuts
             item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ShortcutCard(Icons.Default.Search, s.navDictionary, Modifier.weight(1f)) { onNavigate(AppRoute.DICTIONARY) }
-                    ShortcutCard(Icons.Default.MenuBook, s.navReading, Modifier.weight(1f)) { onNavigate(AppRoute.READING) }
-                    ShortcutCard(Icons.Default.AutoAwesome, s.navPronunciation, Modifier.weight(1f)) { onNavigate(AppRoute.PRONUNCIATION) }
-                    ShortcutCard(Icons.Default.Quiz, s.navQuiz, Modifier.weight(1f)) { onNavigate(AppRoute.QUIZ) }
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ShortcutCard(Icons.Default.Search, s.navDictionary, Modifier.weight(1f)) { onNavigate(AppRoute.DICTIONARY) }
+                        ShortcutCard(Icons.Default.MenuBook, s.navReading, Modifier.weight(1f)) { onNavigate(AppRoute.READING) }
+                        ShortcutCard(Icons.Default.AutoAwesome, s.navPronunciation, Modifier.weight(1f)) { onNavigate(AppRoute.PRONUNCIATION) }
+                        ShortcutCard(Icons.Default.Quiz, s.navQuiz, Modifier.weight(1f)) { onNavigate(AppRoute.QUIZ) }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ShortcutCard(Icons.Default.Build, "Tools Hub", Modifier.weight(1f)) { onNavigate(AppRoute.TOOLS) }
+                        ShortcutCard(Icons.Default.Assignment, "Mock Exam", Modifier.weight(1f)) { onNavigate(AppRoute.MOCK_EXAM) }
+                    }
+                }
+            }
+
+            // Live FSRS-6 Memory Analytics & 14-Day Forecast
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = RoundedCornerShape(22.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text("FSRS-6 Memory Analytics", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "Target ${(profile.desiredRetention * 100).toInt()}%",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            StatTile(
+                                "Observed Ret.",
+                                analytics.observedRetentionPercent?.let { "${it.toInt()}%" } ?: "—",
+                                LocalSuccessColor.current,
+                                Modifier.weight(1f)
+                            )
+                            StatTile(
+                                "Pred. Recall",
+                                if (analytics.totalTracked == 0) "—" else "${analytics.predictedRetentionPercent.toInt()}%",
+                                LocalInfoColor.current,
+                                Modifier.weight(1f)
+                            )
+                            StatTile("Mature", "${analytics.matureCount}", MaterialTheme.colorScheme.primary, Modifier.weight(1f))
+                        }
+                        Text(
+                            "Observed = measured from review logs · Predicted = FSRS-6 R(t,S) estimate",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            "Overdue: ${analytics.overdueCount} · Tomorrow: ${analytics.dueTomorrowCount} · 7d: ${analytics.dueIn7DaysCount} · Relearning: ${analytics.relearningCount} · Buried: ${analytics.buriedCount}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            "Young: ${analytics.youngCount} · Learning: ${analytics.learningCount} · Lapses: ${analytics.totalLapses}" +
+                                if (analytics.averageResponseTimeMs > 0L) " · Avg: ${"%.1f".format(analytics.averageResponseTimeMs / 1000.0)}s" else "",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        if (analytics.totalReviews > 0) {
+                            val dist = analytics.ratingDistribution
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                com.example.domain.ReviewRating.entries.forEach { r ->
+                                    val c = dist[r] ?: 0
+                                    val col = when (r) {
+                                        com.example.domain.ReviewRating.AGAIN -> Color(0xFFD32F2F)
+                                        com.example.domain.ReviewRating.HARD -> Color(0xFFE65100)
+                                        com.example.domain.ReviewRating.GOOD -> LocalSuccessColor.current
+                                        com.example.domain.ReviewRating.EASY -> LocalInfoColor.current
+                                    }
+                                    Surface(
+                                        color = col.copy(alpha = 0.14f),
+                                        shape = RoundedCornerShape(10.dp),
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Column(Modifier.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text("$c", style = MaterialTheme.typography.labelLarge, color = col, fontWeight = FontWeight.Bold)
+                                            Text(r.name.lowercase().replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.labelSmall, color = col)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        val forecast14 = analytics.forecastNext14Days
+                        val maxF = (forecast14.maxOrNull() ?: 1).coerceAtLeast(1)
+                        val barCol = MaterialTheme.colorScheme.secondary
+                        val trkCol = MaterialTheme.colorScheme.surfaceVariant
+                        Text("14-Day Review Forecast", style = MaterialTheme.typography.labelMedium)
+                        Canvas(modifier = Modifier.fillMaxWidth().height(64.dp)) {
+                            val slotW = size.width / forecast14.size.coerceAtLeast(1)
+                            val barW = slotW * 0.58f
+                            forecast14.forEachIndexed { idx, value ->
+                                val x = idx * slotW + (slotW - barW) / 2f
+                                drawRoundRect(color = trkCol, topLeft = Offset(x, 0f), size = Size(barW, size.height), cornerRadius = CornerRadius(6f, 6f))
+                                if (value > 0) {
+                                    val h = ((value.toFloat() / maxF) * size.height).coerceAtLeast(6f)
+                                    drawRoundRect(color = barCol, topLeft = Offset(x, size.height - h), size = Size(barW, h), cornerRadius = CornerRadius(6f, 6f))
+                                }
+                            }
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Today (${forecast14.getOrElse(0) { 0 }})", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("D+7 (${forecast14.getOrElse(7) { 0 }})", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("D+13 (${forecast14.getOrElse(13) { 0 }})", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        val activeTracks = analytics.trackBreakdown.filter { it.trackedCount > 0 }
+                        if (activeTracks.isNotEmpty()) {
+                            HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                            Text("Active Tracks", style = MaterialTheme.typography.labelMedium)
+                            activeTracks.forEach { t ->
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                    Text(t.track.labelEn, style = MaterialTheme.typography.bodySmall)
+                                    Text(
+                                        "${t.trackedCount} tracked · ${t.dueCount} due · ${t.observedRetentionPercent?.let { "${it.toInt()}%" } ?: "—"}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                        if (weakCards.isNotEmpty()) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f),
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier.fillMaxWidth().clickable { onNavigate(AppRoute.VOCAB) }
+                            ) {
+                                Row(
+                                    Modifier.padding(12.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text("${weakCards.size} weak item(s) detected", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onErrorContainer)
+                                        Text(weakCards.first().reason, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onErrorContainer)
+                                    }
+                                    Text("Review", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
                 }
             }
 

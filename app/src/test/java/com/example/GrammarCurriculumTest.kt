@@ -20,7 +20,7 @@ class GrammarCurriculumTest {
     fun curriculumAuditPassesWithZeroIntegrityErrors() {
         val report = GrammarCurriculumAudit.audit(GrammarSeed.lessons)
 
-        assertEquals("Expected 228 lessons across N5..BEYOND_N1", 228, report.totalLessons)
+        assertEquals("Expected 407 lessons across N5..BEYOND_N1", 407, report.totalLessons)
         assertTrue("Duplicate IDs: ${report.duplicateIds}", report.duplicateIds.isEmpty())
         assertTrue("Duplicate patterns: ${report.duplicatePatterns}", report.duplicatePatterns.isEmpty())
         assertTrue("Broken prereqs: ${report.brokenPrerequisiteIds}", report.brokenPrerequisiteIds.isEmpty())

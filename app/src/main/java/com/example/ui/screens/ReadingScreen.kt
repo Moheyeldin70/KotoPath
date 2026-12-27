@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -72,8 +73,10 @@ import com.example.audio.VoicePreference
 import com.example.domain.AppLanguage
 import com.example.domain.BookmarkKind
 import com.example.domain.JlptLevel
+import com.example.domain.ReadingNoteRecord
 import com.example.domain.ReadingPassage
 import com.example.domain.ReadingVocabToken
+import androidx.compose.material3.OutlinedTextField
 import com.example.ui.KotoPathViewModel
 import com.example.ui.components.AudioPlayButton
 import com.example.ui.components.CompactAudioPair
@@ -89,25 +92,32 @@ import com.example.ui.theme.LocalSuccessColor
 fun ReadingScreen(
     viewModel: KotoPathViewModel,
     audioPlayer: JapaneseAudioPlayer,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenDictionary: () -> Unit = {}
 ) {
     val s = LocalAppStrings.current
     val explLang = LocalExplanationLanguage.current
     val profile by viewModel.profile.collectAsStateWithLifecycle()
     val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
+    val readingNotes by viewModel.readingNotes.collectAsStateWithLifecycle()
+    val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
     val speechRate by audioPlayer.speechRate.collectAsStateWithLifecycle()
-    val ttsAvailable by audioPlayer.isAvailable.collectAsStateWithLifecycle()
-    val ttsStatus by audioPlayer.statusMessage.collectAsStateWithLifecycle()
+    val audioStatus by audioPlayer.statusMessage.collectAsStateWithLifecycle()
     val activeAudioKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
-    val voicePref by audioPlayer.voicePreference.collectAsStateWithLifecycle()
 
     var selectedLevel by remember { mutableStateOf<JlptLevel?>(null) }
     var activePassage by remember { mutableStateOf<ReadingPassage?>(null) }
     var localFurigana by remember(profile.readingDisplayMode) { mutableStateOf(profile.readingDisplayMode.showsFurigana) }
     var showTranscript by remember { mutableStateOf(true) }
     var showTranslations by remember { mutableStateOf(false) }
+    var extensiveMode by remember { mutableStateOf(false) }
     var inspectedToken by remember { mutableStateOf<ReadingVocabToken?>(null) }
     val selectedAnswers = remember { mutableStateMapOf<String, Int>() }
+
+    BackHandler(enabled = activePassage != null) {
+        audioPlayer.stop()
+        activePassage = null
+    }
 
     val bookmarkedIds = remember(bookmarks) {
         bookmarks.filter { it.kind == BookmarkKind.READING && it.favorite }.map { it.entryId }.toSet()
@@ -157,22 +167,30 @@ fun ReadingScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        val hasNarration = remember(passage.id) { audioPlayer.hasHumanAudioForSentence(null, fullText) }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
-                                onClick = { audioPlayer.speak(fullText) },
-                                enabled = ttsAvailable,
+                                onClick = { audioPlayer.playSentence(null, fullText) },
+                                enabled = hasNarration,
                                 modifier = Modifier.testTag("reading_play_button")
                             ) {
                                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text("Listen")
+                                Text(if (hasNarration) "Listen" else "Audio unavailable")
                             }
-                            OutlinedButton(onClick = { audioPlayer.speak(fullText) }, enabled = ttsAvailable) {
+                            OutlinedButton(onClick = { audioPlayer.playSentence(null, fullText) }, enabled = hasNarration) {
                                 Icon(Icons.Default.Replay, contentDescription = "Repeat", modifier = Modifier.size(18.dp))
                             }
                             OutlinedButton(onClick = { audioPlayer.stop() }) {
                                 Icon(Icons.Default.Stop, contentDescription = "Stop", modifier = Modifier.size(18.dp))
                             }
+                        }
+                        if (!hasNarration) {
+                            Text(
+                                "Human narration unavailable for this passage yet. Individual words may still have verified recordings.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -188,22 +206,8 @@ fun ReadingScreen(
                                 )
                             }
                         }
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            modifier = Modifier.horizontalScroll(rememberScrollState())
-                        ) {
-                            Text("Voice:", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            VoicePreference.entries.forEach { pref ->
-                                FilterChip(
-                                    selected = voicePref == pref,
-                                    onClick = { audioPlayer.setVoicePreference(pref) },
-                                    label = { Text(pref.label) }
-                                )
-                            }
-                        }
-                        if (!ttsAvailable && ttsStatus != null) {
-                            Text(ttsStatus ?: "", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                        if (audioStatus != null) {
+                            Text(audioStatus ?: "", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                         }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -219,6 +223,24 @@ fun ReadingScreen(
                                 Text(s.furigana, style = MaterialTheme.typography.bodySmall)
                                 Switch(checked = localFurigana, onCheckedChange = { localFurigana = it })
                             }
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text("Extensive Mode", style = MaterialTheme.typography.bodySmall)
+                                Switch(checked = extensiveMode, onCheckedChange = {
+                                    extensiveMode = it
+                                    if (it) showTranslations = false
+                                })
+                            }
+                            Text(
+                                if (readingNotes[passage.id]?.completed == true) "Completed" else "In progress",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (readingNotes[passage.id]?.completed == true) LocalSuccessColor.current else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
@@ -353,6 +375,56 @@ fun ReadingScreen(
                 }
             }
 
+            // Personal Reading Note & Completion Tracking
+            item {
+                val existingNote = readingNotes[passage.id]
+                var noteDraft by remember(passage.id, existingNote?.note) { mutableStateOf(existingNote?.note ?: "") }
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Reading Progress & Personal Notes", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        OutlinedTextField(
+                            value = noteDraft,
+                            onValueChange = { noteDraft = it },
+                            label = { Text("Takeaways, grammar patterns, or summary") },
+                            minLines = 2,
+                            modifier = Modifier.fillMaxWidth().testTag("reading_note_input")
+                        )
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = {
+                                    viewModel.saveReadingNote(
+                                        (existingNote ?: ReadingNoteRecord(passage.id)).copy(
+                                            note = noteDraft,
+                                            wordsEncountered = passage.vocabTokens.size,
+                                            timeSpentSeconds = maxOf(existingNote?.timeSpentSeconds ?: 0, passage.estimatedMinutes * 60)
+                                        )
+                                    )
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) { Text("Save Note") }
+                            Button(
+                                onClick = {
+                                    viewModel.saveReadingNote(
+                                        (existingNote ?: ReadingNoteRecord(passage.id)).copy(
+                                            completed = true,
+                                            note = noteDraft,
+                                            wordsEncountered = passage.vocabTokens.size,
+                                            wordsUnderstood = passage.vocabTokens.size,
+                                            timeSpentSeconds = maxOf(existingNote?.timeSpentSeconds ?: 0, passage.estimatedMinutes * 60)
+                                        )
+                                    )
+                                },
+                                modifier = Modifier.weight(1f).testTag("reading_mark_complete")
+                            ) { Text(if (existingNote?.completed == true) "Completed" else "Mark Done") }
+                        }
+                    }
+                }
+            }
+
             item { Spacer(Modifier.height(24.dp)) }
         }
     } else {
@@ -392,7 +464,7 @@ fun ReadingScreen(
                     )
                     Column(modifier = Modifier.align(Alignment.BottomStart).padding(16.dp)) {
                         Text("Graded Stories & Audio (${filteredPassages.size})", style = MaterialTheme.typography.titleLarge, color = Color(0xFFFFF7ED))
-                        Text("Dialogues, news, essays & ${filteredPassages.sumOf { it.questions.size }} checks • Adjustable TTS speed", style = MaterialTheme.typography.bodySmall, color = Color(0xFFEBDCC9))
+                        Text("Dialogues, news, essays & ${filteredPassages.sumOf { it.questions.size }} checks • Human audio only", style = MaterialTheme.typography.bodySmall, color = Color(0xFFEBDCC9))
                     }
                 }
             }
@@ -468,8 +540,21 @@ fun ReadingScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { inspectedToken = null }) {
-                    Text("Close")
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val matched = vocabList.firstOrNull { it.word == t.surface || it.reading == t.reading }
+                    if (matched != null) {
+                        TextButton(onClick = {
+                            viewModel.saveVocabFromReading(matched.id)
+                            inspectedToken = null
+                        }) { Text("Save to SRS") }
+                    }
+                    TextButton(onClick = {
+                        inspectedToken = null
+                        onOpenDictionary()
+                    }) { Text("Dictionary") }
+                    TextButton(onClick = { inspectedToken = null }) {
+                        Text("Close")
+                    }
                 }
             }
         )

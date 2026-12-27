@@ -86,7 +86,8 @@ import kotlin.math.roundToInt
 fun QuizScreen(
     viewModel: KotoPathViewModel,
     audioPlayer: JapaneseAudioPlayer,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenMockExam: () -> Unit = {}
 ) {
     val s = LocalAppStrings.current
     val lang = LocalAppLanguage.current
@@ -691,6 +692,27 @@ fun QuizScreen(
 
         item {
             Card(
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)),
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.fillMaxWidth().clickable { onOpenMockExam() }.testTag("open_mock_exam_card")
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(Icons.Default.EmojiEvents, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("JLPT Practice Exam Simulator", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                        Text("Timed N5–N1 simulations across Vocab, Kanji, Grammar, Reading & Listening", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Text("Start →", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
+
+        item {
+            Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 shape = RoundedCornerShape(22.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -706,6 +728,9 @@ fun QuizScreen(
                                 QuizMode.CONJUGATION -> "CONJUGATION"
                                 QuizMode.SENTENCE_ORDER -> "SENTENCE BUILDER"
                                 QuizMode.SENTENCE_LISTENING -> "SENTENCE AUDIO"
+                                QuizMode.DICTATION -> "DICTATION"
+                                QuizMode.ERROR_CORRECTION -> "ERROR FIX"
+                                QuizMode.TRANSLATION -> "TRANSLATION"
                                 else -> mode.name.replace("_", " ")
                             }
                             FilterChip(

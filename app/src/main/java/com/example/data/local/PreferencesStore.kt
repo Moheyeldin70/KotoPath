@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.domain.AppLanguage
@@ -51,6 +52,26 @@ class PreferencesStore(private val context: Context) {
         val REMINDER_HOUR = intPreferencesKey("reminder_hour")
         val REMINDER_MINUTE = intPreferencesKey("reminder_minute")
         val GUEST_MODE = booleanPreferencesKey("guest_mode")
+        val DAILY_NEW_GRAMMAR = intPreferencesKey("daily_new_grammar")
+        val MAX_REVIEWS_PER_DAY = intPreferencesKey("max_reviews_per_day")
+        val DESIRED_RETENTION = floatPreferencesKey("desired_retention")
+        val MAX_INTERVAL_DAYS = intPreferencesKey("max_interval_days")
+        val LEARNING_STEPS_CSV = stringPreferencesKey("learning_steps_csv")
+        val RELEARNING_STEPS_CSV = stringPreferencesKey("relearning_steps_csv")
+        val ENABLE_FSRS = booleanPreferencesKey("enable_fsrs")
+        val ENABLE_FUZZING = booleanPreferencesKey("enable_fuzzing")
+        val DAILY_NEW_EXPRESSIONS = intPreferencesKey("daily_new_expressions")
+        val FSRS_WEIGHTS_CSV = stringPreferencesKey("fsrs_weights_csv")
+        val PREVIOUS_FSRS_WEIGHTS_CSV = stringPreferencesKey("previous_fsrs_weights_csv")
+        val FSRS_WEIGHTS_VERSION = stringPreferencesKey("fsrs_weights_version")
+        val LAST_FSRS_OPTIMIZED_AT = longPreferencesKey("last_fsrs_optimized_at")
+        val ENABLED_TRACKS_CSV = stringPreferencesKey("enabled_tracks_csv")
+        val ENABLED_CARD_TYPES_CSV = stringPreferencesKey("enabled_card_types_csv")
+        val RECOVERY_MODE_ENABLED = booleanPreferencesKey("recovery_mode_enabled")
+        val STUDY_DAYS_MASK = intPreferencesKey("study_days_mask")
+        val AUDIO_OFFLINE_ONLY = booleanPreferencesKey("audio_offline_only")
+        val NEW_CARD_ORDER = stringPreferencesKey("new_card_order")
+        val REVIEW_ORDER = stringPreferencesKey("review_order")
     }
 
     val guestModeFlow: Flow<Boolean> = context.dataStore.data.map { p ->
@@ -107,7 +128,27 @@ class PreferencesStore(private val context: Context) {
             onboardingDone = p[Keys.ONBOARDING_DONE] ?: false,
             reminderEnabled = p[Keys.REMINDER_ENABLED] ?: false,
             reminderHour = p[Keys.REMINDER_HOUR] ?: 20,
-            reminderMinute = p[Keys.REMINDER_MINUTE] ?: 0
+            reminderMinute = p[Keys.REMINDER_MINUTE] ?: 0,
+            dailyNewGrammar = p[Keys.DAILY_NEW_GRAMMAR] ?: 3,
+            dailyNewExpressions = p[Keys.DAILY_NEW_EXPRESSIONS] ?: 5,
+            maxReviewsPerDay = p[Keys.MAX_REVIEWS_PER_DAY] ?: 200,
+            desiredRetention = (p[Keys.DESIRED_RETENTION] ?: 0.90f).toDouble().coerceIn(0.70, 0.97),
+            maxIntervalDays = p[Keys.MAX_INTERVAL_DAYS] ?: 36500,
+            learningStepsCsv = p[Keys.LEARNING_STEPS_CSV] ?: "1,10",
+            relearningStepsCsv = p[Keys.RELEARNING_STEPS_CSV] ?: "10",
+            enableFsrs = p[Keys.ENABLE_FSRS] ?: true,
+            enableFuzzing = p[Keys.ENABLE_FUZZING] ?: true,
+            fsrsWeightsCsv = p[Keys.FSRS_WEIGHTS_CSV] ?: "",
+            previousFsrsWeightsCsv = p[Keys.PREVIOUS_FSRS_WEIGHTS_CSV] ?: "",
+            fsrsWeightsVersion = p[Keys.FSRS_WEIGHTS_VERSION] ?: "fsrs6-default",
+            lastFsrsOptimizedAtMillis = p[Keys.LAST_FSRS_OPTIMIZED_AT] ?: 0L,
+            enabledTracksCsv = p[Keys.ENABLED_TRACKS_CSV] ?: "VOCAB,KANJI,GRAMMAR,EXPRESSIONS,LISTENING,READING",
+            enabledCardTypesCsv = p[Keys.ENABLED_CARD_TYPES_CSV] ?: "",
+            recoveryModeEnabled = p[Keys.RECOVERY_MODE_ENABLED] ?: false,
+            studyDaysMask = p[Keys.STUDY_DAYS_MASK] ?: 0b1111111,
+            audioOfflineOnly = p[Keys.AUDIO_OFFLINE_ONLY] ?: false,
+            newCardOrder = p[Keys.NEW_CARD_ORDER] ?: "SEQUENTIAL",
+            reviewOrder = p[Keys.REVIEW_ORDER] ?: "DUE_DATE"
         )
     }
 
@@ -139,6 +180,26 @@ class PreferencesStore(private val context: Context) {
             p[Keys.REMINDER_ENABLED] = profile.reminderEnabled
             p[Keys.REMINDER_HOUR] = profile.reminderHour.coerceIn(0, 23)
             p[Keys.REMINDER_MINUTE] = profile.reminderMinute.coerceIn(0, 59)
+            p[Keys.DAILY_NEW_GRAMMAR] = profile.dailyNewGrammar.coerceIn(1, 50)
+            p[Keys.DAILY_NEW_EXPRESSIONS] = profile.dailyNewExpressions.coerceIn(0, 100)
+            p[Keys.MAX_REVIEWS_PER_DAY] = profile.maxReviewsPerDay.coerceIn(10, 2000)
+            p[Keys.DESIRED_RETENTION] = profile.desiredRetention.coerceIn(0.70, 0.97).toFloat()
+            p[Keys.MAX_INTERVAL_DAYS] = profile.maxIntervalDays.coerceIn(7, 36500)
+            p[Keys.LEARNING_STEPS_CSV] = profile.learningStepsCsv.ifBlank { "1,10" }
+            p[Keys.RELEARNING_STEPS_CSV] = profile.relearningStepsCsv.ifBlank { "10" }
+            p[Keys.ENABLE_FSRS] = profile.enableFsrs
+            p[Keys.ENABLE_FUZZING] = profile.enableFuzzing
+            p[Keys.FSRS_WEIGHTS_CSV] = profile.fsrsWeightsCsv
+            p[Keys.PREVIOUS_FSRS_WEIGHTS_CSV] = profile.previousFsrsWeightsCsv
+            p[Keys.FSRS_WEIGHTS_VERSION] = profile.fsrsWeightsVersion.ifBlank { "fsrs6-default" }
+            p[Keys.LAST_FSRS_OPTIMIZED_AT] = profile.lastFsrsOptimizedAtMillis
+            p[Keys.ENABLED_TRACKS_CSV] = profile.enabledTracksCsv.ifBlank { "VOCAB,KANJI,GRAMMAR,EXPRESSIONS,LISTENING,READING" }
+            p[Keys.ENABLED_CARD_TYPES_CSV] = profile.enabledCardTypesCsv
+            p[Keys.RECOVERY_MODE_ENABLED] = profile.recoveryModeEnabled
+            p[Keys.STUDY_DAYS_MASK] = profile.studyDaysMask
+            p[Keys.AUDIO_OFFLINE_ONLY] = profile.audioOfflineOnly
+            p[Keys.NEW_CARD_ORDER] = profile.newCardOrder
+            p[Keys.REVIEW_ORDER] = profile.reviewOrder
         }
     }
 

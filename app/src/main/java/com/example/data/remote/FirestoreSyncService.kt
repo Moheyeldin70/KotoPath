@@ -6,15 +6,24 @@ import com.example.domain.AppLanguage
 import com.example.domain.AppRoute
 import com.example.domain.BookmarkItem
 import com.example.domain.BookmarkKind
+import com.example.domain.CardEntityType
 import com.example.domain.CustomList
 import com.example.domain.GrammarProgress
 import com.example.domain.GrammarStatus
 import com.example.domain.JlptLevel
+import com.example.domain.JournalEntryRecord
 import com.example.domain.KanjiProgress
 import com.example.domain.NavPosition
 import com.example.domain.QuizRecord
 import com.example.domain.ReadingDisplayMode
+import com.example.domain.ReadingNoteRecord
+import com.example.domain.ReviewDirection
+import com.example.domain.ReviewLogRecord
+import com.example.domain.ReviewRating
+import com.example.domain.SrsCardRecord
+import com.example.domain.SrsCardType
 import com.example.domain.SrsStatus
+import com.example.domain.SrsTrack
 import com.example.domain.StudyLog
 import com.example.domain.ThemeMode
 import com.example.domain.UserProfile
@@ -97,6 +106,26 @@ class FirestoreSyncService(
                 "reminderEnabled" to profile.reminderEnabled,
                 "reminderHour" to profile.reminderHour.coerceIn(0, 23),
                 "reminderMinute" to profile.reminderMinute.coerceIn(0, 59),
+                "dailyNewGrammar" to profile.dailyNewGrammar.coerceIn(0, 50),
+                "dailyNewExpressions" to profile.dailyNewExpressions.coerceIn(0, 100),
+                "maxReviewsPerDay" to profile.maxReviewsPerDay.coerceIn(10, 2000),
+                "desiredRetention" to profile.desiredRetention.coerceIn(0.70, 0.97),
+                "maxIntervalDays" to profile.maxIntervalDays.coerceIn(7, 36500),
+                "learningStepsCsv" to profile.learningStepsCsv.take(80),
+                "relearningStepsCsv" to profile.relearningStepsCsv.take(80),
+                "enableFsrs" to profile.enableFsrs,
+                "enableFuzzing" to profile.enableFuzzing,
+                "fsrsWeightsCsv" to profile.fsrsWeightsCsv.take(400),
+                "previousFsrsWeightsCsv" to profile.previousFsrsWeightsCsv.take(400),
+                "fsrsWeightsVersion" to profile.fsrsWeightsVersion.take(64).ifBlank { "fsrs6-default" },
+                "lastFsrsOptimizedAtMillis" to profile.lastFsrsOptimizedAtMillis.coerceAtLeast(0L),
+                "enabledTracksCsv" to profile.enabledTracksCsv.take(200),
+                "enabledCardTypesCsv" to profile.enabledCardTypesCsv.take(1000),
+                "recoveryModeEnabled" to profile.recoveryModeEnabled,
+                "studyDaysMask" to profile.studyDaysMask.coerceIn(0, 127),
+                "audioOfflineOnly" to profile.audioOfflineOnly,
+                "newCardOrder" to profile.newCardOrder,
+                "reviewOrder" to profile.reviewOrder,
                 "updatedAt" to FieldValue.serverTimestamp()
             ).filterValues { it != null }.toMutableMap()
 
@@ -435,12 +464,193 @@ class FirestoreSyncService(
         Result.failure(e)
     }
 
+    suspend fun upsertSrsCard(userId: String, card: SrsCardRecord): Result<Unit> {
+        val path = "users/$userId/srsCards/${card.cardKey}"
+        return try {
+            val uid = requireUserId()
+            check(uid == userId)
+            val ref = userDoc(userId).collection("srsCards").document(card.cardKey)
+            val existing = ref.get().await()
+            val payload = mutableMapOf<String, Any?>(
+                "cardKey" to card.cardKey,
+                "entityId" to card.entityId,
+                "entityType" to card.entityType.name,
+                "direction" to card.direction.name,
+                "status" to card.status.name,
+                "difficulty" to card.difficulty.coerceIn(0.0, 10.0),
+                "stability" to card.stability.coerceIn(0.0, 36500.0),
+                "intervalDays" to card.intervalDays.coerceIn(0, 36500),
+                "easeFactor" to card.easeFactor.coerceIn(1.0, 5.0),
+                "reps" to card.reps.coerceAtLeast(0),
+                "lapses" to card.lapses.coerceAtLeast(0),
+                "learningStepIndex" to card.learningStepIndex.coerceAtLeast(0),
+                "step" to card.step,
+                "buriedUntilMillis" to card.buriedUntilMillis.coerceAtLeast(0L),
+                "track" to card.track.name,
+                "cardType" to card.cardType.name,
+                "dueAtMillis" to card.dueAtMillis.coerceAtLeast(0L),
+                "lastReviewAtMillis" to card.lastReviewAtMillis.coerceAtLeast(0L),
+                "createdAtMillis" to card.createdAtMillis.coerceAtLeast(0L),
+                "fsrsVersion" to card.fsrsVersion,
+                "updatedAtMillis" to card.updatedAtMillis.coerceAtLeast(0L),
+                "updatedAt" to FieldValue.serverTimestamp()
+            ).filterValues { it != null }.toMutableMap()
+            if (existing.exists()) {
+                ref.update(payload).await()
+            } else {
+                payload["createdAt"] = FieldValue.serverTimestamp()
+                ref.set(payload).await()
+            }
+            Result.success(Unit)
+        } catch (e: CancellationException) { throw e } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, path)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun createReviewLog(userId: String, log: ReviewLogRecord): Result<Unit> {
+        val path = "users/$userId/reviewLogs/${log.id}"
+        return try {
+            val uid = requireUserId()
+            check(uid == userId)
+            val ref = userDoc(userId).collection("reviewLogs").document(log.id)
+            if (ref.get().await().exists()) return Result.success(Unit)
+            val payload = mapOf(
+                "entityId" to log.entityId,
+                "entityType" to log.entityType.name,
+                "direction" to log.direction.name,
+                "rating" to log.rating.value.coerceIn(1, 4),
+                "stateBefore" to log.stateBefore.name,
+                "stabilityBefore" to log.stabilityBefore.coerceAtLeast(0.0),
+                "stabilityAfter" to log.stabilityAfter.coerceAtLeast(0.0),
+                "difficultyBefore" to log.difficultyBefore.coerceIn(0.0, 10.0),
+                "difficultyAfter" to log.difficultyAfter.coerceIn(0.0, 10.0),
+                "elapsedDays" to log.elapsedDays.coerceAtLeast(0.0),
+                "scheduledDays" to log.scheduledDays.coerceAtLeast(0),
+                "scheduledAtMillis" to log.scheduledAtMillis.coerceAtLeast(0L),
+                "desiredRetention" to log.desiredRetention.coerceIn(0.70, 0.97),
+                "weightsVersion" to log.weightsVersion.take(64),
+                "responseTimeMillis" to log.responseTimeMillis.coerceAtLeast(0L),
+                "reviewedAtMillis" to log.reviewedAtMillis.coerceAtLeast(0L),
+                "createdAt" to FieldValue.serverTimestamp()
+            )
+            ref.set(payload).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) { throw e } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.CREATE, path)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun upsertReadingNote(userId: String, note: ReadingNoteRecord): Result<Unit> {
+        val path = "users/$userId/readingNotes/${note.passageId}"
+        return try {
+            val uid = requireUserId()
+            check(uid == userId)
+            val ref = userDoc(userId).collection("readingNotes").document(note.passageId)
+            val existing = ref.get().await()
+            val payload = mutableMapOf<String, Any>(
+                "passageId" to note.passageId,
+                "completed" to note.completed,
+                "timeSpentSeconds" to note.timeSpentSeconds.coerceAtLeast(0),
+                "wordsEncountered" to note.wordsEncountered.coerceAtLeast(0),
+                "wordsUnderstood" to note.wordsUnderstood.coerceAtLeast(0),
+                "note" to note.note.take(2000),
+                "highlightedSentencesCsv" to note.highlightedSentencesCsv.take(2000),
+                "updatedAtMillis" to note.updatedAtMillis.coerceAtLeast(0L),
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+            if (existing.exists()) {
+                ref.update(payload).await()
+            } else {
+                payload["createdAt"] = FieldValue.serverTimestamp()
+                ref.set(payload).await()
+            }
+            Result.success(Unit)
+        } catch (e: CancellationException) { throw e } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, path)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun upsertJournalEntry(userId: String, entry: JournalEntryRecord): Result<Unit> {
+        val path = "users/$userId/journalEntries/${entry.id}"
+        return try {
+            val uid = requireUserId()
+            check(uid == userId)
+            val ref = userDoc(userId).collection("journalEntries").document(entry.id)
+            val existing = ref.get().await()
+            val payload = mutableMapOf<String, Any>(
+                "title" to entry.title.take(120),
+                "bodyJapanese" to entry.bodyJapanese.take(4000),
+                "translationNote" to entry.translationNote.take(2000),
+                "jlptLevel" to entry.jlptLevel.name,
+                "createdAtMillis" to entry.createdAtMillis.coerceAtLeast(0L),
+                "updatedAtMillis" to entry.updatedAtMillis.coerceAtLeast(0L),
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+            if (existing.exists()) {
+                ref.update(payload).await()
+            } else {
+                payload["createdAt"] = FieldValue.serverTimestamp()
+                ref.set(payload).await()
+            }
+            Result.success(Unit)
+        } catch (e: CancellationException) { throw e } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, path)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun deleteJournalEntry(userId: String, id: String): Result<Unit> = try {
+        val uid = requireUserId()
+        check(uid == userId)
+        userDoc(userId).collection("journalEntries").document(id).delete().await()
+        Result.success(Unit)
+    } catch (e: CancellationException) { throw e } catch (e: Exception) {
+        handleFirestoreError(e, OperationType.DELETE, "users/$userId/journalEntries/$id")
+        Result.failure(e)
+    }
+
+    suspend fun pullSrsCards(userId: String): Result<List<SrsCardRecord>> = try {
+        val snaps = userDoc(userId).collection("srsCards").get().await()
+        Result.success(snaps.documents.mapNotNull { it.toSrsCard() })
+    } catch (e: CancellationException) { throw e } catch (e: Exception) {
+        handleFirestoreError(e, OperationType.LIST, "users/$userId/srsCards")
+        Result.failure(e)
+    }
+
+    suspend fun pullReviewLogs(userId: String): Result<List<ReviewLogRecord>> = try {
+        val snaps = userDoc(userId).collection("reviewLogs").get().await()
+        Result.success(snaps.documents.mapNotNull { it.toReviewLog() })
+    } catch (e: CancellationException) { throw e } catch (e: Exception) {
+        handleFirestoreError(e, OperationType.LIST, "users/$userId/reviewLogs")
+        Result.failure(e)
+    }
+
+    suspend fun pullReadingNotes(userId: String): Result<List<ReadingNoteRecord>> = try {
+        val snaps = userDoc(userId).collection("readingNotes").get().await()
+        Result.success(snaps.documents.mapNotNull { it.toReadingNote() })
+    } catch (e: CancellationException) { throw e } catch (e: Exception) {
+        handleFirestoreError(e, OperationType.LIST, "users/$userId/readingNotes")
+        Result.failure(e)
+    }
+
+    suspend fun pullJournalEntries(userId: String): Result<List<JournalEntryRecord>> = try {
+        val snaps = userDoc(userId).collection("journalEntries").get().await()
+        Result.success(snaps.documents.mapNotNull { it.toJournalEntry() })
+    } catch (e: CancellationException) { throw e } catch (e: Exception) {
+        handleFirestoreError(e, OperationType.LIST, "users/$userId/journalEntries")
+        Result.failure(e)
+    }
+
     suspend fun deleteAllUserData(userId: String): Result<Unit> = try {
         val uid = requireUserId()
         check(uid == userId)
         val collections = listOf(
             "vocabProgress", "kanjiProgress", "grammarProgress",
-            "bookmarks", "customLists", "quizHistory", "studyLogs"
+            "bookmarks", "customLists", "quizHistory", "studyLogs",
+            "srsCards", "reviewLogs", "readingNotes", "journalEntries"
         )
         collections.forEach { col ->
             val docs = userDoc(userId).collection(col).get().await()
@@ -495,7 +705,27 @@ class FirestoreSyncService(
             onboardingDone = (d["onboardingDone"] as? Boolean) ?: false,
             reminderEnabled = (d["reminderEnabled"] as? Boolean) ?: false,
             reminderHour = ((d["reminderHour"] as? Number)?.toInt() ?: 20).coerceIn(0, 23),
-            reminderMinute = ((d["reminderMinute"] as? Number)?.toInt() ?: 0).coerceIn(0, 59)
+            reminderMinute = ((d["reminderMinute"] as? Number)?.toInt() ?: 0).coerceIn(0, 59),
+            dailyNewGrammar = ((d["dailyNewGrammar"] as? Number)?.toInt() ?: 3).coerceIn(0, 50),
+            dailyNewExpressions = ((d["dailyNewExpressions"] as? Number)?.toInt() ?: 5).coerceIn(0, 100),
+            maxReviewsPerDay = ((d["maxReviewsPerDay"] as? Number)?.toInt() ?: 200).coerceIn(10, 2000),
+            desiredRetention = ((d["desiredRetention"] as? Number)?.toDouble() ?: 0.90).coerceIn(0.70, 0.97),
+            maxIntervalDays = ((d["maxIntervalDays"] as? Number)?.toInt() ?: 36500).coerceIn(7, 36500),
+            learningStepsCsv = (d["learningStepsCsv"] as? String) ?: "1,10",
+            relearningStepsCsv = (d["relearningStepsCsv"] as? String) ?: "10",
+            enableFsrs = (d["enableFsrs"] as? Boolean) ?: true,
+            enableFuzzing = (d["enableFuzzing"] as? Boolean) ?: true,
+            fsrsWeightsCsv = (d["fsrsWeightsCsv"] as? String) ?: "",
+            previousFsrsWeightsCsv = (d["previousFsrsWeightsCsv"] as? String) ?: "",
+            fsrsWeightsVersion = (d["fsrsWeightsVersion"] as? String) ?: "fsrs6-default",
+            lastFsrsOptimizedAtMillis = (d["lastFsrsOptimizedAtMillis"] as? Number)?.toLong() ?: 0L,
+            enabledTracksCsv = (d["enabledTracksCsv"] as? String) ?: "VOCAB,KANJI,GRAMMAR,EXPRESSIONS,LISTENING,READING",
+            enabledCardTypesCsv = (d["enabledCardTypesCsv"] as? String) ?: "",
+            recoveryModeEnabled = (d["recoveryModeEnabled"] as? Boolean) ?: false,
+            studyDaysMask = ((d["studyDaysMask"] as? Number)?.toInt() ?: 0b1111111).coerceIn(0, 127),
+            audioOfflineOnly = (d["audioOfflineOnly"] as? Boolean) ?: false,
+            newCardOrder = (d["newCardOrder"] as? String) ?: "SEQUENTIAL",
+            reviewOrder = (d["reviewOrder"] as? String) ?: "DUE_DATE"
         )
     }
 
@@ -613,6 +843,87 @@ class FirestoreSyncService(
             grammarCompleted = (d["grammarCompleted"] as? Number)?.toInt() ?: 0,
             studyMinutes = (d["studyMinutes"] as? Number)?.toInt() ?: 0,
             quizzesTaken = (d["quizzesTaken"] as? Number)?.toInt() ?: 0,
+            updatedAtMillis = (d["updatedAtMillis"] as? Number)?.toLong() ?: 0L
+        )
+    }
+
+    private fun DocumentSnapshot.toSrsCard(): SrsCardRecord? {
+        val d = data ?: return null
+        val entityId = (d["entityId"] as? String) ?: return null
+        val entityType = CardEntityType.fromName(d["entityType"] as? String)
+        return SrsCardRecord(
+            cardKey = (d["cardKey"] as? String) ?: id,
+            entityId = entityId,
+            entityType = entityType,
+            direction = ReviewDirection.fromName(d["direction"] as? String),
+            status = SrsStatus.fromName(d["status"] as? String),
+            difficulty = (d["difficulty"] as? Number)?.toDouble() ?: 5.0,
+            stability = (d["stability"] as? Number)?.toDouble() ?: 0.0,
+            intervalDays = (d["intervalDays"] as? Number)?.toInt() ?: 0,
+            easeFactor = (d["easeFactor"] as? Number)?.toDouble() ?: 2.5,
+            reps = (d["reps"] as? Number)?.toInt() ?: 0,
+            lapses = (d["lapses"] as? Number)?.toInt() ?: 0,
+            learningStepIndex = (d["learningStepIndex"] as? Number)?.toInt() ?: 0,
+            dueAtMillis = (d["dueAtMillis"] as? Number)?.toLong() ?: 0L,
+            lastReviewAtMillis = (d["lastReviewAtMillis"] as? Number)?.toLong() ?: 0L,
+            updatedAtMillis = (d["updatedAtMillis"] as? Number)?.toLong() ?: 0L,
+            step = (d["step"] as? Number)?.toInt(),
+            buriedUntilMillis = (d["buriedUntilMillis"] as? Number)?.toLong() ?: 0L,
+            track = SrsTrack.fromName(d["track"] as? String),
+            cardType = SrsCardType.fromName(d["cardType"] as? String),
+            createdAtMillis = (d["createdAtMillis"] as? Number)?.toLong() ?: 0L,
+            fsrsVersion = (d["fsrsVersion"] as? Number)?.toInt() ?: 6
+        )
+    }
+
+    private fun DocumentSnapshot.toReviewLog(): ReviewLogRecord? {
+        val d = data ?: return null
+        val entityId = (d["entityId"] as? String) ?: return null
+        val rVal = (d["rating"] as? Number)?.toInt() ?: 3
+        return ReviewLogRecord(
+            id = id,
+            entityId = entityId,
+            entityType = CardEntityType.fromName(d["entityType"] as? String),
+            direction = ReviewDirection.fromName(d["direction"] as? String),
+            rating = ReviewRating.entries.firstOrNull { it.value == rVal } ?: ReviewRating.GOOD,
+            stateBefore = SrsStatus.fromName(d["stateBefore"] as? String),
+            stabilityBefore = (d["stabilityBefore"] as? Number)?.toDouble() ?: 0.0,
+            stabilityAfter = (d["stabilityAfter"] as? Number)?.toDouble() ?: 0.0,
+            difficultyBefore = (d["difficultyBefore"] as? Number)?.toDouble() ?: 5.0,
+            difficultyAfter = (d["difficultyAfter"] as? Number)?.toDouble() ?: 5.0,
+            elapsedDays = (d["elapsedDays"] as? Number)?.toDouble() ?: 0.0,
+            scheduledDays = (d["scheduledDays"] as? Number)?.toInt() ?: 0,
+            responseTimeMillis = (d["responseTimeMillis"] as? Number)?.toLong() ?: 0L,
+            reviewedAtMillis = (d["reviewedAtMillis"] as? Number)?.toLong() ?: 0L,
+            scheduledAtMillis = (d["scheduledAtMillis"] as? Number)?.toLong() ?: 0L,
+            desiredRetention = (d["desiredRetention"] as? Number)?.toDouble() ?: 0.90,
+            weightsVersion = (d["weightsVersion"] as? String) ?: "fsrs6-default"
+        )
+    }
+
+    private fun DocumentSnapshot.toReadingNote(): ReadingNoteRecord? {
+        val d = data ?: return null
+        return ReadingNoteRecord(
+            passageId = (d["passageId"] as? String) ?: id,
+            completed = (d["completed"] as? Boolean) ?: false,
+            timeSpentSeconds = (d["timeSpentSeconds"] as? Number)?.toInt() ?: 0,
+            wordsEncountered = (d["wordsEncountered"] as? Number)?.toInt() ?: 0,
+            wordsUnderstood = (d["wordsUnderstood"] as? Number)?.toInt() ?: 0,
+            note = (d["note"] as? String) ?: "",
+            highlightedSentencesCsv = (d["highlightedSentencesCsv"] as? String) ?: "",
+            updatedAtMillis = (d["updatedAtMillis"] as? Number)?.toLong() ?: 0L
+        )
+    }
+
+    private fun DocumentSnapshot.toJournalEntry(): JournalEntryRecord? {
+        val d = data ?: return null
+        return JournalEntryRecord(
+            id = id,
+            title = (d["title"] as? String) ?: "",
+            bodyJapanese = (d["bodyJapanese"] as? String) ?: "",
+            translationNote = (d["translationNote"] as? String) ?: "",
+            jlptLevel = JlptLevel.fromName(d["jlptLevel"] as? String),
+            createdAtMillis = (d["createdAtMillis"] as? Number)?.toLong() ?: 0L,
             updatedAtMillis = (d["updatedAtMillis"] as? Number)?.toLong() ?: 0L
         )
     }

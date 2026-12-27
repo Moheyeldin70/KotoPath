@@ -1,9 +1,13 @@
 package com.example.data.curriculum
 
 import com.example.data.curriculum.grammar.GrammarBeyondN1
+import com.example.data.curriculum.grammar.GrammarBeyondN1Extra
 import com.example.data.curriculum.grammar.GrammarN1
+import com.example.data.curriculum.grammar.GrammarN1Extra
 import com.example.data.curriculum.grammar.GrammarN2
+import com.example.data.curriculum.grammar.GrammarN2Extra
 import com.example.data.curriculum.grammar.GrammarN3
+import com.example.data.curriculum.grammar.GrammarN3Extra
 import com.example.data.curriculum.grammar.GrammarN4
 import com.example.data.curriculum.grammar.GrammarN4Extra
 import com.example.data.curriculum.grammar.GrammarN5
@@ -35,9 +39,13 @@ object GrammarSeed {
             GrammarN4.lessons +
             GrammarN4Extra.lessons +
             GrammarN3.lessons +
+            GrammarN3Extra.lessons +
             GrammarN2.lessons +
+            GrammarN2Extra.lessons +
             GrammarN1.lessons +
-            GrammarBeyondN1.lessons
+            GrammarN1Extra.lessons +
+            GrammarBeyondN1.lessons +
+            GrammarBeyondN1Extra.lessons
         ).sortedWith(compareBy({ it.jlptLevel.rank }, { it.orderIndex }))
 
     val byId: Map<String, GrammarLesson> = lessons.associateBy { it.id }

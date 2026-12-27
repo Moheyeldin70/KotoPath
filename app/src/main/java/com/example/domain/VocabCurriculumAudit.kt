@@ -9,21 +9,21 @@ object VocabCurriculumAudit {
 
     const val DISCLAIMER_EN: String =
         "Note: The JLPT does not publish a definitive official vocabulary list. " +
-            "Level targets (N5: 800, N4: 1,200, N3: 1,500) are internal development targets, " +
-            "and entries marked 'Est.' reflect estimated pedagogical assignments."
+            "KotoPath bundles 10,500+ unique entries combining curated 6-language lessons and JMdict 3.6.2 (CC BY-SA 4.0); " +
+            "entries marked 'Est.' reflect estimated pedagogical assignments."
 
     const val DISCLAIMER_AR: String =
         "ملاحظة: لا ينشر اختبار JLPT قائمة مفردات رسمية نهائية. " +
-            "الأهداف الرقمية (N5: 800، N4: 1,200، N3: 1,500) هي أهداف تطوير داخلية، " +
+            "تضم KotoPath أكثر من 10,500 مفردة فريدة تجمع الدروس المنسقة بـ 6 لغات وبيانات JMdict 3.6.2؛ " +
             "والكلمات الموسومة بـ «تقديري» تعكس تصنيفاً تعليمياً تقديرياً."
 
     val devTargets: Map<JlptLevel, Int> = mapOf(
         JlptLevel.N5 to 800,
         JlptLevel.N4 to 1200,
         JlptLevel.N3 to 1500,
-        JlptLevel.N2 to 1000,
-        JlptLevel.N1 to 1000,
-        JlptLevel.BEYOND_N1 to 500
+        JlptLevel.N2 to 1800,
+        JlptLevel.N1 to 2000,
+        JlptLevel.BEYOND_N1 to 1000
     )
 
     val standardCategories: List<String> = listOf(

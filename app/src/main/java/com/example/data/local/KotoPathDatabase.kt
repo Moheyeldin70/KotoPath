@@ -16,13 +16,23 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.domain.BookmarkItem
 import com.example.domain.BookmarkKind
+import com.example.domain.CardEntityType
 import com.example.domain.CustomList
+import com.example.domain.FsrsWeightsBackup
 import com.example.domain.GrammarProgress
 import com.example.domain.GrammarStatus
 import com.example.domain.JlptLevel
+import com.example.domain.JournalEntryRecord
 import com.example.domain.KanjiProgress
 import com.example.domain.QuizRecord
+import com.example.domain.ReadingNoteRecord
+import com.example.domain.ReviewDirection
+import com.example.domain.ReviewLogRecord
+import com.example.domain.ReviewRating
+import com.example.domain.SrsCardRecord
+import com.example.domain.SrsCardType
 import com.example.domain.SrsStatus
+import com.example.domain.SrsTrack
 import com.example.domain.StudyLog
 import com.example.domain.VocabProgress
 import kotlinx.coroutines.flow.Flow
@@ -294,6 +304,279 @@ data class VocabCatalogMetaEntity(
     val importedAtMillis: Long
 )
 
+@Entity(
+    tableName = "srs_cards",
+    indices = [
+        Index(value = ["entityId"]),
+        Index(value = ["entityType", "direction"]),
+        Index(value = ["dueAtMillis"]),
+        Index(value = ["status", "dueAtMillis"]),
+        Index(value = ["track", "status"])
+    ]
+)
+data class SrsCardEntity(
+    @PrimaryKey val cardKey: String,
+    val entityId: String,
+    val entityType: String,
+    val direction: String,
+    val status: String,
+    val difficulty: Double,
+    val stability: Double,
+    val intervalDays: Int,
+    val easeFactor: Double,
+    val reps: Int,
+    val lapses: Int,
+    val learningStepIndex: Int,
+    val dueAtMillis: Long,
+    val lastReviewAtMillis: Long,
+    val updatedAtMillis: Long,
+    val synced: Boolean = false,
+    val step: Int? = null,
+    val buriedUntilMillis: Long = 0L,
+    val track: String = SrsTrack.VOCAB.name,
+    val cardType: String = SrsCardType.VOCAB_JP_TO_MEANING.name,
+    val createdAtMillis: Long = 0L,
+    val fsrsVersion: Int = 6
+) {
+    fun toDomain() = SrsCardRecord(
+        cardKey = cardKey,
+        entityId = entityId,
+        entityType = runCatching { CardEntityType.valueOf(entityType) }.getOrDefault(CardEntityType.VOCAB),
+        direction = runCatching { ReviewDirection.valueOf(direction) }.getOrDefault(ReviewDirection.JP_TO_MEANING),
+        status = SrsStatus.fromName(status),
+        difficulty = difficulty,
+        stability = stability,
+        intervalDays = intervalDays,
+        easeFactor = easeFactor,
+        reps = reps,
+        lapses = lapses,
+        learningStepIndex = learningStepIndex,
+        dueAtMillis = dueAtMillis,
+        lastReviewAtMillis = lastReviewAtMillis,
+        updatedAtMillis = updatedAtMillis,
+        step = step,
+        buriedUntilMillis = buriedUntilMillis,
+        track = SrsTrack.fromName(track),
+        cardType = SrsCardType.fromName(cardType),
+        createdAtMillis = createdAtMillis,
+        fsrsVersion = fsrsVersion
+    )
+
+    companion object {
+        fun fromDomain(d: SrsCardRecord, synced: Boolean = false) = SrsCardEntity(
+            cardKey = d.cardKey,
+            entityId = d.entityId,
+            entityType = d.entityType.name,
+            direction = d.direction.name,
+            status = d.status.name,
+            difficulty = d.difficulty,
+            stability = d.stability,
+            intervalDays = d.intervalDays,
+            easeFactor = d.easeFactor,
+            reps = d.reps,
+            lapses = d.lapses,
+            learningStepIndex = d.learningStepIndex,
+            dueAtMillis = d.dueAtMillis,
+            lastReviewAtMillis = d.lastReviewAtMillis,
+            updatedAtMillis = d.updatedAtMillis,
+            synced = synced,
+            step = d.step,
+            buriedUntilMillis = d.buriedUntilMillis,
+            track = d.track.name,
+            cardType = d.cardType.name,
+            createdAtMillis = d.createdAtMillis,
+            fsrsVersion = d.fsrsVersion
+        )
+    }
+}
+
+@Entity(
+    tableName = "review_logs",
+    indices = [
+        Index(value = ["entityId"]),
+        Index(value = ["reviewedAtMillis"]),
+        Index(value = ["entityType", "reviewedAtMillis"])
+    ]
+)
+data class ReviewLogEntity(
+    @PrimaryKey val id: String,
+    val entityId: String,
+    val entityType: String,
+    val direction: String,
+    val rating: Int,
+    val stateBefore: String,
+    val stabilityBefore: Double,
+    val stabilityAfter: Double,
+    val difficultyBefore: Double,
+    val difficultyAfter: Double,
+    val elapsedDays: Double,
+    val scheduledDays: Int,
+    val responseTimeMillis: Long,
+    val reviewedAtMillis: Long,
+    val synced: Boolean = false,
+    val scheduledAtMillis: Long = 0L,
+    val desiredRetention: Double = 0.90,
+    val weightsVersion: String = "fsrs6-default"
+) {
+    fun toDomain() = ReviewLogRecord(
+        id = id,
+        entityId = entityId,
+        entityType = runCatching { CardEntityType.valueOf(entityType) }.getOrDefault(CardEntityType.VOCAB),
+        direction = runCatching { ReviewDirection.valueOf(direction) }.getOrDefault(ReviewDirection.JP_TO_MEANING),
+        rating = ReviewRating.entries.firstOrNull { it.value == rating } ?: ReviewRating.GOOD,
+        stateBefore = SrsStatus.fromName(stateBefore),
+        stabilityBefore = stabilityBefore,
+        stabilityAfter = stabilityAfter,
+        difficultyBefore = difficultyBefore,
+        difficultyAfter = difficultyAfter,
+        elapsedDays = elapsedDays,
+        scheduledDays = scheduledDays,
+        responseTimeMillis = responseTimeMillis,
+        reviewedAtMillis = reviewedAtMillis,
+        scheduledAtMillis = scheduledAtMillis,
+        desiredRetention = desiredRetention,
+        weightsVersion = weightsVersion
+    )
+
+    companion object {
+        fun fromDomain(d: ReviewLogRecord, synced: Boolean = false) = ReviewLogEntity(
+            id = d.id,
+            entityId = d.entityId,
+            entityType = d.entityType.name,
+            direction = d.direction.name,
+            rating = d.rating.value,
+            stateBefore = d.stateBefore.name,
+            stabilityBefore = d.stabilityBefore,
+            stabilityAfter = d.stabilityAfter,
+            difficultyBefore = d.difficultyBefore,
+            difficultyAfter = d.difficultyAfter,
+            elapsedDays = d.elapsedDays,
+            scheduledDays = d.scheduledDays,
+            responseTimeMillis = d.responseTimeMillis,
+            reviewedAtMillis = d.reviewedAtMillis,
+            synced = synced,
+            scheduledAtMillis = d.scheduledAtMillis,
+            desiredRetention = d.desiredRetention,
+            weightsVersion = d.weightsVersion
+        )
+    }
+}
+
+@Entity(tableName = "fsrs_settings_backup")
+data class FsrsWeightsBackupEntity(
+    @PrimaryKey val id: String,
+    val weightsCsv: String,
+    val weightsVersion: String,
+    val optimizedAtMillis: Long,
+    val reviewCountUsed: Int,
+    val logLossBefore: Double,
+    val logLossAfter: Double,
+    val brierBefore: Double,
+    val brierAfter: Double,
+    val note: String = ""
+) {
+    fun toDomain() = FsrsWeightsBackup(
+        id = id,
+        weightsCsv = weightsCsv,
+        weightsVersion = weightsVersion,
+        optimizedAtMillis = optimizedAtMillis,
+        reviewCountUsed = reviewCountUsed,
+        logLossBefore = logLossBefore,
+        logLossAfter = logLossAfter,
+        brierBefore = brierBefore,
+        brierAfter = brierAfter,
+        note = note
+    )
+
+    companion object {
+        fun fromDomain(d: FsrsWeightsBackup) = FsrsWeightsBackupEntity(
+            id = d.id,
+            weightsCsv = d.weightsCsv,
+            weightsVersion = d.weightsVersion,
+            optimizedAtMillis = d.optimizedAtMillis,
+            reviewCountUsed = d.reviewCountUsed,
+            logLossBefore = d.logLossBefore,
+            logLossAfter = d.logLossAfter,
+            brierBefore = d.brierBefore,
+            brierAfter = d.brierAfter,
+            note = d.note
+        )
+    }
+}
+
+@Entity(tableName = "reading_notes")
+data class ReadingNoteEntity(
+    @PrimaryKey val passageId: String,
+    val completed: Boolean,
+    val timeSpentSeconds: Int,
+    val wordsEncountered: Int,
+    val wordsUnderstood: Int,
+    val note: String,
+    val highlightedSentencesCsv: String,
+    val updatedAtMillis: Long,
+    val synced: Boolean = false
+) {
+    fun toDomain() = ReadingNoteRecord(
+        passageId = passageId,
+        completed = completed,
+        timeSpentSeconds = timeSpentSeconds,
+        wordsEncountered = wordsEncountered,
+        wordsUnderstood = wordsUnderstood,
+        note = note,
+        highlightedSentencesCsv = highlightedSentencesCsv,
+        updatedAtMillis = updatedAtMillis
+    )
+
+    companion object {
+        fun fromDomain(d: ReadingNoteRecord, synced: Boolean = false) = ReadingNoteEntity(
+            passageId = d.passageId,
+            completed = d.completed,
+            timeSpentSeconds = d.timeSpentSeconds,
+            wordsEncountered = d.wordsEncountered,
+            wordsUnderstood = d.wordsUnderstood,
+            note = d.note,
+            highlightedSentencesCsv = d.highlightedSentencesCsv,
+            updatedAtMillis = d.updatedAtMillis,
+            synced = synced
+        )
+    }
+}
+
+@Entity(tableName = "journal_entries")
+data class JournalEntryEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val bodyJapanese: String,
+    val translationNote: String,
+    val jlptLevel: String,
+    val createdAtMillis: Long,
+    val updatedAtMillis: Long,
+    val synced: Boolean = false
+) {
+    fun toDomain() = JournalEntryRecord(
+        id = id,
+        title = title,
+        bodyJapanese = bodyJapanese,
+        translationNote = translationNote,
+        jlptLevel = JlptLevel.fromName(jlptLevel),
+        createdAtMillis = createdAtMillis,
+        updatedAtMillis = updatedAtMillis
+    )
+
+    companion object {
+        fun fromDomain(d: JournalEntryRecord, synced: Boolean = false) = JournalEntryEntity(
+            id = d.id,
+            title = d.title,
+            bodyJapanese = d.bodyJapanese,
+            translationNote = d.translationNote,
+            jlptLevel = d.jlptLevel.name,
+            createdAtMillis = d.createdAtMillis,
+            updatedAtMillis = d.updatedAtMillis,
+            synced = synced
+        )
+    }
+}
+
 @Dao
 interface KotoPathDao {
     @Query("SELECT * FROM vocab_progress")
@@ -488,6 +771,78 @@ interface KotoPathDao {
         upsertCatalogMeta(meta)
     }
 
+    @Query("SELECT * FROM srs_cards")
+    fun observeSrsCards(): Flow<List<SrsCardEntity>>
+
+    @Query("SELECT * FROM srs_cards WHERE cardKey = :cardKey")
+    suspend fun getSrsCard(cardKey: String): SrsCardEntity?
+
+    @Query("SELECT * FROM srs_cards WHERE synced = 0")
+    suspend fun getUnsyncedSrsCards(): List<SrsCardEntity>
+
+    @Query("SELECT * FROM srs_cards WHERE status != 'SUSPENDED' AND dueAtMillis <= :nowMillis ORDER BY dueAtMillis ASC LIMIT :limit")
+    suspend fun getDueSrsCards(nowMillis: Long, limit: Int): List<SrsCardEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSrsCard(item: SrsCardEntity)
+
+    @Query("DELETE FROM srs_cards")
+    suspend fun clearSrsCards()
+
+    @Query("SELECT * FROM review_logs ORDER BY reviewedAtMillis DESC LIMIT 2000")
+    fun observeReviewLogs(): Flow<List<ReviewLogEntity>>
+
+    @Query("SELECT * FROM review_logs ORDER BY reviewedAtMillis ASC")
+    suspend fun getAllReviewLogsAsc(): List<ReviewLogEntity>
+
+    @Query("SELECT * FROM review_logs WHERE synced = 0")
+    suspend fun getUnsyncedReviewLogs(): List<ReviewLogEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertReviewLog(item: ReviewLogEntity)
+
+    @Query("DELETE FROM review_logs")
+    suspend fun clearReviewLogs()
+
+    @Query("SELECT * FROM fsrs_settings_backup ORDER BY optimizedAtMillis DESC LIMIT 20")
+    fun observeFsrsBackups(): Flow<List<FsrsWeightsBackupEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertFsrsBackup(item: FsrsWeightsBackupEntity)
+
+    @Query("DELETE FROM fsrs_settings_backup")
+    suspend fun clearFsrsBackups()
+
+    @Query("SELECT * FROM reading_notes")
+    fun observeReadingNotes(): Flow<List<ReadingNoteEntity>>
+
+    @Query("SELECT * FROM reading_notes WHERE passageId = :passageId")
+    suspend fun getReadingNote(passageId: String): ReadingNoteEntity?
+
+    @Query("SELECT * FROM reading_notes WHERE synced = 0")
+    suspend fun getUnsyncedReadingNotes(): List<ReadingNoteEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertReadingNote(item: ReadingNoteEntity)
+
+    @Query("DELETE FROM reading_notes")
+    suspend fun clearReadingNotes()
+
+    @Query("SELECT * FROM journal_entries ORDER BY updatedAtMillis DESC")
+    fun observeJournalEntries(): Flow<List<JournalEntryEntity>>
+
+    @Query("SELECT * FROM journal_entries WHERE synced = 0")
+    suspend fun getUnsyncedJournalEntries(): List<JournalEntryEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertJournalEntry(item: JournalEntryEntity)
+
+    @Query("DELETE FROM journal_entries WHERE id = :id")
+    suspend fun deleteJournalEntry(id: String)
+
+    @Query("DELETE FROM journal_entries")
+    suspend fun clearJournalEntries()
+
     suspend fun clearAllUserData() {
         clearVocab()
         clearKanji()
@@ -496,6 +851,11 @@ interface KotoPathDao {
         clearLists()
         clearQuizzes()
         clearStudyLogs()
+        clearSrsCards()
+        clearReviewLogs()
+        clearFsrsBackups()
+        clearReadingNotes()
+        clearJournalEntries()
     }
 }
 
@@ -510,9 +870,14 @@ interface KotoPathDao {
         StudyLogEntity::class,
         VocabCatalogEntity::class,
         VocabCategoryEntity::class,
-        VocabCatalogMetaEntity::class
+        VocabCatalogMetaEntity::class,
+        SrsCardEntity::class,
+        ReviewLogEntity::class,
+        FsrsWeightsBackupEntity::class,
+        ReadingNoteEntity::class,
+        JournalEntryEntity::class
     ],
-    version = 3,
+    version = 5,
     exportSchema = false
 )
 abstract class KotoPathDatabase : RoomDatabase() {
@@ -573,6 +938,130 @@ abstract class KotoPathDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS srs_cards (
+                        cardKey TEXT NOT NULL PRIMARY KEY,
+                        entityId TEXT NOT NULL,
+                        entityType TEXT NOT NULL,
+                        direction TEXT NOT NULL,
+                        status TEXT NOT NULL,
+                        difficulty REAL NOT NULL,
+                        stability REAL NOT NULL,
+                        intervalDays INTEGER NOT NULL,
+                        easeFactor REAL NOT NULL,
+                        reps INTEGER NOT NULL,
+                        lapses INTEGER NOT NULL,
+                        learningStepIndex INTEGER NOT NULL,
+                        dueAtMillis INTEGER NOT NULL,
+                        lastReviewAtMillis INTEGER NOT NULL,
+                        updatedAtMillis INTEGER NOT NULL,
+                        synced INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_srs_cards_entityId ON srs_cards (entityId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_srs_cards_entityType_direction ON srs_cards (entityType, direction)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_srs_cards_dueAtMillis ON srs_cards (dueAtMillis)")
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS review_logs (
+                        id TEXT NOT NULL PRIMARY KEY,
+                        entityId TEXT NOT NULL,
+                        entityType TEXT NOT NULL,
+                        direction TEXT NOT NULL,
+                        rating INTEGER NOT NULL,
+                        stateBefore TEXT NOT NULL,
+                        stabilityBefore REAL NOT NULL,
+                        stabilityAfter REAL NOT NULL,
+                        difficultyBefore REAL NOT NULL,
+                        difficultyAfter REAL NOT NULL,
+                        elapsedDays REAL NOT NULL,
+                        scheduledDays INTEGER NOT NULL,
+                        responseTimeMillis INTEGER NOT NULL,
+                        reviewedAtMillis INTEGER NOT NULL,
+                        synced INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_review_logs_entityId ON review_logs (entityId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_review_logs_reviewedAtMillis ON review_logs (reviewedAtMillis)")
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS reading_notes (
+                        passageId TEXT NOT NULL PRIMARY KEY,
+                        completed INTEGER NOT NULL,
+                        timeSpentSeconds INTEGER NOT NULL,
+                        wordsEncountered INTEGER NOT NULL,
+                        wordsUnderstood INTEGER NOT NULL,
+                        note TEXT NOT NULL,
+                        highlightedSentencesCsv TEXT NOT NULL,
+                        updatedAtMillis INTEGER NOT NULL,
+                        synced INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS journal_entries (
+                        id TEXT NOT NULL PRIMARY KEY,
+                        title TEXT NOT NULL,
+                        bodyJapanese TEXT NOT NULL,
+                        translationNote TEXT NOT NULL,
+                        jlptLevel TEXT NOT NULL,
+                        createdAtMillis INTEGER NOT NULL,
+                        updatedAtMillis INTEGER NOT NULL,
+                        synced INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Strictly additive FSRS-6 columns on srs_cards (preserves all existing cards)
+                db.execSQL("ALTER TABLE srs_cards ADD COLUMN step INTEGER")
+                db.execSQL("ALTER TABLE srs_cards ADD COLUMN buriedUntilMillis INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE srs_cards ADD COLUMN track TEXT NOT NULL DEFAULT 'VOCAB'")
+                db.execSQL("ALTER TABLE srs_cards ADD COLUMN cardType TEXT NOT NULL DEFAULT 'VOCAB_JP_TO_MEANING'")
+                db.execSQL("ALTER TABLE srs_cards ADD COLUMN createdAtMillis INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE srs_cards ADD COLUMN fsrsVersion INTEGER NOT NULL DEFAULT 6")
+                db.execSQL("UPDATE srs_cards SET track = CASE entityType WHEN 'KANJI' THEN 'KANJI' WHEN 'GRAMMAR' THEN 'GRAMMAR' WHEN 'LISTENING' THEN 'LISTENING' WHEN 'SENTENCE' THEN 'READING' ELSE 'VOCAB' END")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_srs_cards_status_dueAtMillis ON srs_cards (status, dueAtMillis)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_srs_cards_track_status ON srs_cards (track, status)")
+
+                // Strictly additive FSRS-6 columns on review_logs (preserves all historical review logs)
+                db.execSQL("ALTER TABLE review_logs ADD COLUMN scheduledAtMillis INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE review_logs ADD COLUMN desiredRetention REAL NOT NULL DEFAULT 0.90")
+                db.execSQL("ALTER TABLE review_logs ADD COLUMN weightsVersion TEXT NOT NULL DEFAULT 'fsrs6-default'")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_review_logs_entityType_reviewedAtMillis ON review_logs (entityType, reviewedAtMillis)")
+
+                // FSRS-6 weight optimization backup history
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS fsrs_settings_backup (
+                        id TEXT NOT NULL PRIMARY KEY,
+                        weightsCsv TEXT NOT NULL,
+                        weightsVersion TEXT NOT NULL,
+                        optimizedAtMillis INTEGER NOT NULL,
+                        reviewCountUsed INTEGER NOT NULL,
+                        logLossBefore REAL NOT NULL,
+                        logLossAfter REAL NOT NULL,
+                        brierBefore REAL NOT NULL,
+                        brierAfter REAL NOT NULL,
+                        note TEXT NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         @Volatile
         private var instance: KotoPathDatabase? = null
 
@@ -582,7 +1071,7 @@ abstract class KotoPathDatabase : RoomDatabase() {
                     context.applicationContext,
                     KotoPathDatabase::class.java,
                     "kotopath_local.db"
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .fallbackToDestructiveMigration(true)
                     .build()
                     .also { instance = it }

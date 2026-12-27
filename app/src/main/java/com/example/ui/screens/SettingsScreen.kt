@@ -42,6 +42,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -571,54 +572,106 @@ fun SettingsScreen(
             }
         }
 
-        // Audio & Pronunciation Settings
+        // 100% Human-Recorded Audio & Offline JLPT Packs
         if (audioPlayer != null) {
             item {
-                val voicePref by audioPlayer.voicePreference.collectAsStateWithLifecycle()
-                val voiceCatalog by audioPlayer.voiceCatalog.collectAsStateWithLifecycle()
+                val stats by audioPlayer.audioStats.collectAsStateWithLifecycle()
+                val sources by audioPlayer.audioSources.collectAsStateWithLifecycle()
+                val dlState by audioPlayer.repository.downloadState.collectAsStateWithLifecycle()
+                val packCounts by audioPlayer.repository.downloadedPackCounts.collectAsStateWithLifecycle()
+                val packBytes by audioPlayer.repository.downloadedPackBytes.collectAsStateWithLifecycle()
                 val speechRate by audioPlayer.speechRate.collectAsStateWithLifecycle()
                 val cacheCount by audioPlayer.cachedClipCount.collectAsStateWithLifecycle()
                 val cacheBytes by audioPlayer.cacheSizeBytes.collectAsStateWithLifecycle()
-                val cacheKb = (cacheBytes / 1024L).coerceAtLeast(0L)
+                val cacheMb = "%.1f".format(cacheBytes / (1024.0 * 1024.0))
 
-                SettingsCard(title = "Audio & Pronunciation") {
-                    Text("Japanese Voice Preference", style = MaterialTheme.typography.labelLarge)
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        com.example.audio.VoicePreference.entries.forEach { pref ->
-                            FilterChip(
-                                selected = voicePref == pref,
-                                onClick = { audioPlayer.setVoicePreference(pref) },
-                                label = { Text(pref.label) },
-                                modifier = Modifier.testTag("settings_voice_${pref.name.lowercase()}")
-                            )
-                        }
-                    }
+                SettingsCard(title = "Human Audio & Offline Packs") {
                     Text(
-                        "Detected on device: ${voiceCatalog.totalJapaneseVoices} Japanese voice(s)" +
-                            " • Female: ${if (voiceCatalog.hasFemaleVoice) "yes" else "default fallback"}" +
-                            " • Male: ${if (voiceCatalog.hasMaleVoice) "yes" else "default fallback"}",
+                        "100% natural native-speaker recordings — zero synthetic TTS fallback.",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.primary
                     )
-                    Text("Default playback speed: ${"%.2f".format(speechRate)}×", style = MaterialTheme.typography.bodyMedium)
+                    if (stats.totalVocab > 0) {
+                        val pct = "%.1f".format(stats.vocabWithHumanAudio * 100.0 / stats.totalVocab)
+                        Text(
+                            "Verified coverage: ${stats.vocabWithHumanAudio} / ${stats.totalVocab} vocab ($pct%) · ${stats.vocabWithoutHumanAudio} unavailable · ${stats.joyoWithExampleVocabAudio} / ${stats.joyoTotal} Jōyō · ${stats.vocabSentencesWithHumanAudio} sentences · ${stats.distinctSpeakers} speakers",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    ToggleRow(
+                        label = "Offline-only audio mode",
+                        checked = profile.audioOfflineOnly,
+                        onCheckedChange = { checked ->
+                            audioPlayer.setOfflineOnly(checked)
+                            viewModel.updateProfile { it.copy(audioOfflineOnly = checked) }
+                        }
+                    )
+                    Text("Playback speed: ${"%.2f".format(speechRate)}×", style = MaterialTheme.typography.bodyMedium)
                     Slider(
                         value = speechRate,
                         onValueChange = { audioPlayer.setRate(it) },
-                        valueRange = 0.55f..1.4f
+                        valueRange = 0.6f..1.4f
                     )
+                    Text("Downloadable JLPT Audio Packs (on demand)", style = MaterialTheme.typography.labelLarge)
+                    JlptLevel.entries.forEach { lvl ->
+                        val avail = stats.byLevelMatched[lvl] ?: 0
+                        val dlCount = packCounts[lvl] ?: 0
+                        val dlMb = "%.1f".format((packBytes[lvl] ?: 0L) / (1024.0 * 1024.0))
+                        val estMb = "%.1f".format((stats.byLevelEstimatedBytes[lvl] ?: 0L) / (1024.0 * 1024.0))
+                        val isActive = dlState.activeLevel == lvl
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text("${lvl.label} Pack · $dlCount / $avail clips", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                                Text(
+                                    if (isActive) "Downloading ${dlState.downloadedCount}/${dlState.totalCount}…"
+                                    else if (dlCount > 0) "Downloaded ($dlMb MB)"
+                                    else "Est. ~$estMb MB",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            if (isActive) {
+                                TextButton(onClick = { audioPlayer.repository.cancelDownload() }) { Text("Cancel") }
+                            } else if (dlCount >= avail && avail > 0) {
+                                TextButton(onClick = { audioPlayer.repository.deleteOfflinePack(lvl) }) { Text("Delete") }
+                            } else {
+                                OutlinedButton(
+                                    enabled = avail > 0 && dlState.activeLevel == null,
+                                    onClick = { audioPlayer.repository.startOfflinePackDownload(lvl) }
+                                ) { Text("Download") }
+                            }
+                        }
+                    }
+                    dlState.lastError?.let { err ->
+                        Text(err, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Offline audio cache: $cacheCount clips (${cacheKb} KB)", style = MaterialTheme.typography.bodySmall)
+                        Text("Stream cache: $cacheCount clips ($cacheMb MB)", style = MaterialTheme.typography.bodySmall)
                         OutlinedButton(onClick = {
                             audioPlayer.clearAudioCache()
-                            viewModel.showToast("Offline audio cache cleared")
+                            viewModel.showToast("Audio stream cache cleared")
                         }) { Text("Clear Cache") }
+                    }
+                    if (sources.isNotEmpty()) {
+                        HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                        Text("Credited Audio Sources", style = MaterialTheme.typography.labelMedium)
+                        sources.forEach { src ->
+                            Text(
+                                "• ${src.name} (${src.license})",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
@@ -708,6 +761,199 @@ fun SettingsScreen(
                     Spacer(Modifier.width(4.dp))
                     Text(s.exportCsv)
                 }
+            }
+        }
+
+        // Collapsible Official FSRS-6 Scheduler & Optimizer Settings
+        item {
+            var expanded by remember { mutableStateOf(false) }
+            val optOutcome by viewModel.optimizationOutcome.collectAsStateWithLifecycle()
+            val isOptimizing by viewModel.isOptimizing.collectAsStateWithLifecycle()
+            val reviewLogs by viewModel.reviewLogs.collectAsStateWithLifecycle()
+            val enabledTracks = remember(profile.enabledTracksCsv) { profile.toSrsConfig().enabledTracks }
+
+            SettingsCard(title = "FSRS-6 Scheduler & Optimizer") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clickable { expanded = !expanded }.testTag("toggle_advanced_fsrs"),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        if (expanded) "Hide FSRS-6 parameters" else "Retention ${(profile.desiredRetention * 100).roundToInt()}% · ${profile.fsrsWeightsVersion} · ${enabledTracks.size} tracks",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(if (expanded) "▲" else "▼", color = MaterialTheme.colorScheme.primary)
+                }
+                if (expanded) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "Engine: Official FSRS-6 (${com.example.domain.SrsEngine.LIBRARY_COORDINATE}, 21 parameters)",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    ToggleRow(
+                        label = "Recovery Mode (reduce new cards on backlog)",
+                        checked = profile.recoveryModeEnabled,
+                        onCheckedChange = { checked -> viewModel.updateProfile { it.copy(recoveryModeEnabled = checked) } }
+                    )
+                    ToggleRow(
+                        label = "Interval fuzzing (prevent review clumping)",
+                        checked = profile.enableFuzzing,
+                        onCheckedChange = { checked -> viewModel.updateProfile { it.copy(enableFuzzing = checked) } }
+                    )
+                    Text("Desired Retention: ${(profile.desiredRetention * 100).roundToInt()}%", style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        "Higher retention increases daily reviews; lower retention gives longer intervals.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Slider(
+                        value = profile.desiredRetention.toFloat(),
+                        onValueChange = { v -> viewModel.updateProfile { it.copy(desiredRetention = v.toDouble()) } },
+                        valueRange = 0.70f..0.97f
+                    )
+                    Text("Enabled Learning Tracks", style = MaterialTheme.typography.labelLarge)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        com.example.domain.SrsTrack.entries.forEach { track ->
+                            val selected = track in enabledTracks
+                            FilterChip(
+                                selected = selected,
+                                onClick = {
+                                    val next = if (selected && enabledTracks.size > 1) enabledTracks - track else enabledTracks + track
+                                    viewModel.updateProfile { it.copy(enabledTracksCsv = next.joinToString(",") { t -> t.name }) }
+                                },
+                                label = { Text(track.labelEn.substringBefore(" ")) }
+                            )
+                        }
+                    }
+                    Text("Daily New Quotas", style = MaterialTheme.typography.labelLarge)
+                    Text("Grammar: ${profile.dailyNewGrammar} · Expressions: ${profile.dailyNewExpressions}", style = MaterialTheme.typography.bodySmall)
+                    Slider(
+                        value = profile.dailyNewGrammar.toFloat(),
+                        onValueChange = { v -> viewModel.updateProfile { it.copy(dailyNewGrammar = v.roundToInt()) } },
+                        valueRange = 0f..20f
+                    )
+                    Text("Max Reviews / Day: ${profile.maxReviewsPerDay}", style = MaterialTheme.typography.labelLarge)
+                    Slider(
+                        value = profile.maxReviewsPerDay.toFloat(),
+                        onValueChange = { v -> viewModel.updateProfile { it.copy(maxReviewsPerDay = v.roundToInt()) } },
+                        valueRange = 20f..500f
+                    )
+                    Text("Study Days", style = MaterialTheme.typography.labelLarge)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        listOf("M", "T", "W", "T", "F", "S", "S").forEachIndexed { idx, dLabel ->
+                            val bit = 1 shl idx
+                            val active = (profile.studyDaysMask and bit) != 0
+                            FilterChip(
+                                selected = active,
+                                onClick = {
+                                    val nextMask = if (active) profile.studyDaysMask and bit.inv() else profile.studyDaysMask or bit
+                                    if (nextMask != 0) viewModel.updateProfile { it.copy(studyDaysMask = nextMask) }
+                                },
+                                label = { Text(dLabel) }
+                            )
+                        }
+                    }
+                    Text("New Card Order", style = MaterialTheme.typography.labelLarge)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("SEQUENTIAL", "RANDOM", "DIFFICULTY_ASC").forEach { ord ->
+                            FilterChip(
+                                selected = profile.newCardOrder == ord,
+                                onClick = { viewModel.updateProfile { it.copy(newCardOrder = ord) } },
+                                label = { Text(ord.replace("_", " ")) }
+                            )
+                        }
+                    }
+                    HorizontalDivider(Modifier.padding(vertical = 6.dp))
+                    Text("Parameter Optimizer (Opt-in)", style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        "Review logs available: ${reviewLogs.size} (min ${com.example.domain.FsrsOptimizer.MIN_REVIEW_LOGS} required). Weights are never auto-applied.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            enabled = !isOptimizing,
+                            onClick = { viewModel.runFsrsOptimization() },
+                            modifier = Modifier.testTag("fsrs_optimize_button")
+                        ) { Text(if (isOptimizing) "Optimizing…" else "Optimize FSRS-6") }
+                        if (profile.previousFsrsWeightsCsv.isNotBlank()) {
+                            OutlinedButton(onClick = { viewModel.restorePreviousWeights() }) { Text("Revert") }
+                        }
+                        TextButton(onClick = { viewModel.restoreDefaultWeights() }) { Text("Defaults") }
+                    }
+                    optOutcome?.let { out ->
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(out.message, style = MaterialTheme.typography.bodySmall)
+                                if (out.succeeded && out.improved) {
+                                    Text(
+                                        "LogLoss: ${"%.4f".format(out.logLossBefore)} → ${"%.4f".format(out.logLossAfter)} · Brier: ${"%.4f".format(out.brierBefore)} → ${"%.4f".format(out.brierAfter)}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Button(onClick = { viewModel.applyOptimizedWeights() }) { Text("Apply Weights") }
+                                        TextButton(onClick = { viewModel.clearOptimizationPreview() }) { Text("Dismiss") }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Text("Learning Steps: ${profile.learningStepsCsv} min · Relearning: ${profile.relearningStepsCsv} min · Max Interval: ${profile.maxIntervalDays}d", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+
+        // Curriculum & Open-Data Attribution
+        item {
+            val vocabList by viewModel.vocabState.collectAsStateWithLifecycle()
+            val kanjiList by viewModel.kanjiState.collectAsStateWithLifecycle()
+            val joyoCount = remember(kanjiList) { kanjiList.count { it.isJoyo } }
+            val verifiedCount = remember(vocabList) {
+                vocabList.count { it.verificationStatus == com.example.domain.VocabVerificationStatus.VERIFIED }
+            }
+            SettingsCard(title = "Curriculum & Open-Data Licenses") {
+                Text(
+                    "Vocabulary: ${vocabList.size} entries ($verifiedCount full 6-lang · ${vocabList.size - verifiedCount} JMdict partial)",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium
+                )
+                Text(
+                    "Kanji: ${kanjiList.size} unique ($joyoCount / 2,136 official Jōyō · ${kanjiList.size - joyoCount} Hyōgai)",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium
+                )
+                Text(
+                    "• EDRDG (JMdict 3.6.2, KANJIDIC2, KRADFILE, Tanaka Corpus): CC BY-SA 4.0",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "• open-dict-data/wikidict-ja (AR/ZH glosses): CC0 1.0 Public Domain",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "• Official Jōyō Kanji table (常用漢字表): MEXT (Japan). JLPT tags on expanded items are estimated.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "• Human Audio: Tofugu/WaniKani (CC BY-SA 4.0), Wikimedia Commons Lingua Libre (CC BY 4.0 / CC BY-SA 4.0), Tatoeba Audio Corpus (CC BY 2.0 FR).",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "• SRS Engine: open-spaced-repetition/java-fsrs (MIT License, official FSRS-6).",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
 

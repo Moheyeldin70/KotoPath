@@ -21,8 +21,8 @@ class QuizAndSearchTest {
 
     @Test
     fun comparisonSeedsIncludeAllRequestedPairs() {
-        assertEquals(24, ComparisonSeed.grammarComparisons.size)
-        assertEquals(16, ComparisonSeed.wordComparisons.size)
+        assertEquals(55, ComparisonSeed.grammarComparisons.size)
+        assertEquals(24, ComparisonSeed.wordComparisons.size)
         assertTrue(ComparisonSeed.grammarComparisons.any { it.left.contains("は") && it.right.contains("が") })
         assertTrue(ComparisonSeed.wordComparisons.any { it.left.contains("聞く") && it.right.contains("聴く") })
     }

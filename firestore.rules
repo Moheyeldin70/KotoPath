@@ -23,7 +23,7 @@ service cloud.firestore {
       return lang in ['en', 'ar', 'fr', 'de', 'es', 'zh'];
     }
     function isValidSrsStatus(s) {
-      return s in ['NEW', 'LEARNING', 'REVIEW', 'MASTERED', 'SUSPENDED'];
+      return s in ['NEW', 'LEARNING', 'REVIEW', 'RELEARNING', 'MASTERED', 'SUSPENDED', 'BURIED'];
     }
     function isValidStringList(arr, maxLen) {
       return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
@@ -58,6 +58,26 @@ service cloud.firestore {
              (!('reminderEnabled' in data) || data.reminderEnabled is bool) &&
              (!('reminderHour' in data) || (data.reminderHour is int && data.reminderHour >= 0 && data.reminderHour <= 23)) &&
              (!('reminderMinute' in data) || (data.reminderMinute is int && data.reminderMinute >= 0 && data.reminderMinute <= 59)) &&
+             (!('dailyNewGrammar' in data) || (data.dailyNewGrammar is int && data.dailyNewGrammar >= 0 && data.dailyNewGrammar <= 50)) &&
+             (!('dailyNewExpressions' in data) || (data.dailyNewExpressions is int && data.dailyNewExpressions >= 0 && data.dailyNewExpressions <= 100)) &&
+             (!('maxReviewsPerDay' in data) || (data.maxReviewsPerDay is int && data.maxReviewsPerDay >= 10 && data.maxReviewsPerDay <= 2000)) &&
+             (!('desiredRetention' in data) || (data.desiredRetention is number && data.desiredRetention >= 0.70 && data.desiredRetention <= 0.97)) &&
+             (!('maxIntervalDays' in data) || (data.maxIntervalDays is int && data.maxIntervalDays >= 7 && data.maxIntervalDays <= 36500)) &&
+             (!('learningStepsCsv' in data) || (data.learningStepsCsv is string && data.learningStepsCsv.size() <= 80)) &&
+             (!('relearningStepsCsv' in data) || (data.relearningStepsCsv is string && data.relearningStepsCsv.size() <= 80)) &&
+             (!('enableFsrs' in data) || data.enableFsrs is bool) &&
+             (!('enableFuzzing' in data) || data.enableFuzzing is bool) &&
+             (!('fsrsWeightsCsv' in data) || (data.fsrsWeightsCsv is string && data.fsrsWeightsCsv.size() <= 400)) &&
+             (!('previousFsrsWeightsCsv' in data) || (data.previousFsrsWeightsCsv is string && data.previousFsrsWeightsCsv.size() <= 400)) &&
+             (!('fsrsWeightsVersion' in data) || (data.fsrsWeightsVersion is string && data.fsrsWeightsVersion.size() <= 64)) &&
+             (!('lastFsrsOptimizedAtMillis' in data) || (data.lastFsrsOptimizedAtMillis is int && data.lastFsrsOptimizedAtMillis >= 0)) &&
+             (!('enabledTracksCsv' in data) || (data.enabledTracksCsv is string && data.enabledTracksCsv.size() <= 200)) &&
+             (!('enabledCardTypesCsv' in data) || (data.enabledCardTypesCsv is string && data.enabledCardTypesCsv.size() <= 1000)) &&
+             (!('recoveryModeEnabled' in data) || data.recoveryModeEnabled is bool) &&
+             (!('studyDaysMask' in data) || (data.studyDaysMask is int && data.studyDaysMask >= 0 && data.studyDaysMask <= 127)) &&
+             (!('audioOfflineOnly' in data) || data.audioOfflineOnly is bool) &&
+             (!('newCardOrder' in data) || data.newCardOrder in ['SEQUENTIAL', 'RANDOM', 'DIFFICULTY_ASC']) &&
+             (!('reviewOrder' in data) || data.reviewOrder in ['DUE_DATE', 'RANDOM', 'LOWEST_RETENTION']) &&
              isValidTimestamp(data.createdAt) &&
              isValidTimestamp(data.updatedAt);
     }
@@ -185,6 +205,13 @@ service cloud.firestore {
                          'showFurigana', 'fontScale', 'reducedMotion', 'streakDays',
                          'longestStreak', 'lastStudyDate', 'onboardingDone',
                          'reminderEnabled', 'reminderHour', 'reminderMinute',
+                         'dailyNewGrammar', 'dailyNewExpressions', 'maxReviewsPerDay',
+                         'desiredRetention', 'maxIntervalDays', 'learningStepsCsv',
+                         'relearningStepsCsv', 'enableFsrs', 'enableFuzzing',
+                         'fsrsWeightsCsv', 'previousFsrsWeightsCsv', 'fsrsWeightsVersion',
+                         'lastFsrsOptimizedAtMillis', 'enabledTracksCsv', 'enabledCardTypesCsv',
+                         'recoveryModeEnabled', 'studyDaysMask', 'audioOfflineOnly',
+                         'newCardOrder', 'reviewOrder',
                          'createdAt', 'updatedAt'
                        ]) &&
                        isValidUserProfile(incoming());
@@ -198,7 +225,14 @@ service cloud.firestore {
                          'dailyReviews', 'dailyNewKanji', 'sessionMinutes', 'readingDisplayMode', 'showRomaji',
                          'showFurigana', 'fontScale', 'reducedMotion', 'streakDays',
                          'longestStreak', 'lastStudyDate', 'onboardingDone',
-                         'reminderEnabled', 'reminderHour', 'reminderMinute', 'updatedAt'
+                         'reminderEnabled', 'reminderHour', 'reminderMinute',
+                         'dailyNewGrammar', 'dailyNewExpressions', 'maxReviewsPerDay',
+                         'desiredRetention', 'maxIntervalDays', 'learningStepsCsv',
+                         'relearningStepsCsv', 'enableFsrs', 'enableFuzzing',
+                         'fsrsWeightsCsv', 'previousFsrsWeightsCsv', 'fsrsWeightsVersion',
+                         'lastFsrsOptimizedAtMillis', 'enabledTracksCsv', 'enabledCardTypesCsv',
+                         'recoveryModeEnabled', 'studyDaysMask', 'audioOfflineOnly',
+                         'newCardOrder', 'reviewOrder', 'updatedAt'
                        ]);
       allow delete: if isOwner(userId) && isValidId(userId);
 
@@ -357,6 +391,85 @@ service cloud.firestore {
                            'grammarCompleted', 'studyMinutes', 'quizzesTaken', 'updatedAtMillis', 'updatedAt'
                          ]);
         allow delete: if isOwner(userId) && isValidId(dateKey);
+      }
+
+      match /srsCards/{cardKey} {
+        allow get: if isOwner(userId) && isValidId(cardKey);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(cardKey) &&
+                         incoming().cardKey == cardKey &&
+                         incoming().entityId is string && incoming().entityId.size() >= 1 && incoming().entityId.size() <= 128 &&
+                         incoming().entityType in ['VOCAB', 'KANJI', 'GRAMMAR', 'SENTENCE', 'LISTENING'] &&
+                         isValidSrsStatus(incoming().status) &&
+                         incoming().difficulty is number && incoming().difficulty >= 0 && incoming().difficulty <= 10 &&
+                         incoming().stability is number && incoming().stability >= 0 && incoming().stability <= 36500 &&
+                         incoming().intervalDays is int && incoming().intervalDays >= 0 && incoming().intervalDays <= 36500 &&
+                         incoming().reps is int && incoming().reps >= 0 &&
+                         incoming().lapses is int && incoming().lapses >= 0 &&
+                         incoming().updatedAtMillis is int && incoming().updatedAtMillis >= 0 &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt);
+        allow update: if isOwner(userId) && isValidId(cardKey) &&
+                         incoming().cardKey == existing().cardKey &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidSrsStatus(incoming().status) &&
+                         incoming().difficulty is number && incoming().difficulty >= 0 && incoming().difficulty <= 10 &&
+                         incoming().stability is number && incoming().stability >= 0 && incoming().stability <= 36500 &&
+                         incoming().intervalDays is int && incoming().intervalDays >= 0 && incoming().intervalDays <= 36500 &&
+                         incoming().updatedAtMillis is int && incoming().updatedAtMillis >= 0 &&
+                         isValidTimestamp(incoming().updatedAt);
+        allow delete: if isOwner(userId) && isValidId(cardKey);
+      }
+
+      match /reviewLogs/{logId} {
+        allow get: if isOwner(userId) && isValidId(logId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(logId) &&
+                         incoming().entityId is string && incoming().entityId.size() >= 1 && incoming().entityId.size() <= 128 &&
+                         incoming().entityType in ['VOCAB', 'KANJI', 'GRAMMAR', 'SENTENCE', 'LISTENING'] &&
+                         incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 4 &&
+                         incoming().reviewedAtMillis is int && incoming().reviewedAtMillis >= 0 &&
+                         isValidTimestamp(incoming().createdAt);
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(logId);
+      }
+
+      match /readingNotes/{passageId} {
+        allow get: if isOwner(userId) && isValidId(passageId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(passageId) &&
+                         incoming().passageId == passageId &&
+                         incoming().completed is bool &&
+                         incoming().note is string && incoming().note.size() <= 2000 &&
+                         incoming().updatedAtMillis is int && incoming().updatedAtMillis >= 0 &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt);
+        allow update: if isOwner(userId) && isValidId(passageId) &&
+                         incoming().passageId == passageId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().note is string && incoming().note.size() <= 2000 &&
+                         isValidTimestamp(incoming().updatedAt);
+        allow delete: if isOwner(userId) && isValidId(passageId);
+      }
+
+      match /journalEntries/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(entryId) &&
+                         incoming().title is string && incoming().title.size() <= 120 &&
+                         incoming().bodyJapanese is string && incoming().bodyJapanese.size() <= 4000 &&
+                         incoming().translationNote is string && incoming().translationNote.size() <= 2000 &&
+                         isValidJlpt(incoming().jlptLevel) &&
+                         incoming().updatedAtMillis is int && incoming().updatedAtMillis >= 0 &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt);
+        allow update: if isOwner(userId) && isValidId(entryId) &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().title is string && incoming().title.size() <= 120 &&
+                         incoming().bodyJapanese is string && incoming().bodyJapanese.size() <= 4000 &&
+                         incoming().translationNote is string && incoming().translationNote.size() <= 2000 &&
+                         isValidTimestamp(incoming().updatedAt);
+        allow delete: if isOwner(userId) && isValidId(entryId);
       }
     }
   }

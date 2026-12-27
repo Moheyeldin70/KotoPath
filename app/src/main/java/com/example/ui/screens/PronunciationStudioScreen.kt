@@ -119,10 +119,9 @@ fun PronunciationStudioScreen(
     }
 
     val speechState by speechRecognizer.state.collectAsStateWithLifecycle()
-    val ttsAvailable by audioPlayer.isAvailable.collectAsStateWithLifecycle()
-    val ttsStatus by audioPlayer.statusMessage.collectAsStateWithLifecycle()
+    val audioAvailable by audioPlayer.isAvailable.collectAsStateWithLifecycle()
+    val audioStatus by audioPlayer.statusMessage.collectAsStateWithLifecycle()
     val activeKey by audioPlayer.activePlaybackKey.collectAsStateWithLifecycle()
-    val voicePref by audioPlayer.voicePreference.collectAsStateWithLifecycle()
     val voiceCatalog by audioPlayer.voiceCatalog.collectAsStateWithLifecycle()
     val speechRate by audioPlayer.speechRate.collectAsStateWithLifecycle()
 
@@ -215,21 +214,21 @@ fun PronunciationStudioScreen(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(s.navPronunciation, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Text(
-                        "Voice: ${voicePref.label} • ${"%.2f".format(speechRate)}× speed • ${voiceCatalog.totalJapaneseVoices} JP voice(s)",
+                        "Human recordings only • ${"%.2f".format(speechRate)}× speed • ${voiceCatalog.totalJapaneseVoices} credited speaker(s)",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
-            if (!ttsAvailable && ttsStatus != null) {
+            if (audioStatus != null || !audioAvailable) {
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        ttsStatus ?: "",
+                        audioStatus ?: "Human audio unavailable.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.padding(10.dp)
@@ -237,31 +236,18 @@ fun PronunciationStudioScreen(
                 }
             }
 
-            // Voice preference + speed quick chips
+            // Playback speed quick chips (natural human recordings only)
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 4.dp, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                VoicePreference.entries.forEach { pref ->
-                    val available = when (pref) {
-                        VoicePreference.AUTO -> true
-                        VoicePreference.FEMALE -> voiceCatalog.hasFemaleVoice
-                        VoicePreference.MALE -> voiceCatalog.hasMaleVoice
-                    }
-                    FilterChip(
-                        selected = voicePref == pref,
-                        onClick = {
-                            audioPlayer.setVoicePreference(pref)
-                            if (!available) {
-                                viewModel.showToast("No separate ${pref.label.lowercase()} Japanese voice detected on device; using default Japanese voice.")
-                            }
-                        },
-                        label = { Text(pref.label) },
-                        modifier = Modifier.testTag("studio_voice_${pref.name.lowercase()}")
-                    )
-                }
-                Spacer(Modifier.width(6.dp))
+                Text(
+                    "Speed:",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(end = 2.dp)
+                )
                 listOf(0.6f, 0.8f, 1.0f, 1.25f).forEach { r ->
                     FilterChip(
                         selected = kotlin.math.abs(speechRate - r) < 0.05f,
@@ -280,6 +266,7 @@ fun PronunciationStudioScreen(
             Tab(selected = selectedTab == 1, onClick = { selectedTab = 1 }, text = { Text("Shadowing") }, modifier = Modifier.testTag("pron_tab_shadow"))
             Tab(selected = selectedTab == 2, onClick = { selectedTab = 2 }, text = { Text("Pitch Accent") }, modifier = Modifier.testTag("pron_tab_pitch"))
             Tab(selected = selectedTab == 3, onClick = { selectedTab = 3 }, text = { Text("Audio Quiz") }, modifier = Modifier.testTag("pron_tab_quiz"))
+            Tab(selected = selectedTab == 4, onClick = { selectedTab = 4 }, text = { Text("Conversations") }, modifier = Modifier.testTag("pron_tab_conversations"))
         }
 
         when (selectedTab) {
@@ -662,6 +649,7 @@ fun PronunciationStudioScreen(
 
             // ==================== TAB 2: PITCH ACCENT LAB ====================
             2 -> {
+                var showMinimalPairs by remember { mutableStateOf(false) }
                 var patternFilter by remember { mutableStateOf<PitchPatternType?>(null) }
                 val accentedItems = remember(vocabList, patternFilter) {
                     vocabList.mapNotNull { entry ->
@@ -670,61 +658,84 @@ fun PronunciationStudioScreen(
                     }
                 }
 
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    item {
-                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            FilterChip(selected = patternFilter == null, onClick = { patternFilter = null }, label = { Text("All (${accentedItems.size})") })
-                            PitchPatternType.entries.forEach { pt ->
-                                FilterChip(
-                                    selected = patternFilter == pt,
-                                    onClick = { patternFilter = if (patternFilter == pt) null else pt },
-                                    label = { Text("${pt.label} (${pt.jpLabel})") }
-                                )
-                            }
-                        }
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = !showMinimalPairs,
+                            onClick = { showMinimalPairs = false },
+                            label = { Text("Word Contours (${PitchAccentData.curatedEntryCount})") }
+                        )
+                        FilterChip(
+                            selected = showMinimalPairs,
+                            onClick = { showMinimalPairs = true },
+                            label = { Text("Minimal Pairs (${PitchAccentData.minimalPairs.size})") },
+                            modifier = Modifier.testTag("pitch_minimal_pairs_toggle")
+                        )
                     }
 
-                    patternFilter?.let { pt ->
-                        item {
-                            Surface(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                                Text("${pt.label} (${pt.jpLabel}): ${pt.description}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
-                            }
-                        }
-                    }
-
-                    items(accentedItems, key = { it.first.id }) { (entry, pitch) ->
-                        val key = "pitch_${entry.id}"
-                        Card(
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                            shape = RoundedCornerShape(18.dp),
-                            modifier = Modifier.fillMaxWidth()
+                    if (showMinimalPairs) {
+                        MinimalPairsSection(audioPlayer = audioPlayer, activeKey = activeKey)
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                    Column(Modifier.weight(1f)) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            JapaneseWordText(
-                                                word = entry.word,
-                                                reading = entry.reading,
-                                                romaji = entry.romaji,
-                                                annotated = entry.furigana,
-                                                fontSize = 20.sp
-                                            )
-                                            JlptBadge(entry.jlptLevel)
-                                        }
-                                        Text(entry.meanings.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            item {
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    FilterChip(selected = patternFilter == null, onClick = { patternFilter = null }, label = { Text("All (${accentedItems.size})") })
+                                    PitchPatternType.entries.forEach { pt ->
+                                        FilterChip(
+                                            selected = patternFilter == pt,
+                                            onClick = { patternFilter = if (patternFilter == pt) null else pt },
+                                            label = { Text("${pt.label} (${pt.jpLabel})") }
+                                        )
                                     }
-                                    CompactAudioPair(audioPlayer = audioPlayer, text = entry.reading, activeKey = key, isActive = activeKey == key, showRepeat = true)
                                 }
-                                PitchAccentChart(pitch)
                             }
+
+                            patternFilter?.let { pt ->
+                                item {
+                                    Surface(color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f), shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                                        Text("${pt.label} (${pt.jpLabel}): ${pt.description}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
+                                    }
+                                }
+                            }
+
+                            items(accentedItems, key = { it.first.id }) { (entry, pitch) ->
+                                val key = "pitch_${entry.id}"
+                                Card(
+                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                    shape = RoundedCornerShape(18.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                            Column(Modifier.weight(1f)) {
+                                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                    JapaneseWordText(
+                                                        word = entry.word,
+                                                        reading = entry.reading,
+                                                        romaji = entry.romaji,
+                                                        annotated = entry.furigana,
+                                                        fontSize = 20.sp
+                                                    )
+                                                    JlptBadge(entry.jlptLevel)
+                                                }
+                                                Text(entry.meanings.get(explLang), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            }
+                                            CompactAudioPair(audioPlayer = audioPlayer, text = entry.reading, activeKey = key, isActive = activeKey == key, showRepeat = true)
+                                        }
+                                        PitchAccentChart(pitch)
+                                    }
+                                }
+                            }
+                            item { Spacer(Modifier.height(20.dp)) }
                         }
                     }
-                    item { Spacer(Modifier.height(20.dp)) }
                 }
             }
 
@@ -956,6 +967,23 @@ fun PronunciationStudioScreen(
                     }
                     item { Spacer(Modifier.height(20.dp)) }
                 }
+            }
+
+            // ==================== TAB 4: CONVERSATION ACADEMY ====================
+            4 -> {
+                val isListening = speechState is SpeechUiState.Listening || speechState is SpeechUiState.Partial
+                val recognizedDraft = when (val st = speechState) {
+                    is SpeechUiState.Result -> st.comparison.recognizedText
+                    else -> null
+                }
+                ConversationAcademySection(
+                    audioPlayer = audioPlayer,
+                    activeKey = activeKey,
+                    isListening = isListening,
+                    recognizedDraft = recognizedDraft,
+                    onStartSpeak = { jp, kana -> requestSpeak(jp, kana) },
+                    onStopSpeak = { speechRecognizer.stopListening() }
+                )
             }
         }
     }

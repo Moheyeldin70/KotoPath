@@ -237,9 +237,11 @@ fun StatusPill(status: SrsStatus, modifier: Modifier = Modifier) {
     val (bg, fg, label) = when (status) {
         SrsStatus.NEW -> Triple(LocalInfoColor.current.copy(alpha = 0.15f), LocalInfoColor.current, "NEW")
         SrsStatus.LEARNING -> Triple(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f), MaterialTheme.colorScheme.primary, "LEARNING")
+        SrsStatus.RELEARNING -> Triple(Color(0xFFD97706).copy(alpha = 0.18f), Color(0xFFD97706), "RELEARNING")
         SrsStatus.REVIEW -> Triple(Color(0xFFB45309).copy(alpha = 0.15f), Color(0xFFB45309), "REVIEW")
         SrsStatus.MASTERED -> Triple(LocalSuccessColor.current.copy(alpha = 0.15f), LocalSuccessColor.current, "MASTERED")
         SrsStatus.SUSPENDED -> Triple(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.onSurfaceVariant, "PAUSED")
+        SrsStatus.BURIED -> Triple(MaterialTheme.colorScheme.outline.copy(alpha = 0.18f), MaterialTheme.colorScheme.onSurfaceVariant, "BURIED")
     }
     Box(
         modifier = modifier

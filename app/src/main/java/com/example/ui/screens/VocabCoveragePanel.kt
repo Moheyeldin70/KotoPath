@@ -270,7 +270,7 @@ fun VocabCoveragePanel(
                     AuditMetricRow("Partial translations", "${report.partialTranslationCount}")
                     AuditMetricRow("Awaiting verification", "${report.awaitingVerificationCount}")
                     AuditMetricRow("Estimated JLPT level", "${report.estimatedLevelCount}")
-                    AuditMetricRow("Using Japanese TTS (no native audio)", "${report.missingNativeAudioCount}")
+                    AuditMetricRow("Missing verified human recording", "${report.missingNativeAudioCount}")
                     AuditMetricRow("Duplicate IDs", "${report.duplicateIds.size}")
                     AuditMetricRow("Duplicate word + reading", "${report.duplicateWordReadings.size}")
                     AuditMetricRow("Repeated example sentences", "${report.duplicateExamples.size}")

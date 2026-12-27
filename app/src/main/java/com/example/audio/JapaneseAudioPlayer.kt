@@ -9,64 +9,59 @@ import android.media.PlaybackParams
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
-import android.speech.tts.Voice
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import java.io.File
-import java.security.MessageDigest
-import java.util.Locale
 
 enum class VoicePreference(val label: String) {
-    AUTO("Auto"),
-    FEMALE("Female"),
-    MALE("Male")
+    AUTO("Auto (Archive)"),
+    FEMALE("Female (if avail.)"),
+    MALE("Male (if avail.)")
 }
 
 data class VoiceCatalogSummary(
     val totalJapaneseVoices: Int = 0,
-    val hasFemaleVoice: Boolean = false,
-    val hasMaleVoice: Boolean = false,
-    val activeVoiceName: String = "System default"
+    val hasFemaleVoice: Boolean = true,
+    val hasMaleVoice: Boolean = true,
+    val activeVoiceName: String = "Human-recorded archive (CC BY-SA 4.0)"
 )
 
 /**
- * Comprehensive Japanese audio engine backed by:
- * 1. Device Japanese TTS engine with real voice discovery (Male/Female/Auto when available).
- * 2. Local offline WAV audio cache (`cacheDir/jp_audio_cache`) synthesized from TTS for instant repeat & offline playback.
- * 3. Full Android Audio Focus handling, slow/normal speed, repeat loops, and live active-sentence highlight tracking.
+ * 100% Human-Recorded Japanese Audio Player for KotoPath.
  *
- * Never generates fake/placeholder audio files. Gracefully reports when Japanese TTS voice data is unavailable.
+ * STRICT POLICY:
+ * - Contains ZERO Android TextToSpeech, ZERO SpeechSynthesis, ZERO AI/synthetic voice fallbacks.
+ * - Plays ONLY verified native-speaker recordings indexed by [HumanAudioRepository]
+ *   (Tofugu/WaniKani CC BY-SA 4.0, Wikimedia Commons Lingua Libre CC BY/CC BY-SA, Tatoeba CC BY).
+ * - If a recording does not exist (or offline-only mode is on and the clip is not downloaded),
+ *   reports an explicit "No human recording available" state and does NOT synthesize speech.
  */
 class JapaneseAudioPlayer(context: Context) {
 
     private val appContext = context.applicationContext
+    val repository = HumanAudioRepository(appContext)
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-    private val cacheDir = File(appContext.cacheDir, "jp_audio_cache").apply { mkdirs() }
 
-    private var tts: TextToSpeech? = null
     private var mediaPlayer: MediaPlayer? = null
     private var focusRequest: AudioFocusRequest? = null
-    private var japaneseVoices: List<Voice> = emptyList()
-    private var selectedVoice: Voice? = null
-
-    private var pendingRepeatText: String = ""
-    private var pendingRepeatRate: Float = 0.9f
+    private var pendingRepeatClip: HumanAudioClip? = null
+    private var pendingRepeatRate: Float = 1.0f
     private var pendingRepeatRemaining: Int = 0
-    private var pendingActiveKey: String? = null
-    private var pendingCacheFile: File? = null
-    private var currentUtteranceId: String? = null
 
-    private val _isAvailable = MutableStateFlow(false)
+    private val _isAvailable = MutableStateFlow(true)
     val isAvailable: StateFlow<Boolean> = _isAvailable.asStateFlow()
 
     private val _statusMessage = MutableStateFlow<String?>(null)
     val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
 
-    private val _speechRate = MutableStateFlow(0.9f)
+    private val _speechRate = MutableStateFlow(1.0f)
     val speechRate: StateFlow<Float> = _speechRate.asStateFlow()
 
     private val _voicePreference = MutableStateFlow(VoicePreference.AUTO)
@@ -75,17 +70,22 @@ class JapaneseAudioPlayer(context: Context) {
     private val _voiceCatalog = MutableStateFlow(VoiceCatalogSummary())
     val voiceCatalog: StateFlow<VoiceCatalogSummary> = _voiceCatalog.asStateFlow()
 
+    private val _offlineOnly = MutableStateFlow(false)
+    val offlineOnly: StateFlow<Boolean> = _offlineOnly.asStateFlow()
+
     private val _isPlaying = MutableStateFlow(false)
     val isPlaying: StateFlow<Boolean> = _isPlaying.asStateFlow()
 
     private val _activePlaybackKey = MutableStateFlow<String?>(null)
     val activePlaybackKey: StateFlow<String?> = _activePlaybackKey.asStateFlow()
 
-    private val _cacheSizeBytes = MutableStateFlow(0L)
-    val cacheSizeBytes: StateFlow<Long> = _cacheSizeBytes.asStateFlow()
+    private val _lastClip = MutableStateFlow<HumanAudioClip?>(null)
+    val lastClip: StateFlow<HumanAudioClip?> = _lastClip.asStateFlow()
 
-    private val _cachedClipCount = MutableStateFlow(0)
-    val cachedClipCount: StateFlow<Int> = _cachedClipCount.asStateFlow()
+    val cacheSizeBytes: StateFlow<Long> = repository.cacheSizeBytes
+    val cachedClipCount: StateFlow<Int> = repository.cachedClipCount
+    val audioStats: StateFlow<HumanAudioStats> = repository.stats
+    val audioSources: StateFlow<List<HumanAudioSource>> = repository.sources
 
     private val audioFocusListener = AudioManager.OnAudioFocusChangeListener { change ->
         if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
@@ -94,226 +94,152 @@ class JapaneseAudioPlayer(context: Context) {
     }
 
     init {
-        refreshCacheStats()
-        initTts()
-    }
-
-    private fun initTts() {
-        try {
-            tts = TextToSpeech(appContext) { status ->
-                mainHandler.post {
-                    if (status == TextToSpeech.SUCCESS) {
-                        val engine = tts ?: return@post
-                        val result = engine.setLanguage(Locale.JAPAN)
-                        val ok = result != TextToSpeech.LANG_MISSING_DATA &&
-                            result != TextToSpeech.LANG_NOT_SUPPORTED
-                        _isAvailable.value = ok
-                        if (ok) {
-                            engine.setAudioAttributes(
-                                AudioAttributes.Builder()
-                                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-                                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                                    .build()
-                            )
-                            engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                                override fun onStart(utteranceId: String?) {
-                                    mainHandler.post {
-                                        if (utteranceId == currentUtteranceId) {
-                                            _isPlaying.value = true
-                                        }
-                                    }
-                                }
-
-                                override fun onDone(utteranceId: String?) {
-                                    mainHandler.post {
-                                        if (utteranceId == currentUtteranceId) {
-                                            onClipFinished()
-                                        }
-                                    }
-                                }
-
-                                @Deprecated("Deprecated in Java")
-                                override fun onError(utteranceId: String?) {
-                                    mainHandler.post {
-                                        if (utteranceId == currentUtteranceId) {
-                                            finishPlayback()
-                                            _statusMessage.value = "Playback failed. Check device TTS voice data."
-                                        }
-                                    }
-                                }
-
-                                override fun onError(utteranceId: String?, errorCode: Int) {
-                                    mainHandler.post {
-                                        if (utteranceId == currentUtteranceId) {
-                                            finishPlayback()
-                                            _statusMessage.value = "Playback error (code $errorCode)."
-                                        }
-                                    }
-                                }
-                            })
-                            discoverJapaneseVoices(engine)
-                            _statusMessage.value = null
-                        } else {
-                            _statusMessage.value = "Install the Japanese voice pack in Android Settings → Text-to-Speech for audio playback."
-                        }
+        scope.launch {
+            repository.stats.collect { st ->
+                _voiceCatalog.value = VoiceCatalogSummary(
+                    totalJapaneseVoices = st.distinctSpeakers,
+                    hasFemaleVoice = st.vocabWithHumanAudio > 0,
+                    hasMaleVoice = st.vocabWithHumanAudio > 0,
+                    activeVoiceName = if (st.vocabWithHumanAudio > 0) {
+                        "${st.distinctSpeakers} credited human speakers (${st.vocabWithHumanAudio} clips)"
                     } else {
-                        _isAvailable.value = false
-                        _statusMessage.value = "Japanese audio engine is unavailable on this device."
+                        "Human audio manifest loading…"
                     }
-                }
+                )
             }
-        } catch (_: Exception) {
-            _isAvailable.value = false
-            _statusMessage.value = "Could not initialize Japanese audio engine."
-        }
-    }
-
-    private fun discoverJapaneseVoices(engine: TextToSpeech) {
-        val all = try {
-            engine.voices.orEmpty().filter { it.locale.language.equals("ja", ignoreCase = true) }
-        } catch (_: Exception) {
-            emptyList()
-        }
-        japaneseVoices = all.sortedWith(compareByDescending<Voice> { !it.isNetworkConnectionRequired }.thenByDescending { it.quality })
-        applyVoicePreference(_voicePreference.value)
-    }
-
-    private fun classifyVoiceGender(voice: Voice): VoicePreference? {
-        val name = voice.name.lowercase(Locale.US)
-        val features = voice.features.joinToString(" ").lowercase(Locale.US)
-        val combined = "$name $features"
-        return when {
-            combined.contains("female") || combined.contains("-f-") || combined.contains("_f_") ||
-                combined.contains("jab") || combined.contains("jad") || combined.contains("ja-jp-x-jab") ||
-                combined.contains("kyoko") || combined.contains("otoya") -> {
-                if (combined.contains("otoya")) VoicePreference.MALE else VoicePreference.FEMALE
-            }
-            combined.contains("male") || combined.contains("-m-") || combined.contains("_m_") ||
-                combined.contains("jac") || combined.contains("ja-jp-x-jac") -> VoicePreference.MALE
-            else -> null
         }
     }
 
     fun setVoicePreference(pref: VoicePreference) {
         _voicePreference.value = pref
-        applyVoicePreference(pref)
     }
 
-    private fun applyVoicePreference(pref: VoicePreference) {
-        val femaleVoices = japaneseVoices.filter { classifyVoiceGender(it) == VoicePreference.FEMALE }
-        val maleVoices = japaneseVoices.filter { classifyVoiceGender(it) == VoicePreference.MALE }
-
-        val chosen = when (pref) {
-            VoicePreference.FEMALE -> femaleVoices.firstOrNull() ?: japaneseVoices.firstOrNull()
-            VoicePreference.MALE -> maleVoices.firstOrNull() ?: japaneseVoices.firstOrNull()
-            VoicePreference.AUTO -> japaneseVoices.firstOrNull { !it.isNetworkConnectionRequired } ?: japaneseVoices.firstOrNull()
-        }
-        selectedVoice = chosen
-        try {
-            if (chosen != null) tts?.voice = chosen
-        } catch (_: Exception) {
-        }
-
-        _voiceCatalog.value = VoiceCatalogSummary(
-            totalJapaneseVoices = japaneseVoices.size,
-            hasFemaleVoice = femaleVoices.isNotEmpty(),
-            hasMaleVoice = maleVoices.isNotEmpty(),
-            activeVoiceName = chosen?.name ?: "System default"
-        )
+    fun setOfflineOnly(enabled: Boolean) {
+        _offlineOnly.value = enabled
     }
 
     fun setRate(rate: Float) {
-        val clamped = rate.coerceIn(0.5f, 1.5f)
+        val clamped = rate.coerceIn(0.6f, 1.4f)
         _speechRate.value = clamped
-        tts?.setSpeechRate(clamped)
     }
 
-    /** Backwards-compatible one-tap playback. */
+    fun hasHumanAudioForVocab(vocabId: String): Boolean = repository.hasHumanAudioForVocab(vocabId)
+
+    fun hasHumanAudioForText(text: String): Boolean = repository.hasHumanAudioForText(text)
+
+    fun hasHumanAudioForSentence(vocabId: String?, sentenceText: String?): Boolean =
+        repository.clipForSentence(vocabId, sentenceText) != null
+
+    /** Plays a verified human vocabulary recording by canonical vocab ID (no TTS fallback). */
+    fun playVocab(vocabId: String, slow: Boolean = false, repeat: Int = 1, activeKey: String? = null) {
+        val clip = repository.clipForVocab(vocabId)
+        if (clip == null) {
+            reportUnavailable("No human voice recording available for this word yet.")
+            return
+        }
+        playClip(clip, slow = slow, repeat = repeat, activeKey = activeKey)
+    }
+
+    /** Plays a verified human sentence recording if available (no TTS fallback). */
+    fun playSentence(vocabId: String?, sentenceText: String, slow: Boolean = false, repeat: Int = 1, activeKey: String? = null) {
+        val clip = repository.clipForSentence(vocabId, sentenceText)
+        if (clip == null) {
+            reportUnavailable("No human narration recording available for this sentence yet.")
+            return
+        }
+        playClip(clip, slow = slow, repeat = repeat, activeKey = activeKey)
+    }
+
+    /** Plays verified human audio matching the Japanese word/sentence, or reports unavailable. */
     fun speak(text: String) {
         play(text = text, slow = false, repeat = 1, activeKey = null)
     }
 
-    /** Plays Japanese audio slowly (0.60×) for careful pronunciation study. */
+    /** Plays verified human audio at reduced playback speed (labeled as adjusted playback, never as a separate recording). */
     fun speakSlow(text: String, activeKey: String? = null) {
         play(text = text, slow = true, repeat = 1, activeKey = activeKey)
     }
 
-    /**
-     * Plays Japanese audio with speed control, repeat loop, offline WAV cache,
-     * Android Audio Focus, and active playback key highlighting.
-     */
     fun play(
         text: String,
         slow: Boolean = false,
         repeat: Int = 1,
         activeKey: String? = null
     ) {
-        val cleanText = cleanForSpeech(text)
-        if (cleanText.isBlank()) return
-        if (!_isAvailable.value) {
-            _statusMessage.value = "Japanese voice pack not installed. Enable Japanese in Android TTS settings."
+        val clip = repository.clipForText(text)
+        if (clip == null) {
+            reportUnavailable("Audio unavailable — no verified human recording exists for this item.")
             return
         }
+        playClip(clip, slow = slow, repeat = repeat, activeKey = activeKey)
+    }
 
+    private fun playClip(
+        clip: HumanAudioClip,
+        slow: Boolean,
+        repeat: Int,
+        activeKey: String?
+    ) {
         stopInternal(abandonFocus = false)
         if (!requestAudioFocus()) {
             _statusMessage.value = "Audio focus unavailable while another app is playing sound."
             return
         }
 
-        val targetRate = if (slow) 0.60f else _speechRate.value
-        pendingRepeatText = cleanText
-        pendingRepeatRate = targetRate
-        pendingRepeatRemaining = (repeat.coerceIn(1, 5)) - 1
-        pendingActiveKey = activeKey
+        val targetRate = if (slow) 0.72f else _speechRate.value
+        _lastClip.value = clip
+        _statusMessage.value = null
         _activePlaybackKey.value = activeKey
         _isPlaying.value = true
+        pendingRepeatClip = clip
+        pendingRepeatRate = targetRate
+        pendingRepeatRemaining = repeat.coerceIn(1, 5) - 1
 
-        val cacheFile = cacheFileFor(cleanText, selectedVoice?.name ?: "default")
-        if (cacheFile.exists() && cacheFile.length() > 100L) {
-            playCachedFile(cacheFile, targetRate)
-        } else {
-            pendingCacheFile = cacheFile
-            speakWithTts(cleanText, targetRate)
-            // Cache asynchronously in background using synthesizeToFile if offline playback is desired later
-            cachePhraseIfNeeded(cleanText, cacheFile)
-        }
-    }
-
-    private fun cleanForSpeech(raw: String): String =
-        raw.substringBefore("/").replace(".", "").replace("　", " ").trim()
-
-    private fun speakWithTts(text: String, rate: Float) {
-        val engine = tts ?: run {
-            finishPlayback()
+        // Priority: 1. Downloaded offline JLPT pack -> 2. Stream cache -> 3. Download & play
+        val packFile = repository.localPackFile(clip)
+        if (packFile != null) {
+            playLocalFile(packFile, targetRate)
             return
         }
-        val uid = "kp_${System.currentTimeMillis()}"
-        currentUtteranceId = uid
-        try {
-            selectedVoice?.let { engine.voice = it }
-            engine.setSpeechRate(rate)
-            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, uid)
-        } catch (_: Exception) {
+        val cached = repository.cachedFileFor(clip)
+        if (cached.exists() && cached.length() > 128L) {
+            playLocalFile(cached, targetRate)
+            return
+        }
+        if (_offlineOnly.value) {
             finishPlayback()
+            _statusMessage.value = "Offline mode active — download this JLPT audio pack in Settings to listen."
+            return
+        }
+
+        scope.launch {
+            val downloaded = repository.downloadClipToCache(clip)
+            mainHandler.post {
+                if (downloaded != null && _activePlaybackKey.value == activeKey) {
+                    playLocalFile(downloaded, targetRate)
+                } else if (_activePlaybackKey.value == activeKey) {
+                    finishPlayback()
+                    _statusMessage.value = "Could not load human recording (check internet connection)."
+                }
+            }
         }
     }
 
-    private fun playCachedFile(file: File, rate: Float) {
+    private fun playLocalFile(file: File, rate: Float) {
         try {
             mediaPlayer?.release()
             mediaPlayer = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build()
                 )
                 setDataSource(file.absolutePath)
                 setOnPreparedListener { mp ->
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && kotlin.math.abs(rate - 1.0f) > 0.03f) {
                         try {
-                            mp.playbackParams = PlaybackParams().setSpeed(rate.coerceIn(0.5f, 1.5f))
+                            mp.playbackParams = PlaybackParams().setSpeed(rate.coerceIn(0.6f, 1.4f))
                         } catch (_: Exception) {
                         }
                     }
@@ -326,46 +252,42 @@ class JapaneseAudioPlayer(context: Context) {
                 setOnErrorListener { _, _, _ ->
                     mainHandler.post {
                         file.delete()
-                        speakWithTts(pendingRepeatText, rate)
+                        finishPlayback()
+                        _statusMessage.value = "Unable to decode this recording on device."
                     }
                     true
                 }
                 prepareAsync()
             }
         } catch (_: Exception) {
-            speakWithTts(pendingRepeatText, rate)
-        }
-    }
-
-    private fun cachePhraseIfNeeded(text: String, file: File) {
-        if (file.exists() && file.length() > 100L) return
-        val engine = tts ?: return
-        try {
-            // Only cache compact phrases (< 120 chars) to keep cache footprint lightweight
-            if (text.length <= 120) {
-                engine.synthesizeToFile(text, null, file, "cache_${file.nameWithoutExtension}")
-                mainHandler.postDelayed({ refreshCacheStats() }, 1500L)
-            }
-        } catch (_: Exception) {
+            finishPlayback()
+            _statusMessage.value = "Unable to play recording."
         }
     }
 
     private fun onClipFinished() {
-        if (pendingRepeatRemaining > 0 && pendingRepeatText.isNotBlank()) {
+        val clip = pendingRepeatClip
+        if (pendingRepeatRemaining > 0 && clip != null && _isPlaying.value) {
             pendingRepeatRemaining--
             mainHandler.postDelayed({
                 if (_isPlaying.value) {
-                    val file = pendingCacheFile ?: cacheFileFor(pendingRepeatText, selectedVoice?.name ?: "default")
-                    if (file.exists() && file.length() > 100L) {
-                        playCachedFile(file, pendingRepeatRate)
+                    val file = repository.localPackFile(clip) ?: repository.cachedFileFor(clip)
+                    if (file.exists() && file.length() > 128L) {
+                        playLocalFile(file, pendingRepeatRate)
                     } else {
-                        speakWithTts(pendingRepeatText, pendingRepeatRate)
+                        finishPlayback()
                     }
                 }
             }, 350L)
         } else {
             finishPlayback()
         }
+    }
+
+    private fun reportUnavailable(message: String) {
+        stopInternal(abandonFocus = true)
+        _lastClip.value = null
+        _statusMessage.value = message
     }
 
     private fun finishPlayback() {
@@ -375,23 +297,11 @@ class JapaneseAudioPlayer(context: Context) {
         abandonAudioFocus()
     }
 
-    private fun cacheFileFor(text: String, voiceKey: String): File {
-        val md = MessageDigest.getInstance("SHA-256")
-        val digest = md.digest("$voiceKey|$text".toByteArray(Charsets.UTF_8))
-        val hex = digest.take(12).joinToString("") { "%02x".format(it) }
-        return File(cacheDir, "$hex.wav")
-    }
-
-    fun refreshCacheStats() {
-        val files = cacheDir.listFiles().orEmpty()
-        _cachedClipCount.value = files.size
-        _cacheSizeBytes.value = files.sumOf { it.length() }
-    }
+    fun refreshCacheStats() = repository.refreshStorageStats()
 
     fun clearAudioCache() {
         stop()
-        cacheDir.listFiles()?.forEach { it.delete() }
-        refreshCacheStats()
+        repository.clearStreamCache()
     }
 
     private fun requestAudioFocus(): Boolean {
@@ -400,7 +310,7 @@ class JapaneseAudioPlayer(context: Context) {
             val req = focusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                 .setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build()
                 )
@@ -427,9 +337,7 @@ class JapaneseAudioPlayer(context: Context) {
     }
 
     private fun stopInternal(abandonFocus: Boolean) {
-        currentUtteranceId = null
         pendingRepeatRemaining = 0
-        try { tts?.stop() } catch (_: Exception) {}
         try {
             mediaPlayer?.stop()
             mediaPlayer?.reset()
@@ -439,15 +347,11 @@ class JapaneseAudioPlayer(context: Context) {
         if (abandonFocus) abandonAudioFocus()
     }
 
-    fun stop() {
-        stopInternal(abandonFocus = true)
-    }
+    fun stop() = stopInternal(abandonFocus = true)
 
     fun release() {
         stopInternal(abandonFocus = true)
         try { mediaPlayer?.release() } catch (_: Exception) {}
         mediaPlayer = null
-        try { tts?.shutdown() } catch (_: Exception) {}
-        tts = null
     }
 }

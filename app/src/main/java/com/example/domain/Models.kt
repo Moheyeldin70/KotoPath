@@ -57,6 +57,8 @@ enum class AppRoute(val route: String) {
     PRONUNCIATION("pronunciation"),
     QUIZ("quiz"),
     STATS("stats"),
+    TOOLS("tools"),
+    MOCK_EXAM("mock_exam"),
     SETTINGS("settings");
 
     companion object {
@@ -66,13 +68,79 @@ enum class AppRoute(val route: String) {
 }
 
 enum class SrsStatus {
-    NEW, LEARNING, REVIEW, MASTERED, SUSPENDED;
+    NEW, LEARNING, REVIEW, RELEARNING, MASTERED, SUSPENDED, BURIED;
 
     companion object {
         fun fromName(raw: String?): SrsStatus =
             entries.firstOrNull { it.name == raw } ?: NEW
     }
 }
+
+enum class SrsTrack(val labelEn: String, val labelAr: String) {
+    VOCAB("Vocabulary", "المفردات"),
+    KANJI("Kanji", "الكانجي"),
+    GRAMMAR("Grammar", "القواعد"),
+    EXPRESSIONS("Expressions & Collocations", "التعبيرات والتراكيب"),
+    LISTENING("Listening Recognition", "الاستماع"),
+    READING("Sentence Comprehension", "الفهم القرائي");
+
+    companion object {
+        fun fromName(raw: String?): SrsTrack =
+            entries.firstOrNull { it.name == raw } ?: VOCAB
+    }
+}
+
+enum class SrsCardType(val track: SrsTrack, val labelEn: String, val labelAr: String) {
+    // Vocabulary
+    VOCAB_JP_TO_MEANING(SrsTrack.VOCAB, "Japanese → Meaning", "ياباني ← معنى"),
+    VOCAB_MEANING_TO_JP(SrsTrack.VOCAB, "Meaning → Japanese", "معنى ← ياباني"),
+    VOCAB_KANJI_TO_READING(SrsTrack.VOCAB, "Kanji → Reading", "كانجي ← قراءة"),
+    VOCAB_READING_TO_KANJI(SrsTrack.VOCAB, "Reading → Kanji", "قراءة ← كانجي"),
+    VOCAB_AUDIO_TO_WORD(SrsTrack.VOCAB, "Audio → Word", "صوت ← كلمة"),
+    VOCAB_SENTENCE_CLOZE(SrsTrack.VOCAB, "Sentence Completion", "إكمال الجملة"),
+    // Kanji
+    KANJI_TO_MEANING(SrsTrack.KANJI, "Kanji → Meaning", "كانجي ← معنى"),
+    KANJI_TO_ONYOMI(SrsTrack.KANJI, "Kanji → On'yomi", "كانجي ← قراءة صوتية"),
+    KANJI_TO_KUNYOMI(SrsTrack.KANJI, "Kanji → Kun'yomi", "كانجي ← قراءة يابانية"),
+    MEANING_TO_KANJI(SrsTrack.KANJI, "Meaning → Kanji", "معنى ← كانجي"),
+    KANJI_TO_VOCAB(SrsTrack.KANJI, "Kanji → Vocab Examples", "كانجي ← أمثلة مفردات"),
+    KANJI_STROKE_PRACTICE(SrsTrack.KANJI, "Stroke Practice", "تدريب الكتابة"),
+    // Grammar
+    GRAMMAR_TO_EXPLANATION(SrsTrack.GRAMMAR, "Pattern → Explanation", "قاعدة ← شرح"),
+    SENTENCE_TO_GRAMMAR(SrsTrack.GRAMMAR, "Sentence → Pattern", "جملة ← قاعدة"),
+    GRAMMAR_FILL_BLANK(SrsTrack.GRAMMAR, "Fill Missing Grammar", "املأ الفراغ"),
+    GRAMMAR_CORRECT_CHECK(SrsTrack.GRAMMAR, "Correct or Incorrect", "صحيح أم خاطئ"),
+    GRAMMAR_NATURAL_CHOICE(SrsTrack.GRAMMAR, "Choose Natural Sentence", "اختر الجملة الطبيعية"),
+    // Expressions
+    EXPR_JP_TO_MEANING(SrsTrack.EXPRESSIONS, "Expression → Meaning", "تعبير ← معنى"),
+    EXPR_CONTEXT_USE(SrsTrack.EXPRESSIONS, "Context Usage", "استخدام في سياق"),
+    // Listening (only shown when verified human recording exists)
+    LISTEN_AUDIO_TO_WORD(SrsTrack.LISTENING, "Audio → Word Recognition", "صوت ← تمييز الكلمة"),
+    LISTEN_AUDIO_TO_SENTENCE(SrsTrack.LISTENING, "Audio → Sentence", "صوت ← فهم الجملة"),
+    LISTEN_AUDIO_TO_MEANING(SrsTrack.LISTENING, "Audio → Meaning", "صوت ← المعنى"),
+    // Reading
+    READ_SENTENCE_COMP(SrsTrack.READING, "Sentence Comprehension", "فهم الجملة"),
+    READ_VOCAB_CONTEXT(SrsTrack.READING, "Vocab in Context", "مفردات في السياق"),
+    READ_GRAMMAR_RECOG(SrsTrack.READING, "Grammar Recognition", "تمييز القاعدة");
+
+    companion object {
+        fun fromName(raw: String?): SrsCardType =
+            entries.firstOrNull { it.name == raw } ?: VOCAB_JP_TO_MEANING
+    }
+}
+
+data class FsrsWeightsBackup(
+    val id: String,
+    val weightsCsv: String,
+    val weightsVersion: String,
+    val optimizedAtMillis: Long,
+    val reviewCountUsed: Int,
+    val logLossBefore: Double,
+    val logLossAfter: Double,
+    val brierBefore: Double,
+    val brierAfter: Double,
+    val note: String = ""
+)
 
 enum class ReadingDisplayMode(val labelEn: String, val labelAr: String) {
     FURIGANA_ONLY("Furigana Only", "الفوريغانا فقط"),
@@ -139,7 +207,7 @@ enum class BookmarkKind {
 }
 
 enum class QuizMode {
-    VOCAB, KANJI, GRAMMAR, CONJUGATION, SENTENCES, SENTENCE_LISTENING, SENTENCE_ORDER, MIXED, READING, LISTENING, FILL_BLANK, MATCHING
+    VOCAB, KANJI, GRAMMAR, CONJUGATION, SENTENCES, SENTENCE_LISTENING, SENTENCE_ORDER, MIXED, READING, LISTENING, FILL_BLANK, MATCHING, DICTATION, ERROR_CORRECTION, TRANSLATION
 }
 
 enum class QuizPool {
@@ -156,11 +224,11 @@ data class MultiText(
 ) {
     fun get(lang: AppLanguage): String = when (lang) {
         AppLanguage.EN -> en
-        AppLanguage.AR -> ar
-        AppLanguage.FR -> fr
-        AppLanguage.DE -> de
-        AppLanguage.ES -> es
-        AppLanguage.ZH -> zh
+        AppLanguage.AR -> ar.ifBlank { en }
+        AppLanguage.FR -> fr.ifBlank { en }
+        AppLanguage.DE -> de.ifBlank { en }
+        AppLanguage.ES -> es.ifBlank { en }
+        AppLanguage.ZH -> zh.ifBlank { en }
     }
 }
 
@@ -246,7 +314,13 @@ data class KanjiEntry(
     val commonConfusions: List<String>,
     val exampleVocabIds: List<String>,
     val exampleSentence: ExampleSentence,
-    val strokes: List<KanjiStroke>
+    val strokes: List<KanjiStroke>,
+    val isJoyo: Boolean = false,
+    val schoolGrade: String? = null,
+    val jlptEstimated: Boolean = true,
+    val relatedKanji: List<String> = emptyList(),
+    val frequencyRank: Int? = null,
+    val hasHandTracedStrokes: Boolean = strokes.isNotEmpty()
 )
 
 data class ConjugationRow(
@@ -383,7 +457,191 @@ data class UserProfile(
     val onboardingDone: Boolean = false,
     val reminderEnabled: Boolean = false,
     val reminderHour: Int = 20,
-    val reminderMinute: Int = 0
+    val reminderMinute: Int = 0,
+    val dailyNewGrammar: Int = 3,
+    val dailyNewExpressions: Int = 5,
+    val maxReviewsPerDay: Int = 200,
+    val desiredRetention: Double = 0.90,
+    val maxIntervalDays: Int = 36500,
+    val learningStepsCsv: String = "1,10",
+    val relearningStepsCsv: String = "10",
+    val enableFsrs: Boolean = true,
+    val enableFuzzing: Boolean = true,
+    val fsrsWeightsCsv: String = "",
+    val previousFsrsWeightsCsv: String = "",
+    val fsrsWeightsVersion: String = "fsrs6-default",
+    val lastFsrsOptimizedAtMillis: Long = 0L,
+    val enabledTracksCsv: String = "VOCAB,KANJI,GRAMMAR,EXPRESSIONS,LISTENING,READING",
+    val enabledCardTypesCsv: String = "",
+    val recoveryModeEnabled: Boolean = false,
+    val studyDaysMask: Int = 0b1111111, // Mon..Sun all active
+    val audioOfflineOnly: Boolean = false,
+    val newCardOrder: String = "SEQUENTIAL",
+    val reviewOrder: String = "DUE_DATE"
+) {
+    fun toSrsConfig(): SrsConfig = SrsConfig(
+        desiredRetention = desiredRetention.coerceIn(0.70, 0.97),
+        learningStepsMinutes = learningStepsCsv.split(",").mapNotNull { it.trim().toIntOrNull()?.coerceIn(1, 1440) }.ifEmpty { listOf(1, 10) },
+        relearningStepsMinutes = relearningStepsCsv.split(",").mapNotNull { it.trim().toIntOrNull()?.coerceIn(1, 1440) }.ifEmpty { listOf(10) },
+        maxIntervalDays = maxIntervalDays.coerceIn(7, 36500),
+        maxReviewsPerDay = maxReviewsPerDay.coerceIn(10, 2000),
+        dailyNewVocab = dailyNewVocab.coerceIn(0, 200),
+        dailyNewKanji = dailyNewKanji.coerceIn(0, 100),
+        dailyNewGrammar = dailyNewGrammar.coerceIn(0, 50),
+        dailyNewExpressions = dailyNewExpressions.coerceIn(0, 100),
+        maxSessionMinutes = sessionMinutes.coerceIn(5, 240),
+        newCardOrder = CardOrder.fromName(newCardOrder),
+        reviewOrder = ReviewOrder.fromName(reviewOrder),
+        enableFsrs = enableFsrs,
+        enableFuzzing = enableFuzzing,
+        weightsCsv = fsrsWeightsCsv,
+        weightsVersion = fsrsWeightsVersion,
+        enabledTracks = enabledTracksCsv.split(",")
+            .mapNotNull { raw -> raw.trim().takeIf { it.isNotEmpty() }?.let { SrsTrack.fromName(it) } }
+            .toSet()
+            .ifEmpty { SrsTrack.entries.toSet() },
+        enabledCardTypes = enabledCardTypesCsv.split(",")
+            .mapNotNull { raw -> raw.trim().takeIf { it.isNotEmpty() }?.let { SrsCardType.fromName(it) } }
+            .toSet(),
+        recoveryMode = recoveryModeEnabled,
+        studyDaysMask = studyDaysMask
+    )
+}
+
+enum class ReviewDirection(val labelEn: String, val labelAr: String) {
+    JP_TO_MEANING("JP → Meaning", "ياباني ← معنى"),
+    MEANING_TO_JP("Meaning → JP", "معنى ← ياباني"),
+    AUDIO_TO_WORD("Audio → Word", "صوت ← كلمة"),
+    KANJI_TO_READING("Kanji → Reading", "كانجي ← قراءة"),
+    READING_TO_MEANING("Reading → Meaning", "قراءة ← معنى"),
+    GRAMMAR_TO_USAGE("Grammar → Usage", "قواعد ← استخدام"),
+    CONTEXT_SENTENCE("Context Recall", "استدعاء بالسياق");
+
+    companion object {
+        fun fromName(raw: String?): ReviewDirection =
+            entries.firstOrNull { it.name == raw } ?: JP_TO_MEANING
+    }
+}
+
+enum class CardEntityType {
+    VOCAB, KANJI, GRAMMAR, SENTENCE, LISTENING;
+
+    companion object {
+        fun fromName(raw: String?): CardEntityType =
+            entries.firstOrNull { it.name == raw } ?: VOCAB
+    }
+}
+
+enum class CardOrder {
+    SEQUENTIAL, RANDOM, DIFFICULTY_ASC;
+
+    companion object {
+        fun fromName(raw: String?): CardOrder =
+            entries.firstOrNull { it.name == raw } ?: SEQUENTIAL
+    }
+}
+
+enum class ReviewOrder {
+    DUE_DATE, RANDOM, LOWEST_RETENTION;
+
+    companion object {
+        fun fromName(raw: String?): ReviewOrder =
+            entries.firstOrNull { it.name == raw } ?: DUE_DATE
+    }
+}
+
+data class SrsConfig(
+    val desiredRetention: Double = 0.90,
+    val learningStepsMinutes: List<Int> = listOf(1, 10),
+    val relearningStepsMinutes: List<Int> = listOf(10),
+    val maxIntervalDays: Int = 36500,
+    val maxReviewsPerDay: Int = 200,
+    val dailyNewVocab: Int = 15,
+    val dailyNewKanji: Int = 5,
+    val dailyNewGrammar: Int = 3,
+    val dailyNewExpressions: Int = 5,
+    val maxSessionMinutes: Int = 20,
+    val newCardOrder: CardOrder = CardOrder.SEQUENTIAL,
+    val reviewOrder: ReviewOrder = ReviewOrder.DUE_DATE,
+    val enableFsrs: Boolean = true,
+    val enableFuzzing: Boolean = true,
+    val weightsCsv: String = "",
+    val weightsVersion: String = "fsrs6-default",
+    val enabledTracks: Set<SrsTrack> = SrsTrack.entries.toSet(),
+    val enabledCardTypes: Set<SrsCardType> = emptySet(),
+    val recoveryMode: Boolean = false,
+    val studyDaysMask: Int = 0b1111111
+)
+
+data class SrsCardRecord(
+    val cardKey: String,
+    val entityId: String,
+    val entityType: CardEntityType,
+    val direction: ReviewDirection,
+    val status: SrsStatus = SrsStatus.NEW,
+    val difficulty: Double = 5.0,
+    val stability: Double = 0.0,
+    val intervalDays: Int = 0,
+    val easeFactor: Double = 2.5,
+    val reps: Int = 0,
+    val lapses: Int = 0,
+    val learningStepIndex: Int = 0,
+    val dueAtMillis: Long = 0L,
+    val lastReviewAtMillis: Long = 0L,
+    val updatedAtMillis: Long = 0L,
+    val step: Int? = null,
+    val buriedUntilMillis: Long = 0L,
+    val track: SrsTrack = when (entityType) {
+        CardEntityType.VOCAB -> SrsTrack.VOCAB
+        CardEntityType.KANJI -> SrsTrack.KANJI
+        CardEntityType.GRAMMAR -> SrsTrack.GRAMMAR
+        CardEntityType.LISTENING -> SrsTrack.LISTENING
+        CardEntityType.SENTENCE -> SrsTrack.READING
+    },
+    val cardType: SrsCardType = SrsCardType.VOCAB_JP_TO_MEANING,
+    val createdAtMillis: Long = 0L,
+    val fsrsVersion: Int = 6
+)
+
+data class ReviewLogRecord(
+    val id: String,
+    val entityId: String,
+    val entityType: CardEntityType,
+    val direction: ReviewDirection,
+    val rating: ReviewRating,
+    val stateBefore: SrsStatus,
+    val stabilityBefore: Double,
+    val stabilityAfter: Double,
+    val difficultyBefore: Double,
+    val difficultyAfter: Double,
+    val elapsedDays: Double,
+    val scheduledDays: Int,
+    val responseTimeMillis: Long,
+    val reviewedAtMillis: Long,
+    val scheduledAtMillis: Long = 0L,
+    val desiredRetention: Double = 0.90,
+    val weightsVersion: String = "fsrs6-default"
+)
+
+data class ReadingNoteRecord(
+    val passageId: String,
+    val completed: Boolean = false,
+    val timeSpentSeconds: Int = 0,
+    val wordsEncountered: Int = 0,
+    val wordsUnderstood: Int = 0,
+    val note: String = "",
+    val highlightedSentencesCsv: String = "",
+    val updatedAtMillis: Long = 0L
+)
+
+data class JournalEntryRecord(
+    val id: String,
+    val title: String,
+    val bodyJapanese: String,
+    val translationNote: String = "",
+    val jlptLevel: JlptLevel = JlptLevel.N5,
+    val createdAtMillis: Long = 0L,
+    val updatedAtMillis: Long = 0L
 )
 
 data class VocabProgress(

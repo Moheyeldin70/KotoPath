@@ -1,13 +1,21 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2.6.0",
-  "disclaimer": "JLPT does not publish a definitive official vocabulary list. Targets (N5: 800, N4: 1200, N3: 1500) are internal development targets; estimated levels are flagged with jlptEstimated.",
+  "contentVersion": "6.0.0",
+  "disclaimer": "JLPT does not publish an official exhaustive vocabulary or Kanji list. All counts reflect verified, deduplicated entries bundled in KotoPath. Estimated JLPT classifications are flagged with jlptEstimated=true.",
+  "attributions": [
+    "JMdict, KANJIDIC2, KRADFILE & Tanaka Corpus examples — © Electronic Dictionary Research and Development Group (EDRDG), licensed under CC BY-SA 4.0.",
+    "Japanese-Arabic & Japanese-Chinese exact gloss pairs — open-dict-data/wikidict-ja, licensed under CC0 1.0 Public Domain.",
+    "Official Jōyō Kanji table (常用漢字表, 2,136 characters) — Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan."
+  ],
   "packs": [
     "vocab_n5.json",
     "vocab_n4.json",
     "vocab_n3.json",
     "vocab_n2.json",
     "vocab_n1.json",
-    "vocab_beyond_n1.json"
+    "vocab_beyond_n1.json",
+    "vocab_jmdict_core.json",
+    "vocab_jmdict_upper.json",
+    "vocab_jmdict_adv.json"
   ]
 }

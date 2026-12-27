@@ -3,17 +3,23 @@ package com.example.data.repository
 import android.content.res.AssetManager
 import com.example.data.curriculum.ComparisonSeed
 import com.example.data.curriculum.GrammarSeed
+import com.example.data.curriculum.KanjiJsonImporter
 import com.example.data.curriculum.KanjiSeed
 import com.example.data.curriculum.ReadingSeed
 import com.example.data.curriculum.VocabJsonImporter
 import com.example.data.curriculum.VocabSeed
 import com.example.data.local.BookmarkEntity
 import com.example.data.local.CustomListEntity
+import com.example.data.local.FsrsWeightsBackupEntity
 import com.example.data.local.GrammarProgressEntity
+import com.example.data.local.JournalEntryEntity
 import com.example.data.local.KanjiProgressEntity
 import com.example.data.local.KotoPathDao
 import com.example.data.local.PreferencesStore
 import com.example.data.local.QuizRecordEntity
+import com.example.data.local.ReadingNoteEntity
+import com.example.data.local.ReviewLogEntity
+import com.example.data.local.SrsCardEntity
 import com.example.data.local.StudyLogEntity
 import com.example.data.local.VocabCatalogEntity
 import com.example.data.local.VocabCatalogMetaEntity
@@ -23,14 +29,21 @@ import com.example.data.remote.FirestoreSyncService
 import com.example.domain.BookmarkItem
 import com.example.domain.BookmarkKind
 import com.example.domain.CustomList
+import com.example.domain.FsrsWeightsBackup
 import com.example.domain.GrammarProgress
 import com.example.domain.JlptLevel
+import com.example.domain.JournalEntryRecord
+import com.example.domain.KanjiEntry
 import com.example.domain.KanjiProgress
 import com.example.domain.QuizRecord
+import com.example.domain.ReadingNoteRecord
+import com.example.domain.ReviewLogRecord
+import com.example.domain.SrsCardRecord
 import com.example.domain.SrsStatus
 import com.example.domain.StudyLog
 import com.example.domain.UserProfile
 import com.example.domain.VocabEntry
+import com.example.domain.VocabKanjiGraph
 import com.example.domain.VocabProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -64,16 +77,27 @@ class KotoPathRepository(
     private val _vocabState = MutableStateFlow(VocabSeed.entries.sortedByLevel())
     val vocabState: StateFlow<List<VocabEntry>> = _vocabState.asStateFlow()
 
+    private val _kanjiState = MutableStateFlow(KanjiSeed.entries)
+    val kanjiState: StateFlow<List<KanjiEntry>> = _kanjiState.asStateFlow()
+
+    private val _graphState = MutableStateFlow(VocabKanjiGraph(_vocabState.value, _kanjiState.value))
+    val graphState: StateFlow<VocabKanjiGraph> = _graphState.asStateFlow()
+
+    private fun refreshGraph() {
+        _graphState.value = VocabKanjiGraph(_vocabState.value, _kanjiState.value)
+    }
+
     private val _vocabContentVersion = MutableStateFlow("1.0.0-seed")
     val vocabContentVersion: StateFlow<String> = _vocabContentVersion.asStateFlow()
 
     private val _vocabImportStatus = MutableStateFlow<String?>(null)
     val vocabImportStatus: StateFlow<String?> = _vocabImportStatus.asStateFlow()
 
-    // Live curriculum getter backed by the reactive Room/JSON catalog
+    // Live curriculum getters backed by the reactive Room/JSON catalogs
     val vocab: List<VocabEntry>
         get() = _vocabState.value
-    val kanji = KanjiSeed.entries
+    val kanji: List<KanjiEntry>
+        get() = _kanjiState.value
     val grammar = GrammarSeed.lessons
     val grammarComparisons = ComparisonSeed.grammarComparisons
     val wordComparisons = ComparisonSeed.wordComparisons
@@ -82,6 +106,14 @@ class KotoPathRepository(
     suspend fun initializeVocabCatalog() = withContext(Dispatchers.IO) {
         try {
             val am = assetManager
+            // Always ensure complete official 2,136 Jōyō Kanji dataset is merged with KanjiSeed
+            if (am != null) {
+                val loadedKanji = KanjiJsonImporter.loadFromAssets(am, KanjiSeed.entries)
+                if (loadedKanji.entries.isNotEmpty()) {
+                    _kanjiState.value = loadedKanji.entries
+                }
+            }
+
             val existingMeta = dao.getCatalogMeta("bundled")
             val existingCount = dao.countCatalog()
             val assetVersion = if (am != null) VocabJsonImporter.readManifestVersion(am) else null
@@ -90,8 +122,9 @@ class KotoPathRepository(
                 val decoded = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
                 if (decoded.isNotEmpty()) {
                     _vocabState.value = decoded.sortedByLevel()
+                    refreshGraph()
                     _vocabContentVersion.value = existingMeta?.contentVersion ?: VocabJsonImporter.DEFAULT_CONTENT_VERSION
-                    _vocabImportStatus.value = "Loaded ${decoded.size} entries from local catalog"
+                    _vocabImportStatus.value = "Loaded ${decoded.size} vocab · ${_kanjiState.value.size} kanji"
                     return@withContext
                 }
             }
@@ -115,17 +148,20 @@ class KotoPathRepository(
                     )
                     val merged = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
                     _vocabState.value = (if (merged.isNotEmpty()) merged else loaded.entries).sortedByLevel()
+                    refreshGraph()
                     _vocabContentVersion.value = loaded.contentVersion
                     _vocabImportStatus.value = buildString {
-                        append("Imported ${loaded.entries.size} entries (v${loaded.contentVersion})")
+                        append("Imported ${loaded.entries.size} vocab · ${_kanjiState.value.size} kanji (v${loaded.contentVersion})")
                         if (loaded.skippedCount > 0) append(" • ${loaded.skippedCount} skipped")
                     }
                     return@withContext
                 }
             }
 
-            _vocabImportStatus.value = "Using bundled fallback (${VocabSeed.entries.size} entries)"
+            refreshGraph()
+            _vocabImportStatus.value = "Using bundled fallback (${VocabSeed.entries.size} vocab · ${_kanjiState.value.size} kanji)"
         } catch (e: Exception) {
+            refreshGraph()
             _vocabImportStatus.value = "Catalog fallback active: ${e.message ?: "load error"}"
         }
     }
@@ -151,7 +187,10 @@ class KotoPathRepository(
                 )
             )
             val merged = dao.getAllCatalogEntries().mapNotNull { VocabJsonImporter.decodeEntryJson(it.payloadJson) }
-            if (merged.isNotEmpty()) _vocabState.value = merged.sortedByLevel()
+            if (merged.isNotEmpty()) {
+                _vocabState.value = merged.sortedByLevel()
+                refreshGraph()
+            }
             _vocabImportStatus.value = "Imported ${parsed.entries.size} runtime entries" +
                 if (parsed.skippedCount > 0) " (${parsed.skippedCount} skipped)" else ""
             Result.success(parsed.entries.size)
@@ -187,6 +226,16 @@ class KotoPathRepository(
         dao.observeQuizHistory().map { list -> list.map { it.toDomain() } }
     val studyLogsFlow: Flow<List<StudyLog>> =
         dao.observeStudyLogs().map { list -> list.map { it.toDomain() } }
+    val srsCardsFlow: Flow<Map<String, SrsCardRecord>> =
+        dao.observeSrsCards().map { list -> list.associate { it.cardKey to it.toDomain() } }
+    val reviewLogsFlow: Flow<List<ReviewLogRecord>> =
+        dao.observeReviewLogs().map { list -> list.map { it.toDomain() } }
+    val readingNotesFlow: Flow<Map<String, ReadingNoteRecord>> =
+        dao.observeReadingNotes().map { list -> list.associate { it.passageId to it.toDomain() } }
+    val journalEntriesFlow: Flow<List<JournalEntryRecord>> =
+        dao.observeJournalEntries().map { list -> list.map { it.toDomain() } }
+    val fsrsBackupsFlow: Flow<List<FsrsWeightsBackup>> =
+        dao.observeFsrsBackups().map { list -> list.map { it.toDomain() } }
 
     fun observeRemoteProfile(): Flow<UserProfile?> =
         if (cloudEnabled) remote.observeProfile(userId) else emptyFlow()
@@ -272,6 +321,53 @@ class KotoPathRepository(
         return res
     }
 
+    suspend fun saveSrsCard(record: SrsCardRecord) {
+        val stamped = record.copy(updatedAtMillis = System.currentTimeMillis())
+        dao.upsertSrsCard(SrsCardEntity.fromDomain(stamped, synced = false))
+        if (cloudEnabled) {
+            val res = remote.upsertSrsCard(userId, stamped)
+            if (res.isSuccess) dao.upsertSrsCard(SrsCardEntity.fromDomain(stamped, synced = true))
+        }
+    }
+
+    suspend fun insertReviewLog(log: ReviewLogRecord) {
+        dao.insertReviewLog(ReviewLogEntity.fromDomain(log, synced = false))
+        if (cloudEnabled) {
+            val res = remote.createReviewLog(userId, log)
+            if (res.isSuccess) dao.insertReviewLog(ReviewLogEntity.fromDomain(log, synced = true))
+        }
+    }
+
+    suspend fun getAllReviewLogsAsc(): List<ReviewLogRecord> =
+        dao.getAllReviewLogsAsc().map { it.toDomain() }
+
+    suspend fun saveFsrsBackup(backup: FsrsWeightsBackup) {
+        dao.insertFsrsBackup(FsrsWeightsBackupEntity.fromDomain(backup))
+    }
+
+    suspend fun saveReadingNote(note: ReadingNoteRecord) {
+        val stamped = note.copy(updatedAtMillis = System.currentTimeMillis())
+        dao.upsertReadingNote(ReadingNoteEntity.fromDomain(stamped, synced = false))
+        if (cloudEnabled) {
+            val res = remote.upsertReadingNote(userId, stamped)
+            if (res.isSuccess) dao.upsertReadingNote(ReadingNoteEntity.fromDomain(stamped, synced = true))
+        }
+    }
+
+    suspend fun saveJournalEntry(entry: JournalEntryRecord) {
+        val stamped = entry.copy(updatedAtMillis = System.currentTimeMillis())
+        dao.upsertJournalEntry(JournalEntryEntity.fromDomain(stamped, synced = false))
+        if (cloudEnabled) {
+            val res = remote.upsertJournalEntry(userId, stamped)
+            if (res.isSuccess) dao.upsertJournalEntry(JournalEntryEntity.fromDomain(stamped, synced = true))
+        }
+    }
+
+    suspend fun deleteJournalEntry(id: String) {
+        dao.deleteJournalEntry(id)
+        if (cloudEnabled) remote.deleteJournalEntry(userId, id)
+    }
+
     suspend fun recordActivity(
         reviewsDelta: Int = 0,
         newWordsDelta: Int = 0,
@@ -351,6 +447,26 @@ class KotoPathRepository(
                 dao.upsertStudyLog(e.copy(synced = true))
             }.onFailure { if (firstError == null) firstError = it }
         }
+        dao.getUnsyncedSrsCards().forEach { e ->
+            remote.upsertSrsCard(userId, e.toDomain()).onSuccess {
+                dao.upsertSrsCard(e.copy(synced = true))
+            }.onFailure { if (firstError == null) firstError = it }
+        }
+        dao.getUnsyncedReviewLogs().forEach { e ->
+            remote.createReviewLog(userId, e.toDomain()).onSuccess {
+                dao.insertReviewLog(e.copy(synced = true))
+            }.onFailure { if (firstError == null) firstError = it }
+        }
+        dao.getUnsyncedReadingNotes().forEach { e ->
+            remote.upsertReadingNote(userId, e.toDomain()).onSuccess {
+                dao.upsertReadingNote(e.copy(synced = true))
+            }.onFailure { if (firstError == null) firstError = it }
+        }
+        dao.getUnsyncedJournalEntries().forEach { e ->
+            remote.upsertJournalEntry(userId, e.toDomain()).onSuccess {
+                dao.upsertJournalEntry(e.copy(synced = true))
+            }.onFailure { if (firstError == null) firstError = it }
+        }
 
         // Pull and conflict-resolve via updatedAtMillis
         remote.pullVocabProgress(userId).onSuccess { list ->
@@ -407,6 +523,41 @@ class KotoPathRepository(
                 val loc = localMap[r.dateKey]
                 if (loc == null || r.updatedAtMillis >= loc.updatedAtMillis) {
                     dao.upsertStudyLog(StudyLogEntity.fromDomain(r, synced = true))
+                }
+            }
+        }.onFailure { if (firstError == null) firstError = it }
+
+        remote.pullSrsCards(userId).onSuccess { list ->
+            val localMap = dao.observeSrsCards().first().associateBy { it.cardKey }
+            list.forEach { r ->
+                val loc = localMap[r.cardKey]
+                if (loc == null || r.updatedAtMillis >= loc.updatedAtMillis) {
+                    dao.upsertSrsCard(SrsCardEntity.fromDomain(r, synced = true))
+                }
+            }
+        }.onFailure { if (firstError == null) firstError = it }
+
+        // Append-only immutable review logs merge safely by unique ID (no overwrites, no data loss)
+        remote.pullReviewLogs(userId).onSuccess { list ->
+            list.forEach { r -> dao.insertReviewLog(ReviewLogEntity.fromDomain(r, synced = true)) }
+        }.onFailure { if (firstError == null) firstError = it }
+
+        remote.pullReadingNotes(userId).onSuccess { list ->
+            val localMap = dao.observeReadingNotes().first().associateBy { it.passageId }
+            list.forEach { r ->
+                val loc = localMap[r.passageId]
+                if (loc == null || r.updatedAtMillis >= loc.updatedAtMillis) {
+                    dao.upsertReadingNote(ReadingNoteEntity.fromDomain(r, synced = true))
+                }
+            }
+        }.onFailure { if (firstError == null) firstError = it }
+
+        remote.pullJournalEntries(userId).onSuccess { list ->
+            val localMap = dao.observeJournalEntries().first().associateBy { it.id }
+            list.forEach { r ->
+                val loc = localMap[r.id]
+                if (loc == null || r.updatedAtMillis >= loc.updatedAtMillis) {
+                    dao.upsertJournalEntry(JournalEntryEntity.fromDomain(r, synced = true))
                 }
             }
         }.onFailure { if (firstError == null) firstError = it }

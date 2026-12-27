@@ -28,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -59,10 +60,19 @@ fun CompactAudioPair(
     activeKey: String? = null,
     isActive: Boolean = false,
     showRepeat: Boolean = false,
+    vocabId: String? = null,
     modifier: Modifier = Modifier
 ) {
+    val hasClip = remember(vocabId, text) {
+        if (!vocabId.isNullOrBlank()) audioPlayer.hasHumanAudioForVocab(vocabId)
+        else audioPlayer.hasHumanAudioForText(text)
+    }
     val activeTint by animateColorAsState(
-        targetValue = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        targetValue = when {
+            isActive -> MaterialTheme.colorScheme.primary
+            !hasClip -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        },
         label = "audioTint"
     )
     Row(
@@ -72,36 +82,45 @@ fun CompactAudioPair(
         IconButton(
             onClick = {
                 if (isActive) audioPlayer.stop()
+                else if (!vocabId.isNullOrBlank()) audioPlayer.playVocab(vocabId, slow = false, repeat = 1, activeKey = activeKey)
                 else audioPlayer.play(text = text, slow = false, repeat = 1, activeKey = activeKey)
             },
             modifier = Modifier.testTag("audio_normal_button")
         ) {
             Icon(
                 if (isActive) Icons.Rounded.Stop else Icons.Rounded.VolumeUp,
-                contentDescription = if (isActive) "Stop Japanese audio" else "Play Japanese audio",
-                tint = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary,
+                contentDescription = if (isActive) "Stop Japanese audio" else if (hasClip) "Play human Japanese audio" else "Audio unavailable",
+                tint = if (!hasClip) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f) else MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(21.dp)
             )
         }
         IconButton(
-            onClick = { audioPlayer.speakSlow(text = text, activeKey = activeKey) },
+            onClick = {
+                if (!vocabId.isNullOrBlank()) audioPlayer.playVocab(vocabId, slow = true, repeat = 1, activeKey = activeKey)
+                else audioPlayer.speakSlow(text = text, activeKey = activeKey)
+            },
+            enabled = hasClip,
             modifier = Modifier.testTag("audio_slow_button")
         ) {
             Icon(
                 Icons.Rounded.SlowMotionVideo,
-                contentDescription = "Play Japanese audio slowly",
+                contentDescription = "Play human audio slowly",
                 tint = activeTint,
                 modifier = Modifier.size(19.dp)
             )
         }
         if (showRepeat) {
             IconButton(
-                onClick = { audioPlayer.play(text = text, slow = false, repeat = 2, activeKey = activeKey) },
+                onClick = {
+                    if (!vocabId.isNullOrBlank()) audioPlayer.playVocab(vocabId, slow = false, repeat = 2, activeKey = activeKey)
+                    else audioPlayer.play(text = text, slow = false, repeat = 2, activeKey = activeKey)
+                },
+                enabled = hasClip,
                 modifier = Modifier.testTag("audio_repeat_button")
             ) {
                 Icon(
                     Icons.Rounded.Repeat,
-                    contentDescription = "Repeat Japanese audio twice",
+                    contentDescription = "Repeat human audio twice",
                     tint = activeTint,
                     modifier = Modifier.size(19.dp)
                 )
@@ -112,6 +131,7 @@ fun CompactAudioPair(
 
 /**
  * Full-width accessible audio control bar (Normal / Slow / Repeat 2× / Stop) for flashcards & studio.
+ * Plays ONLY verified human-recorded audio; never falls back to synthetic TTS.
  */
 @Composable
 fun AudioControlBar(
@@ -119,40 +139,70 @@ fun AudioControlBar(
     text: String,
     activeKey: String? = null,
     isActive: Boolean = false,
+    vocabId: String? = null,
     modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        FilledTonalIconButton(
-            onClick = {
-                if (isActive) audioPlayer.stop()
-                else audioPlayer.play(text = text, slow = false, repeat = 1, activeKey = activeKey)
-            },
-            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
-                contentColor = if (isActive) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary
-            ),
-            modifier = Modifier.testTag("bar_play_normal")
+    val hasClip = remember(vocabId, text) {
+        if (!vocabId.isNullOrBlank()) audioPlayer.hasHumanAudioForVocab(vocabId)
+        else audioPlayer.hasHumanAudioForText(text)
+    }
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                if (isActive) Icons.Rounded.Stop else Icons.Rounded.VolumeUp,
-                contentDescription = if (isActive) "Stop playback" else "Play normal speed"
+            FilledTonalIconButton(
+                onClick = {
+                    if (isActive) audioPlayer.stop()
+                    else if (!vocabId.isNullOrBlank()) audioPlayer.playVocab(vocabId, slow = false, repeat = 1, activeKey = activeKey)
+                    else audioPlayer.play(text = text, slow = false, repeat = 1, activeKey = activeKey)
+                },
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = when {
+                        !hasClip -> MaterialTheme.colorScheme.surfaceVariant
+                        isActive -> MaterialTheme.colorScheme.primary
+                        else -> MaterialTheme.colorScheme.primaryContainer
+                    },
+                    contentColor = when {
+                        !hasClip -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        isActive -> MaterialTheme.colorScheme.onPrimary
+                        else -> MaterialTheme.colorScheme.primary
+                    }
+                ),
+                modifier = Modifier.testTag("bar_play_normal")
+            ) {
+                Icon(
+                    if (isActive) Icons.Rounded.Stop else Icons.Rounded.VolumeUp,
+                    contentDescription = if (isActive) "Stop playback" else if (hasClip) "Play human recording" else "Audio unavailable"
+                )
+            }
+            FilledTonalIconButton(
+                onClick = {
+                    if (!vocabId.isNullOrBlank()) audioPlayer.playVocab(vocabId, slow = true, repeat = 1, activeKey = activeKey)
+                    else audioPlayer.speakSlow(text = text, activeKey = activeKey)
+                },
+                enabled = hasClip,
+                modifier = Modifier.testTag("bar_play_slow")
+            ) {
+                Icon(Icons.Rounded.SlowMotionVideo, contentDescription = "Play slowly")
+            }
+            FilledTonalIconButton(
+                onClick = {
+                    if (!vocabId.isNullOrBlank()) audioPlayer.playVocab(vocabId, slow = false, repeat = 2, activeKey = activeKey)
+                    else audioPlayer.play(text = text, slow = false, repeat = 2, activeKey = activeKey)
+                },
+                enabled = hasClip,
+                modifier = Modifier.testTag("bar_play_repeat")
+            ) {
+                Icon(Icons.Rounded.Repeat, contentDescription = "Repeat twice")
+            }
+        }
+        if (!hasClip) {
+            Text(
+                "Audio unavailable",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
             )
-        }
-        FilledTonalIconButton(
-            onClick = { audioPlayer.speakSlow(text = text, activeKey = activeKey) },
-            modifier = Modifier.testTag("bar_play_slow")
-        ) {
-            Icon(Icons.Rounded.SlowMotionVideo, contentDescription = "Play slowly (0.6×)")
-        }
-        FilledTonalIconButton(
-            onClick = { audioPlayer.play(text = text, slow = false, repeat = 2, activeKey = activeKey) },
-            modifier = Modifier.testTag("bar_play_repeat")
-        ) {
-            Icon(Icons.Rounded.Repeat, contentDescription = "Repeat twice")
         }
     }
 }
